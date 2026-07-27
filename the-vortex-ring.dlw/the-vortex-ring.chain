@@ -1,0 +1,9 @@
+ROOT0-DLW-CHAIN-v1
+index : 1751
+slug  : the-vortex-ring
+seal  : 93fef20ff1d95742d933726b7cf11e1bde30f1bd9b53341e55fea01925838205
+prev  : bbf5a138f7baf6243f34ec4163d99428a6fc6ec0deec3328d575fa2d211bb3e9
+link  : 266ed31b59112b4c1c620fef729aea6534a9118fe20db4a5f18865ff071bfa35
+head  : 266ed31b59112b4c1c620fef729aea6534a9118fe20db4a5f18865ff071bfa35
+
+— the tether: link = sha256(index|slug|seal|prev). the chain head commits to the whole corpus.
