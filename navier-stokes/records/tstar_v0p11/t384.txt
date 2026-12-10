@@ -1,0 +1,14 @@
+static crowded N=384 C kernels, from t=0.000, dt=1.07e-04
+  t=0.300 thick 0.027600 long 0.1095 cells  25.6 at r=0.710 z=0.633 peak    63.07 energy 1.000000000 | 147s
+  t=0.325 thick 0.022500 long 0.0970 cells  20.7 at r=0.718 z=0.643 peak    69.78 energy 1.000000000 | 160s
+  t=0.350 thick 0.010000 long 0.1336 cells   8.8 at r=0.742 z=0.630 peak    79.46 energy 1.000000000 | 173s
+  t=0.375 thick 0.008200 long 0.1204 cells   7.1 at r=0.744 z=0.644 peak    92.67 energy 1.000000000 | 186s
+  t=0.400 thick 0.006500 long 0.1087 cells   5.7 at r=0.740 z=0.659 peak   109.70 energy 1.000000000 | 198s
+  t=0.425 thick 0.005300 long 0.0984 cells   4.8 at r=0.733 z=0.671 peak   130.51 energy 1.000000000 | 210s
+  t=0.450 thick 0.004600 long 0.0683 cells   4.2 at r=0.719 z=0.681 peak   154.77 energy 1.000000000 | 222s
+  t=0.475 thick 0.004400 long 0.0653 cells   4.1 at r=0.707 z=0.315 peak   181.69 energy 1.000000000 | 236s
+  t=0.500 thick 0.004000 long 0.0592 cells   3.7 at r=0.694 z=0.315 peak   210.29 energy 1.000000000 | 250s
+  t=0.525 thick 0.003600 long 0.0549 cells   3.3 at r=0.688 z=0.316 peak   239.86 energy 1.000000000 | 264s
+  t=0.550 thick 0.003000 long 0.0480 cells   2.8 at r=0.681 z=0.321 peak   273.45 energy 1.000000000 | 278s
+  t=0.575 thick 0.002700 long 0.0440 cells   2.5 at r=0.682 z=0.321 peak   308.95 energy 1.000000000 | 291s
+  t=0.600 thick 0.002600 long 0.0453 cells   2.4 at r=0.688 z=0.318 peak   347.07 energy 1.000000000 | 304s

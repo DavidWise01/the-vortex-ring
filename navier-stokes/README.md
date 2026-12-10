@@ -119,3 +119,8 @@ Appended; nothing above changed.
   t = 0.45; the peak's grid-to-grid steps shrink (estimated limit ≈ 170 at t = 0.45, AMBER). Logs: records/compiled_v0p10/.
 - A regrid weighted by the swirl energy: the swirl energy bound holds on every regrid, yet it still invents sharpness —
   energy-safe is not sharpness-safe. Gate steps 15-16.
+
+## v0+11 (2026-12-10), appended
+- The sheet's thickness as a time sequence (256/384/512 to t = 0.6): converged within 10% to t = 0.45. A finite
+  singular time T* was tested with rules fixed before the fit: none can be read. Late thinning looks exponential, but its
+  rate is not converged. Logs: records/tstar_v0p11/. Gate step 17 (the fit tool's planted-T* check).

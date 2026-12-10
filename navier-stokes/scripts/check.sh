@@ -64,4 +64,6 @@ echo "15 C kernels (same scheme as the Python to 1e-12, one-sign-flip known-bad,
 cc=$(python3 ../tests/compiled.py); cc_rc=$?; sed 's/^/   /' <<<"$cc"; [ $cc_rc = 0 ] || fail=1
 echo "16 swirl-energy-weighted regrid (bound holds on 30 random grid pairs, total exact, area regrid known-bad):"   # v0+10
 wr=$(python3 ../tests/weighted_regrid.py); wr_rc=$?; sed 's/^/   /' <<<"$wr"; [ $wr_rc = 0 ] || fail=1
+echo "17 the T* fit tool (finds a planted T* = 0.70, refuses one in a pure exponential):"   # v0+11
+ts=$(python3 ../tests/tstar.py); ts_rc=$?; sed 's/^/   /' <<<"$ts"; [ $ts_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

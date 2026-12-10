@@ -210,3 +210,19 @@ SCOREBOARD v0+10  caught by a control: 2 (C-vs-Python caught the flipped build; 
 RETRACTED: my v0+9 recommendations "about 50× faster" and "weighting by 1/r³ … so the moving grid can't invent sharpening".
 WHAT THIS BOARD CANNOT SEE: later than t ≈ 0.45. The window is now longer than ever (crowded 512 still converging
 at 0.45), but whether the sheet's thickness goes to zero at some later finite time is untouched by a fixed-time result.
+
+v0+11 · 2026-12-10 · appended; nothing above changed
+TRACK 90 · the time sequence   static crowded 256/384/512 to t = 0.6 every 0.025; 384 ≈ 512 within 10% to t = 0.45  LIT
+TRACK 91 · past t = 0.45       gap wanders ±13% with no trend; 512 sheet < 5 cells — meter floor                AMBER
+TRACK 92 · T*                  rules set BEFORE the fit; fit tool calibrated on a planted T* (found 0.700) and on
+                               an exponential (refused) ✓; on the real data: no T* passes the rules                LIT
+TRACK 93 · the shape           over 0.35-0.6 the thinning looks exponential (halving every ~0.12), not finite-time;
+                               but its rate grows with the grid (λ 3.6 → 6.0), so it is not converged             AMBER
+TRACK 94 · the tempting fit    512 alone, short window: T* = 0.637, β = 1.9, 66× better than exponential — fails two
+                               of three pre-set rules. Recorded so nobody quotes it without them                  DEAD (as a finding)
+TRACK 95 · [nobody asked]      final states saved (/home/claude/states/tstar_N{256,384,512}_state.npz, t = 0.6) so the
+                               next run resumes, not restarts — about 15 min of compute not to repeat             LIT
+SCOREBOARD v0+11  caught by a control: 1 (the pre-set rules caught the tempting 512 fit)   caught by a person: 0
+RETRACTED: none.
+WHAT THIS BOARD CANNOT SEE: whether the thinning rate converges. Every grid thins faster than the one before it past
+t ≈ 0.45, and the sheet is under 5 cells there on the finest. The next real step is more cells across the sheet.

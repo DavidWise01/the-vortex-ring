@@ -88,3 +88,6 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+10 (2026-12-10), appended
 - csrc/kernels.c, tests/compiled.py (gate step 15; `sheet N T`), tests/weighted_regrid.py (gate step 16; `moving N T`)
 - records/compiled_v0p10/ (static 256 / 384 / 512, energy-weighted moving 128)
+
+## v0+11 (2026-12-10), appended
+- tests/tstar.py (gate step 17; `run N T [state]`, `fit logs…`), records/tstar_v0p11/, records/calls-v0p11.md (rules set before the fit)
