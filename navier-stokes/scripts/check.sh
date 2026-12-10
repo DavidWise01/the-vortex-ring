@@ -12,6 +12,7 @@ kb2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1 | grep -c ': error'); echo "2b kno
 kb3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1 | grep -c ': error'); echo "2c known-bad v0+2 (equal pulls, half step safe at the axis, axis step 1/2, do-nothing rotation): errors=$kb3 (must be 4)"; [ "$kb3" = 4 ] || fail=1   # v0+2
 kb4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1 | grep -c ': error'); echo "2d known-bad v0+3 (1/2 as 2D step, 1/4 safe at the axis, limits add, one height neighbour): errors=$kb4 (must be 4)"; [ "$kb4" = 4 ] || fail=1   # v0+3
 kb5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1 | grep -c ': error'); echo "2e known-bad v0+4 (bigger uneven step safe, plain conserves, flux conserves, open line conserves): errors=$kb5 (must be 4)"; [ "$kb5" = 4 ] || fail=1   # v0+4
+kb6=$(LEAN_PATH=$PWD lean KnownBad6.lean 2>&1 | grep -c ': error'); echo "2f known-bad v0+5 (leaky wall keeps total, non-flux moves the step, ψ-fluxes pile up, mismatched seam): errors=$kb6 (must be 4)"; [ "$kb6" = 4 ] || fail=1   # v0+5
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -40,4 +41,10 @@ echo "6 uneven steps across and along (reciprocal-sum rule, known-bad, stability
 un=$(python3 ../tests/uneven_steps.py); un_rc=$?; sed 's/^/   /' <<<"$un"; [ $un_rc = 0 ] || fail=1
 echo "7 the water carrying itself (energy-neutral skew form, known-bads, steepening, friction):"   # v0+4
 ca=$(python3 ../tests/carrying.py); ca_rc=$?; sed 's/^/   /' <<<"$ca"; [ $ca_rc = 0 ] || fail=1
+echo "8 the swirl carried around the axis inside the can (flux form, upwind, known-bads, friction):"   # v0+5
+sc=$(python3 ../tests/swirl_carry.py); sc_rc=$?; sed 's/^/   /' <<<"$sc"; [ $sc_rc = 0 ] || fail=1
+echo "9 the 2D carrying term on the wrapped box (energy + enstrophy, known-bads, two vortices):"   # v0+5
+bx=$(python3 ../tests/box2d.py); bx_rc=$?; sed 's/^/   /' <<<"$bx"; [ $bx_rc = 0 ] || fail=1
+echo "10 shocks (shock-capturing flux, exact energy, ringing known-bad, frozen-step known-bad):"   # v0+5
+sk=$(python3 ../tests/shock.py); sk_rc=$?; sed 's/^/   /' <<<"$sk"; [ $sk_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

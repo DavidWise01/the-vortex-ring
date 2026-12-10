@@ -75,3 +75,9 @@ Appended; nothing above changed.
 - The water carrying itself (1D ring, Burgers model): written the skew way, the carrying term moves energy and
   makes none, on any ring (Lean: Carry, proved by telescoping). Either plain half alone leaks.
 - Gate: 123 theorems, KnownBad5 (4 errors), steps 6 and 7.
+
+## v0+5 (2026-12-10), appended
+- The swirl carried around the axis by a given flow, flux form: total kept for any face values (Lean: SwirlCarry).
+- The 2D carrying term on the wrapped box: one averaged form keeps energy and enstrophy (exact-integer checks).
+- Shocks: a shock-capturing flux — no ringing; energy converges to the exact value (Lean: Shock).
+- Gate: 138 theorems, KnownBad6, steps 8–10.

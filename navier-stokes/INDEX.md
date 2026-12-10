@@ -65,3 +65,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+4 (2026-12-10), appended
 - tests/uneven_steps.py, tests/carrying.py (gate steps 6, 7)
 - graveyard/the-test-that-wanted-infinity.md, graveyard/the-ad-template-with-a-fixed-name.md
+
+## v0+5 (2026-12-10), appended
+- tests/swirl_carry.py, tests/box2d.py, tests/shock.py (gate steps 8, 9, 10)
+- graveyard/the-blow-up-posing-as-a-leak.md

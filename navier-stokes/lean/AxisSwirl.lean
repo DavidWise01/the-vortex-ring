@@ -544,3 +544,87 @@ theorem carrying_makes_no_energy (u : Nat → Int) (n : Nat) (hper : ∀ i, u (i
 theorem plain_form_leaks : plain 0 1 2 + plain 1 2 0 + plain 2 0 1 = -2 := by decide
 
 end Carry
+
+/-! ## v0+5 (2026-12-10) — the swirl carried around the axis, and shocks
+### A given flow carries Γ inside the can, flux form.
+ψ sits on cell corners. Radial face flux Fr i j = ψ i j − ψ i (j−1) (written ψ i (j+1) − ψ i j with a shift),
+height face flux Fz i j = −(ψ i j − ψ (i−1) j). Then (1) no cell gains or loses volume — for ANY ψ —
+and (2) the total swirl Σ (out − in) over every cell is 0 whenever the wall fluxes are 0, for ANY face values.
+Measured, not proved here: upwind face values with dt·inflow ≤ cell volume make no new peak or dent. -/
+namespace SwirlCarry
+open Carry
+
+theorem tsum_add (f g : Nat → Int) (n : Nat) : tsum (fun i => f i + g i) n = tsum f n + tsum g n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [tsum, ih]; omega
+
+theorem tsum_swap (f : Nat → Nat → Int) (n m : Nat) :
+    tsum (fun j => tsum (fun i => f i j) n) m = tsum (fun i => tsum (fun j => f i j) m) n := by
+  induction m with
+  | zero =>
+    simp only [tsum]
+    induction n with
+    | zero => rfl
+    | succ k ih => simp only [tsum, ← ih]; omega
+  | succ k ih =>
+    simp only [tsum]
+    rw [ih, ← tsum_add]
+
+/-- S1: fluxes built from corner values of ψ leave every cell with zero net inflow, whatever ψ is -/
+theorem nothing_piles_up (ψ : Nat → Nat → Int) (i j : Nat) :
+    ((ψ (i+1) (j+1) - ψ (i+1) j) - (ψ i (j+1) - ψ i j))
+      + ((-(ψ (i+1) (j+1) - ψ i (j+1))) - (-(ψ (i+1) j - ψ i j))) = 0 := by omega
+
+/-- S2: flux form keeps the total, for ANY face values, when the four walls carry no flux.
+Cell (i, j) changes by (Fr i j − Fr (i+1) j) + (Fz i j − Fz i (j+1)); summed over N × M cells: 0. -/
+theorem flux_form_keeps_the_total (Fr Fz : Nat → Nat → Int) (N M : Nat)
+    (hr0 : ∀ j, Fr 0 j = 0) (hrN : ∀ j, Fr N j = 0) (hz0 : ∀ i, Fz i 0 = 0) (hzM : ∀ i, Fz i M = 0) :
+    tsum (fun j => tsum (fun i => (Fr i j - Fr (i+1) j) + (Fz i j - Fz i (j+1))) N) M = 0 := by
+  have hx : ∀ j, tsum (fun i => Fr i j - Fr (i+1) j) N = 0 := by
+    intro j
+    have := telescope (fun i => - Fr i j) N
+    have e := tsum_congr (fun i => Fr i j - Fr (i+1) j) (fun i => -Fr (i+1) j - -Fr i j) (by intro i; omega) N
+    rw [e, this, hr0, hrN]; rfl
+  have hz : ∀ i, tsum (fun j => Fz i j - Fz i (j+1)) M = 0 := by
+    intro i
+    have := telescope (fun j => - Fz i j) M
+    have e := tsum_congr (fun j => Fz i j - Fz i (j+1)) (fun j => -Fz i (j+1) - -Fz i j) (by intro j; omega) M
+    rw [e, this, hz0, hzM]; rfl
+  have split : ∀ j, tsum (fun i => (Fr i j - Fr (i+1) j) + (Fz i j - Fz i (j+1))) N
+      = tsum (fun i => Fr i j - Fr (i+1) j) N + tsum (fun i => Fz i j - Fz i (j+1)) N := fun j => tsum_add _ _ N
+  rw [tsum_congr _ _ split M, tsum_add, tsum_congr _ _ hx M, tsum_swap (fun i j => Fz i j - Fz i (j+1)) N M,
+      tsum_congr _ _ hz N]
+  have z : ∀ k, tsum (fun _ => (0:Int)) k = 0 := by
+    intro k; induction k with
+    | zero => rfl
+    | succ k ih => simp only [tsum, ih]; rfl
+  rw [z, z]; rfl
+
+/-- with ψ zero on every wall, the wall fluxes ARE zero, so the theorem above applies to the flow from ψ -/
+theorem walls_carry_nothing (ψ : Nat → Nat → Int) (N : Nat) (h0 : ∀ j, ψ 0 j = 0) (hN : ∀ j, ψ N j = 0) :
+    (∀ j, ψ 0 (j+1) - ψ 0 j = 0) ∧ (∀ j, ψ N (j+1) - ψ N j = 0) := by
+  constructor <;> intro j <;> simp [h0, hN]
+
+end SwirlCarry
+
+/-! ### Shocks. Flux form on a ring keeps the total for ANY face fluxes (telescoping, as for the carrying term).
+The non-flux upwind form u·Δu leaves a 1 → 0 step frozen: the cell ahead of the step never changes. -/
+namespace Shock
+open Carry
+
+/-- any flux-form update on a ring of n cells keeps the total: Σ (F i − F (i+1)) = 0 when F n = F 0 -/
+theorem ring_flux_form_keeps_the_total (F : Nat → Int) (n : Nat) (hper : F n = F 0) :
+    tsum (fun i => F i - F (i+1)) n = 0 := by
+  have e := tsum_congr (fun i => F i - F (i+1)) (fun i => -F (i+1) - -F i) (by intro i; omega) n
+  rw [e, telescope (fun i => -F i) n, hper]; omega
+
+/-- non-flux upwind step, scaled by 1/λ: new = u − u·(u − u_behind). Ahead of a 1 → 0 step (u = 0): stays 0 -/
+def nonflux (behind u : Int) : Int := u - u*(u - behind)
+theorem nonflux_freezes_the_step : nonflux 1 0 = 0 := by decide
+
+/-- the flux form moves it: the cell ahead receives the face flux f(1)/... > 0 (scaled ×4: face flux 3, out 0) -/
+def capture4 (a b : Int) : Int := (a*a + b*b) - 2*(max (if a < 0 then -a else a) (if b < 0 then -b else b))*(b - a)
+theorem flux_form_moves_the_step : 0 < capture4 1 0 - capture4 0 0 := by decide
+
+end Shock

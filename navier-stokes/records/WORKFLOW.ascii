@@ -81,3 +81,26 @@ TRACK 38 · [nobody asked]    past t ≈ 1, frictionless, the energy-neutral sch
                              equation loses energy at the shock; a scheme that conserves it exactly cannot.
                              Energy-neutral is right for the carrying term and wrong for a shock — the
                              missing piece is friction (or a shock-capturing scheme). Seen on the live page.  LIT
+
+v0+5 · 2026-12-10 · appended; nothing above changed
+TRACK 39 · swirl carried     ψ-fluxes: zero net inflow in every cell, any ψ (proved)                       LIT
+TRACK 40 · swirl total       flux form keeps Σ VΓ for ANY face values, walls shut (proved, 2D telescoping)  LIT
+TRACK 41 · swirl + friction  total only falls, drains through the walls (3.6% left)                        LIT
+TRACK 42 · my known-bad      centred form first "failed" by blowing up — wrong thing measured ✓ caught by
+                             reading the number (1.6e4 is a blow-up, not a leak); re-measured bounded: 1e-4   LIT
+TRACK 43 · 2D box            averaged carrying term keeps energy AND enstrophy (exact integers, 300 boxes);
+                             each single form breaks at least one                                       LIT (not in Lean: AMBER)
+TRACK 44 · 2D vortices       conserved to 1e-11; peak holds while resolved; later grid overshoot shrinks
+                             with resolution (×1.135 at 64², ×1.046 at 128², t = 20); merge NOT seen        LIT/MISS
+TRACK 45 · shocks            shock-capturing flux: no wiggles, energy converges to the exact 0.6617          LIT
+TRACK 46 · shock speed       flux form 9.98 (exact 10); non-flux frozen at 7.98 (proved: it cannot move)   LIT
+TRACK 47 · [nobody asked]    "2D is the first place vortices exist" (my v0+4 line) was loose: the swirl
+                             ring IS a vortex. 2D is where vortices roam and merge freely — but 2D has
+                             NO stretching (the term vanishes there), which is why 2D is known not to blow up LIT
+TRACK 48 · [nobody asked]    the shock-capturing flux rubs before the shock too: 1.5% energy by t = 1        LIT
+SCOREBOARD v0+5  caught by a control: 3 (box2d peak test failing → resolution study; exact energy control
+                 sharpened the shock check; unused-variable linter)   caught by a person: 1 (the blow-up
+                 posing as a leak)
+RETRACTED LIT: none. Retracted wording: "2D is the first place vortices exist" (TRACK 47).
+WHAT THIS BOARD CANNOT SEE: vortex stretching. Every instrument so far lives where stretching is zero or
+absent (1D ring, 2D box, swirl with a GIVEN flow). The flow that builds itself from Γ² is next.
