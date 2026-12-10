@@ -226,3 +226,22 @@ SCOREBOARD v0+11  caught by a control: 1 (the pre-set rules caught the tempting 
 RETRACTED: none.
 WHAT THIS BOARD CANNOT SEE: whether the thinning rate converges. Every grid thins faster than the one before it past
 t ≈ 0.45, and the sheet is under 5 cells there on the finest. The next real step is more cells across the sheet.
+
+v0+12 · 2026-12-10 · appended; nothing above changed
+TRACK 96  · the normal        measured BEFORE building: diagonal (−0.67 r, −0.74 z), not radial ✓ caught by a person
+                              (me, checking my own premise) — v0+11 item 2's "4× for 2×" retracted                LIT
+TRACK 97  · resume            saved states resume cleanly to t = 0.7                                              LIT
+TRACK 98  · t = 0.6-0.7       plain grids read ~2.4 cells across: the meter reads the grid, not the sheet          DEAD (as data)
+TRACK 99  · hard focus        3× finer at the sheet, 2× coarser on the path: wrong at t = 0.35 (0.0206 vs 0.010) ✓
+                              caught by comparing with the five plain grids at a time they all agreed; stopped early  DEAD
+TRACK 100 · gentle focus      plain crowding + a narrow bump: gentle 384 = plain 512 within 9% (thickness) and 1.3%
+                              (peak) at every sample to t = 0.6; ≥ 5 cells to t = 0.50                            LIT
+TRACK 101 · T*                same rules, no T*                                                                    LIT
+TRACK 102 · the rate          exponential thinning rate 5.91 vs 5.97 on two different grids (was growing with the grid) AMBER
+TRACK 103 · [nobody asked]    past t ≈ 0.55 two grids agreeing can be two meters bottoming out at ≈ 3 cells each;
+                              agreement there is not evidence — trusted window is t ≤ 0.50                        LIT
+SCOREBOARD v0+12  caught by a control: 2 (the ≥ 2.5 cell check failed the first focus; plain-grid agreement caught the
+                  hard focus)   caught by a person: 2 (the diagonal normal; the floor-reading at t = 0.6-0.7)
+RETRACTED: v0+11 item 2 ("the normal is mostly radial"; "4× the cells across for 2× the cost").
+WHAT THIS BOARD CANNOT SEE: past t ≈ 0.5. The thinning looks exponential with a rate two grids agree on, which is the
+opposite of a finite-time collapse — but "looks exponential over 0.35-0.6" says nothing about what happens later.

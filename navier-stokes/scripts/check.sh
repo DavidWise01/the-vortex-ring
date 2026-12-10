@@ -66,4 +66,6 @@ echo "16 swirl-energy-weighted regrid (bound holds on 30 random grid pairs, tota
 wr=$(python3 ../tests/weighted_regrid.py); wr_rc=$?; sed 's/^/   /' <<<"$wr"; [ $wr_rc = 0 ] || fail=1
 echo "17 the T* fit tool (finds a planted T* = 0.70, refuses one in a pure exponential):"   # v0+11
 ts=$(python3 ../tests/tstar.py); ts_rc=$?; sed 's/^/   /' <<<"$ts"; [ $ts_rc = 0 ] || fail=1
+echo "18 the gentle focused grid (cells at the sheet ≥ 1.6× finer, total exact, energy time-error only):"   # v0+12
+fo=$(python3 ../tests/focused.py); fo_rc=$?; sed 's/^/   /' <<<"$fo"; [ $fo_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

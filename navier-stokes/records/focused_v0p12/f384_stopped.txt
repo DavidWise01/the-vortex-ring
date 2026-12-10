@@ -1,0 +1,5 @@
+focused crowded N=384 C kernels, cells at the sheet 0.00033 x 0.00048, dt=3.26e-05
+  t=0.300 thick 0.031200 long 0.1159 cells  94.6 at r=0.695 z=0.642 peak    60.29 energy 1.000000000 | 506s
+  t=0.325 thick 0.025200 long 0.1031 cells  76.9 at r=0.704 z=0.649 peak    66.07 energy 1.000000000 | 543s
+  t=0.350 thick 0.020600 long 0.0921 cells  61.1 at r=0.710 z=0.658 peak    74.23 energy 1.000000000 | 581s
+  t=0.375 thick 0.016800 long 0.0822 cells  49.3 at r=0.711 z=0.667 peak    85.41 energy 1.000000000 | 619s

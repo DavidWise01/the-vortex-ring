@@ -124,3 +124,9 @@ Appended; nothing above changed.
 - The sheet's thickness as a time sequence (256/384/512 to t = 0.6): converged within 10% to t = 0.45. A finite
   singular time T* was tested with rules fixed before the fit: none can be read. Late thinning looks exponential, but its
   rate is not converged. Logs: records/tstar_v0p11/. Gate step 17 (the fit tool's planted-T* check).
+
+## v0+12 (2026-12-10), appended
+- The sheet's normal is diagonal (measured), so radial-only refinement was dropped. A gentle focused grid (plain crowding +
+  a narrow bump at the sheet) at 384 matches plain 512 within 9% to t = 0.6 and keeps ≥ 5 cells across to t = 0.50.
+- Same pre-set T* rules: no T*. The exponential thinning rate now agrees across two grids (5.91 vs 5.97), halving every
+  ≈ 0.1 over t 0.35-0.6. Resumed runs to t = 0.7 are under-resolved (the meter reads the grid). Gate step 18.

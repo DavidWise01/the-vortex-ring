@@ -1,0 +1,5 @@
+static crowded N=384 C kernels, from t=0.600, dt=1.07e-04
+  t=0.625 thick 0.002500 long 0.0448 cells   2.3 at r=0.693 z=0.685 peak   381.75 energy 1.000000000 | 14s
+  t=0.650 thick 0.002500 long 0.0452 cells   2.3 at r=0.701 z=0.689 peak   413.86 energy 1.000000000 | 31s
+  t=0.675 thick 0.002600 long 0.0464 cells   2.4 at r=0.712 z=0.304 peak   440.95 energy 1.000000000 | 47s
+  t=0.700 thick 0.002600 long 0.0512 cells   2.4 at r=0.722 z=0.299 peak   460.18 energy 1.000000000 | 63s

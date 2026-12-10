@@ -91,3 +91,6 @@ originals; nothing is copied here except the Lean of this repo.
 
 ## v0+11 (2026-12-10), appended
 - tests/tstar.py (gate step 17; `run N T [state]`, `fit logs…`), records/tstar_v0p11/, records/calls-v0p11.md (rules set before the fit)
+
+## v0+12 (2026-12-10), appended
+- tests/focused.py (gate step 18; `run N T`, FOCUS=gentle|hard), records/focused_v0p12/, saved states in /home/claude/states/
