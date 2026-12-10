@@ -1,0 +1,46 @@
+# navier-stokes (inside the-vortex-ring)
+
+One home for everything on this account about the Navier–Stokes equations, plus a small set of facts about
+swirling flow that a computer has actually checked.
+
+**Live page:** https://davidwise01.github.io/the-vortex-ring/navier-stokes/
+
+## Explain like I'm 5
+Water moves by one rule: push it and it speeds up, rub it and it slows down, and it can't be squeezed smaller.
+That rule is called Navier–Stokes. Nobody knows for sure whether the rule can ever "break", meaning water going
+infinitely fast at one spot. This repo keeps two things:
+1. **A map** of every place on this account that talks about that rule, each one honestly labelled.
+2. **Twelve small facts** about water spinning around a pole, checked by a computer for every height forever.
+   For example: right at the pole nothing spins, and spinning left or right pushes out exactly the same.
+
+## Why it lives in the vortex ring
+A vortex ring is a toroidal swirl: a ring of fluid spinning around its own core. The sphere this folder lives in
+already carries Kelvin's speed law for it, U ≈ (Γ/4πR)(ln(8R/a) − ¼). The Γ there is the same circulation Γ = r·u_θ
+that `lean/AxisSwirl.lean` is about. The ring moves because of Γ; the facts here are what Γ must obey around an axis.
+
+## What is here
+| path | what |
+|---|---|
+| `INDEX.md` | every Navier–Stokes-related file found across all 2,164 repos, labelled LIT / AMBER / DEAD |
+| `lean/AxisSwirl.lean` | 12 kernel-checked theorems about swirl around an axis (core Lean 4.34, no Mathlib) |
+| `lean/KnownBad.lean` | two FALSE claims that the build must reject (the alarm that has to ring) |
+| `scripts/check.sh` | the gate: compile clean, reject the false claims, no axiom beyond `propext` / `Quot.sound` |
+| `../.github/workflows/navier-stokes-gate.yml` | runs the gate on every push that touches this folder |
+| `index.html` | the live page: 3D axis, rings coloured by Γ², a spin slider and a flip button |
+| `records/` | the record, the predictions made before the code, the workflow board |
+| `graveyard/` | what died here, and why it is kept |
+
+## Labels
+- **LIT**: checked by a compiler, a kernel, or a computation that was re-run.
+- **AMBER**: read or constructed, not re-checked.
+- **DEAD**: shown false, or shown to say nothing.
+
+## What this repo does NOT claim
+Nothing here proves or disproves the Millennium problem. `AxisSwirl.lean` has no pressure, no viscosity and no
+time. It is the bookkeeping any swirling flow around an axis must obey, written so a computer can check it.
+
+## Build it yourself
+```
+curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+bash navier-stokes/scripts/check.sh   # prints GATE: PASS
+```

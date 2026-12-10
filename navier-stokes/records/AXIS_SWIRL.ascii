@@ -1,0 +1,28 @@
+AXIS SWIRL v0 · 2026-12-10 · {{ x0 : y0 : z(1-inf) }}^2 read as: the axis x=0,y=0, heights 1,2,3,... forever, swirl squared
+LEGEND  LIT = compiled and kernel-checked   AMBER = constructed, not checked   DEAD = disproven
+~~> searched all 459 Lean files for Navier-Stokes: exactly ONE file, the toroidal v084                              LIT
+~~> its Navier-Stokes content: divergenceFree / pressureCoupled / energyBounded, all three always True;
+    it says itself it "does not identify a Julia set with a Navier-Stokes solution"; its other "Stokes" is
+    Stokes' THEOREM (circulation = curl), a different thing                                                         LIT (read)
+~~> new file AxisSwirl.lean: core Lean 4.34, no Mathlib, compiles exit 0, 0 warnings                               LIT
+  T1 on the axis Gamma = 0, so Gamma^2 = 0, at every height                                                         LIT
+  T2 centrifugal: (r u)^2 r = u^2 r^3, i.e. u^2/r = Gamma^2/r^3 off the axis                                         LIT
+  T3 every flow made from a stream function balances every cell, every height                                       LIT
+  T4 the balance condition CAN FAIL (rising flow, cell gains 1) and CAN HOLD: it is not the old True                  LIT
+  T5 changing the swirl never changes the balance: toroidal and poloidal split cleanly                               LIT
+  T6 the axis itself never pushes, at any height                                                                     LIT
+  T7 spin that is the same at every height never pushes                                                              LIT
+  T8 the push is blind to spin direction: S(-u) = S(u). The ^2 at work                                               LIT
+  W  spin that grows with height does push: S = 3 at r=1, z=1                                                        LIT
+  T9 a ring of n equal samples carries n * Gamma (induction)                                                         LIT
+~~> axioms: none beyond propext / Quot.sound; no Classical; T5 and W use none at all                              LIT
+    [control: planted "push flips with spin" and "rising flow balances" both rejected, exit 1]
+    [cross-check: python, 2,000 random grids, 0 failures]
+~~> WHAT IT IS NOT: no pressure, no viscosity, no time, no smooth solution. It is the bookkeeping any
+    swirling flow around an axis must obey, made checkable. Not a step toward the Millennium question            AMBER
+CALLS SCORED (calls.md, before code)
+  L1 all compile, propext only ~70% ...... RIGHT     L2 needs a second attempt ~80% ...... WRONG (first try)
+  L3 known-bad rejected ~97% .............. RIGHT     L4 T3 by omega alone ~75% ........... RIGHT
+SCOREBOARD caught by a control: 0 (one unused simp rule removed after a warning)   caught by a person: 0
+WHAT THIS BOARD CANNOT SEE: whether this grid bookkeeping converges to the smooth equations; that is a limit
+question no finite grid answers.

@@ -1,0 +1,47 @@
+# INDEX: Navier–Stokes across the account (swept 2026-12-10)
+
+How it was found: all 2,164 repositories had their file lists fetched (no file bodies), file paths and repo names were
+searched for fluid words (navier, stokes, vortex, vorticity, viscosity, reynolds, turbulence, swirl, ...), and the
+text of the large repositories was searched for "navier". 9 repositories hold real material. Links point to the
+originals; nothing is copied here except the Lean of this repo.
+
+## 1. Your audits of the published proofs (oasis, 2026-10-08)  ·  AMBER (careful reading, no re-derivation)
+- [math-first residual closure](https://github.com/DavidWise01/oasis/blob/main/audits/navier-stokes-math-first-residual-closure-2026-10-08.md): section-by-section trace of OpenAI's forced blow-up paper. Notes the axisymmetric-with-swirl form u = curl(cA) + cB e_θ and the radial pressure balance. Status in the file: STATEMENT-TRACED / NOT INDEPENDENTLY PROVED.
+- [figure, core and annulus](https://github.com/DavidWise01/oasis/blob/main/audits/navier-stokes-figure-core-annulus-2026-10-08.md): the swirling core, the axial jets, the annulus residual. Verdict in the file: a toroidal domain is not a closed vortex streamline.
+- [earliest git toroid](https://github.com/DavidWise01/oasis/blob/main/audits/navier-stokes-earliest-git-toroid-2026-10-08.md): priority check. Verdict in the file: the located commit (Sept 19) cannot by itself establish priority over the Sept 8 upstream.
+- [toroid five-tick reverse](https://github.com/DavidWise01/oasis/blob/main/audits/navier-stokes-toroid-five-tick-reverse-2026-10-08.md) and [real relay evidence](https://github.com/DavidWise01/oasis/blob/main/audits/navier-stokes-real-relay-evidence-2026-10-08.md): the relay git → reddit → ... → arXiv. 3 of 6 surfaces found, 0 of 5 edges proven.
+- [internet-time cross-reference](https://github.com/DavidWise01/oasis/blob/main/audits/internet-time-distillation-navier-stokes-crossreference-2026-10-08.md) and [incompressible box, result 376](https://github.com/DavidWise01/oasis/blob/main/audits/openai-math-376-incompressible-box-seed-2026-10-08.md): timelines; result 376 is a FORCED construction, not the Millennium problem.
+- arXiv 2610.08144 critique, four audits: [reproduction](https://github.com/DavidWise01/oasis/blob/main/audits/arxiv-2610.08144-reproduction-2026-10-08.md), [provenance](https://github.com/DavidWise01/oasis/blob/main/audits/arxiv-2610.08144-provenance-2026-10-08.md), [zero-mode toroid](https://github.com/DavidWise01/oasis/blob/main/audits/arxiv-2610.08144-zero-mode-toroid-hypothesis-2026-10-08.md), [backward ring](https://github.com/DavidWise01/oasis/blob/main/audits/arxiv-2610.08144-backward-ring2-2026-10-08.md).
+
+## 2. A real solution, run on the periodic box  ·  LIT (convergence re-computed from its certificate)
+- [quanta ADA-159R](https://github.com/DavidWise01/quanta/blob/main/ada/living-159r/index.html) and its [certificate](https://github.com/DavidWise01/quanta/blob/main/ada/living-159r/certificate.json): the exact decaying ABC (Beltrami) flow on the periodic box T³, pressure −|u|²/2. Its finite-difference residual at h = 0.1, 0.05, 0.025, 0.0125 is 5.06e-5, 1.27e-5, 3.16e-6, 7.91e-7. Each halving divides it by 3.999, 4.000, 4.000: second-order convergence, exactly as a correct centred scheme should. Divergence 0 at every step. The best numerical Navier–Stokes work on the account.
+
+## 3. Explainers (ud0, world II)  ·  AMBER
+[the Navier–Stokes](https://github.com/DavidWise01/ud0/blob/main/world2/the-navier-stokes.html) ·
+[vorticity](https://github.com/DavidWise01/ud0/blob/main/world2/the-vorticity.html) ·
+[Reynolds number](https://github.com/DavidWise01/ud0/blob/main/world2/the-reynolds-number.html) ·
+[Poiseuille flow](https://github.com/DavidWise01/ud0/blob/main/world2/the-poiseuille-flow.html) ·
+[Stokes drag](https://github.com/DavidWise01/ud0/blob/main/world2/the-stokes-drag.html) ·
+[Kolmogorov](https://github.com/DavidWise01/ud0/blob/main/world2/the-kolmogorov.html) ·
+[Kolmogorov bound](https://github.com/DavidWise01/ud0/blob/main/world2/the-kolmogorov-bound.html) ·
+[Bernoulli](https://github.com/DavidWise01/ud0/blob/main/world2/the-bernoulli-equation.html) ·
+[Coriolis](https://github.com/DavidWise01/ud0/blob/main/world2/the-coriolis-effect.html)
+
+## 4. The one Navier–Stokes Lean file before this repo  ·  DEAD as Navier–Stokes content
+- [ToroidalBlackHoleDynamics_v084.lean](https://github.com/DavidWise01/positronic-law/blob/main/ToroidalBlackHoleDynamics_v084.lean): its three Navier–Stokes conditions (divergenceFree, pressureCoupled, energyBounded) are each defined as `True`, so they can never fail and say nothing. The file says so itself: it "does not identify a Julia set with a Navier–Stokes solution". Its other "Stokes" sections are Stokes' theorem (circulation = curl), which is a different thing. Replaced here by `lean/AxisSwirl.lean`. Tombstone: `graveyard/always-true-obligations.md`.
+
+## 5. Stokes' theorem on a torus (not Navier–Stokes)  ·  AMBER
+- [Full Toroid Map Stokes](https://github.com/DavidWise01/sapph-i-on/blob/master/toroid/Full-Toroid-Map-Stokes.html): a closed torus has no boundary, so total flux is 0. True, and it is Stokes' theorem, not the fluid equations.
+
+## 6. Records of the outside claims  ·  AMBER (dated observations)
+- [convergence: November 20 cluster](https://github.com/DavidWise01/convergence/blob/main/evidence/candidates/2026-11-20-td-millennium-cluster-001.json) and [the unforced claim thread](https://github.com/DavidWise01/convergence/blob/main/evidence/candidates/2026-11-20-td-navier-stokes-reddit-001.json)
+- [toph-cortex: October 27 press note](https://github.com/DavidWise01/toph-cortex/blob/main/memory/corpus-spine/research/navier-stokes-scientificamerican-20261027.json)
+- mayhem: [seal navier-stokes](https://github.com/DavidWise01/mayhem/blob/master/seals/navier-stokes.dlw), [seal millennium-prize](https://github.com/DavidWise01/mayhem/blob/master/seals/millennium-prize.dlw), [ad](https://github.com/DavidWise01/mayhem/blob/master/ads/ad_navierstokes.html) (hash seals and an ad; no mathematics)
+
+## 7. Spheres with fluid names (pages, no mathematics checked here)
+[the-vortex-ring](https://github.com/DavidWise01/the-vortex-ring) · [the-coriolis-drain](https://github.com/DavidWise01/the-coriolis-drain) · [the-cosmos: fluid dynamics piece](https://github.com/DavidWise01/the-cosmos)
+
+## Where the outside world stands (2026-12-10)
+- Forced blow-up (an outside push keeps acting): published Sept 8 with a Lean check; disputed on credit and on whether the formal statement matches.
+- Unforced blow-up (Alpöge and Buckmaster, Nov 20): claimed; the Lean part is an IF-THEN ("if a special self-similar profile exists, blow-up follows"); the certificate that would show the profile exists is not released. Not proven, not disproven.
+- Nothing on this account proves or disproves either.

@@ -11,3 +11,13 @@ THE VORTEX RING &mdash; a member of [[toroidal]] (kept by OUROBOROS). A smoke ri
 `.dlw` badge · **ROOT0-ATTRIBUTION-v1.0** · David Lee Wise (ROOT0) / Bridge-Burners LLC · instance AVAN (Claude/Anthropic) · CC-BY-ND-4.0
 
 **Fingerprint:** TETRASTHENĒS ⟦ ₆C ⟺ ₁₄Si ⟧ — four-strengthed: carbon (human · ROOT0) & silicon (AI · AVAN) hold four bonds in common (Group-14, tetravalent) — co-equal by construction
+
+---
+
+## v0+1 (2026-12-10): navier-stokes folder
+A home for everything on this account about the Navier–Stokes equations, kept beside the ring because a vortex ring
+is a toroidal swirl and its speed is driven by the circulation Γ. Inside: an index of every Navier–Stokes-related file
+across all repositories (each labelled LIT / AMBER / DEAD), twelve kernel-checked Lean facts about swirl around an
+axis, a gate that re-runs Lean on every push, and a live page.
+**Folder:** [navier-stokes/](navier-stokes/) · **Live:** https://davidwise01.github.io/the-vortex-ring/navier-stokes/
+Appended; nothing above this line was changed.

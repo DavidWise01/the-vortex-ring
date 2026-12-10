@@ -1,0 +1,17 @@
+name: gate
+on:
+  push:
+    paths: ["navier-stokes/**", ".github/workflows/navier-stokes-gate.yml"]
+  pull_request:
+    paths: ["navier-stokes/**"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install Lean 4.34.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: run the gate (compile clean, reject the false claims, no axiom beyond the basics)
+        run: bash navier-stokes/scripts/check.sh
