@@ -20,3 +20,21 @@ TRACK 11 · ABC flow        quanta's exact solution re-run here: ratios 3.999 / 
 TRACK 12 · the gate        step 4 first read sed's exit code: broken test passed ✓ caught by its own known-bad  LIT
 TRACK 13 · the page link   the ring's page links here: 3 lines added, 0 removed                                 LIT
 SCOREBOARD v0+1  caught by a control: 1 (pipe exit code)   caught by a person: 0
+
+v0+2 · 2026-12-10 · appended; nothing above changed
+TRACK 14 · radial friction  R1 inner pull > outer · R2 safe step 3/8 at the axis, under 1/2 everywhere ·
+                            R3 weighted step makes no new peak · R4 κ = 1/2 at the axis makes a new valley     LIT
+           measured: stable to κ ≈ 0.5004, the same as plain heat; κ = 0.7 grows                                 LIT
+TRACK 15 · RETRACTED        "κ = 1/2 at the axis is the start of blow-up": WRONG, caught by my own bisect.
+                            The axis costs the guarantee, not the stability. Tombstoned.                        DEAD
+TRACK 16 · Lean in pages    56 blocks, 36 Mathlib (AMBER), 20 plain: 0 compile clean                             LIT
+TRACK 17 · center_null      S defined (quarter-turn displacement), proved, known-bad fails ✓                     LIT
+           first proof pulled in Classical.choice ✓ caught by gate step 3b, rewritten                            LIT
+TRACK 18 · pages > 3 MB     30 found, 30 read, 0 Lean                                                            LIT
+TRACK 19 · September file   not found anywhere: needs attaching                                                 AMBER
+TRACK 20 · [nobody asked]   a page comment says 250^16 ≈ 1.49e38; it is 2.33e38                                 DEAD
+TRACK 21 · [nobody asked]   KnownBad3 looked like it fell from 3 errors to 1: ran without LEAN_PATH, not real     LIT
+SCOREBOARD v0+2  caught by a control: 2 (gate 3b: Classical.choice; known-bad 4: do-nothing rotation)
+                 caught by a person: 1 (me, bisecting my own "blow-up" claim)
+RETRACTED LIT: "κ = 1/2 is the start of blow-up" (never stamped LIT, retracted before the push)
+WHAT THIS BOARD CANNOT SEE: the smooth limit; 36 Mathlib blocks; the September file.

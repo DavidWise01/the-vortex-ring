@@ -8,6 +8,7 @@ out=$(lean -o AxisSwirl.olean AxisSwirl.lean 2>&1); e=$(grep -c ': error' <<<"$o
 echo "1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
 kb=$(LEAN_PATH=$PWD lean KnownBad.lean 2>&1 | grep -c ': error'); echo "2 known-bad: errors=$kb (must be 2)"; [ "$kb" = 2 ] || fail=1
 kb2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1 | grep -c ': error'); echo "2b known-bad v0+1 (rides down, new peak, no leak, div curl = 1): errors=$kb2 (must be 4)"; [ "$kb2" = 4 ] || fail=1
+kb3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1 | grep -c ': error'); echo "2c known-bad v0+2 (equal pulls, half step safe at the axis, axis step 1/2, do-nothing rotation): errors=$kb3 (must be 4)"; [ "$kb3" = 4 ] || fail=1   # v0+2
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean

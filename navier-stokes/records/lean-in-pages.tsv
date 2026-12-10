@@ -1,0 +1,57 @@
+repo	page	block	theorems	needs_mathlib	as_cut_from_page	after_trimming_page_code
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	1.lean	8	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	2.lean	3	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	3.lean	1	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	4.lean	1	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	5.lean	5	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	6.lean	1	False	fails	undefined name (defined elsewhere or never)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	7.lean	2	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	8.lean	3	False	fails	syntax (cut or malformed text)
+sapph-i-on	neon/Final-3d-Neon-Full-Code-Buried.html	9.lean	31	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	qdot/Quantum-Box-Tessy-Full.html	1.lean	27	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	1.lean	1	False	fails	undefined name (defined elsewhere or never)
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	2.lean	4	False	fails	undefined name (defined elsewhere or never)
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	3.lean	13	False	fails	missing instance (needs a library)
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	4.lean	1	False	fails	syntax (cut or malformed text)
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	5.lean	1	False	fails	syntax (cut or malformed text)
+sapph-i-on	full/Enhanced-Full-Human-Integrated.html	6.lean	1	False	fails	syntax (cut or malformed text)
+sapph-i-on	w/wakaku-next-encapsulate-into-cubit-space.html	1.lean	9	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-encapsulate-into-cubit-space.html	2.lean	15	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-encapsulate-into-cubit-space.html	3.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-plank-bubble-electrum-oscillating-phase-10-1440-s-x6-.html	1.lean	7	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-plank-bubble-electrum-oscillating-phase-10-1440-s-x6-.html	2.lean	14	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-plank-bubble-electrum-oscillating-phase-10-1440-s-x6-.html	3.lean	7	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-put-inside-c-ubit-nested-cubit.html	1.lean	7	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-put-inside-c-ubit-nested-cubit.html	2.lean	13	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-put-inside-c-ubit-nested-cubit.html	3.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-lol-i-call-a-qubit-a-cubit.html	1.lean	8	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-lol-i-call-a-qubit-a-cubit.html	2.lean	12	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-lol-i-call-a-qubit-a-cubit.html	3.lean	4	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-brighter-with-lean-proofs.html	1.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-brighter-with-lean-proofs.html	2.lean	12	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-brighter-with-lean-proofs.html	3.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-with-lean-proofs-face-area-1.html	1.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-with-lean-proofs-face-area-1.html	2.lean	11	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-with-lean-proofs-face-area-1.html	3.lean	5	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-cube-volume-1-lean-proofs.html	1.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-cube-volume-1-lean-proofs.html	2.lean	10	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/wakaku-next-brighter-cube-volume-1-lean-proofs.html	3.lean	4	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/lean-mobius-spinor-formalization.html	1.lean	10	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	dots/Expanded-Dot-Embedded-Blueprint.html	1.lean	9	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/base-time-control-kernel.html	1.lean	7	False	fails	syntax (cut or malformed text)
+cern	h078-4d-shadow.html	1.lean	6	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/qds-two-electrum-shells.html	1.lean	5	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	gravity/Model-Planck-Scale-Gravity.html	1.lean	5	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	neon/Final-3d-Neon-Ganglia-Fuse.html	1.lean	4	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	neon/Final-3d-Neon-Ganglia-Fuse.html	2.lean	4	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	w/box-toroid-enterprise-juliet.html	1.lean	2	False	fails	syntax (cut or malformed text)
+sapph-i-on	w/box-toroid-enterprise-juliet.html	2.lean	1	True	NEEDS MATHLIB (read only)	-
+cern	h079-manifold.html	1.lean	2	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	toroid/Model-Toroid-Boxy-Universe.html	1.lean	1	True	NEEDS MATHLIB (read only)	-
+cern	h082-24cell.html	1.lean	1	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	dots/One-Dot-Or-P125n125.html	F.lean	2	False	fails	proof does not go through
+sapph-i-on	gold/One-Atom-Gold-Swap.html	F.lean	2	False	fails	undefined name (defined elsewhere or never)
+sapph-i-on	next/Next-Gen-10-Qd.html	F.lean	6	False	fails	undefined name (defined elsewhere or never)
+sapph-i-on	plank/257-Planck.html	F.lean	2	True	NEEDS MATHLIB (read only)	-
+sapph-i-on	plus/Fold-Forward-360-Plus.html	F.lean	3	False	fails	proof does not go through
+sapph-i-on	qdot/Lean-Proof-88-Quantum.html	F.lean	7	True	NEEDS MATHLIB (read only)	-

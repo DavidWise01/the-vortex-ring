@@ -52,3 +52,8 @@ originals; nothing is copied here except the Lean of this repo.
 - **A real solution that now runs here**: `tests/abc_flow.py` re-runs quanta ADA-159R's exact ABC flow on the periodic box as part of the gate. Ratios 3.999 / 4.000 / 4.000, the same as its certificate, from independent code. LIT.
 - **Lean inside pages, account-wide**: 29 pages hold Lean (sapph-i-on 26, cern 3); **none mentions Navier–Stokes**. One axiom, `center_null` in sapph-i-on's toroid page, is false as intended and does not compile as written. Full record: `records/HTML_LEAN.ascii`.
 - **The ring's own page now links here** (3 lines added to its index.html, 0 removed).
+
+## v0+2 (2026-12-10), appended
+- records/lean-in-pages.tsv: every Lean block pulled from a page, with its compile result
+- records/pages-over-3mb.tsv: all 30 pages over 3 MB in the account, with md5s; none hold Lean
+- graveyard/the-axis-blow-up.md

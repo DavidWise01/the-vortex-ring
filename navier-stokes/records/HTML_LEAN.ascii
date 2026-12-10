@@ -16,3 +16,27 @@ LEGEND LIT checked · AMBER read only · DEAD false
     smaller version than the 11.6 MB file audited then                                                            LIT
 WHAT THIS BOARD CANNOT SEE: pages over 3 MB were not downloaded, so a large page with Lean could still be unseen.
 The 29 blocks were counted and read, not compiled.
+
+v0+2 · 2026-12-10 · appended; nothing above changed
+~~> 56 blocks pulled from 27 of 29 pages (2 gold pages: text built at runtime, nothing extractable)        LIT
+~~> 36 need Mathlib / ℝ: not compiled here (Mathlib cache 404 from this machine)                           AMBER
+~~> 20 tried as plain Lean 4.34: 0 compile clean                                                          LIT
+      12 syntax: block runs into page code or is cut mid-proof
+       5 undefined names (one_P_dot, S, ...)
+       2 proofs that do not go through
+       1 missing instance (needs a library)
+    per block: records/lean-in-pages.tsv
+~~> dots/One-Dot-Or-P125n125: tower = 250^16 := rfl  WOULD hold; one_P_dot = 1 fails (never defined)       LIT
+    its comment "= 152587890625 followed by 27 zeros ≈ 1.49e38" is wrong: 250^16 = 2.328e38;
+    the comment's number is 5^16 x 10^27                                                                  DEAD
+~~> center_null FIXED by defining S: S p = how far a quarter turn moves grid point p.
+    center_null : S p = (0,0) ↔ p = (0,0) proved, no axiom, propext only (AxisSwirl v0+2, CenterNull)     LIT
+    known-bad: a "rotation" that does nothing must fail it, and does                                     LIT ✓
+    the sin(2θ) reading needs a range, |θ| < π/2, and Mathlib: written in WORKFLOW, not compiled          AMBER
+~~> pages over 3 MB: 30 across 2,181 repos (largest 25.0 MB), all downloaded, 0 hold Lean                LIT
+    per page: records/pages-over-3mb.tsv
+~~> the September Quantum-Box file (11.6 MB, md5 41fb19f439d49645f9593ba7a6b455f3): NOT in any repo,
+    NOT on this machine. Cannot be stored next to the repo copy until it is attached.                    LIT
+    repo copy on record: sapph-i-on qdot/Quantum-Box-Tessy-Full.html · 1,092,510 bytes ·
+    md5 ada389b5f93cbde51974e8a6fa9f76fa · 28 "theorem", 18 "axiom" · last commit 9112786 (2026-11-05)
+WHAT THIS BOARD CANNOT SEE: whether the 36 Mathlib blocks compile. And text a page builds while it runs.

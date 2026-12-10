@@ -58,3 +58,9 @@ Appended; nothing above changed.
   ADA-159R model). Its error falls by 4 per halving; a wrong decay rate is caught. Pure python, part of the gate.
 - **New known-bads** (`lean/KnownBad2.lean`): Γ rides down, friction makes a peak, the spike keeps its energy,
   div curl = 1. All four must be rejected, or the build fails.
+
+## v0+2 (2026-12-10), appended
+- Radial friction near the axis: AxisSwirl R1–R4. The safe step there is 3/8, not 1/2. Stability is unchanged (≈ 1/2).
+- `center_null` fixed: `S` is defined, and the axiom is now a theorem (CenterNull).
+- Lean in pages: 56 blocks; results in records/lean-in-pages.tsv. Pages over 3 MB: records/pages-over-3mb.tsv.
+- Gate: 89 theorems, KnownBad3 must give 4 errors.

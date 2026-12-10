@@ -284,3 +284,125 @@ theorem T16_periodic_kept (f : Grid3) (n : Int) (hx : ∀ x y z, f (x + n) y z =
   rw [show x + n + 1 = x + 1 + n by omega, h, hx]
 
 end AxisSwirl
+
+/-!
+# v0+2 (2026-12-10): friction across the radius, where 1/r lives
+Appended. Nothing above this line was changed.
+
+For the swirl Γ, friction across the radius is ν·(∂rr Γ − (1/r)·∂r Γ) = ν·r·∂r((1/r)·∂r Γ).
+On a grid with radii i = 1, 2, 3, … and faces at i ± ½, one friction step at radius i is
+  new = Γᵢ + κ·( wOut·(Γᵢ₊₁ − Γᵢ) − wIn·(Γᵢ − Γᵢ₋₁) ),   wIn = 2i/(2i−1),  wOut = 2i/(2i+1),
+where κ = ν·Δt/Δr². The two pulls are NOT equal: the neighbour toward the axis pulls harder.
+That inequality is the 1/r term, and it is why the axis is the hard place.
+All statements are cross-multiplied so they stay in whole numbers.
+-/
+
+namespace AxisSwirl
+
+/-! ## R1. Toward the axis pulls harder: wIn > 1 > wOut, at every radius i ≥ 1. -/
+
+/-- Holds for every whole number i (the compiler flagged that `1 ≤ i` was never used);
+the weights themselves only mean something for i ≥ 1. -/
+theorem R1_inner_pulls_harder (i : Int) :
+    (2*i - 1) < 2*i ∧ 2*i < (2*i + 1) := by
+  constructor <;> omega
+
+/-- wIn > wOut, cross-multiplied: 2i·(2i+1) > 2i·(2i−1). -/
+theorem R1_in_beats_out (i : Int) (hi : 1 ≤ i) :
+    (2*i) * (2*i - 1) < (2*i) * (2*i + 1) := by
+  have h : 0 < 2*i := by omega
+  exact Int.mul_lt_mul_of_pos_left (by omega) h
+
+/-! ## R2. The largest safe step, κmax = 1/(wIn + wOut) = (4i² − 1)/(8i²),
+is smallest right next to the axis (3/8 at i = 1) and stays below 1/2 everywhere. -/
+
+theorem R2_safe_step_at_least_three_eighths (i : Int) (hi : 1 ≤ i) :
+    3 * (8 * (i*i)) ≤ 8 * (4 * (i*i) - 1) := by
+  have h : 1 ≤ i*i := by
+    have := Int.mul_le_mul hi hi (by omega) (by omega); simpa using this
+  omega
+
+theorem R2_safe_step_below_one_half (i : Int) :
+    2 * (4 * (i*i) - 1) < 8 * (i*i) := by
+  omega
+
+theorem R2_exactly_three_eighths_at_the_axis :
+    (4 * (1*1) - 1 : Int) * 8 = 3 * (8 * (1*1)) := by decide
+
+/-! ## R3. A friction step with non-negative weights that sum to at most 1 never makes a
+new peak. Weights p/D (outer), q/D (inner), self (D − p − q)/D. -/
+
+theorem R3_no_new_peak (p q D a b c M : Int) (hp : 0 ≤ p) (hq : 0 ≤ q) (hpq : p + q ≤ D)
+    (ha : a ≤ M) (hb : b ≤ M) (hc : c ≤ M) :
+    (D - p - q) * b + p * c + q * a ≤ D * M := by
+  have h1 : (D - p - q) * b ≤ (D - p - q) * M := Int.mul_le_mul_of_nonneg_left hb (by omega)
+  have h2 : p * c ≤ p * M := Int.mul_le_mul_of_nonneg_left hc hp
+  have h3 : q * a ≤ q * M := Int.mul_le_mul_of_nonneg_left ha hq
+  have e : (D - p - q) * M = D * M - p * M - q * M := by
+    simp only [Int.sub_mul]
+  omega
+
+/-! ## R4. Witness: the step that is safe far from the axis (κ = 1/2) breaks next to it.
+At i = 1, κ = 1/2 gives κ·wIn = 1, κ·wOut = 1/3, self weight −1/3. Times 3:
+3·new = −Γ₁ + Γ₂ + 3·Γ₀. A lone bump (0, 1, 0) goes NEGATIVE: a new valley, positive swirl
+turned negative, which real friction never does. With κ = 3/8 it stays put.
+This is NOT a blow-up. Measured outside Lean (python, 3,000 steps): the scheme stays stable up
+to κ ≈ 1/2, the same limit as plain heat diffusion. Next to the axis, κ between 3/8 and 1/2
+is stable but loses the no-new-peak guarantee: that, not stability, is what 1/r costs here. -/
+
+def stepHalf (g0 g1 g2 : Int) : Int := -g1 + g2 + 3*g0          -- 3 × new value, κ = 1/2
+def stepSafe (g0 g1 g2 : Int) : Int := 3*g0 + 0*g1 + g2         -- 4 × new value, κ = 3/8
+
+theorem R4_half_step_makes_a_new_valley : stepHalf 0 1 0 < 0 := by decide
+
+theorem R4_safe_step_keeps_the_floor (g0 g1 g2 : Int) (h0 : 0 ≤ g0) (h2 : 0 ≤ g2) :
+    0 ≤ stepSafe g0 g1 g2 := by
+  simp only [stepSafe]; omega
+
+end AxisSwirl
+
+/-! ## v0+2 (2026-12-10) — `center_null`, with `S` defined
+The page carried `axiom center_null : ∀ θ, S θ = 0 ↔ θ = 0` with `S` never defined,
+under the comment "Center 000 is unique fixed point under 90° rotations".
+Here `S` is defined as the quarter-turn's displacement on the integer grid,
+and the line becomes a theorem — no axiom. -/
+namespace CenterNull
+
+/-- a quarter turn of the grid point (x, y) -/
+def rot (p : Int × Int) : Int × Int := (-p.2, p.1)
+
+/-- S p = how far the quarter turn moves p (zero means p does not move) -/
+def S (p : Int × Int) : Int × Int := ((rot p).1 - p.1, (rot p).2 - p.2)
+
+theorem center_null (p : Int × Int) : S p = (0, 0) ↔ p = (0, 0) := by
+  obtain ⟨x, y⟩ := p
+  show ((-y - x), (x - y)) = (0, 0) ↔ (x, y) = (0, 0)
+  constructor
+  · intro h
+    have h1 : -y - x = 0 := congrArg Prod.fst h
+    have h2 : x - y = 0 := congrArg Prod.snd h
+    have hx : x = 0 := by omega
+    have hy : y = 0 := by omega
+    rw [hx, hy]
+  · intro h
+    have hx : x = 0 := congrArg Prod.fst h
+    have hy : y = 0 := congrArg Prod.snd h
+    rw [hx, hy]; rfl
+
+/-- the same fact said as "the only fixed point of the quarter turn is the centre" -/
+theorem center_is_the_only_fixed_point (p : Int × Int) : rot p = p ↔ p = (0, 0) := by
+  obtain ⟨x, y⟩ := p
+  show (-y, x) = (x, y) ↔ (x, y) = (0, 0)
+  constructor
+  · intro h
+    have h1 : -y = x := congrArg Prod.fst h
+    have h2 : x = y := congrArg Prod.snd h
+    have hx : x = 0 := by omega
+    have hy : y = 0 := by omega
+    rw [hx, hy]
+  · intro h
+    have hx : x = 0 := congrArg Prod.fst h
+    have hy : y = 0 := congrArg Prod.snd h
+    rw [hx, hy]; rfl
+
+end CenterNull
