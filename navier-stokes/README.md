@@ -97,3 +97,10 @@ Appended; nothing above changed.
   the carrying (energy exact up to time-stepping error), and the push is a second-order-right ∂z(Γ²)/r⁴.
 - Frictionless resolution study 32² … 128² (records/resolution_study_v0p7.txt): grids agree to t ≈ 0.3, then each
   finer grid sees a sharper peak; the peak drifts outward toward the wall. Not settled. Gate step 12.
+
+## v0+8 (2026-12-10), appended
+- Uniform 192²: the gap between grids keeps growing — uniform grids cannot settle the frictionless run.
+- Crowded (mapped) grids, derived then built, exact total and time-only energy: ≈ 2× finer near the peak; extends the
+  agreement window only to t ≈ 0.33.
+- Sharpening measured directly (width, steepest slope) plus a resolution meter (slope × cell ÷ peak). The peak
+  holds at r ≈ 0.66, z ≈ 1/3 and 2/3 for t = 0.35–0.6 (it does not reach the wall in that window). Logs: records/sharpening_v0p8/. Gate step 13.

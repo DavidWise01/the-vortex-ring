@@ -148,3 +148,25 @@ RETRACTED LIT: none.
 WHAT THIS BOARD CANNOT SEE: what happens past t ≈ 0.3 — whether the sharpening has a finite limit that finer
 grids would reach, or keeps outrunning them. 128² is the finest tried; a dent-free answer needs grids that
 follow the peak (finer near it), not uniform ones. And nothing here is a proof, for or against blow-up.
+
+v0+8 · 2026-12-10 · appended; nothing above changed
+TRACK 65 · uniform 192        the step between grids keeps growing (16.5 → 26.8 at t = 0.5)                     LIT
+TRACK 66 · crowded grids      derived first (metric-free fluxes, J/(R′Z′), symmetric separable solve, K/(2rR′Z′h²)),
+                              identity map = uniform to 8e-16 ✓; solve = dense to 1e-14; total exact; energy time-only LIT
+TRACK 67 · my solve bug       back-transform had an extra diag(Z′): missed dense by 0.39 ✓ caught by the dense check LIT
+TRACK 68 · my known-bad bug   "drop Z′ everywhere" cannot fail (a consistent wrong operator keeps its own energy);
+                              replaced by "drop Z′ from the push only" → −6.7% at every dt                    LIT
+TRACK 69 · agreement window   t ≤ ~0.33 for height and width; NOT even t = 0.3 for the steepest slope          LIT
+TRACK 70 · resolution meter   slope × cell ÷ peak: 0.1-0.2 resolved (t = 0.3), 0.4-1.0 not (t ≥ 0.5)            LIT
+TRACK 71 · finest-grid trend  width shrinking slows, peak grows ~×1.3 per 0.05 — exponential-looking, not
+                              accelerating; unconverged, finer grids push both up                              AMBER
+TRACK 72 · [nobody asked]     for t = 0.35-0.6 the peak sits at r ≈ 0.66-0.67, z ≈ 0.35 / 0.65 on the finest grid: it
+                              sharpens in place, a third of the way in from the wall. v0+7's drift to r ≈ 0.78 came
+                              after t = 0.6, on uniform grids, where nothing is converged                     LIT (t ≤ 0.6)
+TRACK 73 · [nobody asked]     the held write-up: still held — the pasted list was read as "do these", not "bring it" —
+SCOREBOARD v0+8  caught by a control: 3 (dense check caught the solve; dt-independence exposed the known-bad's design;
+                 resolution meter exposed the slope numbers)   caught by a person: 1 (the known-bad that could not fail)
+RETRACTED LIT: none. Narrowed: v0+7's "the peak drifts toward the outer wall" — true to r ≈ 0.66 by t ≈ 0.35, then
+it holds there through t = 0.6 (TRACK 72).
+WHAT THIS BOARD CANNOT SEE: past t ≈ 0.33 nothing here is converged. Whether the frictionless can sharpens without end
+is not answered by any grid tried; a moving, peak-following grid (true adaptive refinement) is the next instrument.

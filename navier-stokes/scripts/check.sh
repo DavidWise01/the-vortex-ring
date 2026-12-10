@@ -55,4 +55,6 @@ echo "11 the swirl builds its own flow (push, symmetries, pinned leaks, known-ba
 sb=$(python3 ../tests/swirl_builds.py); sb_rc=$?; sed 's/^/   /' <<<"$sb"; [ $sb_rc = 0 ] || fail=1
 echo "12 the matched pair (fast solve, mirror, exact total, energy only time-error, consistent push, known-bads):"   # v0+7
 sm=$(python3 ../tests/swirl_matched.py); sm_rc=$?; sed 's/^/   /' <<<"$sm"; [ $sm_rc = 0 ] || fail=1
+echo "13 crowded grids (identity map = uniform, crowded solve = dense, exact total, time-only energy, push known-bad, measuring tools):"   # v0+8
+sh=$(python3 ../tests/sharpening.py); sh_rc=$?; sed 's/^/   /' <<<"$sh"; [ $sh_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

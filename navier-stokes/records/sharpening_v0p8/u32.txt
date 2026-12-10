@@ -1,0 +1,13 @@
+uniform N=32 smallest cell 0.03125 (uniform 1/N = 0.03125) dt=3.13e-03
+  t=0.05 peak    19.90 at r=0.469 z=0.406  width 0.1562  steepest      356.5  energy 1.000000000  total 1.000000000000
+  t=0.10 peak    34.87 at r=0.469 z=0.406  width 0.1531  steepest      611.3  energy 1.000000000  total 1.000000000000
+  t=0.15 peak    43.82 at r=0.531 z=0.406  width 0.1562  steepest      703.1  energy 1.000000000  total 1.000000000000
+  t=0.20 peak    48.44 at r=0.562 z=0.406  width 0.1531  steepest      624.9  energy 1.000000000  total 1.000000000000
+  t=0.25 peak    49.17 at r=0.594 z=0.406  width 0.1562  steepest      584.8  energy 0.999999998  total 1.000000000000
+  t=0.30 peak    51.13 at r=0.594 z=0.375  width 0.1531  steepest      636.9  energy 0.999999994  total 1.000000000000
+  t=0.35 peak    54.36 at r=0.625 z=0.375  width 0.1432  steepest      681.2  energy 0.999999983  total 1.000000000000
+  t=0.40 peak    55.85 at r=0.656 z=0.375  width 0.1466  steepest      687.4  energy 0.999999964  total 1.000000000000
+  t=0.45 peak    57.05 at r=0.656 z=0.375  width 0.1362  steepest      753.1  energy 0.999999937  total 1.000000000000
+  t=0.50 peak    55.61 at r=0.688 z=0.375  width 0.1326  steepest      800.0  energy 0.999999906  total 1.000000000000
+  t=0.55 peak    57.30 at r=0.688 z=0.625  width 0.1362  steepest      833.9  energy 0.999999877  total 1.000000000000
+  t=0.60 peak    53.62 at r=0.688 z=0.625  width 0.1362  steepest      843.9  energy 0.999999852  total 1.000000000000

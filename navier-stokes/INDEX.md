@@ -77,3 +77,6 @@ originals; nothing is copied here except the Lean of this repo.
 
 ## v0+7 (2026-12-10), appended
 - tests/swirl_matched.py (gate step 12; `study` mode for the resolution study), records/resolution_study_v0p7.txt
+
+## v0+8 (2026-12-10), appended
+- tests/sharpening.py (gate step 13; `uniform N T` / `mapped N T` study modes), records/sharpening_v0p8/ (7 runs)
