@@ -104,3 +104,6 @@ SCOREBOARD v0+5  caught by a control: 3 (box2d peak test failing → resolution 
 RETRACTED LIT: none. Retracted wording: "2D is the first place vortices exist" (TRACK 47).
 WHAT THIS BOARD CANNOT SEE: vortex stretching. Every instrument so far lives where stretching is zero or
 absent (1D ring, 2D box, swirl with a GIVEN flow). The flow that builds itself from Γ² is next.
+TRACK 49 · the remote gate   v0+5 push FAILED on GitHub: the runner has no numpy, the 2D box test crashed ✓
+                             caught by a control (a crash counts as a fail, not a silent pass). Workflow now
+                             installs numpy. Local gate had passed — the machine it ran on had numpy.     LIT
