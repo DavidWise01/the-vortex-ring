@@ -1,0 +1,13 @@
+static crowded N=192
+  t=0.05 peak    21.54 at r=0.460 z=0.415 width 0.1483 | sheet thick 0.09820 long 0.2044 cells  12.6 | meter 0.04 energy 1.000000000 total 1.000000000000
+  t=0.10 peak    37.11 at r=0.490 z=0.411 width 0.1513 | sheet thick 0.10280 long 0.2186 cells  15.3 | meter 0.04 energy 1.000000000 total 1.000000000000
+  t=0.15 peak    45.82 at r=0.526 z=0.403 width 0.1533 | sheet thick 0.11860 long 0.2372 cells  22.1 | meter 0.03 energy 1.000000000 total 1.000000000000
+  t=0.20 peak    50.73 at r=0.562 z=0.396 width 0.1515 | sheet thick 0.06610 long 0.1821 cells  26.5 | meter 0.03 energy 1.000000000 total 1.000000000000
+  t=0.25 peak    55.22 at r=0.600 z=0.382 width 0.1437 | sheet thick 0.04410 long 0.1443 cells  20.1 | meter 0.05 energy 1.000000000 total 1.000000000000
+  t=0.30 peak    62.63 at r=0.633 z=0.633 width 0.1264 | sheet thick 0.03010 long 0.1155 cells  14.0 | meter 0.08 energy 1.000000000 total 1.000000000000
+  t=0.35 peak    77.67 at r=0.659 z=0.650 width 0.0994 | sheet thick 0.00980 long 0.1416 cells   4.4 | meter 0.14 energy 1.000000000 total 1.000000000000
+  t=0.40 peak   103.08 at r=0.670 z=0.663 width 0.0715 | sheet thick 0.00760 long 0.0928 cells   3.4 | meter 0.23 energy 1.000000000 total 1.000000000000
+  t=0.45 peak   136.71 at r=0.663 z=0.334 width 0.0556 | sheet thick 0.00670 long 0.0791 cells   3.1 | meter 0.32 energy 1.000000000 total 1.000000000000
+  t=0.50 peak   176.20 at r=0.661 z=0.334 width 0.0473 | sheet thick 0.00530 long 0.0629 cells   2.4 | meter 0.43 energy 1.000000000 total 1.000000000000
+  t=0.55 peak   223.10 at r=0.661 z=0.339 width 0.0451 | sheet thick 0.00510 long 0.0405 cells   2.3 | meter 0.56 energy 1.000000000 total 1.000000000000
+  t=0.60 peak   280.07 at r=0.672 z=0.669 width 0.0420 | sheet thick 0.00460 long 0.0509 cells   2.1 | meter 0.68 energy 1.000000000 total 1.000000000000

@@ -104,3 +104,11 @@ Appended; nothing above changed.
   agreement window only to t ≈ 0.33.
 - Sharpening measured directly (width, steepest slope) plus a resolution meter (slope × cell ÷ peak). The peak
   holds at r ≈ 0.66, z ≈ 1/3 and 2/3 for t = 0.35–0.6 (it does not reach the wall in that window). Logs: records/sharpening_v0p8/. Gate step 13.
+
+## v0+9 (2026-12-10), appended
+- Inside the peak: a thin sheet (≈ 14× longer than thick) forms at t ≈ 0.3-0.35 on the wall side of the peak and
+  thins ×6.5 while the lobe thins ×3. Static grids agree on it to t ≈ 0.35.
+- Moving grids: a regrid keeps the total for any grids (proved, Lean: Regrid). Energy cannot be kept across
+  different grids and was measured to rise on some regrids. The first (flat) regrid manufactured fake sheets
+  (graveyard); the sloped one does not, and moving 128 ≈ static 192. Not converged past t ≈ 0.36.
+- Gate: KnownBad8, step 14. Logs: records/inside_peak_v0p9/.

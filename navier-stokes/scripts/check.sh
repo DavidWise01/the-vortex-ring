@@ -18,6 +18,7 @@ kb6=$(LEAN_PATH=$PWD lean KnownBad6.lean 2>&1 | grep -c ': error'); echo "2f kno
 kb7=$(LEAN_PATH=$PWD lean KnownBad7.lean 2>&1 | grep -c ': error'); echo "2g known-bad v0+6 (generated: J1 keeps enstrophy, J1 keeps energy, J2 keeps energy, J3 keeps enstrophy): errors=$kb7 (must be 4)"; [ "$kb7" = 4 ] || fail=1   # v0+6
 fresh=$(python3 ../scripts/gen_box_lean.py good | tail -n +3 > /tmp/gen_$$.txt; python3 -c "import sys;a=open('/tmp/gen_$$.txt').read().strip();b=open('AxisSwirl.lean').read();print('yes' if a in b else 'NO')"); rm -f /tmp/gen_$$.txt; echo "2h generated box proof matches its generator: $fresh (must be yes)"; [ "$fresh" = yes ] || fail=1   # v0+6
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
+kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
 import AxisSwirl
@@ -57,4 +58,6 @@ echo "12 the matched pair (fast solve, mirror, exact total, energy only time-err
 sm=$(python3 ../tests/swirl_matched.py); sm_rc=$?; sed 's/^/   /' <<<"$sm"; [ $sm_rc = 0 ] || fail=1
 echo "13 crowded grids (identity map = uniform, crowded solve = dense, exact total, time-only energy, push known-bad, measuring tools):"   # v0+8
 sh=$(python3 ../tests/sharpening.py); sh_rc=$?; sed 's/^/   /' <<<"$sh"; [ $sh_rc = 0 ] || fail=1
+echo "14 inside the peak + regrid (overlap and sloped regrids keep the total, point copy does not, sheet meter on a known sheet):"   # v0+9
+ip=$(python3 ../tests/inside_peak.py); ip_rc=$?; sed 's/^/   /' <<<"$ip"; [ $ip_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

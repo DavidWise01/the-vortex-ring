@@ -1,0 +1,13 @@
+moving crowded N=128
+  t=0.05 peak    21.40 at r=0.456 z=0.417 width 0.1486 | sheet thick 0.09880 long 0.2046 cells   8.5 | meter 0.06 energy 1.000000000 total 1.000000000000
+  t=0.10 peak    37.03 at r=0.490 z=0.411 width 0.1514 | sheet thick 0.10260 long 0.2139 cells  10.3 | meter 0.06 energy 1.000000000 total 1.000000000000
+  t=0.15 peak    45.76 at r=0.526 z=0.405 width 0.1528 | sheet thick 0.11840 long 0.2339 cells  14.5 | meter 0.05 energy 1.000000000 total 1.000000000000
+  t=0.20 peak    50.61 at r=0.566 z=0.606 width 0.1528 | sheet thick 0.06680 long 0.1846 cells  17.7 | meter 0.05 energy 1.000000000 total 1.000000000000 | regrid: energy ×1.000296 total ×1.00000000000000
+  t=0.25 peak    57.56 at r=0.602 z=0.624 width 0.1387 | sheet thick 0.00260 long 0.0414 cells   1.3 | meter 0.06 energy 1.000296040 total 1.000000000000 | regrid: energy ×0.998142 total ×1.00000000000000
+  t=0.30 peak    67.59 at r=0.613 z=0.375 width 0.1173 | sheet thick 0.00360 long 0.0626 cells   1.9 | meter 0.08 energy 0.998437164 total 1.000000000000 | regrid: energy ×0.998272 total ×1.00000000000000
+  t=0.35 peak    79.55 at r=0.644 z=0.646 width 0.0961 | sheet thick 0.00930 long 0.0917 cells   3.5 | meter 0.12 energy 0.996712271 total 1.000000000000 | regrid: energy ×0.996795 total ×1.00000000000000
+  t=0.40 peak   104.85 at r=0.678 z=0.666 width 0.0669 | sheet thick 0.00710 long 0.0755 cells   2.7 | meter 0.20 energy 0.993518227 total 1.000000000000 | regrid: energy ×0.995855 total ×1.00000000000000
+  t=0.45 peak   134.43 at r=0.654 z=0.658 width 0.0534 | sheet thick 0.00640 long 0.0838 cells   3.0 | meter 0.27 energy 0.989400244 total 1.000000000000 | regrid: energy ×0.993362 total ×1.00000000000000
+  t=0.50 peak   164.48 at r=0.650 z=0.651 width 0.0473 | sheet thick 0.00520 long 0.0609 cells   2.7 | meter 0.35 energy 0.982832368 total 1.000000000000 | regrid: energy ×0.997170 total ×1.00000000000000
+  t=0.55 peak   194.36 at r=0.655 z=0.350 width 0.0450 | sheet thick 0.00510 long 0.0421 cells   2.5 | meter 0.44 energy 0.980050884 total 1.000000000000 | regrid: energy ×0.997111 total ×1.00000000000000
+  t=0.60 peak   209.02 at r=0.660 z=0.354 width 0.0455 | sheet thick 0.00480 long 0.0370 cells   2.4 | meter 0.55 energy 0.977219114 total 1.000000000000

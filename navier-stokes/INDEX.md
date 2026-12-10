@@ -80,3 +80,7 @@ originals; nothing is copied here except the Lean of this repo.
 
 ## v0+8 (2026-12-10), appended
 - tests/sharpening.py (gate step 13; `uniform N T` / `mapped N T` study modes), records/sharpening_v0p8/ (7 runs)
+
+## v0+9 (2026-12-10), appended
+- tests/inside_peak.py (gate step 14; `sheet N T`, `moving N T`, REMAP=plm), lean/KnownBad8.lean, records/inside_peak_v0p9/
+- graveyard/the-regrid-that-made-its-own-sheets.md

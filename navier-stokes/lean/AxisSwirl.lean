@@ -787,3 +787,30 @@ theorem EK3_box_total_is_zero (w p : Nat → Nat → Int) (n : Nat) (hw : Per n 
   omega
 
 end Box2D
+
+/-! ## v0+9 (2026-12-10) — a regrid keeps the total, for ANY grids
+Old cell i sends w j i parts (out of D) of what it holds into new cell j. If every old cell sends out all D parts
+(Σ_j w j i = D), the new total is D times the old total — exactly, whatever the two grids are. Integers scaled by D
+stand in for fractions. Energy is NOT promised by this (it is a sum of squares); measured in tests/inside_peak.py. -/
+namespace Regrid
+open Carry
+
+theorem tsum_mul_right (f : Nat → Int) (c : Int) (n : Nat) : tsum (fun i => f i * c) n = tsum f n * c := by
+  induction n with
+  | zero => simp [tsum]
+  | succ k ih => simp only [tsum, ih, Int.add_mul]
+
+theorem tsum_mul_left (f : Nat → Int) (c : Int) (n : Nat) : tsum (fun i => c * f i) n = c * tsum f n := by
+  induction n with
+  | zero => simp [tsum]
+  | succ k ih => simp only [tsum, ih, Int.mul_add]
+
+/-- R1: every old cell sends out exactly what it held ⇒ the regrid keeps the total -/
+theorem regrid_keeps_the_total (w : Nat → Nat → Int) (m : Nat → Int) (nOld nNew : Nat) (D : Int)
+    (h : ∀ i, tsum (fun j => w j i) nNew = D) :
+    tsum (fun j => tsum (fun i => w j i * m i) nOld) nNew = D * tsum m nOld := by
+  rw [SwirlCarry.tsum_swap (fun i j => w j i * m i) nOld nNew]
+  rw [tsum_congr _ _ (fun i => by rw [tsum_mul_right (fun j => w j i) (m i) nNew, h i]) nOld]
+  exact tsum_mul_left m D nOld
+
+end Regrid
