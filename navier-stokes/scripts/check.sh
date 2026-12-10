@@ -1,5 +1,5 @@
 #!/bin/bash
-# The gate. Three checks, all must hold, or the build fails:
+# The gate. All checks must hold, or the build fails (v0: 1-3; v0+1 2026-12-10: 2b and 4 added):
 #  1. AxisSwirl.lean compiles with 0 errors and 0 warnings
 #  2. KnownBad.lean (two FALSE claims) is REJECTED with exactly 2 errors   [the known-bad that must make noise]
 #  3. every theorem rests on no axiom beyond propext / Quot.sound (no sorryAx, no Classical.choice, nothing invented)
@@ -7,6 +7,7 @@ set -u; cd "$(dirname "$0")/../lean"; fail=0
 out=$(lean -o AxisSwirl.olean AxisSwirl.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
 echo "1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
 kb=$(LEAN_PATH=$PWD lean KnownBad.lean 2>&1 | grep -c ': error'); echo "2 known-bad: errors=$kb (must be 2)"; [ "$kb" = 2 ] || fail=1
+kb2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1 | grep -c ': error'); echo "2b known-bad v0+1 (rides down, new peak, no leak, div curl = 1): errors=$kb2 (must be 4)"; [ "$kb2" = 4 ] || fail=1
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -28,4 +29,5 @@ open Lean in
 LEAN
 ax=$(LEAN_PATH=$PWD lean /tmp/ax_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
 echo "3b axioms: theorems=${1:-?} outside-the-basics=${2:-?} (every theorem in the module, any name)"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
+echo "4 the ABC flow on the periodic box (exact solution, second order, known-bad caught):"; abc=$(python3 ../tests/abc_flow.py); abc_rc=$?; sed 's/^/   /' <<<"$abc"; [ $abc_rc = 0 ] || fail=1   # v0+1: read the test's own exit code, not sed's
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

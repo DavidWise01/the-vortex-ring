@@ -44,3 +44,17 @@ time. It is the bookkeeping any swirling flow around an axis must obey, written 
 curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
 bash navier-stokes/scripts/check.sh   # prints GATE: PASS
 ```
+
+---
+
+## v0+1 (2026-12-10): time, friction, the periodic box, and a real solution that runs here
+Appended; nothing above changed.
+- **Time** (T10, T11): without friction, Γ rides with each bit of water, every tick, every height.
+- **Friction** (T12 to T15): one heat step along the height. It never makes a new peak, leaves uniform spin alone,
+  keeps the total on a closed ring, and can only lose Γ² energy. The identity behind it,
+  4(a²+2b²+c²) − (a+2b+c)² = 2(a−b)² + 2(b−c)² + (a−c)², is proved in core Lean.
+- **The periodic box** (T16): the divergence of a curl is zero on any integer grid, periodic or not.
+- **A real solution, run here** (`tests/abc_flow.py`): the exact decaying ABC flow on the periodic box (the quanta
+  ADA-159R model). Its error falls by 4 per halving; a wrong decay rate is caught. Pure python, part of the gate.
+- **New known-bads** (`lean/KnownBad2.lean`): Γ rides down, friction makes a peak, the spike keeps its energy,
+  div curl = 1. All four must be rejected, or the build fails.

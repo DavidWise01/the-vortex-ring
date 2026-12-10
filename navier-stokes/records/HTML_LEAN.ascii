@@ -1,0 +1,18 @@
+LEAN INSIDE PAGES · 2026-12-10 · every .html across all 2,181 account names (32,855 pages, files up to 3 MB)
+LEGEND LIT checked · AMBER read only · DEAD false
+~~> rule: a page counts only with >= 2 independent Lean signals, one of them a theorem with a proof or an axiom    LIT
+    [control: a planted page with a real Lean block was found; a page with "theorem" in prose was ignored]
+~~> 29 pages hold Lean: sapph-i-on 26, cern 3 · 0 of them mention Navier-Stokes                                   LIT
+~~> axioms: 21 distinct names on 5 pages                                                                           LIT (counted)
+    17 on Quantum-Box-Tessy-Full: types and operations (EReal, QB, Tessy, Complex ...): harmless as declarations;
+       qb_containment says an undefined relation holds everywhere (says nothing)
+    1 each: keeper_url : String (harmless) · ag (true of anything, says nothing) · isomorph (not valid Lean)
+    center_null : ∀ θ, S θ = 0 ↔ θ = 0  (Model-Toroid-Boxy-Universe)
+       as Lean reads it: does not compile, S is never defined                                                      LIT
+       as the page intends it, S = sin(2θ): FALSE, sin(2·π/2) = 0 with π/2 ≠ 0                                    DEAD
+       RETRACTED in this session: "Lean would read S as any function and prove 1 = 0". It does not; it errors.
+~~> sorry: 13 on 4 pages (Quantum-Box 5, Planck-Scale-Gravity 4, Enhanced-Full 3, Lean-Proof-88 1)                LIT (counted)
+~~> the September -n = n axiom is NOT in the repo copy of the Quantum-Box page: the repo holds a different,
+    smaller version than the 11.6 MB file audited then                                                            LIT
+WHAT THIS BOARD CANNOT SEE: pages over 3 MB were not downloaded, so a large page with Lean could still be unseen.
+The 29 blocks were counted and read, not compiled.

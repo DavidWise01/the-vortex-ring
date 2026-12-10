@@ -45,3 +45,10 @@ originals; nothing is copied here except the Lean of this repo.
 - Forced blow-up (an outside push keeps acting): published Sept 8 with a Lean check; disputed on credit and on whether the formal statement matches.
 - Unforced blow-up (Alpöge and Buckmaster, Nov 20): claimed; the Lean part is an IF-THEN ("if a special self-similar profile exists, blow-up follows"); the certificate that would show the profile exists is not released. Not proven, not disproven.
 - Nothing on this account proves or disproves either.
+
+---
+
+## v0+1 (2026-12-10) appended
+- **A real solution that now runs here**: `tests/abc_flow.py` re-runs quanta ADA-159R's exact ABC flow on the periodic box as part of the gate. Ratios 3.999 / 4.000 / 4.000, the same as its certificate, from independent code. LIT.
+- **Lean inside pages, account-wide**: 29 pages hold Lean (sapph-i-on 26, cern 3); **none mentions Navier–Stokes**. One axiom, `center_null` in sapph-i-on's toroid page, is false as intended and does not compile as written. Full record: `records/HTML_LEAN.ascii`.
+- **The ring's own page now links here** (3 lines added to its index.html, 0 removed).

@@ -10,3 +10,13 @@ TRACK 7 · [nobody asked]     Lean embedded inside .html pages across the accoun
 SCOREBOARD  caught by a control: 2 (the gate's own known-bad; the page's node check)   caught by a person: 0
 RETRACTED LIT: none in this repo. (In the session before it: "decide proved it false" misread, retracted.)
 WHAT THIS BOARD CANNOT SEE: whether the grid facts carry over to smooth flows. No finite grid answers a limit question.
+
+v0+1 · 2026-12-10 · appended; nothing above changed
+TRACK 8  · time            T10 Γ rides with the water (induction), T11 Γ² too                                  LIT
+TRACK 9  · friction        T12 leak identity in core Lean (no ring tactic), T13 no new peak/valley, T14 uniform
+                           untouched, T15 ring of 5: total kept, energy only falls, spike 256 -> 96            LIT
+TRACK 10 · periodic box    T16 div(curl A) = 0 on any integer grid; differencing keeps periodicity              LIT
+TRACK 11 · ABC flow        quanta's exact solution re-run here: ratios 3.999 / 4.000 / 4.000, wrong decay caught LIT
+TRACK 12 · the gate        step 4 first read sed's exit code: broken test passed ✓ caught by its own known-bad  LIT
+TRACK 13 · the page link   the ring's page links here: 3 lines added, 0 removed                                 LIT
+SCOREBOARD v0+1  caught by a control: 1 (pipe exit code)   caught by a person: 0

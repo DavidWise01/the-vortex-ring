@@ -137,3 +137,150 @@ theorem T9_ring_circulation (n : Nat) (r u : Int) : ringSum n r u = n * circ r u
     simp [Int.add_mul, Int.add_comm]
 
 end AxisSwirl
+
+/-!
+# v0+1 (2026-12-10): time, friction, and the periodic box
+Appended. Nothing above this line was changed.
+
+Time moves in ticks. Without friction, the water is lifted one cell per tick and
+Γ goes with it (T10, T11). Friction is one step of the discrete heat rule along the
+height, written times 4 so it stays in whole numbers: new = below + 2·here + above
+(this is ν·Δt/Δz² = 1/4, the largest stable step). It never makes a new peak (T13),
+leaves uniform spin alone (T14), and can only lower the Γ² energy (T12, T15).
+The periodic box is the other "torus": every side wraps. On any integer grid,
+the divergence of a curl is zero (T16), so flows made from a vector potential
+always balance, periodic or not.
+-/
+
+namespace AxisSwirl
+
+/-! ## T10. Without friction, Γ rides with the water. -/
+
+/-- One tick: everything moves up one cell; nothing comes in at the bottom. -/
+def lift (G : Field) : Field := fun i j =>
+  match j with
+  | 0 => 0
+  | j + 1 => G i j
+
+def evolve (G : Field) : Nat → Field
+  | 0 => G
+  | n + 1 => lift (evolve G n)
+
+theorem T10_gamma_rides_with_the_water (G : Field) :
+    ∀ n i j, evolve G n i (j + n) = G i j := by
+  intro n
+  induction n with
+  | zero => intro i j; rfl
+  | succ k ih =>
+    intro i j
+    show lift (evolve G k) i (j + k + 1) = G i j
+    simp only [lift]
+    exact ih i j
+
+theorem T11_gamma_squared_rides_too (G : Field) (n i j : Nat) :
+    evolve G n i (j + n) * evolve G n i (j + n) = G i j * G i j := by
+  rw [T10_gamma_rides_with_the_water]
+
+/-! ## Friction: one heat step along the height, written ×4. -/
+
+def smooth (G : Field) (i j : Nat) : Int :=
+  G i (j - 1) + G i j + G i j + G i (j + 1)
+
+/-! ## T12. The leak identity, and why friction can only lose Γ² energy. -/
+
+theorem T12_leak_identity (a b c : Int) :
+    4 * (a*a + b*b + b*b + c*c) - (a + b + b + c) * (a + b + b + c)
+      = 2 * ((a - b) * (a - b)) + 2 * ((b - c) * (b - c)) + (a - c) * (a - c) := by
+  simp only [Int.add_mul, Int.mul_add, Int.sub_mul, Int.mul_sub,
+    Int.mul_comm b a, Int.mul_comm c a, Int.mul_comm c b]
+  omega
+
+/-- A square is never negative (proved here; core Lean 4.34 has no lemma by this name). -/
+theorem square_nonneg (t : Int) : 0 ≤ t * t := by
+  rcases Int.le_total 0 t with h | h
+  · exact Int.mul_nonneg h h
+  · have := Int.mul_nonneg (Int.neg_nonneg_of_nonpos h) (Int.neg_nonneg_of_nonpos h)
+    simpa [Int.neg_mul_neg] using this
+
+theorem T12_leak_le (a b c : Int) :
+    (a + b + b + c) * (a + b + b + c) ≤ 4 * (a*a + b*b + b*b + c*c) := by
+  have h := T12_leak_identity a b c
+  have h1 := square_nonneg (a - b)
+  have h2 := square_nonneg (b - c)
+  have h3 := square_nonneg (a - c)
+  omega
+
+/-! ## T13. Friction never makes a new peak or a new valley. -/
+
+theorem T13_no_new_peak (G : Field) (i j : Nat) (M : Int)
+    (h1 : G i (j - 1) ≤ M) (h2 : G i j ≤ M) (h3 : G i (j + 1) ≤ M) :
+    smooth G i j ≤ 4 * M := by
+  simp only [smooth]; omega
+
+theorem T13_no_new_valley (G : Field) (i j : Nat) (m : Int)
+    (h1 : m ≤ G i (j - 1)) (h2 : m ≤ G i j) (h3 : m ≤ G i (j + 1)) :
+    4 * m ≤ smooth G i j := by
+  simp only [smooth]; omega
+
+/-! ## T14. Friction leaves uniform spin alone. -/
+
+theorem T14_uniform_untouched (G : Field) (i j : Nat)
+    (h1 : G i (j - 1) = G i j) (h3 : G i (j + 1) = G i j) :
+    smooth G i j = 4 * G i j := by
+  simp only [smooth]; omega
+
+/-! ## T15. On a closed ring of 5 heights: friction keeps the total, loses energy. -/
+
+def ring5 (a b c d e : Int) : List Int :=
+  [e + a + a + b, a + b + b + c, b + c + c + d, c + d + d + e, d + e + e + a]
+
+def sq (x : Int) : Int := x * x
+
+theorem T15_total_kept (a b c d e : Int) :
+    (ring5 a b c d e).foldl (· + ·) 0 = 4 * (a + b + c + d + e) := by
+  simp only [ring5, List.foldl]; omega
+
+theorem T15_energy_leaks (a b c d e : Int) :
+    ((ring5 a b c d e).map sq).foldl (· + ·) 0
+      ≤ 16 * (sq a + sq b + sq c + sq d + sq e) := by
+  simp only [ring5, List.map, List.foldl, sq]
+  have h1 := T12_leak_le e a b
+  have h2 := T12_leak_le a b c
+  have h3 := T12_leak_le b c d
+  have h4 := T12_leak_le c d e
+  have h5 := T12_leak_le d e a
+  omega
+
+/-- A spike leaks: peak 4 (×4 = 16) becomes 8, energy 16·16 = 256 becomes 96. -/
+theorem T15_spike_witness :
+    ring5 0 0 4 0 0 = [0, 4, 8, 4, 0] ∧
+    ((ring5 0 0 4 0 0).map sq).foldl (· + ·) 0 = 96 := by decide
+
+/-! ## T16. The periodic box: on any integer grid, div (curl A) = 0. -/
+
+abbrev Grid3 := Int → Int → Int → Int
+
+def dx (f : Grid3) : Grid3 := fun x y z => f (x + 1) y z - f x y z
+def dy (f : Grid3) : Grid3 := fun x y z => f x (y + 1) z - f x y z
+def dz (f : Grid3) : Grid3 := fun x y z => f x y (z + 1) - f x y z
+
+def curlX (Ay Az : Grid3) : Grid3 := fun x y z => dy Az x y z - dz Ay x y z
+def curlY (Ax Az : Grid3) : Grid3 := fun x y z => dz Ax x y z - dx Az x y z
+def curlZ (Ax Ay : Grid3) : Grid3 := fun x y z => dx Ay x y z - dy Ax x y z
+
+def div3 (F G H : Grid3) : Grid3 := fun x y z => dx F x y z + dy G x y z + dz H x y z
+
+theorem T16_div_curl_zero (Ax Ay Az : Grid3) (x y z : Int) :
+    div3 (curlX Ay Az) (curlY Ax Az) (curlZ Ax Ay) x y z = 0 := by
+  simp only [div3, curlX, curlY, curlZ, dx, dy, dz]
+  omega
+
+/-- Periodic in x with period n stays periodic after taking a difference. -/
+theorem T16_periodic_kept (f : Grid3) (n : Int) (hx : ∀ x y z, f (x + n) y z = f x y z) :
+    ∀ x y z, dx f (x + n) y z = dx f x y z := by
+  intro x y z
+  simp only [dx]
+  have h := hx (x + 1) y z
+  rw [show x + n + 1 = x + 1 + n by omega, h, hx]
+
+end AxisSwirl
