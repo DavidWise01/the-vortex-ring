@@ -64,3 +64,8 @@ Appended; nothing above changed.
 - `center_null` fixed: `S` is defined, and the axiom is now a theorem (CenterNull).
 - Lean in pages: 56 blocks; results in records/lean-in-pages.tsv. Pages over 3 MB: records/pages-over-3mb.tsv.
 - Gate: 89 theorems, KnownBad3 must give 4 errors.
+
+## v0+3 (2026-12-10), appended
+- Friction across the radius AND the height together. Next to the axis the safe step is 3/14: the radial limit (3/8)
+  and the height limit (1/2) combine like resistors in parallel. Stability stays ≈ 1/4. Lean: RadialAxial.
+- Gate: 102 theorems, KnownBad4 (4 errors), step 5 tests/radial_axial.py, and a no-compiler guard.

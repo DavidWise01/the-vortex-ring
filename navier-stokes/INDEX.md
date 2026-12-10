@@ -57,3 +57,7 @@ originals; nothing is copied here except the Lean of this repo.
 - records/lean-in-pages.tsv: every Lean block pulled from a page, with its compile result
 - records/pages-over-3mb.tsv: all 30 pages over 3 MB in the account, with md5s; none hold Lean
 - graveyard/the-axis-blow-up.md
+
+## v0+3 (2026-12-10), appended
+- tests/radial_axial.py: the 2D (radius + height) friction test, exit code read by the gate
+- graveyard/the-step-that-lived-in-the-fail-branch.md, graveyard/the-compiler-that-was-not-there.md

@@ -38,3 +38,23 @@ SCOREBOARD v0+2  caught by a control: 2 (gate 3b: Classical.choice; known-bad 4:
                  caught by a person: 1 (me, bisecting my own "blow-up" claim)
 RETRACTED LIT: "κ = 1/2 is the start of blow-up" (never stamped LIT, retracted before the push)
 WHAT THIS BOARD CANNOT SEE: the smooth limit; 36 Mathlib blocks; the September file.
+
+v0+3 · 2026-12-10 · appended; nothing above changed
+TRACK 22 · radius + height   safe step at the axis 3/14 = the two limits in parallel: 1/κ = 8/3 + 2      LIT
+                             under 1/4 at every radius, smallest at the axis, exact identity for all i   LIT
+TRACK 23 · stability         ≈ 1/4 measured (0.2505 bounded, 0.252 grows): axis costs monotonicity only  LIT
+TRACK 24 · witness           κ = 1/4 next to the axis: spike 1 ~~> −1/6 after one step                  LIT
+TRACK 25 · the gate          step 5 first inserted inside the FAIL branch: never ran, gate said PASS ✓
+                             caught by a person (me, reading the output for the step-5 lines), moved    LIT
+TRACK 26 · the gate          run without Lean on PATH: "compile errors=0 warnings=0" with no compiler ✓
+                             caught by the known-bads (they expect errors, got 0); guard added + its
+                             own known-bad (no lean ~~> GATE: FAIL)                                     LIT
+TRACK 27 · [nobody asked]    my ceiling docstring said the weights sum to 42 on the page; the three
+                             live ones sum to 24, the axis holds the other 18 at zero. Fixed before push LIT
+SCOREBOARD v0+3  caught by a control: 2 (known-bads caught the missing compiler; linter caught the unused c)
+                 caught by a person: 2 (step 5 in the wrong branch; the 42-vs-24 docstring)
+RETRACTED LIT: none this round.
+WHAT THIS BOARD CANNOT SEE: unequal grid steps (Δr ≠ Δz) change the 3/14; the smooth limit; the
+nonlinear terms (the water carrying itself) — this is friction only.
+TRACK 28 · the live page    slider default 0.2143 is 1.4e-5 ABOVE 3/14: the page's own readout showed a valley
+                            of −6.7e-5 ✓ caught by a control (the page's lowest-so-far readout); snapped to 3/14 LIT

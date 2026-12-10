@@ -406,3 +406,51 @@ theorem center_is_the_only_fixed_point (p : Int × Int) : rot p = p ↔ p = (0, 
     rw [hx, hy]; rfl
 
 end CenterNull
+
+/-! ## v0+3 (2026-12-10) — friction across the radius AND up the height, together
+Same grid step in r and z. Next to the axis the radial pulls are 2i/(2i−1) (inner) and 2i/(2i+1) (outer);
+up and down each pull 1. A step κ makes no new peak exactly when the centre keeps a non-negative weight:
+κ · (8i²/(4i²−1) + 2) ≤ 1, i.e. κ ≤ (4i²−1)/(16i²−2).
+Measured, not proved here: the stability limit stays ≈ 1/4 (bounded at 0.2505, growing at 0.252).
+The axis costs the no-new-peak guarantee between 3/14 and 1/4 — not stability. -/
+namespace RadialAxial
+
+/-- Q6: the two limits add like resistors in parallel, at every radius:
+1/κ = 1/κ_radial + 1/κ_height, written over the common denominator 4i²−1 :
+(16i² − 2) = 8i² + 2·(4i² − 1). -/
+theorem parallel_rule (i : Int) : 16*(i*i) - 2 = 8*(i*i) + 2*(4*(i*i) - 1) := by omega
+
+/-- Q1: at the first cell off the axis the safe step is exactly 3/14 -/
+theorem three_fourteenths_at_the_axis : (4*1*1 - 1 : Int) * 14 = (16*1*1 - 2) * 3 := by decide
+
+/-- Q3: 3/14 is safe at every radius (the axis is the tightest place) -/
+theorem three_fourteenths_safe_everywhere (i : Int) (hi : 1 ≤ i) : 3*(16*(i*i) - 2) ≤ 14*(4*(i*i) - 1) := by
+  have h : 1 ≤ i*i := by
+    have := Int.mul_le_mul hi hi (by decide) (by omega); simpa using this
+  omega
+
+/-- Q2: the safe step is below 1/4 at every radius — the axis is felt everywhere, a little -/
+theorem below_one_quarter (i : Int) : 4*(4*(i*i) - 1) < 1*(16*(i*i) - 2) := by omega
+
+/-- one 2D step at the first cell (i = 1, axis value 0), scaled by 12, step 1/4:
+12·new = −2c + 2·out + 3·up + 3·down -/
+def stepQuarter (c out up dn : Int) : Int := -2*c + 2*out + 3*up + 3*dn
+/-- the same at step 3/14, scaled by 42: the centre's weight is exactly 0 -/
+def stepSafe (c out up dn : Int) : Int := 0*c + 6*out + 9*up + 9*dn
+
+/-- Q5: the far-away step 1/4 next to the axis turns a spike into a dip below the floor -/
+theorem quarter_step_makes_a_new_valley : stepQuarter 1 0 0 0 < 0 := by decide
+
+/-- 3/14 keeps the floor: non-negative neighbours in, non-negative out.
+No hypothesis on c is needed: at exactly 3/14 the centre's own weight is 0 (the compiler flagged it unused). -/
+theorem safe_step_keeps_the_floor (c out up dn : Int) (h2 : 0 ≤ out) (h3 : 0 ≤ up) (h4 : 0 ≤ dn) :
+    0 ≤ stepSafe c out up dn := by
+  unfold stepSafe; omega
+
+/-- 3/14 keeps the ceiling: neighbours ≤ M give ≤ 24·M. The weights are 18 (axis) + 6 + 9 + 9 = 42;
+the axis is held at 0, so its 18 carry nothing, and 24·M ≤ 42·M for M ≥ 0. -/
+theorem safe_step_keeps_the_ceiling (c out up dn M : Int) (h2 : out ≤ M) (h3 : up ≤ M) (h4 : dn ≤ M) :
+    stepSafe c out up dn ≤ 24*M := by
+  unfold stepSafe; omega
+
+end RadialAxial
