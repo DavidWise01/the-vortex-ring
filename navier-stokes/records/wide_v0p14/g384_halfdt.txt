@@ -1,0 +1,14 @@
+gentle focused N=384 dt/2, cells at the sheet 0.00062 x 0.00078, dt=2.97e-05
+  t=0.300 thick 0.027800 long 0.1098 cells  46.7 at r=0.709 z=0.366 peak    63.03 energy 1.000000000 | long2 0.1099 ends 2 | 502s
+  t=0.325 thick 0.022500 long 0.0970 cells  37.0 at r=0.717 z=0.357 peak    69.69 energy 1.000000000 | long2 0.0969 ends 2 | 544s
+  t=0.350 thick 0.010000 long 0.1336 cells  11.1 at r=0.747 z=0.373 peak    79.26 energy 1.000000000 | long2 0.0605 ends 2 | 585s
+  t=0.375 thick 0.008300 long 0.1192 cells   8.8 at r=0.749 z=0.358 peak    92.45 energy 1.000000000 | long2 0.0545 ends 2 | 626s
+  t=0.400 thick 0.007200 long 0.1081 cells   8.7 at r=0.742 z=0.341 peak   109.88 energy 1.000000000 | long2 0.0511 ends 2 | 669s
+  t=0.425 thick 0.006100 long 0.0980 cells   8.1 at r=0.736 z=0.672 peak   131.91 energy 1.000000000 | long2 0.0474 ends 2 | 711s
+  t=0.450 thick 0.005000 long 0.0896 cells   7.6 at r=0.726 z=0.682 peak   158.45 energy 1.000000000 | long2 0.0449 ends 2 | 753s
+  t=0.475 thick 0.004100 long 0.0803 cells   6.9 at r=0.710 z=0.687 peak   188.61 energy 1.000000000 | long2 0.0417 ends 2 | 796s
+  t=0.500 thick 0.003400 long 0.0561 cells   5.4 at r=0.698 z=0.688 peak   221.21 energy 1.000000000 | long2 0.0381 ends 2 | 839s
+  t=0.525 thick 0.003200 long 0.0518 cells   4.6 at r=0.689 z=0.314 peak   255.47 energy 1.000000000 | long2 0.0360 ends 2 | 881s
+  t=0.550 thick 0.002900 long 0.0471 cells   3.9 at r=0.684 z=0.683 peak   292.15 energy 1.000000000 | long2 0.0326 ends 2 | 923s
+  t=0.575 thick 0.002700 long 0.0428 cells   3.6 at r=0.684 z=0.682 peak   329.81 energy 1.000000000 | long2 0.0309 ends 2 | 965s
+  t=0.600 thick 0.002300 long 0.0401 cells   3.3 at r=0.689 z=0.685 peak   365.99 energy 1.000000000 | long2 0.0296 ends 2 | 1008s

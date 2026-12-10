@@ -98,3 +98,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+13 (2026-12-10), appended
 - tests/sheet_shape.py (gate step 19; `fit logs…` = length vs thickness rates), records/focused_v0p13/g512.txt,
   records/calls-v0p13.md (scored), saved state /home/claude/states/focused_gentle_N512_state.npz
+
+## v0+14 (2026-12-10), appended
+- tests/sheet_wide.py (gate step 20; `run N T DTDIV TAG` keeps snapshots, `read DIR` re-reads them), records/wide_v0p14/,
+  records/calls-v0p14.md (scored), graveyard/the-ruler-that-measured-two-sheets.md, snapshots in /home/claude/states/snap_*

@@ -137,3 +137,11 @@ Appended; nothing above changed.
   the finest grid is 5.62, not 5.9: the rate is not converged (v0+12's "it agrees" retracted).
 - Along the sheet as well as across: a calibrated length meter (gate step 19). Over 0.40-0.50 the length shrinks slower
   than the thickness on 4 of 5 grids; on the finest, 0.58 of the rate — the sheet is flattening. Logs: records/focused_v0p13/.
+
+## v0+14 (2026-12-10), appended
+- Gentle 768: thicker again than 512 past t = 0.45 (+11 to +18%), and the gaps are not shrinking. Halving the time step on
+  384 changes nothing (1.8e-9), so the disagreement is spatial. The late sheet is not converged on any grid here.
+- On the window where all three grids see the same sheet (0.375-0.60) the exponential rate falls with refinement: 5.74,
+  5.48, 5.00. Same pre-set T* rules: no T*.
+- The v0+13 length was wrong by ~2×: it counted a neighbouring strip. A contiguous, end-aware meter (gate step 20) shows the
+  sheet still flattening, but less on each finer grid (0.39 / 0.45 / 0.62). Logs: records/wide_v0p14/.

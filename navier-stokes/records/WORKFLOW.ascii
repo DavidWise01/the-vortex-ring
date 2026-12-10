@@ -267,3 +267,29 @@ SCOREBOARD v0+13  caught by a control: 1 (the no-end known-bad caught capped len
 RETRACTED: v0+12 TRACK 103 "trusted window is t ≤ 0.50" (LIT); v0+12 TRACK 102 reading "the rate agrees across grids".
 WHAT THIS BOARD CANNOT SEE: the converged thinning rate. Three grids give 5.62 / 5.91 / 5.97 and the finest is the
 odd one out. No grid here favours a finite-time collapse, but a rate that still moves with the grid can't rule one out.
+
+v0+14 · 2026-12-10 · appended; nothing above changed
+TRACK 114 · cost flagged       ✓ caught by a person (me, before running): v0+13 rec 1 said "55 min, or resume from t = 0.45";
+                               no such state existed and 768 costs ~N^3 (ran 98 min shared). Retracted in the calls file   LIT
+TRACK 115 · reproducible       384 and 512 reruns match their v0+12 / v0+13 logs digit for digit                       LIT
+TRACK 116 · half the time step 384 at dt/2: fields agree to 1.8e-9 of the peak. The grid gaps are space, not time        LIT
+TRACK 117 · gentle 768         thicker again: +9% at 0.45, +11 to +18% from 0.475 on. Gaps do NOT shrink 512→768         LIT
+TRACK 118 · not converged      every refinement reads a thicker sheet and a taller peak past t ≈ 0.45; no grid here
+                               gives the late thickness to better than ~15%                                             AMBER
+TRACK 119 · the rate           same sheet on all three (0.375-0.60): 5.74 → 5.48 → 5.00, falling every refinement      AMBER
+TRACK 120 · T*                 same three rules on 768: none                                                           LIT
+TRACK 121 · the length meter   ✓ caught by a control: the contiguous re-read showed the old length ≈ 2.1× — it counted a
+                               neighbouring strip. v0+13's "cap" story was the wrong diagnosis                          DEAD (old meter)
+TRACK 122 · flattening         contiguous length shrinks at 0.39 / 0.45 / 0.62 of the thickness rate (384 / 512 / 768);
+                               still flattening, but less with each refinement                                          AMBER
+TRACK 123 · [nobody asked]     the steepest strip has neighbours: along the tangent at t = 0.45 the slope dips to 0.20
+                               and rises to 0.73 again 0.04 away. Layers, or one sheet folding back                     AMBER
+TRACK 124 · [nobody asked]     on 768 the thin sheet forms later (after t = 0.35); the fixed T* window starts at 0.35
+                               and so mixes two features on that grid. Rules kept fixed; noted, not changed             LIT
+SCOREBOARD v0+14  caught by a control: 1 (contiguous re-read caught the two-strip length)
+                  caught by a person: 1 (the 768 cost and the missing t = 0.45 state, before spending)
+                  calls: 5 hit, 4 missed (A2, A3 as written, W1; D1 hit)
+RETRACTED: v0+13 TRACK 108 (lengths "at the cap"), v0+13 TRACK 109's numbers (0.58 etc., old meter), v0+13 rec 1's
+           cost and resume claim, v0+13 rec 3's premise (the window was never the problem).
+WHAT THIS BOARD CANNOT SEE: the converged late thickness. Three grids, three answers past t ≈ 0.45, each finer one
+thicker, with no sign of the gaps closing. Everything about the late sheet is a lower bound on its thickness, not a value.
