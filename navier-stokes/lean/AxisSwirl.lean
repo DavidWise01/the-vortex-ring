@@ -454,3 +454,93 @@ theorem safe_step_keeps_the_ceiling (c out up dn M : Int) (h2 : out ≤ M) (h3 :
   unfold stepSafe; omega
 
 end RadialAxial
+
+/-! ## v0+4 (2026-12-10) — uneven steps, and the water carrying itself
+### Uneven steps. Δr across, Δz along, ρ = Δr/Δz = p/q, κ = νΔt/Δr². Each height neighbour pulls ρ².
+At the first cell off the axis the safe step is κ = 3q²/(8q² + 6p²) = 3/(8 + 6ρ²). Scaled by D = 8q² + 6p²,
+the step's weights are: axis 6q² (the axis holds 0), outward 2q², up 3p², down 3p², centre 0.
+Measured, not proved: stability ≈ 1/(2 + 2ρ²), above the safe step for every ρ tried. -/
+namespace Uneven
+
+def D (p q : Int) : Int := 8*(q*q) + 6*(p*p)
+/-- the scaled one-step update at the axis cell, at κ = 3q²/(8q² + 6p²) -/
+def stepAxis (p q c out up dn : Int) : Int := 0*c + 2*(q*q)*out + 3*(p*p)*up + 3*(p*p)*dn
+
+/-- U2/U1: the weights (axis included) add to exactly D, so the centre keeps weight D − D = 0 -/
+theorem weights_fill_D (p q : Int) : 6*(q*q) + 2*(q*q) + 3*(p*p) + 3*(p*p) = D p q := by unfold D; omega
+
+/-- no new dent: neighbours ≥ 0 give ≥ 0 -/
+theorem keeps_the_floor (p q c out up dn : Int) (h2 : 0 ≤ out) (h3 : 0 ≤ up) (h4 : 0 ≤ dn) :
+    0 ≤ stepAxis p q c out up dn := by
+  have hq := AxisSwirl.square_nonneg q; have hp := AxisSwirl.square_nonneg p
+  unfold stepAxis
+  have a := Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 2) hq) h2
+  have b := Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 3) hp) h3
+  have c := Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 3) hp) h4
+  omega
+
+/-- no new peak: neighbours ≤ M (M ≥ 0) give ≤ D·M — the axis's 6q² share carries 0 -/
+theorem keeps_the_ceiling (p q c out up dn M : Int) (hM : 0 ≤ M) (h2 : out ≤ M) (h3 : up ≤ M) (h4 : dn ≤ M) :
+    stepAxis p q c out up dn ≤ D p q * M := by
+  have hq := AxisSwirl.square_nonneg q; have hp := AxisSwirl.square_nonneg p
+  unfold stepAxis D
+  have a := Int.mul_le_mul_of_nonneg_left h2 (Int.mul_nonneg (by decide : (0:Int) ≤ 2) hq)
+  have b := Int.mul_le_mul_of_nonneg_left h3 (Int.mul_nonneg (by decide : (0:Int) ≤ 3) hp)
+  have c := Int.mul_le_mul_of_nonneg_left h4 (Int.mul_nonneg (by decide : (0:Int) ≤ 3) hp)
+  have e := Int.mul_nonneg (Int.mul_nonneg (by decide : (0:Int) ≤ 6) hq) hM
+  simp only [Int.add_mul, Int.mul_assoc] at *
+  omega
+
+/-- U3: tall cells (p = 0, no height pull) give back the radial-only 3/8: 3q²/(8q²) = 3/8 -/
+theorem tall_cells_give_three_eighths (q : Int) : 3*(q*q) * 8 = 3 * D 0 q := by unfold D; omega
+
+/-- ρ = 1 gives back 3/14 -/
+theorem equal_steps_give_three_fourteenths : 3 * D 1 1 = 14 * 3 := by decide
+
+end Uneven
+
+/-! ### The water carrying itself — the nonlinear term u·∂u, on a ring (1D Burgers model).
+Written the skew way, the energy it moves at cell i is u_i·(A_i + B_i) with
+A_i = u_i(u_{i+1} − u_{i−1}) and B_i = u_{i+1}² − u_{i−1}². That equals F(u_i, u_{i+1}) − F(u_{i−1}, u_i)
+with F(a, b) = a²b + ab², so around any closed ring it telescopes to exactly 0:
+the carrying moves energy, it never makes or destroys any. Each piece alone does not. -/
+namespace Carry
+
+def F (a b : Int) : Int := a*a*b + a*b*b
+/-- energy exchanged at one cell, skew form, between neighbours u (behind) and w (ahead) -/
+def cell (u v w : Int) : Int := v*(v*(w-u)) + v*(w*w - u*u)
+def plain (u v w : Int) : Int := v*(v*(w-u))
+
+theorem cell_is_a_difference (u v w : Int) : cell u v w = F v w - F u v := by
+  unfold cell F
+  simp only [Int.mul_sub, Int.mul_comm, Int.mul_left_comm]
+  omega
+
+def tsum (f : Nat → Int) : Nat → Int
+  | 0 => 0
+  | n+1 => tsum f n + f n
+
+theorem telescope (g : Nat → Int) (n : Nat) : tsum (fun i => g (i+1) - g i) n = g n - g 0 := by
+  induction n with
+  | zero => simp [tsum]
+  | succ k ih => simp only [tsum, ih]; omega
+
+theorem tsum_congr (f g : Nat → Int) (h : ∀ i, f i = g i) (n : Nat) : tsum f n = tsum g n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [tsum, ih, h]
+
+/-- N1: on ANY ring of n cells (u repeats every n), the skew carrying term makes no energy, exactly -/
+theorem carrying_makes_no_energy (u : Nat → Int) (n : Nat) (hper : ∀ i, u (i + n) = u i) :
+    tsum (fun i => cell (u i) (u (i+1)) (u (i+2))) n = 0 := by
+  have h := tsum_congr (fun i => cell (u i) (u (i+1)) (u (i+2)))
+    (fun i => F (u (i+1)) (u (i+1+1)) - F (u i) (u (i+1))) (fun i => cell_is_a_difference _ _ _) n
+  rw [h, telescope (fun i => F (u i) (u (i+1))) n]
+  have h0 := hper 0; have h1 := hper 1
+  simp only [Nat.zero_add] at h0
+  rw [show n + 1 = 1 + n by omega, h0, h1]; simp only [Nat.zero_add]; omega
+
+/-- N2: the plain form alone is NOT energy-neutral: ring [1, 2, 0] gives −2 -/
+theorem plain_form_leaks : plain 0 1 2 + plain 1 2 0 + plain 2 0 1 = -2 := by decide
+
+end Carry

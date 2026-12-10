@@ -69,3 +69,9 @@ Appended; nothing above changed.
 - Friction across the radius AND the height together. Next to the axis the safe step is 3/14: the radial limit (3/8)
   and the height limit (1/2) combine like resistors in parallel. Stability stays ≈ 1/4. Lean: RadialAxial.
 - Gate: 102 theorems, KnownBad4 (4 errors), step 5 tests/radial_axial.py, and a no-compiler guard.
+
+## v0+4 (2026-12-10), appended
+- Uneven steps: the safe step at the axis is 3/(8 + 6ρ²), ρ = Δr/Δz — still two limits in parallel (Lean: Uneven).
+- The water carrying itself (1D ring, Burgers model): written the skew way, the carrying term moves energy and
+  makes none, on any ring (Lean: Carry, proved by telescoping). Either plain half alone leaks.
+- Gate: 123 theorems, KnownBad5 (4 errors), steps 6 and 7.

@@ -58,3 +58,26 @@ WHAT THIS BOARD CANNOT SEE: unequal grid steps (Δr ≠ Δz) change the 3/14; th
 nonlinear terms (the water carrying itself) — this is friction only.
 TRACK 28 · the live page    slider default 0.2143 is 1.4e-5 ABOVE 3/14: the page's own readout showed a valley
                             of −6.7e-5 ✓ caught by a control (the page's lowest-so-far readout); snapped to 3/14 LIT
+
+v0+4 · 2026-12-10 · appended; nothing above changed
+TRACK 29 · uneven steps      safe step 3/(8+6ρ²) at the axis = reciprocal sum, all p/q in Lean, 5,600 exact  LIT
+TRACK 30 · uneven stability  ≈ 1/(2+2ρ²), 2-3% above on 10x10 (finite grid), safe step below it             LIT
+TRACK 31 · the carrying term skew form moves energy, makes none: ANY ring size, proved by telescoping           LIT
+                             each half alone leaks; an open line (no wrap) leaks — the wrap is what closes it LIT
+TRACK 32 · steepening        sin x steepens as 1/(1−t) where resolved; the grid caps it near t = 1           LIT
+TRACK 33 · my wrong test     demanded a near-infinite slope from 256 points ✓ caught by the test failing;
+                             resolution study (256/512/1024) showed the grid, not the physics; rewritten     LIT
+TRACK 34 · friction vs carry ν bounds the slope (21 / 8.2 / 3.7); energy only falls                          LIT
+TRACK 35 · the ad builder    reads the NEWEST ad, fills 9 structural slots, refuses on a missing field ✓,
+                             a missing slot ✓, surviving old text ✓ (too strict twice, loosened to spec text) LIT
+TRACK 36 · [nobody asked]    empty-filename hang a second time (grep on stdin) — commands now guard [ -n ]   LIT
+TRACK 37 · grind             proves the cell identity but drags in Classical.choice; hand normalisation used ✓ LIT
+SCOREBOARD v0+4  caught by a control: 5 (test failing on my threshold; 3 builder refusals; grind's axiom
+                 found by #print axioms before the gate)   caught by a person: 1 (the empty-filename hang)
+RETRACTED LIT: none.
+WHAT THIS BOARD CANNOT SEE: the carrying term in 2D/3D, where it can ALSO stretch vortices — the part a
+1D ring cannot have and the part the open problem is about. And the swirl being carried around the axis.
+TRACK 38 · [nobody asked]    past t ≈ 1, frictionless, the energy-neutral scheme RINGS (wiggles): the true
+                             equation loses energy at the shock; a scheme that conserves it exactly cannot.
+                             Energy-neutral is right for the carrying term and wrong for a shock — the
+                             missing piece is friction (or a shock-capturing scheme). Seen on the live page.  LIT

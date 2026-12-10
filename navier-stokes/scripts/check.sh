@@ -11,6 +11,7 @@ kb=$(LEAN_PATH=$PWD lean KnownBad.lean 2>&1 | grep -c ': error'); echo "2 known-
 kb2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1 | grep -c ': error'); echo "2b known-bad v0+1 (rides down, new peak, no leak, div curl = 1): errors=$kb2 (must be 4)"; [ "$kb2" = 4 ] || fail=1
 kb3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1 | grep -c ': error'); echo "2c known-bad v0+2 (equal pulls, half step safe at the axis, axis step 1/2, do-nothing rotation): errors=$kb3 (must be 4)"; [ "$kb3" = 4 ] || fail=1   # v0+2
 kb4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1 | grep -c ': error'); echo "2d known-bad v0+3 (1/2 as 2D step, 1/4 safe at the axis, limits add, one height neighbour): errors=$kb4 (must be 4)"; [ "$kb4" = 4 ] || fail=1   # v0+3
+kb5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1 | grep -c ': error'); echo "2e known-bad v0+4 (bigger uneven step safe, plain conserves, flux conserves, open line conserves): errors=$kb5 (must be 4)"; [ "$kb5" = 4 ] || fail=1   # v0+4
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -35,4 +36,8 @@ echo "3b axioms: theorems=${1:-?} outside-the-basics=${2:-?} (every theorem in t
 echo "4 the ABC flow on the periodic box (exact solution, second order, known-bad caught):"; abc=$(python3 ../tests/abc_flow.py); abc_rc=$?; sed 's/^/   /' <<<"$abc"; [ $abc_rc = 0 ] || fail=1   # v0+1: read the test's own exit code, not sed's
 echo "5 friction across the radius and the height together (exact safe step, known-bad, stability bisect):"   # v0+3
 ra=$(python3 ../tests/radial_axial.py); ra_rc=$?; sed 's/^/   /' <<<"$ra"; [ $ra_rc = 0 ] || fail=1
+echo "6 uneven steps across and along (reciprocal-sum rule, known-bad, stability):"   # v0+4
+un=$(python3 ../tests/uneven_steps.py); un_rc=$?; sed 's/^/   /' <<<"$un"; [ $un_rc = 0 ] || fail=1
+echo "7 the water carrying itself (energy-neutral skew form, known-bads, steepening, friction):"   # v0+4
+ca=$(python3 ../tests/carrying.py); ca_rc=$?; sed 's/^/   /' <<<"$ca"; [ $ca_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

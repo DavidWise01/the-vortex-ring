@@ -61,3 +61,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+3 (2026-12-10), appended
 - tests/radial_axial.py: the 2D (radius + height) friction test, exit code read by the gate
 - graveyard/the-step-that-lived-in-the-fail-branch.md, graveyard/the-compiler-that-was-not-there.md
+
+## v0+4 (2026-12-10), appended
+- tests/uneven_steps.py, tests/carrying.py (gate steps 6, 7)
+- graveyard/the-test-that-wanted-infinity.md, graveyard/the-ad-template-with-a-fixed-name.md
