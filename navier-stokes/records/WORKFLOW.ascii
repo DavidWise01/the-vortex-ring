@@ -107,3 +107,25 @@ absent (1D ring, 2D box, swirl with a GIVEN flow). The flow that builds itself f
 TRACK 49 · the remote gate   v0+5 push FAILED on GitHub: the runner has no numpy, the 2D box test crashed ✓
                              caught by a control (a crash counts as a fail, not a silent pass). Workflow now
                              installs numpy. Local gate had passed — the machine it ran on had numpy.     LIT
+
+v0+6 · 2026-12-10 · appended; nothing above changed
+TRACK 50 · gate hygiene      one pinned requirements file; preflight before any test; fake package FAILS ✓  LIT
+TRACK 51 · box, in Lean      averaged carrying term keeps energy and enstrophy on EVERY n×n wrapped box,
+                             core Lean, generated proof, gate checks generator ↔ file match ✓ (tamper → NO)  LIT
+                             J2 alone keeps enstrophy; J3 alone keeps energy (proved); the 4 false halves fail LIT
+TRACK 52 · the can           the same form keeps Σψ·J and Σf·J with walls but NOT the plain total ΣJ          LIT
+TRACK 53 · swirl builds flow Γ² pushes the ring-spin: + below the blob, − above; flip Γ: η unchanged (exact);
+                             flip up/down: circulation reverses                                              LIT
+TRACK 54 · not kept          total swirl leaks 3e-6, energy gains 2.6% (both from space) — the push and the
+                             carrying are NOT a matched pair here                                            MISS
+TRACK 55 · the loop          with friction: ring-spin rises then falls; frictionless: rises, finer grid sees
+                             more (55 → 99), energy +12-17% — untrustworthy past t ≈ 0.3                    LIT (measured)
+TRACK 56 · [nobody asked]    a write-up exists on blow-up candidates in exactly this setting (swirl in a can,
+                             at the wall). Held until asked. Nothing here supports or rules out blow-up.     —
+TRACK 57 · [nobody asked]    unused simp arguments in generated code: the generator now emits per-proof lists ✓ LIT
+SCOREBOARD v0+6  caught by a control: 4 (linter ×2 on the generated proof; the swirl test failing on the total;
+                 the freshness check catching the tamper)   caught by a person: 1 (checking the known-bad failed at
+                 the box line, not the expansion)
+RETRACTED LIT: none. Superseded: TRACK 43's "not in Lean: AMBER" — now proved (TRACK 51).
+WHAT THIS BOARD CANNOT SEE: whether the sharpening in the frictionless can converges or runs away — the grids
+disagree past t ≈ 0.3, and the scheme gains energy, so it cannot be trusted to say.

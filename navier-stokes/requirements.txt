@@ -1,0 +1,2 @@
+# every Python package any test in navier-stokes/tests needs. The gate's preflight imports each one first.
+numpy==2.5.3

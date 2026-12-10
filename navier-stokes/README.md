@@ -81,3 +81,12 @@ Appended; nothing above changed.
 - The 2D carrying term on the wrapped box: one averaged form keeps energy and enstrophy (exact-integer checks).
 - Shocks: a shock-capturing flux — no ringing; energy converges to the exact value (Lean: Shock).
 - Gate: 138 theorems, KnownBad6, steps 8–10.
+
+## v0+6 (2026-12-10), appended
+- Gate hygiene: navier-stokes/requirements.txt (pinned) and a preflight that fails on any missing package.
+- The 2D box result is now PROVED in Lean for every n×n wrapped box (Box2D), from a generated proof checked against
+  its generator (scripts/gen_box_lean.py).
+- The swirl builds its own flow in the can (tests/swirl_builds.py): Γ² drives the ring-spin; flip and mirror
+  symmetries exact; total swirl and energy NOT exactly kept here (recorded misses); frictionless sharpening
+  measured but grid-dependent past t ≈ 0.3.
+- Gate: 170 theorems, KnownBad7, steps 0 (preflight) and 11.

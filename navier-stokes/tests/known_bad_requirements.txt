@@ -1,0 +1,2 @@
+numpy
+this-package-does-not-exist-v0p6

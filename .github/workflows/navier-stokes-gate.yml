@@ -13,7 +13,7 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: install numpy (the 2D box test needs it; v0+5)
-        run: python3 -m pip install --quiet numpy
+      - name: install the pinned Python packages (one list for every test; v0+6)
+        run: python3 -m pip install --quiet -r navier-stokes/requirements.txt
       - name: run the gate (compile clean, reject the false claims, no axiom beyond the basics)
         run: bash navier-stokes/scripts/check.sh

@@ -69,3 +69,8 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+5 (2026-12-10), appended
 - tests/swirl_carry.py, tests/box2d.py, tests/shock.py (gate steps 8, 9, 10)
 - graveyard/the-blow-up-posing-as-a-leak.md
+
+## v0+6 (2026-12-10), appended
+- requirements.txt, tests/preflight.py, tests/known_bad_requirements.txt
+- scripts/gen_box_lean.py (writes the Box2D proof), lean/KnownBad7.lean (generated)
+- tests/swirl_builds.py (gate step 11); graveyard/the-box-that-thought-it-was-a-can.md

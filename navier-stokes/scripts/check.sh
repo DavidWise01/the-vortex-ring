@@ -4,7 +4,9 @@
 #  2. KnownBad.lean (two FALSE claims) is REJECTED with exactly 2 errors   [the known-bad that must make noise]
 #  3. every theorem rests on no axiom beyond propext / Quot.sound (no sorryAx, no Classical.choice, nothing invented)
 set -u; cd "$(dirname "$0")/../lean"; fail=0
-command -v lean >/dev/null || { echo "0 NO LEAN ON PATH: nothing can be checked"; echo "GATE: FAIL"; exit 1; }   # v0+3: an absent compiler reported errors=0
+command -v lean >/dev/null || { echo "0 NO LEAN ON PATH: nothing can be checked"; echo "GATE: FAIL"; exit 1; }
+pf=$(python3 ../tests/preflight.py ../requirements.txt); pf_rc=$?; echo "0 $pf"; [ $pf_rc = 0 ] || { echo "GATE: FAIL"; exit 1; }   # v0+6
+pk=$(python3 ../tests/preflight.py ../tests/known_bad_requirements.txt); pk_rc=$?; echo "0 known-bad requirements: $pk (must fail)"; [ $pk_rc != 0 ] || fail=1   # v0+6   # v0+3: an absent compiler reported errors=0
 out=$(lean -o AxisSwirl.olean AxisSwirl.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
 echo "1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
 kb=$(LEAN_PATH=$PWD lean KnownBad.lean 2>&1 | grep -c ': error'); echo "2 known-bad: errors=$kb (must be 2)"; [ "$kb" = 2 ] || fail=1
@@ -13,6 +15,8 @@ kb3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1 | grep -c ': error'); echo "2c kno
 kb4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1 | grep -c ': error'); echo "2d known-bad v0+3 (1/2 as 2D step, 1/4 safe at the axis, limits add, one height neighbour): errors=$kb4 (must be 4)"; [ "$kb4" = 4 ] || fail=1   # v0+3
 kb5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1 | grep -c ': error'); echo "2e known-bad v0+4 (bigger uneven step safe, plain conserves, flux conserves, open line conserves): errors=$kb5 (must be 4)"; [ "$kb5" = 4 ] || fail=1   # v0+4
 kb6=$(LEAN_PATH=$PWD lean KnownBad6.lean 2>&1 | grep -c ': error'); echo "2f known-bad v0+5 (leaky wall keeps total, non-flux moves the step, ψ-fluxes pile up, mismatched seam): errors=$kb6 (must be 4)"; [ "$kb6" = 4 ] || fail=1   # v0+5
+kb7=$(LEAN_PATH=$PWD lean KnownBad7.lean 2>&1 | grep -c ': error'); echo "2g known-bad v0+6 (generated: J1 keeps enstrophy, J1 keeps energy, J2 keeps energy, J3 keeps enstrophy): errors=$kb7 (must be 4)"; [ "$kb7" = 4 ] || fail=1   # v0+6
+fresh=$(python3 ../scripts/gen_box_lean.py good | tail -n +3 > /tmp/gen_$$.txt; python3 -c "import sys;a=open('/tmp/gen_$$.txt').read().strip();b=open('AxisSwirl.lean').read();print('yes' if a in b else 'NO')"); rm -f /tmp/gen_$$.txt; echo "2h generated box proof matches its generator: $fresh (must be yes)"; [ "$fresh" = yes ] || fail=1   # v0+6
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -47,4 +51,6 @@ echo "9 the 2D carrying term on the wrapped box (energy + enstrophy, known-bads,
 bx=$(python3 ../tests/box2d.py); bx_rc=$?; sed 's/^/   /' <<<"$bx"; [ $bx_rc = 0 ] || fail=1
 echo "10 shocks (shock-capturing flux, exact energy, ringing known-bad, frozen-step known-bad):"   # v0+5
 sk=$(python3 ../tests/shock.py); sk_rc=$?; sed 's/^/   /' <<<"$sk"; [ $sk_rc = 0 ] || fail=1
+echo "11 the swirl builds its own flow (push, symmetries, pinned leaks, known-bad, friction):"   # v0+6
+sb=$(python3 ../tests/swirl_builds.py); sb_rc=$?; sed 's/^/   /' <<<"$sb"; [ $sb_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }
