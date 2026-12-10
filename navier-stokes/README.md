@@ -130,3 +130,10 @@ Appended; nothing above changed.
   a narrow bump at the sheet) at 384 matches plain 512 within 9% to t = 0.6 and keeps ≥ 5 cells across to t = 0.50.
 - Same pre-set T* rules: no T*. The exponential thinning rate now agrees across two grids (5.91 vs 5.97), halving every
   ≈ 0.1 over t 0.35-0.6. Resumed runs to t = 0.7 are under-resolved (the meter reads the grid). Gate step 18.
+
+## v0+13 (2026-12-10), appended
+- Gentle 512 (third grid): agrees with gentle 384 within 10% only to t = 0.45, and reads a thicker sheet. The trusted window
+  goes back to t ≤ 0.45; the v0+12 claim "t ≤ 0.50" is retracted. Same pre-set T* rules: no T*. The exponential rate on
+  the finest grid is 5.62, not 5.9: the rate is not converged (v0+12's "it agrees" retracted).
+- Along the sheet as well as across: a calibrated length meter (gate step 19). Over 0.40-0.50 the length shrinks slower
+  than the thickness on 4 of 5 grids; on the finest, 0.58 of the rate — the sheet is flattening. Logs: records/focused_v0p13/.

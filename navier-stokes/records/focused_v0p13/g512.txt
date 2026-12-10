@@ -1,0 +1,14 @@
+gentle focused crowded N=512 C kernels, cells at the sheet 0.00046 x 0.00059, dt=4.46e-05
+  t=0.300 thick 0.027100 long 0.1082 cells  60.7 at r=0.711 z=0.368 peak    63.10 energy 1.000000000 | 735s
+  t=0.325 thick 0.022100 long 0.0955 cells  47.9 at r=0.719 z=0.358 peak    69.86 energy 1.000000000 | 797s
+  t=0.350 thick 0.010400 long 0.1335 cells  15.9 at r=0.744 z=0.371 peak    79.62 energy 1.000000000 | 856s
+  t=0.375 thick 0.008800 long 0.1188 cells  12.4 at r=0.749 z=0.643 peak    93.13 energy 1.000000000 | 915s
+  t=0.400 thick 0.007500 long 0.1077 cells  11.8 at r=0.747 z=0.658 peak   111.03 energy 1.000000000 | 974s
+  t=0.425 thick 0.006500 long 0.0980 cells  11.4 at r=0.736 z=0.672 peak   133.79 energy 1.000000000 | 1031s
+  t=0.450 thick 0.005500 long 0.0895 cells  10.8 at r=0.728 z=0.682 peak   161.40 energy 1.000000000 | 1092s
+  t=0.475 thick 0.004700 long 0.0807 cells  10.5 at r=0.709 z=0.313 peak   193.10 energy 1.000000000 | 1157s
+  t=0.500 thick 0.003900 long 0.0738 cells   8.6 at r=0.704 z=0.310 peak   227.62 energy 1.000000000 | 1222s
+  t=0.525 thick 0.003500 long 0.0654 cells   6.8 at r=0.689 z=0.687 peak   263.89 energy 1.000000000 | 1282s
+  t=0.550 thick 0.003200 long 0.0467 cells   6.0 at r=0.687 z=0.686 peak   301.24 energy 1.000000000 | 1346s
+  t=0.575 thick 0.002800 long 0.0443 cells   5.3 at r=0.687 z=0.685 peak   340.76 energy 1.000000000 | 1409s
+  t=0.600 thick 0.002700 long 0.0400 cells   5.2 at r=0.690 z=0.686 peak   379.98 energy 1.000000000 | 1471s

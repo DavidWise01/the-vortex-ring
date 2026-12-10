@@ -245,3 +245,25 @@ SCOREBOARD v0+12  caught by a control: 2 (the ≥ 2.5 cell check failed the firs
 RETRACTED: v0+11 item 2 ("the normal is mostly radial"; "4× the cells across for 2× the cost").
 WHAT THIS BOARD CANNOT SEE: past t ≈ 0.5. The thinning looks exponential with a rate two grids agree on, which is the
 opposite of a finite-time collapse — but "looks exponential over 0.35-0.6" says nothing about what happens later.
+
+v0+13 · 2026-12-10 · appended; nothing above changed
+TRACK 104 · gentle 512         third independent grid, 0.00046 x 0.00059 at the sheet, 24.5 min, ≥ 5.2 cells to t = 0.6  LIT
+TRACK 105 · 384 vs 512 gentle  within 6.2% to t = 0.425, -9.1% at 0.45, -12.8% at 0.475-0.50; finer reads THICKER   DEAD (call G1, G2)
+TRACK 106 · trusted window     two grids within 10%: back to t ≤ 0.45 (v0+12's "t ≤ 0.50" retracted)                 AMBER
+TRACK 107 · length meter       calibrated on three known sheets to 0.3% ✓; known-bad (no end) reads at the cap ✓   LIT
+TRACK 108 · the cap            ✓ caught by a control: the known-bad showed t = 0.35-0.375 lengths sit at the cap on
+                               every grid; my first L1 fit had used them. Refit on 0.40-0.50                       LIT
+TRACK 109 · along vs across    length shrinks slower than thickness on 4 of 5 grids; finest: 0.58 of the rate,
+                               aspect 14.4 → 18.9 — the sheet is FLATTENING, not shrinking whole                  AMBER
+TRACK 110 · T*                 same three rules on gentle 512: none                                                LIT
+TRACK 111 · the rate           5.62 on gentle 512 vs 5.91 / 5.97: not converged. Plain grids rose with refinement,
+                               gentle grids fall. Neither direction settled                                        AMBER
+TRACK 112 · [nobody asked]     peak vorticity rises with refinement (gentle 512 up to 3.7% above 384 at t = 0.6)
+                               while thickness also rises: finer = taller AND wider sheet, not just sharper          AMBER
+TRACK 113 · [nobody asked]     the meter alternates between the upper and lower sheet (z ≈ 0.31 / 0.69); the can is
+                               mirror-symmetric, so this is the same sheet twice, not a jump                       LIT
+SCOREBOARD v0+13  caught by a control: 1 (the no-end known-bad caught capped lengths in my own L1 fit)
+                  caught by a person: 0   calls: 2 hit, 1 partial, 3 missed
+RETRACTED: v0+12 TRACK 103 "trusted window is t ≤ 0.50" (LIT); v0+12 TRACK 102 reading "the rate agrees across grids".
+WHAT THIS BOARD CANNOT SEE: the converged thinning rate. Three grids give 5.62 / 5.91 / 5.97 and the finest is the
+odd one out. No grid here favours a finite-time collapse, but a rate that still moves with the grid can't rule one out.

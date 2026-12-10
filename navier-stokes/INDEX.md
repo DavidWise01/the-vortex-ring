@@ -94,3 +94,7 @@ originals; nothing is copied here except the Lean of this repo.
 
 ## v0+12 (2026-12-10), appended
 - tests/focused.py (gate step 18; `run N T`, FOCUS=gentle|hard), records/focused_v0p12/, saved states in /home/claude/states/
+
+## v0+13 (2026-12-10), appended
+- tests/sheet_shape.py (gate step 19; `fit logs…` = length vs thickness rates), records/focused_v0p13/g512.txt,
+  records/calls-v0p13.md (scored), saved state /home/claude/states/focused_gentle_N512_state.npz

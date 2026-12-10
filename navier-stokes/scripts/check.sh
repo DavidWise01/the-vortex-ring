@@ -68,4 +68,6 @@ echo "17 the T* fit tool (finds a planted T* = 0.70, refuses one in a pure expon
 ts=$(python3 ../tests/tstar.py); ts_rc=$?; sed 's/^/   /' <<<"$ts"; [ $ts_rc = 0 ] || fail=1
 echo "18 the gentle focused grid (cells at the sheet ≥ 1.6× finer, total exact, energy time-error only):"   # v0+12
 fo=$(python3 ../tests/focused.py); fo_rc=$?; sed 's/^/   /' <<<"$fo"; [ $fo_rc = 0 ] || fail=1
+echo "19 the length meter (three known sheets to 10%, a sheet with no end reads at the cap):"   # v0+13
+ss=$(python3 ../tests/sheet_shape.py); ss_rc=$?; sed 's/^/   /' <<<"$ss"; [ $ss_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }
