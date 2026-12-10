@@ -1,0 +1,13 @@
+moving crowded N=128 regrid=swirl-energy-weighted
+  t=0.05 peak    21.40 width 0.1486 | sheet thick 0.09880 cells   8.5 | energy 1.000000000 total 1.000000000000
+  t=0.10 peak    37.03 width 0.1514 | sheet thick 0.10260 cells  10.3 | energy 1.000000000 total 1.000000000000
+  t=0.15 peak    45.76 width 0.1528 | sheet thick 0.11840 cells  14.5 | energy 1.000000000 total 1.000000000000
+  t=0.20 peak    50.61 width 0.1528 | sheet thick 0.06680 cells  17.7 | energy 1.000000000 total 1.000000000000 | regrid: swirl energy ×1.004130 bound κ = 1.005244 OK
+  t=0.25 peak    57.67 width 0.1381 | sheet thick 0.07840 cells  40.8 | energy 1.001935508 total 1.000000000000 | regrid: swirl energy ×0.997219 bound κ = 1.000000 OK
+  t=0.30 peak    68.48 width 0.1158 | sheet thick 0.00370 cells   1.9 | energy 0.999442764 total 1.000000000000 | regrid: swirl energy ×0.997211 bound κ = 1.000000 OK
+  t=0.35 peak    80.80 width 0.0939 | sheet thick 0.00940 cells   3.5 | energy 0.997619020 total 1.000000000000 | regrid: swirl energy ×0.993520 bound κ = 1.000000 OK
+  t=0.40 peak   107.40 width 0.0647 | sheet thick 0.00730 cells   2.8 | energy 0.993079938 total 1.000000000000 | regrid: swirl energy ×0.992769 bound κ = 1.000000 OK
+  t=0.45 peak   136.32 width 0.0521 | sheet thick 0.00660 cells   3.4 | energy 0.988580942 total 1.000000000000 | regrid: swirl energy ×0.990707 bound κ = 1.000000 OK
+  t=0.50 peak   168.95 width 0.0461 | sheet thick 0.00530 cells   2.7 | energy 0.983784258 total 1.000000000000 | regrid: swirl energy ×0.994417 bound κ = 1.000000 OK
+  t=0.55 peak   204.76 width 0.0416 | sheet thick 0.00510 cells   2.5 | energy 0.980341320 total 1.000000000000 | regrid: swirl energy ×0.993324 bound κ = 1.000000 OK
+  t=0.60 peak   225.98 width 0.0415 | sheet thick 0.00470 cells   2.4 | energy 0.976634881 total 1.000000000000

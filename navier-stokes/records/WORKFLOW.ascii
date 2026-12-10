@@ -189,3 +189,24 @@ RETRACTED: my pre-run derivation's energy half (TRACK 80). The flat regrid, tomb
 WHAT THIS BOARD CANNOT SEE: past t ≈ 0.36 still nothing converges. The sheet at 0.005 thick needs ~10 cells across
 it, i.e. cells of 0.0005 there — about 10× finer than anything run. Moving grids help only as far as the regrid
 can be trusted, and a regrid can neither keep energy exactly nor be guaranteed not to add it.
+
+v0+10 · 2026-12-10 · appended; nothing above changed
+TRACK 82 · C kernels          same scheme in C: = Python to 3e-16; one-sign-flip build caught ✓               LIT
+TRACK 83 · the speed-up       1.8×, not 50× — profiled first, it said so; my recommendation was wrong           MISS
+TRACK 84 · the sheet, 5 grids thickness settles through t = 0.40 (±10%); at t = 0.45 the last refinement left
+                              it unchanged (0.0046, 0.0046) — first time that late; 4-6 cells across            LIT / AMBER
+TRACK 85 · the peak, 5 grids  t = 0.45: 145.5 → 154.8 → 159.1, steps shrinking; fit: limit ≈ 170, order ≈ 1.2    AMBER
+TRACK 86 · energy-weighted    swirl energy bound holds on every regrid (exact, Cauchy-Schwarz) ✓; κ−1 can be large
+            regrid            on coarse grids (wall half-cell)                                                  LIT
+TRACK 87 · energy ≠ sharpness the energy-safe moving grid still made a fake 1.9-cell sheet and ran ahead at t = 0.3.
+                              My recommendation's premise ("so it can't invent sharpening") is false: sharpness can
+                              be invented while energy falls. Predicted before the build (E4), measured after        LIT
+TRACK 88 · [nobody asked]     converging at a fixed time ≠ sharpening stopping. A sheet that is resolved at t = 0.45
+                              can still thin to nothing later; only a sequence of later times can say              LIT
+TRACK 89 · [nobody asked]     the cloud environment restarted during the runs; logs survived, nothing rerun     —
+SCOREBOARD v0+10  caught by a control: 2 (C-vs-Python caught the flipped build; random pairs caught the area regrid
+                  breaking the swirl bound)   caught by a person: 2 (the profile killing the 50× claim before building;
+                  the energy-≠-sharpness prediction before the regrid build)
+RETRACTED: my v0+9 recommendations "about 50× faster" and "weighting by 1/r³ … so the moving grid can't invent sharpening".
+WHAT THIS BOARD CANNOT SEE: later than t ≈ 0.45. The window is now longer than ever (crowded 512 still converging
+at 0.45), but whether the sheet's thickness goes to zero at some later finite time is untouched by a fixed-time result.

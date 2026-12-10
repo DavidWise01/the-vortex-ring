@@ -112,3 +112,10 @@ Appended; nothing above changed.
   different grids and was measured to rise on some regrids. The first (flat) regrid manufactured fake sheets
   (graveyard); the sloped one does not, and moving 128 ≈ static 192. Not converged past t ≈ 0.36.
 - Gate: KnownBad8, step 14. Logs: records/inside_peak_v0p9/.
+
+## v0+10 (2026-12-10), appended
+- C kernels for the matched crowded stepper (csrc/kernels.c), identical to the Python to 3e-16 — 1.8× faster, not 50×.
+- Static crowded grids 128…512: the sheet's thickness settles through t ≈ 0.40 and the last refinement left it unchanged at
+  t = 0.45; the peak's grid-to-grid steps shrink (estimated limit ≈ 170 at t = 0.45, AMBER). Logs: records/compiled_v0p10/.
+- A regrid weighted by the swirl energy: the swirl energy bound holds on every regrid, yet it still invents sharpness —
+  energy-safe is not sharpness-safe. Gate steps 15-16.

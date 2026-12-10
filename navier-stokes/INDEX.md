@@ -84,3 +84,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+9 (2026-12-10), appended
 - tests/inside_peak.py (gate step 14; `sheet N T`, `moving N T`, REMAP=plm), lean/KnownBad8.lean, records/inside_peak_v0p9/
 - graveyard/the-regrid-that-made-its-own-sheets.md
+
+## v0+10 (2026-12-10), appended
+- csrc/kernels.c, tests/compiled.py (gate step 15; `sheet N T`), tests/weighted_regrid.py (gate step 16; `moving N T`)
+- records/compiled_v0p10/ (static 256 / 384 / 512, energy-weighted moving 128)

@@ -60,4 +60,8 @@ echo "13 crowded grids (identity map = uniform, crowded solve = dense, exact tot
 sh=$(python3 ../tests/sharpening.py); sh_rc=$?; sed 's/^/   /' <<<"$sh"; [ $sh_rc = 0 ] || fail=1
 echo "14 inside the peak + regrid (overlap and sloped regrids keep the total, point copy does not, sheet meter on a known sheet):"   # v0+9
 ip=$(python3 ../tests/inside_peak.py); ip_rc=$?; sed 's/^/   /' <<<"$ip"; [ $ip_rc = 0 ] || fail=1
+echo "15 C kernels (same scheme as the Python to 1e-12, one-sign-flip known-bad, timing):"   # v0+10
+cc=$(python3 ../tests/compiled.py); cc_rc=$?; sed 's/^/   /' <<<"$cc"; [ $cc_rc = 0 ] || fail=1
+echo "16 swirl-energy-weighted regrid (bound holds on 30 random grid pairs, total exact, area regrid known-bad):"   # v0+10
+wr=$(python3 ../tests/weighted_regrid.py); wr_rc=$?; sed 's/^/   /' <<<"$wr"; [ $wr_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

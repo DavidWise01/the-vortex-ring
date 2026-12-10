@@ -1,0 +1,10 @@
+static crowded N=384 (C kernels) smallest cell 0.00107 dt 1.07e-04
+  t=0.05 peak    21.59 at r=0.460 z=0.415 width 0.1481 | sheet thick 0.09760 long 0.2040 cells  25.0 at r=0.464 | energy 1.000000000 total 1.000000000000 | 21s
+  t=0.10 peak    37.16 at r=0.490 z=0.589 width 0.1511 | sheet thick 0.10220 long 0.2165 cells  31.5 at r=0.500 | energy 1.000000000 total 1.000000000000 | 43s
+  t=0.15 peak    45.89 at r=0.526 z=0.595 width 0.1531 | sheet thick 0.11880 long 0.2400 cells  43.8 at r=0.523 | energy 1.000000000 total 1.000000000000 | 76s
+  t=0.20 peak    50.82 at r=0.564 z=0.606 width 0.1511 | sheet thick 0.06530 long 0.1820 cells  52.7 at r=0.636 | energy 1.000000000 total 1.000000000000 | 98s
+  t=0.25 peak    55.34 at r=0.600 z=0.382 width 0.1432 | sheet thick 0.04320 long 0.1435 cells  39.5 at r=0.678 | energy 1.000000000 total 1.000000000000 | 118s
+  t=0.30 peak    63.07 at r=0.635 z=0.634 width 0.1260 | sheet thick 0.02760 long 0.1095 cells  25.6 at r=0.710 | energy 1.000000000 total 1.000000000000 | 140s
+  t=0.35 peak    79.46 at r=0.668 z=0.653 width 0.0968 | sheet thick 0.01000 long 0.1336 cells   8.8 at r=0.742 | energy 1.000000000 total 1.000000000000 | 163s
+  t=0.40 peak   109.70 at r=0.676 z=0.666 width 0.0664 | sheet thick 0.00650 long 0.1087 cells   5.7 at r=0.740 | energy 1.000000000 total 1.000000000000 | 185s
+  t=0.45 peak   154.77 at r=0.671 z=0.673 width 0.0487 | sheet thick 0.00460 long 0.0683 cells   4.2 at r=0.719 | energy 1.000000000 total 1.000000000000 | 207s
