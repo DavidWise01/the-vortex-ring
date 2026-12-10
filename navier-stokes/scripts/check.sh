@@ -53,4 +53,6 @@ echo "10 shocks (shock-capturing flux, exact energy, ringing known-bad, frozen-s
 sk=$(python3 ../tests/shock.py); sk_rc=$?; sed 's/^/   /' <<<"$sk"; [ $sk_rc = 0 ] || fail=1
 echo "11 the swirl builds its own flow (push, symmetries, pinned leaks, known-bad, friction):"   # v0+6
 sb=$(python3 ../tests/swirl_builds.py); sb_rc=$?; sed 's/^/   /' <<<"$sb"; [ $sb_rc = 0 ] || fail=1
+echo "12 the matched pair (fast solve, mirror, exact total, energy only time-error, consistent push, known-bads):"   # v0+7
+sm=$(python3 ../tests/swirl_matched.py); sm_rc=$?; sed 's/^/   /' <<<"$sm"; [ $sm_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

@@ -90,3 +90,10 @@ Appended; nothing above changed.
   symmetries exact; total swirl and energy NOT exactly kept here (recorded misses); frictionless sharpening
   measured but grid-dependent past t ≈ 0.3.
 - Gate: 170 theorems, KnownBad7, steps 0 (preflight) and 11.
+
+## v0+7 (2026-12-10), appended
+- Fast flow solve (sine transform + tridiagonal), equal to the dense one to 7e-15.
+- A matched pair at the walls, derived then built: flux-form swirl (total exact) + the push defined as the mirror of
+  the carrying (energy exact up to time-stepping error), and the push is a second-order-right ∂z(Γ²)/r⁴.
+- Frictionless resolution study 32² … 128² (records/resolution_study_v0p7.txt): grids agree to t ≈ 0.3, then each
+  finer grid sees a sharper peak; the peak drifts outward toward the wall. Not settled. Gate step 12.

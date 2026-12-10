@@ -74,3 +74,6 @@ originals; nothing is copied here except the Lean of this repo.
 - requirements.txt, tests/preflight.py, tests/known_bad_requirements.txt
 - scripts/gen_box_lean.py (writes the Box2D proof), lean/KnownBad7.lean (generated)
 - tests/swirl_builds.py (gate step 11); graveyard/the-box-that-thought-it-was-a-can.md
+
+## v0+7 (2026-12-10), appended
+- tests/swirl_matched.py (gate step 12; `study` mode for the resolution study), records/resolution_study_v0p7.txt

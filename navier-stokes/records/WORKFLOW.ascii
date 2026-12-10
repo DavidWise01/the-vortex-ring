@@ -129,3 +129,22 @@ SCOREBOARD v0+6  caught by a control: 4 (linter ×2 on the generated proof; the 
 RETRACTED LIT: none. Superseded: TRACK 43's "not in Lean: AMBER" — now proved (TRACK 51).
 WHAT THIS BOARD CANNOT SEE: whether the sharpening in the frictionless can converges or runs away — the grids
 disagree past t ≈ 0.3, and the scheme gains energy, so it cannot be trusted to say.
+
+v0+7 · 2026-12-10 · appended; nothing above changed
+TRACK 58 · fast solve        sine transform in height + one tridiagonal per mode = dense to 7e-15 ✓ known-bad LIT
+TRACK 59 · the matched pair  flux-form Γ (total exact) + push = the mirror of the carrying, K/(2r):
+                             energy exact up to time error (×35-40 per dt halving); push is 2nd-order right   LIT
+                             derived first, then built: conservative solve makes (1/r)L symmetric            LIT
+TRACK 60 · the old pair      centred push in the same scheme: +2.02% energy, same at every dt ✓ known-bad      LIT
+TRACK 61 · finer grids       32 → 128: agree to t ≈ 0.2, nearly to 0.3, then each grid sees more; the gap
+                             between grids grows by t = 0.5. Sharpening outruns every grid tried             LIT (measured)
+TRACK 62 · the wall          peak moves outward 0.48 → 0.78, still ~0.2 from the wall at t = 1               PARTIAL
+TRACK 63 · [nobody asked]    the peak flips between two mirror lobes; it is a tie, not a jump                 LIT
+TRACK 64 · [nobody asked]    exact energy did NOT stop the grids disagreeing — so v0+6's energy gain was not
+                             the cause of the runaway; the sharpening is in the flow, not the bookkeeping     LIT
+SCOREBOARD v0+7  caught by a control: 2 (continuous-eigenvalue known-bad; centred-push known-bad)
+                 caught by a person: 0
+RETRACTED LIT: none.
+WHAT THIS BOARD CANNOT SEE: what happens past t ≈ 0.3 — whether the sharpening has a finite limit that finer
+grids would reach, or keeps outrunning them. 128² is the finest tried; a dent-free answer needs grids that
+follow the peak (finer near it), not uniform ones. And nothing here is a proof, for or against blow-up.
