@@ -1,0 +1,15 @@
+N=768 t=0.400 depth   94.8 | opposite layer  -1.5 = -1.6% of depth, 0.0261 from trough centre, width 0.0000 (reaches window edge) | strongest opposite sign in the lobe    6.3
+N=768 t=0.425 depth  119.6 | opposite layer   1.1 =  0.9% of depth, 0.0144 from trough centre, width 0.0051 (closed) | strongest opposite sign in the lobe   10.8
+N=768 t=0.450 depth  149.2 | opposite layer   5.2 =  3.5% of depth, 0.0128 from trough centre, width 0.0098 (closed) | strongest opposite sign in the lobe   16.2
+N=768 t=0.475 depth  182.8 | opposite layer  11.1 =  6.0% of depth, 0.0116 from trough centre, width 0.0130 (closed) | strongest opposite sign in the lobe   25.2
+N=768 t=0.500 depth  219.5 | opposite layer  17.9 =  8.2% of depth, 0.0105 from trough centre, width 0.0153 (closed) | strongest opposite sign in the lobe   36.4
+N=768 t=0.525 depth  258.5 | opposite layer  26.8 = 10.4% of depth, 0.0097 from trough centre, width 0.0178 (closed) | strongest opposite sign in the lobe   48.3
+N=768 t=0.550 depth  297.9 | opposite layer  35.3 = 11.9% of depth, 0.0090 from trough centre, width 0.0198 (closed) | strongest opposite sign in the lobe   60.8
+N=768 t=0.575 depth  339.9 | opposite layer  43.7 = 12.9% of depth, 0.0082 from trough centre, width 0.0216 (closed) | strongest opposite sign in the lobe   73.8
+N=768 t=0.600 depth  376.1 | opposite layer  54.7 = 14.5% of depth, 0.0076 from trough centre, width 0.0239 (closed) | strongest opposite sign in the lobe   86.9
+N=1024 t=0.475 depth  181.6 | opposite layer  12.0 =  6.6% of depth, 0.0118 from trough centre, width 0.0135 (closed) | strongest opposite sign in the lobe   23.1
+N=1024 t=0.500 depth  223.6 | opposite layer  16.9 =  7.5% of depth, 0.0108 from trough centre, width 0.0147 (closed) | strongest opposite sign in the lobe   31.8
+N=1024 t=0.525 depth  264.1 | opposite layer  24.4 =  9.2% of depth, 0.0102 from trough centre, width 0.0169 (closed) | strongest opposite sign in the lobe   42.0
+N=1024 t=0.550 depth  307.0 | opposite layer  31.6 = 10.3% of depth, 0.0086 from trough centre, width 0.0187 (closed) | strongest opposite sign in the lobe   53.5
+N=1024 t=0.575 depth  346.7 | opposite layer  42.5 = 12.3% of depth, 0.0087 from trough centre, width 0.0213 (closed) | strongest opposite sign in the lobe   65.6
+N=1024 t=0.600 depth  385.7 | opposite layer  52.3 = 13.6% of depth, 0.0082 from trough centre, width 0.0234 (closed) | strongest opposite sign in the lobe   78.0

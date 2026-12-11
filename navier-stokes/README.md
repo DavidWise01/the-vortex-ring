@@ -159,3 +159,10 @@ Appended; nothing above changed.
   limit: ≈ 0.0043 at t = 0.60, within 4% of 1024. The thinning slows after t ≈ 0.5. The depth still has no limit.
 - The old wall meter's 10% end sits where eta crosses zero beside a small opposite-sign shoulder; that foot broadens
   with refinement while the trough narrows. Logs: records/late_v0p16/.
+
+## v0+17 (2026-12-11), appended
+- 1536 resumed from 1024 at t = 0.50: the depth (peak swirl across the sheet) now settles too, within 0.8-2.4% of 1536 to
+  t = 0.60 (≈ 399 at 0.60). The width hits last turn's fitted limits within 0.1-2.1%, and the new limit (0.00429 at 0.60)
+  agrees with the old to 0.3%.
+- 1024 continued to t = 0.70: thinning and deepening both keep slowing; 13 cells across at 0.70; same T* rules: none.
+- A layer of opposite-sign swirl beside the sheet is born at t ≈ 0.43 and grows to 14.5% of the depth by 0.60.

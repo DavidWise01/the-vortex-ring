@@ -1,0 +1,6 @@
+resume N=1024 -> 1536 at t=0.500 (plm remap): total 0.080024920414 -> 0.080024920414; width 0.006074 -> 0.006076; energy 0.291974695 -> 0.291976661
+dt=1.49e-05
+  t=0.525 thick 0.004100 long2 0.0325 ends 2 fwhm 0.005483 depth   264.66 energy 1.000000000 | 2707s
+  t=0.550 thick 0.003700 long2 0.0290 ends 2 fwhm 0.005036 depth   312.00 energy 1.000000000 | 5492s
+  t=0.575 thick 0.003300 long2 0.0275 ends 2 fwhm 0.004658 depth   352.77 energy 1.000000000 | 8172s
+  t=0.600 thick 0.003000 long2 0.0261 ends 2 fwhm 0.004371 depth   392.88 energy 1.000000000 | 10802s

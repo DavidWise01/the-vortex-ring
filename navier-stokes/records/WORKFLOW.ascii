@@ -341,3 +341,25 @@ RETRACTED: my v0+15 recommendation 3's premise "reaches down to the level on the
 WHAT THIS BOARD CANNOT SEE: past t = 0.60, and anything before 0.45 at 1024. The width now has a value to t = 0.60 and
 its thinning is slowing, which no finite-time collapse in this window would do — but the depth, which is what a
 collapse would blow up, still has no limit on any three grids.
+
+v0+17 · 2026-12-11 · appended; nothing above changed
+TRACK 144 · cost flagged        ✓ caught by a person (me, before running): "1536 ≈ 1.5 h" was low; called 2.3 h; it took
+                                3.0 h. Still under-estimated: the N³ rule ignores the remap and the larger snapshots      AMBER
+TRACK 145 · depth, free check   depth moves 1-6% per refinement, nowhere near 1/h: not set by the grid                    LIT
+TRACK 146 · 1536                resumed from 1024 at t = 0.50; total to 12 digits; width +0.03% on transfer               LIT
+TRACK 147 · depth settles       768/1024/1536 limits within 0.8-2.4% of 1536 at t = 0.55-0.60; order 2.72 / 1.34 / 1.88  AMBER
+TRACK 148 · width, out of sample last turn's fitted limits hit by 1536 within 0.1-2.1%; new triple's limit at 0.60 = 0.00429,
+                                0.3% from the old triple's 0.00428                                                       LIT
+TRACK 149 · past t = 0.60       1024 to 0.70: width rate 2.70 (was 3.33, before that ~5.5); depth growth 3.78 (was 5.98);
+                                13 cells across at 0.70; one grid only past 0.60                                          AMBER
+TRACK 150 · T*                  same three rules, best series to 0.70: none                                               LIT
+TRACK 151 · the opposite layer  born at t ≈ 0.43, grows to 14.5% of depth by 0.60, widening and closing in; two grids agree AMBER
+TRACK 152 · [nobody asked]      width × depth (strength across the sheet) rises 1.23 → 1.92 from 0.475 to 0.70, but its
+                                rise slows (+10% per 0.025 at 0.50, +2% at 0.70)                                         AMBER
+SCOREBOARD v0+17  caught by a control: 0   caught by a person: 1 (the 1536 cost, before running)
+                  calls: 6 hit, 1 partly, 3 missed (D3 by 0.1 point, O1, O2)
+RETRACTED: my v0+16 estimate "1536 … about 1.5 h" (3.0 h), and its claim "the depth … still has no limit on any three
+           grids" — on 768/1024/1536 it has one to t = 0.60 (AMBER).
+WHAT THIS BOARD CANNOT SEE: anything past t = 0.70, and past 0.60 on more than one grid. Width and depth now both settle
+to t = 0.60, and every rate is slowing — the opposite of what a finite-time collapse in this window would need. That is
+evidence about this window of this can, not a proof about any later time.

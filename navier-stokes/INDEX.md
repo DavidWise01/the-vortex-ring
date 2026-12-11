@@ -110,3 +110,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+16 (2026-12-11), appended
 - tests/resume_fine.py (resume a finer grid from a snapshot), tests/resume_check.py (gate step 23),
   records/late_v0p16/g1024_from768_t045.txt, snapshots /home/claude/states/snap_g1024r/, records/calls-v0p16.md (scored)
+
+## v0+17 (2026-12-11), appended
+- records/depth_v0p17/ (1536 log, 1024 to 0.70 log, depth/width table, opposite-layer table), records/calls-v0p17.md,
+  snapshots /home/claude/states/snap_g1536r/ and snap_g1024r/ to t = 0.70
