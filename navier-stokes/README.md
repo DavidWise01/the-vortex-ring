@@ -145,3 +145,10 @@ Appended; nothing above changed.
   5.48, 5.00. Same pre-set T* rules: no T*.
 - The v0+13 length was wrong by ~2×: it counted a neighbouring strip. A contiguous, end-aware meter (gate step 20) shows the
   sheet still flattening, but less on each finer grid (0.39 / 0.45 / 0.62). Logs: records/wide_v0p14/.
+
+## v0+15 (2026-12-11), appended
+- The "second stripe" is the other flank of the same sheet: across it, eta is a thin trough. Measured as one peak (full
+  width at half depth, gate step 22), the sheet is THINNER on finer grids, and converges to ~1% for t ≤ 0.45 and to 4-7%
+  for 0.475-0.525. Past 0.55 it is not resolved.
+- The old flank thickness never converges (gate step 21 fits thickness against cell size on 384/512/768 + 256): v0+14's
+  "every finer grid reads thicker" belongs to that meter. Same T* rules on the width: no T*. Gentle 1024 not run.

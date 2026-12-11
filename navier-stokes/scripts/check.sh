@@ -72,4 +72,8 @@ echo "19 the length meter (three known sheets to 10%, a sheet with no end reads 
 ss=$(python3 ../tests/sheet_shape.py); ss_rc=$?; sed 's/^/   /' <<<"$ss"; [ $ss_rc = 0 ] || fail=1
 echo "20 the wide, end-aware length meter (known sheets to 10% past the old window; thin sheets on the 512 grid to 3%; no-end flagged):"   # v0+14
 sw=$(python3 ../tests/sheet_wide.py); sw_rc=$?; sed 's/^/   /' <<<"$sw"; [ $sw_rc = 0 ] || fail=1
+echo "21 thickness against cell size (planted second-order limit found; straight, slow, growing-step and non-monotone known-bads refused):"   # v0+15
+ex=$(python3 ../tests/extrapolate.py); ex_rc=$?; sed 's/^/   /' <<<"$ex"; [ $ex_rc = 0 ] || fail=1
+echo "22 the sheet as one peak: full width at half depth (planted sech^2 to 2%; a step with no peak refused):"   # v0+15
+fw=$(python3 ../tests/sheet_fwhm.py); fw_rc=$?; sed 's/^/   /' <<<"$fw"; [ $fw_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

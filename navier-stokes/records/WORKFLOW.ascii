@@ -293,3 +293,28 @@ RETRACTED: v0+13 TRACK 108 (lengths "at the cap"), v0+13 TRACK 109's numbers (0.
            cost and resume claim, v0+13 rec 3's premise (the window was never the problem).
 WHAT THIS BOARD CANNOT SEE: the converged late thickness. Three grids, three answers past t ≈ 0.45, each finer one
 thicker, with no sign of the gaps closing. Everything about the late sheet is a lower bound on its thickness, not a value.
+
+v0+15 · 2026-12-11 · appended; nothing above changed
+TRACK 125 · extrapolation tool  d = d0 + C h^p through three grids, checked on a fourth; planted 2nd-order limit found ✓;
+                                straight-line (p = 1), h^0.3, growing-step and non-monotone known-bads all refused ✓   LIT
+TRACK 126 · rule change         ✓ caught by a control: known-bad 2 passed the pre-written rule (p > 0.5); changed to the
+                                asymptotic range (1.5 ≤ p ≤ 3) BEFORE the real fit; verdicts identical under both     LIT
+TRACK 127 · flank thickness     not resolved at any t from 0.375 to 0.60; at 5 of 10 times the steps grow as cells shrink DEAD (as a converged value)
+TRACK 128 · the second stripe   not two layers, not a fold: eta is a thin trough, the stripes are its two flanks       LIT
+TRACK 129 · width as one peak   new meter (FWHM of the trough), planted sech² to 0.8% ✓, a step refused ✓            LIT
+TRACK 130 · width converges     t ≤ 0.45: 384/512/768 within 1% of the limit; 0.475-0.525: limit 4-7% below 768;
+                                t ≥ 0.55: not resolved                                                                 AMBER
+TRACK 131 · direction flips     finer = THINNER by width (0.00532 → 0.00495 → 0.00460 at 0.6), finer = thicker by flank.
+                                v0+14's headline "every finer ruler reads thicker" was a property of the flank meter  AMBER
+TRACK 132 · T*                  same three rules on the width series: none. Rate 4.30 → 4.50 → 5.05, rising           LIT (no T*) / AMBER (rate)
+TRACK 133 · [nobody asked]      the trough's depth (peak |eta| across the sheet) keeps growing with refinement past
+                                t ≈ 0.4 with no fitted limit: depth is less resolved than width                       AMBER
+TRACK 134 · gentle 1024         not run: the measure that was asked about does not converge; ~3 h saved              LIT
+SCOREBOARD v0+15  caught by a control: 1 (known-bad 2 exposed the pre-written rule)   caught by a person: 1 (reading
+                  eta across the stripes instead of naming them from the |grad eta| map)   calls: 3 hit, 3 missed
+RETRACTED: v0+14 headline "every finer ruler reads thicker" (true of the flank meter only); v0+14 TRACK 119's framing
+           "a slower candle on each finer ruler" (the width rate rises with refinement); my v0+14 S1-style guess
+           "layers, or one sheet folding back" (TRACK 123: it is neither).
+WHAT THIS BOARD CANNOT SEE: past t ≈ 0.5 neither the width nor the depth has a limit on three grids, and the rate of
+thinning now moves in opposite directions depending on the meter. Nothing here bears on a finite-time collapse except
+that no grid, by either meter, prefers one.

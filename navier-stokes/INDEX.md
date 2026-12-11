@@ -102,3 +102,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+14 (2026-12-10), appended
 - tests/sheet_wide.py (gate step 20; `run N T DTDIV TAG` keeps snapshots, `read DIR` re-reads them), records/wide_v0p14/,
   records/calls-v0p14.md (scored), graveyard/the-ruler-that-measured-two-sheets.md, snapshots in /home/claude/states/snap_*
+
+## v0+15 (2026-12-11), appended
+- tests/extrapolate.py (step 21), tests/sheet_fwhm.py (step 22, `read DIR`), records/stripe_v0p15/ (fine and FWHM
+  re-reads, both extrapolation tables), records/calls-v0p15.md (scored)

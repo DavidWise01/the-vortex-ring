@@ -1,0 +1,13 @@
+  t=0.300 fwhm 0.034090 depth    52.02
+  t=0.325 fwhm 0.023772 depth    59.90
+  t=0.350 fwhm 0.015666 depth    61.14
+  t=0.375 fwhm 0.012757 depth    73.84
+  t=0.400 fwhm 0.010720 depth    91.44
+  t=0.425 fwhm 0.009216 depth   116.01
+  t=0.450 fwhm 0.007997 depth   142.90
+  t=0.475 fwhm 0.007154 depth   179.97
+  t=0.500 fwhm 0.006496 depth   211.04
+  t=0.525 fwhm 0.005948 depth   253.79
+  t=0.550 fwhm 0.005566 depth   287.24
+  t=0.575 fwhm 0.005237 depth   320.61
+  t=0.600 fwhm 0.004948 depth   355.85

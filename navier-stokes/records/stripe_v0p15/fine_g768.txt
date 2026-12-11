@@ -1,0 +1,13 @@
+  t=0.300 thick 0.026900 fine 0.022000 long2 0.1069 ends 2 peak    63.16
+  t=0.325 thick 0.021600 fine 0.018810 long2 0.0944 ends 2 peak    69.99
+  t=0.350 thick 0.017700 fine 0.016170 long2 0.0841 ends 2 peak    79.89
+  t=0.375 thick 0.009100 fine 0.009220 long2 0.0539 ends 2 peak    93.63
+  t=0.400 thick 0.007900 fine 0.008000 long2 0.0492 ends 2 peak   111.87
+  t=0.425 thick 0.006800 fine 0.006980 long2 0.0450 ends 2 peak   135.18
+  t=0.450 thick 0.006000 fine 0.006070 long2 0.0411 ends 2 peak   163.68
+  t=0.475 thick 0.005200 fine 0.005280 long2 0.0378 ends 2 peak   196.78
+  t=0.500 thick 0.004600 fine 0.004615 long2 0.0355 ends 2 peak   233.13
+  t=0.525 thick 0.004000 fine 0.004095 long2 0.0334 ends 2 peak   271.42
+  t=0.550 thick 0.003600 fine 0.003680 long2 0.0316 ends 2 peak   310.58
+  t=0.575 thick 0.003300 fine 0.003380 long2 0.0287 ends 2 peak   350.22
+  t=0.600 thick 0.003000 fine 0.003085 long2 0.0276 ends 2 peak   390.95
