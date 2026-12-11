@@ -363,3 +363,23 @@ RETRACTED: my v0+16 estimate "1536 … about 1.5 h" (3.0 h), and its claim "the 
 WHAT THIS BOARD CANNOT SEE: anything past t = 0.70, and past 0.60 on more than one grid. Width and depth now both settle
 to t = 0.60, and every rate is slowing — the opposite of what a finite-time collapse in this window would need. That is
 evidence about this window of this can, not a proof about any later time.
+
+v0+18 · 2026-12-11 · appended; nothing above changed
+TRACK 153 · 768 to 0.70         second grid past 0.60: width within 2.1-4.8% of 1024, depth within 1.7-4.6%            LIT
+TRACK 154 · T*, 768 to 0.70     same three rules: none                                                                 LIT
+TRACK 155 · the rate, step by step  both grids: thinning fell to a low at t ≈ 0.6, then back to 2.5-3.7 by 0.65-0.70.
+                                    Slowed until 0.6, roughly steady since. v0+17's "slower and slower" retracted     AMBER
+TRACK 156 · squeeze meter       planted stagnation flow read exactly at two angles ✓; shear with no normal stretch → 0 ✓;
+                                gate step 24 (planted fields are low-order polynomials: an easy test)                 AMBER
+TRACK 157 · squeeze vs ridge    falls as the ridge grows 0.475-0.575 (rank −0.90), then rises ×2.2 while the ridge holds
+                                at ~14%. Not a mechanism for the steady late rate                                    DEAD (as mechanism)
+TRACK 158 · thinning vs squeeze ratio 1.37 → 0.40, drifting: early the sheet thins faster than it is squeezed (the swirl
+                                makes new eta), late at under half the squeeze                                       AMBER
+TRACK 159 · [nobody asked]      the sheet's normal turns ~45° over 0.475-0.70                                        LIT
+TRACK 160 · the verdict         records/verdict_v0p18/VERDICT.md — frozen, scoped to this can, this start, t ≤ 0.70   LIT
+SCOREBOARD v0+18  caught by a control: 0   caught by a person: 1 (reading the per-step rates, not just the window fits,
+                  showed the slowing had stopped)   calls: 4 hit, 1 partly, 2 missed (+ V1 done)
+RETRACTED: v0+17 "slower and slower" / "everything slows to t = 0.70" — it slowed until ~0.6 and held steady after.
+WHAT THIS BOARD CANNOT SEE: why the rate settled. Steady exponential thinning means no collapse in this window and
+also means every fixed grid eventually runs out (1024 near t ≈ 1.25). The squeeze doesn't explain it; something else
+sets the rate.

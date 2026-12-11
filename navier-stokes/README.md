@@ -166,3 +166,10 @@ Appended; nothing above changed.
   agrees with the old to 0.3%.
 - 1024 continued to t = 0.70: thinning and deepening both keep slowing; 13 cells across at 0.70; same T* rules: none.
 - A layer of opposite-sign swirl beside the sheet is born at t ≈ 0.43 and grows to 14.5% of the depth by 0.60.
+
+## v0+18 (2026-12-11), appended
+- The window's verdict, frozen: records/verdict_v0p18/VERDICT.md. In this can, from this start, to t = 0.70: the sheet's
+  width and depth settle under refinement, it thins at a roughly steady exponential rate after t ≈ 0.6, and no finite
+  end time passes the pre-set rules. Evidence for this window, not a proof.
+- 768 run to 0.70 agrees with 1024 within 5%. The thinning slowed until t ≈ 0.6 and then held steady (v0+17's
+  "slower and slower" retracted). The squeeze across the sheet (gate step 24) does not explain the steady rate.

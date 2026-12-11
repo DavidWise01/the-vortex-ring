@@ -78,4 +78,6 @@ echo "22 the sheet as one peak: full width at half depth (planted sech^2 to 2%; 
 fw=$(python3 ../tests/sheet_fwhm.py); fw_rc=$?; sed 's/^/   /' <<<"$fw"; [ $fw_rc = 0 ] || fail=1
 echo "23 moving a state onto a finer grid (sloped remap keeps total to roundoff and width to 1%; point copy breaks the total):"   # v0+16
 rs=$(python3 ../tests/resume_check.py); rs_rc=$?; sed 's/^/   /' <<<"$rs"; [ $rs_rc = 0 ] || fail=1
+echo "24 the squeeze across a sheet (planted stagnation flow read at two angles; a shear with no normal stretch reads 0):"   # v0+18
+sq=$(python3 ../tests/squeeze.py); sq_rc=$?; sed 's/^/   /' <<<"$sq"; [ $sq_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

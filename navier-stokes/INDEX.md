@@ -114,3 +114,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+17 (2026-12-11), appended
 - records/depth_v0p17/ (1536 log, 1024 to 0.70 log, depth/width table, opposite-layer table), records/calls-v0p17.md,
   snapshots /home/claude/states/snap_g1536r/ and snap_g1024r/ to t = 0.70
+
+## v0+18 (2026-12-11), appended
+- records/verdict_v0p18/VERDICT.md (the window's verdict), tests/squeeze.py (gate step 24; `read DIR`),
+  records/verdict_v0p18/ (768 to 0.70, squeeze table), records/calls-v0p18.md (scored)
