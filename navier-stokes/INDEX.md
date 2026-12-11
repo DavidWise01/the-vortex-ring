@@ -122,3 +122,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+19 (2026-12-11), appended
 - lean SteadyRate + KnownBad9 (gate 2j), tests/switch_budget.py (gate 25), tests/budget.py (graveyard),
   records/past070_v0p19/, records/verdict_v0p18/ADDENDUM_v0p19.md, records/calls-v0p19.md (scored)
+
+## v0+20 (2026-12-11), appended
+- lean FitWindow + KnownBad10 (gate 2k), tests/pulse.py, records/three_grids_v0p20/ (1536 log, pulse log),
+  snapshots /home/claude/states/snap_g1536b/, records/calls-v0p20.md (scored)

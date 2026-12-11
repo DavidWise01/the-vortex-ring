@@ -406,3 +406,23 @@ RETRACTED: v0+18 "steady since 0.6 … holds" as a statement past 0.70; VERDICT'
            recommendation "1024 to t = 1.0 is about 2 h" (both grids lost resolution by ≈ 0.80).
 WHAT THIS BOARD CANNOT SEE: whether the late acceleration is real. It shows up only where the two grids disagree and
 resolution is going. That is the most important open question this run has produced.
+
+v0+20 · 2026-12-11 · appended; nothing above changed
+TRACK 173 · 1536 from 0.70      third grid past 0.70; 3.6 h; zigzag ≤ 0.025 to 0.80                                   LIT
+TRACK 174 · the speed-up        average rate 0.70-0.80: 7.16 (1024), 7.04 (1536) — two resolved grids agree on it;
+                                timing differs (1536 thicker by 22% at 0.775, equal at 0.80)                          AMBER
+TRACK 175 · pulses at 0.005     one sign change 0.60-0.70; v0+19's ±6 swings were faster than 0.005; no regular beat    LIT
+TRACK 176 · T*, fixed rules     best series to 0.80: none                                                             LIT
+TRACK 177 · [nobody asked]      exploratory late window: T* = 0.803 on 1536 passes (a),(b), fails (c) (1024: 0.835)   AMBER
+TRACK 178 · the meter moved     ✓ caught by a person: at 0.80 the steepest point jumped 0.02 from the peak on 1536 —
+                                the last width (and so the late T*) is read from a different part of the sheet       DEAD (as a T* basis)
+TRACK 179 · Lean FitWindow      a jump in the last k steps moves the window total by exactly kΔ; measured case needs 13
+                                late steps to cross halfway; resolution gave 4. KnownBad10: 2 errors                    LIT
+TRACK 180 · toroids             three grids' rings at the same moment, with where the meter read the width             LIT
+SCOREBOARD v0+20  caught by a control: 0   caught by a person: 1 (the meter's jump under the late T*)
+                  calls: 6 hit (A1, A3, A4, A5, L1 + T* fixed), 1 partly (P3), 3 missed (A2, P1, P2)
+RETRACTED: v0+19 TRACK 166 "the steady rate is an average of pulses (−5.9 to +5.8)" — at 0.005 spacing those swings
+           mostly vanish; v0+19's "breathing" reading.
+WHAT THIS BOARD CANNOT SEE: what happens just past t = 0.80. The two resolved grids agree the thinning sped up ~2.6x
+after 0.70; the late T* = 0.803 rests on a moved meter. Only a run through 0.80-0.82 on 1536, measured AT the peak, can
+tell a collapse from a sheet that keeps thinning fast.

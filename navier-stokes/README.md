@@ -180,3 +180,10 @@ Appended; nothing above changed.
 - Past t = 0.70 the thinning ACCELERATES on the finer grid, and both grids lose resolution by t ≈ 0.80. Whether the
   acceleration is real is open; the verdict for t ≤ 0.70 stands (records/verdict_v0p18/ADDENDUM_v0p19.md).
 - Lean every turn: SteadyRate (a steady exponential never reaches 0 exactly; on any grid it always does).
+
+## v0+20 (2026-12-11), appended
+- 1536 from 1024 at t = 0.70: the speed-up after 0.70 is reproduced on the finer grid as an average (rate ~7 on 1024 and
+  1536 over 0.70-0.80, vs ~2.7 before), though its timing differs. Fixed T* rules: none. An exploratory late fit gives
+  T* ≈ 0.803 but rests on a final point where the width meter moved off the peak; it fails the two-grid rule.
+- Width every 0.005 on 1024: no regular pulses (v0+19's swings were sub-0.005 jitter).
+- Lean FitWindow: why the fixed window could not have seen a late speed-up in time.

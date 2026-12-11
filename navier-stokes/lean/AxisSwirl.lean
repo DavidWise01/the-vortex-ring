@@ -863,3 +863,47 @@ theorem on_grid_reaches_zero (a b : Nat) (hab : a < b) : ∀ n w, w ≤ n → on
 theorem measured_1024_runs_out : 300 ≤ onGrid 935 1000 21 1314 ∧ onGrid 935 1000 22 1314 < 300 := by decide
 
 end SteadyRate
+
+/-! ## v0+20 (2026-12-11) — what a fixed fit window can see
+A SIMPLIFIED model of the T* rules' blind spot, not the rules themselves (they compare least-squares fits): the
+window's per-step thinning rates d i are summed; the window reads "fast regime" when their mean reaches θ.
+If the rate jumps by Δ for the last k of m + k steps, the window total rises by EXACTLY kΔ — so the mean moves only
+k/(m+k) of the jump. Measured (rates ×2 to stay whole): 13 steps from 0.375 to 0.70 near rate 4 (8), late steps near
+11 (22), threshold halfway 7.5 (15): the window needs k ≥ 13 late steps (to t ≈ 1.03) to cross. Resolution ran out
+after k = 4. The fixed window could not have seen the speed-up in time, whether or not it is real. -/
+namespace FitWindow
+open Carry
+
+/-- the rates after a jump of Δ at step m -/
+def jumped (d : Nat → Int) (Δ : Int) (m : Nat) (i : Nat) : Int := if m ≤ i then d i + Δ else d i
+
+/-- W1: before the jump the window total is untouched -/
+theorem before_jump (d : Nat → Int) (Δ : Int) (m : Nat) : ∀ n, n ≤ m → tsum (jumped d Δ m) n = tsum d n := by
+  intro n
+  induction n with
+  | zero => intro _; rfl
+  | succ k ih =>
+    intro h
+    have hk : ¬ m ≤ k := by omega
+    simp only [tsum, jumped, hk, ite_false]
+    rw [ih (by omega)]
+
+/-- W2: k steps after the jump, the window total has risen by exactly k·Δ -/
+theorem total_rises_by (d : Nat → Int) (Δ : Int) (m : Nat) : ∀ k, tsum (jumped d Δ m) (m + k) = tsum d (m + k) + k * Δ := by
+  intro k
+  induction k with
+  | zero => simp only [Nat.add_zero]; rw [before_jump d Δ m m (Nat.le_refl m)]; simp
+  | succ j ih =>
+    have e : m + (j + 1) = (m + j) + 1 := by omega
+    rw [e]; simp only [tsum]; rw [ih]
+    have hm : m ≤ m + j := Nat.le_add_right m j
+    simp only [jumped, hm, ite_true]
+    push_cast; rw [Int.add_mul, Int.one_mul]; omega
+
+/-- W3: the measured case. 13 early steps at 8, k late at 22, threshold 15 (all ×2): below for every k < 13 -/
+theorem measured_blind_for_12 : ∀ k, k < 13 → 13 * 8 + k * 22 < (13 + k) * 15 := by decide
+
+/-- W4: and it does cross at k = 13 -/
+theorem measured_crosses_at_13 : 13 * 8 + 13 * 22 ≥ (13 + 13) * 15 := by decide
+
+end FitWindow
