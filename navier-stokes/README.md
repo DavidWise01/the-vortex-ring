@@ -173,3 +173,10 @@ Appended; nothing above changed.
   end time passes the pre-set rules. Evidence for this window, not a proof.
 - 768 run to 0.70 agrees with 1024 within 5%. The thinning slowed until t ≈ 0.6 and then held steady (v0+17's
   "slower and slower" retracted). The squeeze across the sheet (gate step 24) does not explain the steady rate.
+
+## v0+19 (2026-12-11), appended
+- What thins the sheet: carrying (the flow's squeeze) does; the swirl's push widens it a little (switch_budget.py, gate
+  step 25). The "steady" late rate is an average of strong pulses.
+- Past t = 0.70 the thinning ACCELERATES on the finer grid, and both grids lose resolution by t ≈ 0.80. Whether the
+  acceleration is real is open; the verdict for t ≤ 0.70 stands (records/verdict_v0p18/ADDENDUM_v0p19.md).
+- Lean every turn: SteadyRate (a steady exponential never reaches 0 exactly; on any grid it always does).

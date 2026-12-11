@@ -17,6 +17,7 @@ kb5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1 | grep -c ': error'); echo "2e kno
 kb6=$(LEAN_PATH=$PWD lean KnownBad6.lean 2>&1 | grep -c ': error'); echo "2f known-bad v0+5 (leaky wall keeps total, non-flux moves the step, ψ-fluxes pile up, mismatched seam): errors=$kb6 (must be 4)"; [ "$kb6" = 4 ] || fail=1   # v0+5
 kb7=$(LEAN_PATH=$PWD lean KnownBad7.lean 2>&1 | grep -c ': error'); echo "2g known-bad v0+6 (generated: J1 keeps enstrophy, J1 keeps energy, J2 keeps energy, J3 keeps enstrophy): errors=$kb7 (must be 4)"; [ "$kb7" = 4 ] || fail=1   # v0+6
 fresh=$(python3 ../scripts/gen_box_lean.py good | tail -n +3 > /tmp/gen_$$.txt; python3 -c "import sys;a=open('/tmp/gen_$$.txt').read().strip();b=open('AxisSwirl.lean').read();print('yes' if a in b else 'NO')"); rm -f /tmp/gen_$$.txt; echo "2h generated box proof matches its generator: $fresh (must be yes)"; [ "$fresh" = yes ] || fail=1   # v0+6
+kb9=$(LEAN_PATH=$PWD lean KnownBad9.lean 2>&1 | grep -c ': error'); echo "2j known-bad v0+19 (exact steady shrink reaches 0, grid never runs out): errors=$kb9 (must be 2)"; [ "$kb9" = 2 ] || fail=1   # v0+19
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -80,4 +81,6 @@ echo "23 moving a state onto a finer grid (sloped remap keeps total to roundoff 
 rs=$(python3 ../tests/resume_check.py); rs_rc=$?; sed 's/^/   /' <<<"$rs"; [ $rs_rc = 0 ] || fail=1
 echo "24 the squeeze across a sheet (planted stagnation flow read at two angles; a shear with no normal stretch reads 0):"   # v0+18
 sq=$(python3 ../tests/squeeze.py); sq_rc=$?; sed 's/^/   /' <<<"$sq"; [ $sq_rc = 0 ] || fail=1
+echo "25 switching a term off (no swirl: the push is exactly 0, so push-only leaves the width alone and push-off = full):"   # v0+19
+sb=$(python3 ../tests/switch_budget.py); sb_rc=$?; sed 's/^/   /' <<<"$sb"; [ $sb_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

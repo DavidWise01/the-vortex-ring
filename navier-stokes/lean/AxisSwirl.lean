@@ -814,3 +814,52 @@ theorem regrid_keeps_the_total (w : Nat → Nat → Int) (m : Nat → Int) (nOld
   exact tsum_mul_left m D nOld
 
 end Regrid
+
+/-! ## v0+19 (2026-12-11) — a steady rate never collapses; a grid with a smallest cell always does
+The sheet's width shrinks by the same fraction each step (factor a/b, a < b). Kept EXACTLY (numerator and
+denominator apart), the numerator w·aⁿ is never 0: no finite step ends it. Kept on a grid with a smallest unit
+(whole-number floor division), the same steady rate reaches 0 in at most w steps. Measured: 13.14 cells at t = 0.70
+on 1024 (1314 hundredths), factor 935/1000 per step of 0.025 ≈ exp(−2.7·0.025): below 3 cells after 22 steps,
+t = 1.25. Claims nothing about the flow itself — only what "steady exponential" can and can't do. -/
+namespace SteadyRate
+
+/-- the exact width's numerator after n steps (denominator bⁿ kept apart) -/
+def exact (w a : Nat) : Nat → Nat
+  | 0 => w
+  | n + 1 => exact w a n * a
+
+/-- S1: kept exactly, a steady shrink never reaches zero -/
+theorem exact_never_zero (w a n : Nat) (hw : 0 < w) (ha : 0 < a) : 0 < exact w a n := by
+  induction n with
+  | zero => exact hw
+  | succ k ih => exact Nat.mul_pos ih ha
+
+/-- the same shrink on a grid with a smallest unit: floor after every step -/
+def onGrid (a b : Nat) : Nat → Nat → Nat
+  | 0, w => w
+  | n + 1, w => onGrid a b n (w * a / b)
+
+/-- S2: one floored step of a true shrink (a < b) strictly lowers any positive width -/
+theorem floor_step_lt (a b w : Nat) (hab : a < b) (hw : 0 < w) : w * a / b < w := by
+  have hb : 0 < b := Nat.lt_of_le_of_lt (Nat.zero_le a) hab
+  rw [Nat.div_lt_iff_lt_mul hb]
+  exact Nat.mul_lt_mul_of_pos_left hab hw
+
+/-- S3: on a grid, a width of w units is gone (0) after at most w steps -/
+theorem on_grid_reaches_zero (a b : Nat) (hab : a < b) : ∀ n w, w ≤ n → onGrid a b n w = 0 := by
+  intro n
+  induction n with
+  | zero => intro w hw; simp [onGrid]; omega
+  | succ k ih =>
+    intro w hw
+    simp only [onGrid]
+    apply ih
+    cases Nat.eq_zero_or_pos w with
+    | inl h0 => subst h0; simp
+    | inr hp => have := floor_step_lt a b w hab hp; omega
+
+/-- S4: the measured case — 1314 hundredths of a cell at t = 0.70, ×935/1000 per 0.025: still ≥ 3 cells after
+21 steps, below 3 cells after 22 (t = 1.25) -/
+theorem measured_1024_runs_out : 300 ≤ onGrid 935 1000 21 1314 ∧ onGrid 935 1000 22 1314 < 300 := by decide
+
+end SteadyRate

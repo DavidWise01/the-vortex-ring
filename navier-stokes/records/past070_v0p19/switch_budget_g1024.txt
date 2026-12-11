@@ -1,0 +1,7 @@
+  t=0.500 thinning rate: full   4.53 | push off (carrying only)   4.29 | carrying off (push only)   0.21 | sum of the two   4.50  [over 0.00089]
+  t=0.550 thinning rate: full   3.07 | push off (carrying only)   3.37 | carrying off (push only)  -0.26 | sum of the two   3.11  [over 0.00089]
+  t=0.600 thinning rate: full   2.35 | push off (carrying only)   2.99 | carrying off (push only)  -0.58 | sum of the two   2.41  [over 0.00089]
+  t=0.625 thinning rate: full  -0.02 | push off (carrying only)   0.76 | carrying off (push only)  -0.73 | sum of the two   0.03  [over 0.00089]
+  t=0.650 thinning rate: full  -1.04 | push off (carrying only)  -0.34 | carrying off (push only)  -0.67 | sum of the two  -1.01  [over 0.00089]
+  t=0.675 thinning rate: full   5.79 | push off (carrying only)   6.51 | carrying off (push only)  -0.75 | sum of the two   5.76  [over 0.00089]
+  t=0.700 thinning rate: full  -5.90 | push off (carrying only)  -5.12 | carrying off (push only)  -0.81 | sum of the two  -5.93  [over 0.00089]

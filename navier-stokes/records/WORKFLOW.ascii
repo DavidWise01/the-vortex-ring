@@ -383,3 +383,26 @@ RETRACTED: v0+17 "slower and slower" / "everything slows to t = 0.70" — it slo
 WHAT THIS BOARD CANNOT SEE: why the rate settled. Steady exponential thinning means no collapse in this window and
 also means every fixed grid eventually runs out (1024 near t ≈ 1.25). The squeeze doesn't explain it; something else
 sets the rate.
+
+v0+19 · 2026-12-11 · appended; nothing above changed
+TRACK 161 · Lean, every turn    SteadyRate: exact steady shrink never reaches 0; floored on a grid it always does (≤ w
+                                steps); measured case: 3 cells at step 22. 184 theorems, 0 outside the basics          LIT
+TRACK 162 · Lean known-bad      ✓ caught by a control: my "false" claim (grid still > 0 after 60 steps) was TRUE; it hits
+                                0 at step 75. KnownBad9 fixed, 2 errors                                                LIT
+TRACK 163 · curvature budget    ✓ caught by a control: its closure check refused every sample. Graveyard             DEAD
+TRACK 164 · switch budget       terms off for 40 steps; single-term rates add to the full rate within 0.06; gate 25     LIT
+TRACK 165 · who thins it        carrying thins; the push WIDENS it by 0.3-0.8 after t = 0.525                          LIT
+TRACK 166 · [nobody asked]      instantaneous rate swings −5.9 to +5.8 at 0.60-0.70: the "steady" rate is an average of pulses AMBER
+TRACK 167 · past 0.70           the rate ACCELERATES on 1024: 2.3 → 5.6 → 10.6 → 10.5 (0.725-0.80)                    AMBER
+TRACK 168 · resolution lost     768 by ≈ 0.80, 1024 by ≈ 0.80-0.825 (zigzag share); both runs stopped there          LIT
+TRACK 169 · two grids part      width 3% apart at 0.725, 30% at 0.80                                                   LIT
+TRACK 170 · T*                  fixed rules, 0.375-0.80: none. Late window alone (exploratory): T* ≈ 0.835 on 1024, fails (b) and (c) AMBER
+TRACK 171 · verdict             unchanged for t ≤ 0.70; addendum retracts "1024 runs out near 1.25"                   LIT
+TRACK 172 · toroids             from now every turn draws the sheet as the ring it is (revolved about the axis)       LIT
+SCOREBOARD v0+19  caught by a control: 2 (Lean known-bad caught my wrong false-claim; budget closure refused to report)
+                  caught by a person: 1 (stopping both runs at lost resolution instead of logging noise to t = 1.0)
+                  calls: 3 hit (B2, B3, R4), 4 missed (B1, R1, R2, R3)
+RETRACTED: v0+18 "steady since 0.6 … holds" as a statement past 0.70; VERDICT's "1024 runs out near t ≈ 1.25"; my
+           recommendation "1024 to t = 1.0 is about 2 h" (both grids lost resolution by ≈ 0.80).
+WHAT THIS BOARD CANNOT SEE: whether the late acceleration is real. It shows up only where the two grids disagree and
+resolution is going. That is the most important open question this run has produced.

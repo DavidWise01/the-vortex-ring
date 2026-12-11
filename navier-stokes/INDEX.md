@@ -118,3 +118,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+18 (2026-12-11), appended
 - records/verdict_v0p18/VERDICT.md (the window's verdict), tests/squeeze.py (gate step 24; `read DIR`),
   records/verdict_v0p18/ (768 to 0.70, squeeze table), records/calls-v0p18.md (scored)
+
+## v0+19 (2026-12-11), appended
+- lean SteadyRate + KnownBad9 (gate 2j), tests/switch_budget.py (gate 25), tests/budget.py (graveyard),
+  records/past070_v0p19/, records/verdict_v0p18/ADDENDUM_v0p19.md, records/calls-v0p19.md (scored)
