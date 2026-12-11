@@ -462,3 +462,5 @@ RETRACTED: v0+21 TRACK 186 "the peak hops between strips; 8 local maxima — the
            sheet, a flat crest); v0+21's ad and page line "The sheet breaks into strips".
 WHAT THIS BOARD CANNOT SEE: past t = 0.82 (1536 zigzag 0.06 there). Through 0.82 the strongest swirl grows smoothly and
 ever more slowly, and the sheet is one piece. Nothing in this window points to a collapse; nothing proves there is none later.
+TRACK 198 · remote gate         ✓ caught by a control: GitHub's gate failed step 27 — its runner has no scipy, and my step
+                                hid the error (2>/dev/null). Counter rewritten numpy-only, same counts; step now shows errors LIT

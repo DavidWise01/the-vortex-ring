@@ -89,5 +89,5 @@ sb=$(python3 ../tests/switch_budget.py); sb_rc=$?; sed 's/^/   /' <<<"$sb"; [ $s
 echo "26 the peak meter (planted sheet read at its peak to 3%; a steep wall 0.05 away pulls the old meter off it):"   # v0+21
 pm=$(python3 ../tests/peak_meter.py); pm_rc=$?; sed 's/^/   /' <<<"$pm"; [ $pm_rc = 0 ] || fail=1
 echo "27 the strip counter (3 planted strips -> 3; noisy single strip -> 1; a rippled ridge -> 1 where a maxima-counter says 7):"   # v0+22
-st=$(python3 ../tests/strips.py 2>/dev/null); st_rc=$?; sed 's/^/   /' <<<"$st"; [ $st_rc = 0 ] || fail=1
+st=$(python3 ../tests/strips.py 2>&1); st_rc=$?; sed 's/^/   /' <<<"$st"; [ $st_rc = 0 ] || fail=1
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

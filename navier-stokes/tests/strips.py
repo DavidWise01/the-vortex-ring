@@ -8,6 +8,22 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 pm = {'__file__': os.path.join(HERE, 'peak_meter.py'), '__name__': 'l6'}; _sv = sys.argv; sys.argv = ['x']
 _s = open(pm['__file__']).read(); exec(_s[:_s.rindex("if len(sys.argv) > 1 and sys.argv[1] == 'read':")], pm); sys.argv = _sv
 f, B = pm['f'], pm['B']; SEP = 0.004
+
+def _maxfilt(A, size):                       # numpy-only (the CI runner has no scipy)
+    k = size//2; P = np.pad(A, k, constant_values=-np.inf); out = np.full_like(A, -np.inf)
+    for di in range(size):
+        for dj in range(size): out = np.maximum(out, P[di:di+A.shape[0], dj:dj+A.shape[1]])
+    return out
+def _label(M):                               # 4-connected components, numpy + a stack
+    lab = np.zeros(M.shape, int); n = 0
+    for i0, j0 in np.argwhere(M):
+        if lab[i0, j0]: continue
+        n += 1; st = [(i0, j0)]; lab[i0, j0] = n
+        while st:
+            i, j = st.pop()
+            for a, b in ((i+1, j), (i-1, j), (i, j+1), (i, j-1)):
+                if 0 <= a < M.shape[0] and 0 <= b < M.shape[1] and M[a, b] and not lab[a, b]: lab[a, b] = n; st.append((a, b))
+    return lab, n
 def width_at(c, E, i, j, win=0.03, n=6001):
     sg = np.sign(E[i, j]); r0, z0 = c.r[i], c.z[j]; ii = slice(max(i-3, 1), i+4); jj = slice(max(j-3, 1), j+4)
     R, Z = np.meshgrid(c.r[ii]-r0, c.z[jj]-z0, indexing='ij'); V = sg*E[ii, jj]
@@ -21,16 +37,14 @@ def width_at(c, E, i, j, win=0.03, n=6001):
     return (s[hi]-s[lo]) if 0 < lo and hi < n-1 else float('nan')
 def find_maxima(c, E, frac=0.5):   # v0+22 FIRST DRAFT — counts beads along ONE ridge crest; kept for the known-bad, not used
     nz = len(c.z); A = np.abs(E).copy(); A[:, nz//2:] = 0; A[0] = A[-1] = 0; A[:, 0] = 0; top = A.max()
-    from scipy.ndimage import maximum_filter
-    cand = np.argwhere((A == maximum_filter(A, size=5)) & (A >= frac*top)); cand = sorted(cand, key=lambda q: -A[q[0], q[1]]); keep = []
+    cand = np.argwhere((A == _maxfilt(A, 5)) & (A >= frac*top)); cand = sorted(cand, key=lambda q: -A[q[0], q[1]]); keep = []
     for i, j in cand:
         if all(math.hypot(c.r[i]-c.r[a], c.z[j]-c.z[b]) >= SEP for a, b in keep): keep.append((i, j))
     return [(c.r[i], c.z[j], A[i, j], width_at(c, E, i, j)) for i, j in keep], top
 def find(c, E, frac=0.5):
     """strips = separate connected pieces of {|eta| >= frac * peak} in the lower ring; each reported at its own maximum"""
-    from scipy.ndimage import label
     nz = len(c.z); A = np.abs(E).copy(); A[:, nz//2:] = 0; A[0] = A[-1] = 0; A[:, 0] = 0; top = A.max()
-    lab, n = label(A >= frac*top); out = []
+    lab, n = _label(A >= frac*top); out = []
     for k in range(1, n+1):
         m = np.where(lab == k, A, 0); i, j = np.unravel_index(m.argmax(), m.shape)
         if (lab == k).sum() < 4: continue                                # specks of 1-3 cells are not strips
