@@ -194,3 +194,8 @@ Appended; nothing above changed.
   smoothly through it to t = 0.82, depth growing 786 → 833.
 - Past 0.80 the sheet breaks into several thin strips (8 strong local maxima by 0.82) and its strongest point hops
   between them. Lean LastDrop: a straight-line end time is set by the last two samples alone.
+
+## v0+22 (2026-12-11), appended
+- The sheet is ONE piece above half its peak at every sample to t = 0.82; v0+21's "breaking into strips" was beads on a
+  flat crest (strip counter, gate step 27). The depth — the steady measure — grows ever more slowly (rate 7.4 → 4.4 → 3.2)
+  and the fixed T* rules find no end time on it. Lean StripCount: a grid band of 426 cells holds at most 85 resolvable strips.

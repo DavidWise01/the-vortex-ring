@@ -130,3 +130,6 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+21 (2026-12-11), appended
 - tests/peak_meter.py (gate 26; read / run), lean LastDrop + KnownBad11 (gate 2l), records/peak_v0p21/,
   snapshots /home/claude/states/snap_g1536c/ (0.8025-0.82 every 0.0025), records/calls-v0p21.md (scored)
+
+## v0+22 (2026-12-11), appended
+- tests/strips.py (gate 27), lean StripCount + KnownBad12 (gate 2m), records/strips_v0p22/, records/calls-v0p22.md (scored)

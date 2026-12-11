@@ -445,3 +445,20 @@ RETRACTED: v0+20 TRACK 174 "average rate ~7 on two grids" (meter on a side strip
            line "The speed-up holds"; T* = 0.803 (now DEAD rather than AMBER).
 WHAT THIS BOARD CANNOT SEE: what "the width" means once the sheet is several strips. A single-peak width hops; past
 t ≈ 0.80 the honest measures are the depth (smooth) and the number of strips, and 1536 is running out by 0.82.
+
+v0+22 · 2026-12-11 · appended; nothing above changed
+TRACK 190 · strip counter #1    ✓ caught by a control: separated maxima counted 25-33 "strips" — beads on one flat crest;
+                                a rippled-ridge known-bad (7 vs 1) now guards it                                         DEAD
+TRACK 191 · strip counter #2    connected pieces above half the peak; gate step 27                                     LIT
+TRACK 192 · one sheet           the main sheet is ONE piece at every sample 0.725-0.82; the "hops" slide along its crest LIT
+TRACK 193 · other pieces        weaker separate structures (51-60%): near (0.71, 0.42) and from 0.8025 near (0.82, 0.24) AMBER
+TRACK 194 · depth, fixed rules  1/depth on 1024 and 1536 series: no T*                                                 LIT
+TRACK 195 · depth slows         growth rate 7.4 → 4.4 → 3.2 (0.375-0.50, 0.50-0.70, 0.70-0.82)                          LIT
+TRACK 196 · Lean StripCount     n·w ≤ L for side-by-side strips; 1536 band holds ≤ 85 resolvable strips. KnownBad12     LIT
+TRACK 197 · toroids             the ring drawn as its pieces above half depth, the crest's sliding maximum marked       LIT
+SCOREBOARD v0+22  caught by a control: 1 (rippled-ridge known-bad exposed the first counter)   caught by a person: 0
+                  calls: 5 hit (K2, K3, D1, D2, C1), 1 missed (K1)
+RETRACTED: v0+21 TRACK 186 "the peak hops between strips; 8 local maxima — the sheet is breaking into strips" (one
+           sheet, a flat crest); v0+21's ad and page line "The sheet breaks into strips".
+WHAT THIS BOARD CANNOT SEE: past t = 0.82 (1536 zigzag 0.06 there). Through 0.82 the strongest swirl grows smoothly and
+ever more slowly, and the sheet is one piece. Nothing in this window points to a collapse; nothing proves there is none later.

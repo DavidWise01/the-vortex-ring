@@ -939,3 +939,37 @@ pair puts it 2318·25/345 ≈ 168.0 past — the last reading alone moves the en
 theorem measured_end_moves : 1685 * 25 * 345 * 3 < 2318 * 25 * 944 := by decide
 
 end LastDrop
+
+/-! ## v0+22 (2026-12-11) — how many strips can sit side by side
+Strips as intervals laid side by side along one line: strip i starts at s i, is at least w long, and the next starts
+no earlier than where this one ends. If the last one ends by L, then n·w ≤ L. In whole cells: 1536's finest radial band
+(r 0.672-0.745) is 426 cells; a strip needs ≥ 5 cells to be resolved, so at most 85 resolvable strips fit across it.
+Measured at t = 0.82: ONE strip above half depth there (v0+22: the "8 maxima" of v0+21 were beads on one crest). -/
+namespace StripCount
+
+/-- K1: side-by-side strips: the i-th starts no earlier than i·w -/
+theorem start_bound (s : Nat → Nat) (w n : Nat) (h : ∀ i, i + 1 < n → s i + w ≤ s (i + 1)) :
+    ∀ i, i < n → i * w ≤ s i := by
+  intro i
+  induction i with
+  | zero => intro _; simp
+  | succ k ih =>
+    intro hk
+    have h1 := ih (by omega)
+    have h2 := h k hk
+    rw [Nat.succ_mul]; omega
+
+/-- K2: so n strips of width ≥ w ending by L need n·w ≤ L -/
+theorem count_cap (s : Nat → Nat) (w n L : Nat) (hn : 0 < n)
+    (h : ∀ i, i + 1 < n → s i + w ≤ s (i + 1)) (hend : s (n - 1) + w ≤ L) : n * w ≤ L := by
+  have := start_bound s w n h (n - 1) (by omega)
+  have e : n * w = (n - 1) * w + w := by
+    cases n with
+    | zero => omega
+    | succ m => simp [Nat.succ_mul]
+  omega
+
+/-- K3: measured band: 85 strips of 5 cells fit in 426 cells; 86 do not -/
+theorem measured_1536_cap : 85 * 5 ≤ 426 ∧ ¬ (86 * 5 ≤ 426) := by decide
+
+end StripCount
