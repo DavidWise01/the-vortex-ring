@@ -318,3 +318,26 @@ RETRACTED: v0+14 headline "every finer ruler reads thicker" (true of the flank m
 WHAT THIS BOARD CANNOT SEE: past t ≈ 0.5 neither the width nor the depth has a limit on three grids, and the rate of
 thinning now moves in opposite directions depending on the meter. Nothing here bears on a finite-time collapse except
 that no grid, by either meter, prefers one.
+
+v0+16 · 2026-12-11 · appended; nothing above changed
+TRACK 135 · flattening, width   length shrinks at 0.54 / 0.54 / 0.59 of the width rate, 0.375-0.50; grids agree to 0.05 LIT
+TRACK 136 · window, width       neighbouring grids within 10% to t = 0.60; within 10% ≠ converged past 0.55            AMBER
+TRACK 137 · T*, width           same three rules: none on 384 / 512 / 768, nor on the best series (768 → 1024)          LIT
+TRACK 138 · moving to 1024      sloped remap: total to 12 digits, width +0.15% ✓; flat remap: width −2.0%, slope +11% ✓;
+                                point copy: total off 3.8e-5 ✓ — controls caught both known-bads; gate step 23          LIT
+TRACK 139 · late width          with 1024 (from 768 at 0.45): order 1.9-4.4, limit within 0.3-4.1% of 1024 to t = 0.60.
+                                Width at 0.60 ≈ 0.0043 (0.0037-0.0044). First time the late sheet has a value          AMBER
+TRACK 140 · depth               the trough's depth still has no limit on 512 / 768 / 1024 (order ~1 or none)             AMBER
+TRACK 141 · the wall            its 10% end sits in the foot where eta crosses zero beside an opposite-sign shoulder
+                                (~8% of depth). The foot broadens with refinement; the trough narrows                  AMBER
+TRACK 142 · [nobody asked]      thinning slows: width rate 5.2-5.8 over 0.375-0.50, 2.9-3.3 over 0.475-0.60, on every
+                                grid; flattening slows too (length/width rate 0.55 → 0.81)                             AMBER
+TRACK 143 · [nobody asked]      an opposite-sign layer runs beside the sheet on all three grids at t = 0.50             AMBER
+SCOREBOARD v0+16  caught by a control: 2 (flat remap sharpened, point copy broke the total — both caught before use)
+                  caught by a person: 1 (switching L1 from flat to sloped remap before running, from the v0+9 graveyard)
+                  calls: 8 hit (2 of them AMBER), 1 partly right
+RETRACTED: my v0+15 recommendation 3's premise "reaches down to the level on the far side of the wall" (it's the foot
+           beside an opposite-sign shoulder, on the same side).
+WHAT THIS BOARD CANNOT SEE: past t = 0.60, and anything before 0.45 at 1024. The width now has a value to t = 0.60 and
+its thinning is slowing, which no finite-time collapse in this window would do — but the depth, which is what a
+collapse would blow up, still has no limit on any three grids.

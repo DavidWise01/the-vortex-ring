@@ -106,3 +106,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+15 (2026-12-11), appended
 - tests/extrapolate.py (step 21), tests/sheet_fwhm.py (step 22, `read DIR`), records/stripe_v0p15/ (fine and FWHM
   re-reads, both extrapolation tables), records/calls-v0p15.md (scored)
+
+## v0+16 (2026-12-11), appended
+- tests/resume_fine.py (resume a finer grid from a snapshot), tests/resume_check.py (gate step 23),
+  records/late_v0p16/g1024_from768_t045.txt, snapshots /home/claude/states/snap_g1024r/, records/calls-v0p16.md (scored)

@@ -152,3 +152,10 @@ Appended; nothing above changed.
   for 0.475-0.525. Past 0.55 it is not resolved.
 - The old flank thickness never converges (gate step 21 fits thickness against cell size on 384/512/768 + 256): v0+14's
   "every finer grid reads thicker" belongs to that meter. Same T* rules on the width: no T*. Gentle 1024 not run.
+
+## v0+16 (2026-12-11), appended
+- On the width, earlier tests hold and agree across grids: the sheet flattens (length at 0.54-0.59 of the width rate),
+  no T*. A 1024 grid resumed from 768 at t = 0.45 (sloped, total-keeping remap; gate step 23) gives the late width a
+  limit: ≈ 0.0043 at t = 0.60, within 4% of 1024. The thinning slows after t ≈ 0.5. The depth still has no limit.
+- The old wall meter's 10% end sits where eta crosses zero beside a small opposite-sign shoulder; that foot broadens
+  with refinement while the trough narrows. Logs: records/late_v0p16/.
