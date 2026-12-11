@@ -187,3 +187,10 @@ Appended; nothing above changed.
   T* ≈ 0.803 but rests on a final point where the width meter moved off the peak; it fails the two-grid rule.
 - Width every 0.005 on 1024: no regular pulses (v0+19's swings were sub-0.005 jitter).
 - Lean FitWindow: why the fixed window could not have seen a late speed-up in time.
+
+## v0+21 (2026-12-11), appended
+- A peak meter (gate step 26) reads the sheet at its strongest point. Re-read, v0+20's "speed-up to ~7" was mostly the old
+  meter sliding onto a thinner side strip: at the peak the rate rises from ~2.7 to ~3.5-4.1. T* = 0.803 is dead: 1536 runs
+  smoothly through it to t = 0.82, depth growing 786 → 833.
+- Past 0.80 the sheet breaks into several thin strips (8 strong local maxima by 0.82) and its strongest point hops
+  between them. Lean LastDrop: a straight-line end time is set by the last two samples alone.

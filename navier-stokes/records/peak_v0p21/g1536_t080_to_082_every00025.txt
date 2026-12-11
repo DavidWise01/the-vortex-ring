@@ -1,0 +1,9 @@
+peak run N=1536 from t=0.8000 every 0.0025 dt=1.48e-05
+  t=0.8025 peakwidth 0.002289 depth   791.46 at r=0.7137 z=0.6770 | old 0.001617 | 272s
+  t=0.8050 peakwidth 0.001548 depth   796.65 at r=0.7267 z=0.3100 | old 0.001550 | 549s
+  t=0.8075 peakwidth 0.001507 depth   802.03 at r=0.7281 z=0.3095 | old 0.001510 | 818s
+  t=0.8100 peakwidth 0.001489 depth   807.93 at r=0.7300 z=0.3085 | old 0.001452 | 1088s
+  t=0.8125 peakwidth 0.001458 depth   813.75 at r=0.7310 z=0.3082 | old 0.001394 | 1352s
+  t=0.8150 peakwidth 0.001948 depth   819.99 at r=0.7377 z=0.3019 | old 0.001344 | 1617s
+  t=0.8175 peakwidth 0.002009 depth   825.76 at r=0.7385 z=0.3016 | old 0.001283 | 1883s
+  t=0.8200 peakwidth 0.002553 depth   832.82 at r=0.7395 z=0.3010 | old 0.001234 | 2150s

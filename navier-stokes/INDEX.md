@@ -126,3 +126,7 @@ originals; nothing is copied here except the Lean of this repo.
 ## v0+20 (2026-12-11), appended
 - lean FitWindow + KnownBad10 (gate 2k), tests/pulse.py, records/three_grids_v0p20/ (1536 log, pulse log),
   snapshots /home/claude/states/snap_g1536b/, records/calls-v0p20.md (scored)
+
+## v0+21 (2026-12-11), appended
+- tests/peak_meter.py (gate 26; read / run), lean LastDrop + KnownBad11 (gate 2l), records/peak_v0p21/,
+  snapshots /home/claude/states/snap_g1536c/ (0.8025-0.82 every 0.0025), records/calls-v0p21.md (scored)

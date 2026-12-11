@@ -426,3 +426,22 @@ RETRACTED: v0+19 TRACK 166 "the steady rate is an average of pulses (−5.9 to +
 WHAT THIS BOARD CANNOT SEE: what happens just past t = 0.80. The two resolved grids agree the thinning sped up ~2.6x
 after 0.70; the late T* = 0.803 rests on a moved meter. Only a run through 0.80-0.82 on 1536, measured AT the peak, can
 tell a collapse from a sheet that keeps thinning fast.
+
+v0+21 · 2026-12-11 · appended; nothing above changed
+TRACK 181 · peak meter          reads across the sheet through max |η|, along the Hessian's principal axis; gate step 26 LIT
+TRACK 182 · re-read             agrees with the old meter ≤ 10% to t = 0.775; at 0.80 the old one read a side strip (−27%) LIT
+TRACK 183 · the speed-up, again 0.70-0.80 at the peak: rate 3.52 (1536), 4.12 (1024) — up from ~2.7, ×1.4, not ×2.6   AMBER
+TRACK 184 · T* = 0.803          dead: at the peak, one point moves T* by 1.95; 1536 runs smoothly through 0.803 to 0.82  DEAD
+TRACK 185 · depth               786 → 833 over 0.80-0.82, smooth, rate 2.9                                             LIT
+TRACK 186 · [nobody asked]      the peak hops between strips (0.805, 0.815); 8 local maxima above 70% by 0.82 — the
+                                sheet is breaking into several thin strips                                             AMBER
+TRACK 187 · resolution          1536 zigzag 0.03 → 0.06 over 0.805-0.82: running out by 0.82                           LIT
+TRACK 188 · Lean LastDrop       straight-line end time = last-two-samples only; a last drop ≥ k·w puts it ≤ Δ/k past;
+                                moving the last reading to the peak moves it > 3×. KnownBad11: 2 errors               LIT
+TRACK 189 · toroids             the rings at 0.8025 / 0.805 / 0.82, with the peak hopping                              LIT
+SCOREBOARD v0+21  caught by a control: 1 (the peak meter's re-read caught v0+20's ×2.6 as mostly meter)
+                  caught by a person: 0   calls: 8 hit (M1, M2, M3, C1, C2, L1 + estimate), 0 missed
+RETRACTED: v0+20 TRACK 174 "average rate ~7 on two grids" (meter on a side strip; at the peak 3.5-4.1); v0+20's ad
+           line "The speed-up holds"; T* = 0.803 (now DEAD rather than AMBER).
+WHAT THIS BOARD CANNOT SEE: what "the width" means once the sheet is several strips. A single-peak width hops; past
+t ≈ 0.80 the honest measures are the depth (smooth) and the number of strips, and 1536 is running out by 0.82.

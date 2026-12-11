@@ -907,3 +907,35 @@ theorem measured_blind_for_12 : ∀ k, k < 13 → 13 * 8 + k * 22 < (13 + k) * 1
 theorem measured_crosses_at_13 : 13 * 8 + 13 * 22 ≥ (13 + 13) * 15 := by decide
 
 end FitWindow
+
+/-! ## v0+21 (2026-12-11) — one sharp last drop decides a straight-line end time
+A SIMPLE MODEL of "a fit chasing a drop" (not the power-law fit itself): the end time extrapolated in a straight
+line from the last two widths is t_n + w_n·Δ/(w_{n−1} − w_n). Whatever the earlier samples were, if the last drop
+d = w_{n−1} − w_n is at least k·w_n, that end time lies at most Δ/k past the last sample. Kept in whole numbers:
+the gap past t_n, times d, is w_n·Δ. Measured (old meter, 1536, widths in micro-units): 2629 → 1685 at t = 0.775 →
+0.80, Δ = 25 (thousandths): gap·944 = 1685·25, i.e. the straight line ends ≈ 0.0446 past 0.80. The same two
+samples read AT THE PEAK (2663 → 2318, drop 345) put it ≈ 0.168 past: the end time moves ~4× when the last reading
+moves. -/
+namespace LastDrop
+
+/-- D1: the gap past the last sample is pinned by the last drop alone: if k·w ≤ d then (w·Δ)·k ≤ d·Δ,
+i.e. gap = w·Δ/d ≤ Δ/k — no earlier sample appears anywhere in it -/
+theorem gap_bounded_by_last_drop (w d Δ k : Nat) (h : k * w ≤ d) : (w * Δ) * k ≤ d * Δ := by
+  rw [Nat.mul_right_comm, Nat.mul_comm w k]
+  exact Nat.mul_le_mul_right Δ h
+
+/-- the last two samples of a series (earlier → later) -/
+def lastTwo (l : List Nat) : Nat × Nat :=
+  match l.reverse with
+  | b :: a :: _ => (a, b)
+  | _ => (0, 0)
+
+/-- D2: whatever came before, the last two samples (and so the straight-line end time) are the same -/
+theorem end_time_ignores_history (early : List Nat) (a b : Nat) : lastTwo (early ++ [a, b]) = (a, b) := by
+  simp [lastTwo, List.reverse_append]
+
+/-- D3: the measured case: old-meter pair puts the line's end 1685·25/944 ≈ 44.6 (×0.001) past 0.80; the peak-meter
+pair puts it 2318·25/345 ≈ 168.0 past — the last reading alone moves the end time by more than a factor of 3 -/
+theorem measured_end_moves : 1685 * 25 * 345 * 3 < 2318 * 25 * 944 := by decide
+
+end LastDrop
