@@ -1216,3 +1216,46 @@ theorem rk2_grows : (2 - 1 * 1 : Int) ^ 2 + 4 * (1 * 1) > 4 := by decide
 theorem rk3_shrinks : (6 - 3 * (1 * 1) : Int) ^ 2 + (6 * 1 - 1 * 1 * 1) ^ 2 < 36 := by decide
 
 end Arakawa
+
+/-! ## v0+29 · Smoothing — the ρ-form smoothing can only remove energy.
+The lab's smoothing is ρ_t = κ·Lρ with L the stream-function operator, and ρ = −Lψ. The energy it moves is
+Σ_k ψ_k·(Lρ)_k. If L is symmetric (the solver's L is, in the area/r weighting: v0+26 check), swap the order of summing and
+the sum becomes Σ_l ρ_l·(Lψ)_l = −Σ ρ_l², which is never positive. V1 is the identity; V2 is the sign. -/
+namespace Smoothing
+open Conserve
+
+theorem S_mul_left (a : Int) (f : Nat → Int) : ∀ n, a * S n f = S n (fun l => a * f l)
+  | 0 => by simp [S]
+  | k + 1 => by simp only [S]; rw [Int.mul_add, S_mul_left a f k]
+
+theorem S_sq_nonneg (f : Nat → Int) : ∀ n, 0 ≤ S n (fun k => f k * f k)
+  | 0 => by simp [S]
+  | k + 1 => by
+    simp only [S]; have h1 := S_sq_nonneg f k
+    have h2 : 0 ≤ f k * f k := by
+      rcases Int.le_total 0 (f k) with h | h
+      · exact Int.mul_nonneg h h
+      · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+    omega
+
+/-- V1: with L symmetric and ρ = −Lψ, the energy the smoothing moves is exactly −Σρ² -/
+theorem smoothing_identity (n : Nat) (L : Nat → Nat → Int) (hs : ∀ k l, L k l = L l k) (ψ ρ : Nat → Int)
+    (hρ : ∀ k, ρ k = - S n (fun l => L k l * ψ l)) :
+    S n (fun k => ψ k * S n (fun l => L k l * ρ l)) = - S n (fun k => ρ k * ρ k) := by
+  have e1 : S n (fun k => ψ k * S n (fun l => L k l * ρ l)) = S n (fun k => S n (fun l => ψ k * (L k l * ρ l))) := by
+    congr 1; funext k; exact S_mul_left (ψ k) _ n
+  have e2 : S n (fun l => S n (fun k => ψ k * (L k l * ρ l))) = S n (fun l => ρ l * S n (fun k => L l k * ψ k)) := by
+    congr 1; funext l; rw [S_mul_left]; congr 1; funext k; rw [hs k l]
+    simp only [Int.mul_comm, Int.mul_left_comm]
+  have e3 : ∀ l, S n (fun k => L l k * ψ k) = - ρ l := by intro l; rw [hρ l, Int.neg_neg]
+  rw [e1, S_swap, e2]
+  simp only [e3, Int.mul_neg]
+  exact Arakawa.S_neg n (fun k => ρ k * ρ k)
+
+/-- V2: so it never adds energy -/
+theorem smoothing_never_adds (n : Nat) (L : Nat → Nat → Int) (hs : ∀ k l, L k l = L l k) (ψ ρ : Nat → Int)
+    (hρ : ∀ k, ρ k = - S n (fun l => L k l * ψ l)) :
+    S n (fun k => ψ k * S n (fun l => L k l * ρ l)) ≤ 0 := by
+  rw [smoothing_identity n L hs ψ ρ hρ]; have := S_sq_nonneg ρ n; omega
+
+end Smoothing

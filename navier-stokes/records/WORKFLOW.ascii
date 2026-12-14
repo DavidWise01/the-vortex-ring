@@ -554,3 +554,20 @@ SCOREBOARD v0+28  caught by a control: 0 (gate 32's known-bad is planted)   caug
                   calls: A1 A3 A4 A6 A7 LIT · A2 LIT after fix · A5 DEAD
 WHAT THIS BOARD CANNOT SEE: "never rises" now holds, but whatever energy is lost is lost to the scheme's smoothing, not to the
 physics. With ν = 0 the true flow keeps all of it until the sheet goes below the grid, and no live grid here can say when that is.
+
+== v0+29 (2026-12-14) · DOES THE TOY CONVERGE · HOW FAR FROM THE RECORD · LEAN: SMOOTHING ==
+TRACK 253 · grid study, energy      t = 0.82 uniform 0.848/0.896/0.936, focused 0.861/0.903/0.941 at N 48/96/192 (G1, G4) LIT
+TRACK 254 · rate                    loss ÷1.46 then ÷1.64 per doubling; order 0.54 → 0.71, rising (G2)                      LIT
+TRACK 255 · free Richardson         fits order 0.22, extrapolates E to 1.18: not asymptotic yet; do not use      [nobody asked] noted
+TRACK 256 · peak not converged      0.82: uniform 56 → 128, focused 162 → 285 (G3)                                        LIT
+TRACK 257 · ψ under-solved at 192   fixed ω 1.85 + 60 sweeps: energy read 1.0045 at t = 0.3; ω tuned to N, sweeps ∝ N  [person] caught
+TRACK 258 · gate 33                 converged ψ never steps up; finer grid keeps more; known-bad under-solved ψ rises 1.4e-3 [control] LIT
+TRACK 259 · vs record, t = 0.3      63.25 vs 63.16 (+0.14%), same place (V1, V3)                                        LIT
+TRACK 260 · vs record, t = 0.5      136 vs 234 (−42%); mirror ring; errors 149/98/47 ≈ first order (V2a)                DEAD
+TRACK 261 · vs record, t = 0.7      169 vs 567 (−70%); errors 482/399/282, far from asymptotic (V2b)                   LIT
+TRACK 262 · Lean Smoothing          symmetric L ⇒ the smoothing moves exactly −Σρ² ≤ 0; a skew L can add (known-bad)       LIT
+SCOREBOARD v0+29  caught by a control: 0 (gate 33's known-bad is planted)   caught by a person: 1 (ψ at N = 192)
+                  calls: G1 G2 G3 G4 V1 LIT · V2 half DEAD · V3 DEAD as worded
+WHAT THIS BOARD CANNOT SEE: the toy converges in energy and, at t = 0.5, in peak toward the record. Past about t = 0.6 its
+peak error is still far from that rate at any grid a browser can run. Anything it says about the late sheet is a
+picture, not a measurement.

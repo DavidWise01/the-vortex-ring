@@ -105,8 +105,10 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  for(let j=1;j<N;j++){const kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1],kk=(kp+km)/2;cN[j]=1/(kp*kk);cS[j]=1/(km*kk)}
  function prim(Qa,Ma){for(let i=0;i<N;i++){const ir=1/rc[i];for(let j=0;j<N;j++)G[i*N+j]=Qa[i*N+j]*ir}
   E.fill(0);for(let i=1;i<N;i++){const ir=1/rn[i];for(let j=1;j<N;j++)E[i*n1+j]=Ma[i*n1+j]*ir}}
- function poisson(it){const w=1.85;for(let s=0;s<it;s++)for(let i=1;i<N;i++){const r=rn[i],ce=cE[i],cw=cW[i];
+ function poisson(it){const w=globalThis.OMEGA||2/(1+3/N);for(let s=0;s<it;s++)for(let i=1;i<N;i++){const r=rn[i],ce=cE[i],cw=cW[i];
   for(let j=1;j<N;j++){const k=i*n1+j,nw=(ce*P[k+n1]+cw*P[k-n1]+cN[j]*P[k+1]+cS[j]*P[k-1]+r*M[k])/(ce+cw+cN[j]+cS[j]);P[k]+=w*(nw-P[k])}}}
+ function poissonConv(maxit,tol){const w=globalThis.OMEGA||2/(1+3/N);for(let s=0;s<maxit;s++){let ch=0,mp=1e-300;for(let i=1;i<N;i++){const r=rn[i],ce=cE[i],cw=cW[i];
+  for(let j=1;j<N;j++){const k=i*n1+j,nw=(ce*P[k+n1]+cw*P[k-n1]+cN[j]*P[k+1]+cS[j]*P[k-1]+r*M[k])/(ce+cw+cN[j]+cS[j]),d=w*(nw-P[k]);P[k]+=d;ch=Math.max(ch,Math.abs(d));mp=Math.max(mp,Math.abs(P[k]))}}if(ch<tol*mp)return s+1}return maxit}   // v0+29: solve until the sweep changes nothing
  function fluxes(){let lim=1;
   for(let i=0;i<=N;i++)for(let j=0;j<N;j++){const F=-(P[i*n1+j+1]-P[i*n1+j]);Fr[i*N+j]=F;if(i>0&&i<N&&F!==0)lim=Math.min(lim,Math.min(dr[i-1],dr[i])*dz[j]*rn[i]/Math.abs(F))}
   for(let i=0;i<N;i++)for(let j=0;j<=N;j++){const F=P[(i+1)*n1+j]-P[i*n1+j];Fz[i*n1+j]=F;if(j>0&&j<N&&F!==0)lim=Math.min(lim,Math.min(dz[j-1],dz[j])*dr[i]*rc[i]/Math.abs(F))}
@@ -163,17 +165,17 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
     oQ[k]+=r*nuNow*(d2(gm,G[k],gp,hm,hp)-(gp-gm)/((hp+hm)*r)+d2(gD,G[k],gU,km,kp))}}
    if(carry==='flux')for(let i=1;i<N;i++){const r=rn[i];for(let j=1;j<N;j++){const k=i*n1+j,hp=rn[i+1]-r,hm=r-rn[i-1],kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1];
     oM[k]+=r*nuNow*(d2(E[k-n1],E[k],E[k+n1],hm,hp)+3*(E[k+n1]-E[k-n1])/((hp+hm)*r)+d2(E[k-1],E[k],E[k+1],km,kp))}}}}
- prim(Q,M);poisson(globalThis.SW0||4000);
+ prim(Q,M);const startSweeps=globalThis.SW0?(poisson(globalThis.SW0),globalThis.SW0):poissonConv(200000,1e-13);
  const hmin=Math.min(...dr,...dz);
  const S={N,n1,rn,zn,rc,zc,dr,dz,hc,kc,h:1/N,hmin,Q,M,G,E,P,Fr,Fz,D,t:0,dt:0,recon,
   step(nu){nuNow=nu;
    if(stepper==='rk3'){   // SSP-RK3, ψ re-solved at every stage so the energy pairing holds stage by stage
-    if(!S._fresh)poisson(globalThis.SW3||60);let lim=fluxes();const kv=kappa+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,.004);
+    if(!S._fresh)poisson(globalThis.SW3||Math.round(60*N/96));let lim=fluxes();const kv=kappa+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,.004);
     Q0.set(Q);M0.set(M);
-    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);poisson(globalThis.SW3||60);fluxes();
-    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);poisson(globalThis.SW3||60);fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));fluxes();
     L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]/3+2/3*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=M0[k]/3+2/3*(M[k]+dt*dM[k]);
-    prim(Q,M);poisson(globalThis.SW3||60);S._fresh=true;S.t+=dt;S.dt=dt;return dt}   // ψ re-solved for the NEW state: readout and next step both use it
+    prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));S._fresh=true;S.t+=dt;S.dt=dt;return dt}   // ψ re-solved for the NEW state: readout and next step both use it
    poisson(120);const lim=fluxes();const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kappa>0?.2*hmin*hmin/kappa:1,.004);
    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q1[k]=Q[k]+dt*dQ[k];for(let k=0;k<NC;k++)M1[k]=M[k]+dt*dM[k];
    L(Q1,M1,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.5*Q[k]+.5*(Q1[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.5*M[k]+.5*(M1[k]+dt*dM[k]);
@@ -183,6 +185,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
    let s1=0,s2=0;for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,E_=k+n1,W_=k-n1,N_=k+1,S_=k-1;
     const J=((p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_])+p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1])
      +e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]))/12;s1+=p[k]*J;s2+=Math.abs(p[k]*J)}return Math.abs(s1)/(s2||1)},
+  startSweeps,
   setOpts(o){if(o.carry)carry=o.carry;if(o.stepper)stepper=o.stepper;if(o.kappa!==undefined)kappa=o.kappa},
   gsum(){let s=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+=Q[i*N+j]*dr[i]*dz[j];return s},
   // energy ×2, paired the way the solve pairs it: Σ Γ²/r · cell area + Σ ψ · M · corner area

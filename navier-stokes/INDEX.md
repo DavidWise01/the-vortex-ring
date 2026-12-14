@@ -161,3 +161,8 @@ originals; nothing is copied here except the Lean of this repo.
 - lab.html: three-stage (SSP-RK3) step; choice of carrying for the rolling: limited flux (default, measured best) or Arakawa +
   ρ-form smoothing (provably no energy made; smoothing = viscosity's own form). The early rise is gone. Start-up ψ now converged.
   Gate 32; Lean Arakawa + KnownBad18 (gate 2s). records/calls-v0p28.md (6 LIT, 1 DEAD).
+
+## v0+29 (2026-12-14), appended
+- Grid study of the lab's best scheme (flux + RK3) at N 48/96/192: energy converges (order rising 0.54 → 0.71), peak at 0.82 not
+  converged. Live vs recorded: matches at t = 0.3 (0.14%), 42% low at 0.5, 70% low at 0.7. Stream-function solve fixed (ω tuned to N).
+  Gate 33; Lean Smoothing + KnownBad19 (gate 2t). records/calls-v0p29.md.

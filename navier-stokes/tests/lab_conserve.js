@@ -36,4 +36,16 @@ function smoke(stepper){globalThis.SW0=6000;globalThis.SW3=200;const S=makeSolve
  console.log(`32 known-bad (2-stage step, no smoothing): max rise ${r2.toExponential(2)} (must be > 1e-5) ${r2>1e-5?'caught':'MISSED'}`);
  if(!(u===0&&r<=0&&r2>1e-5))ok32=false}
 console.log('32 ARAKAWA: '+(ok32?'PASS':'FAIL'));
-process.exit(ok&&ok30&&ok31&&ok32?0:1);
+// v0+29 gate 33: converged stream function ⇒ the best scheme (flux + RK3) never steps up on the focused grid to t = 0.3, and a finer
+// grid keeps more energy (N 48 < N 96 at t = 0.3, uniform). Known-bad: an under-solved ψ (30 sweeps, ω = 1.85) on the
+// focused grid MUST show a rise; that is the kind of error that hid inside v0+26-28's focused numbers.
+let ok33=true;
+function run33(N,f,sw,om){if(sw)globalThis.SW3=sw;if(om)globalThis.OMEGA=om;const S=makeSolver(N,'can',8,.45,f,'mc',{carry:'flux',stepper:'rk3'}),e0=S.energy();let mx=0;
+ while(S.t<.3){S.step(0);mx=Math.max(mx,S.energy()/e0-1)}const e=S.energy()/e0;globalThis.SW3=undefined;globalThis.OMEGA=undefined;return[mx,e]}
+{const[r]=run33(96,true),[,e48]=run33(48,false),[,e96]=run33(96,false),[rb]=run33(96,true,30,1.85);
+ console.log(`33 focused N = 96, flux + RK3, converged ψ: max rise ${r.toExponential(2)} (must be ≤ 1e-9)`);
+ console.log(`33 uniform energy at t = 0.3: N = 48 ${e48.toFixed(5)} < N = 96 ${e96.toFixed(5)} (must hold)`);
+ console.log(`33 known-bad (ψ under-solved: 30 sweeps, ω = 1.85): max rise ${rb.toExponential(2)} (must be > 1e-5) ${rb>1e-5?'caught':'MISSED'}`);
+ if(!(r<=1e-9&&e48<e96&&rb>1e-5))ok33=false}
+console.log('33 CONVERGENCE: '+(ok33?'PASS':'FAIL'));
+process.exit(ok&&ok30&&ok31&&ok32&&ok33?0:1);
