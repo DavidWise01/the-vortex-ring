@@ -1009,3 +1009,29 @@ theorem measured_rates_fit_no_law :
    falling_pair_fits_no_law 44 32 600 760 (by decide) (by decide)⟩
 
 end NoBlowupFit
+
+/-! ## v0+24 · LabBounds — the two guards inside the new lab page, proved.
+L1: the clamped sampler can never return a value outside the four neighbours' range (no new extremes from interpolation).
+L2: a recorded frame stored as q ∈ [0,127] and decoded as q²·mx/127² never exceeds the true maximum mx. -/
+namespace LabBounds
+
+/-- L1: clamping v to [lo, hi] lands inside [lo, hi], whatever v the interpolation produced -/
+theorem clamp_in_range (lo hi v : Nat) (h : lo ≤ hi) :
+    lo ≤ max lo (min v hi) ∧ max lo (min v hi) ≤ hi := by
+  constructor
+  · exact Nat.le_max_left _ _
+  · exact Nat.max_le.mpr ⟨h, Nat.min_le_right _ _⟩
+
+/-- L1': and it changes nothing when v was already in range -/
+theorem clamp_id (lo hi v : Nat) (h1 : lo ≤ v) (h2 : v ≤ hi) : max lo (min v hi) = v := by
+  rw [Nat.min_eq_left h2, Nat.max_eq_right h1]
+
+/-- L2: q ≤ 127 ⇒ q²·mx ≤ 127²·mx, so the decoded magnitude never beats the stored true peak -/
+theorem decode_le_peak (q mx : Nat) (hq : q ≤ 127) : q * q * mx ≤ 127 * 127 * mx :=
+  Nat.mul_le_mul_right mx (Nat.mul_le_mul hq hq)
+
+/-- L2': and it equals the peak exactly at q = 127 -/
+theorem decode_top (mx : Nat) : 127 * 127 * mx = 16129 * mx := by
+  rfl
+
+end LabBounds

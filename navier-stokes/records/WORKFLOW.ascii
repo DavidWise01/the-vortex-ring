@@ -474,3 +474,15 @@ TRACK 202 · 2048 at 0.805       depth +0.05%, width −0.8% vs 1536 — one sam
 SCOREBOARD v0+23  caught by a control: 0   caught by a person: 0   calls: 2 done/hit (V, L1), 1 missed (G1), 1 partial (G2),
                   4 untested (G3-G6)
 WHAT THIS BOARD CANNOT SEE: anything past 0.82. The 2048 run that would have looked is one sample long.
+
+== v0+24 (2026-12-14) · THE LAB PAGE · lab.html ==
+TRACK 203 · lab: live solver        real Γ/η equations, SOR stream function, cubic semi-Lagrangian, N 48–160           LIT
+TRACK 204 · lab: energy held        E/E0 0.964–1.014 to t = 2.15 (C1)                                                  LIT
+TRACK 205 · lab: swirl total held   +20% drift by t = 2.15 (C2) — shown live on the page, not hidden                    DEAD
+TRACK 206 · lab: recorded run       25 frames t 0.30–0.82 from 768/1024/1536 states; depth at 0.805 = record (C4)      LIT
+TRACK 207 · gate 28                 frames decode within their own peak; known-bad rescaled frame caught       [control] LIT
+TRACK 208 · Lean LabBounds          clamp stays in range; decoded value never beats its stored peak; KnownBad14 (2o)   LIT
+TRACK 209 · the uploaded page       its physics is a hand-tuned toy ODE; fractal/Josephson overlays are unrelated  [nobody asked] noted
+SCOREBOARD v0+24  caught by a control: 1 (gate 28 known-bad, planted)   caught by a person: 0   calls: 5 LIT, 1 DEAD (C2)
+WHAT THIS BOARD CANNOT SEE: the live solver is a teaching model on a coarse grid; it is not the gated solver and its
+numbers past the 4-cell line are the grid's, not the flow's.

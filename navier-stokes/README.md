@@ -204,3 +204,8 @@ Appended; nothing above changed.
 - Second verdict frozen: records/verdict_v0p23/VERDICT_082.md (t ≤ 0.82). Lean NoBlowupFit: falling growth rates fit no
   power-law blow-up. A 2048 run from 0.80 gave one sample (agrees with 1536 to 0.05% in depth at 0.805) before the
   workspace paused and stopped it.
+
+## v0+24 (2026-12-14), appended
+- lab.html: a 3D toroidal vortex lab. Live mode runs the real axisymmetric swirl equations in the browser (coarse,
+  teaching grade); recorded mode replays 25 frames of the gated 768/1024/1536 runs. Gate 28 checks the frames; Lean
+  LabBounds + KnownBad14 (gate 2o). records/calls-v0p24.md (C2 DEAD: the live solver drifts total swirl +20%).
