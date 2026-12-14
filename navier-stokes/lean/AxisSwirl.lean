@@ -973,3 +973,39 @@ theorem count_cap (s : Nat → Nat) (w n L : Nat) (hn : 0 < n)
 theorem measured_1536_cap : 85 * 5 ≤ 426 ∧ ¬ (86 * 5 ≤ 426) := by decide
 
 end StripCount
+
+/-! ## v0+23 (2026-12-11) — falling growth rates cannot be a finite-time blow-up of power-law form
+Model: a blow-up D = A·(T* − t)^(−β) has log-growth rate β/(T* − t) at time t, so the rate times the time left is the
+same constant β at every t. Kept in whole numbers (times ×1000, rates ×10): if two windows' rates s₁, s₂ at centres
+c₁ < c₂ < T* both fit the same law (s·(T* − c) = β), then s₁ ≤ s₂ — the later rate is never smaller. Measured depth
+growth at the peak: 74 (centre 437), 44 (600), 32 (760): FALLING. So no single power-law blow-up, with any T* past
+0.76 and any β, matches even two of these windows exactly. A model statement: exact fits, centre-point rates, one law. -/
+namespace NoBlowupFit
+
+/-- B1: one law, two windows: the later window's rate is at least the earlier one's -/
+theorem later_rate_not_smaller (s₁ s₂ c₁ c₂ T β : Nat) (hc : c₁ < c₂) (hT : c₂ < T)
+    (h₁ : s₁ * (T - c₁) = β) (h₂ : s₂ * (T - c₂) = β) : s₁ ≤ s₂ := by
+  apply Nat.le_of_not_lt
+  intro hlt
+  have hpos : 0 < T - c₂ := by omega
+  have hgap : T - c₂ ≤ T - c₁ := by omega
+  have a : s₂ * (T - c₂) < s₁ * (T - c₂) := Nat.mul_lt_mul_of_pos_right hlt hpos
+  have b : s₁ * (T - c₂) ≤ s₁ * (T - c₁) := Nat.mul_le_mul_left s₁ hgap
+  omega
+
+/-- B2: so a strictly falling pair of rates fits no blow-up law of this form, for any T* and β -/
+theorem falling_pair_fits_no_law (s₁ s₂ c₁ c₂ : Nat) (hc : c₁ < c₂) (hfall : s₂ < s₁) :
+    ∀ T β, c₂ < T → ¬ (s₁ * (T - c₁) = β ∧ s₂ * (T - c₂) = β) := by
+  intro T β hT h
+  have := later_rate_not_smaller s₁ s₂ c₁ c₂ T β hc hT h.1 h.2
+  omega
+
+/-- B3: the measured depth rates (×10) at window centres (×1000): 74 @ 437, 44 @ 600, 32 @ 760 — every consecutive pair
+falls, so no law of this form fits any two of them -/
+theorem measured_rates_fit_no_law :
+    (∀ T β, 600 < T → ¬ (74 * (T - 437) = β ∧ 44 * (T - 600) = β)) ∧
+    (∀ T β, 760 < T → ¬ (44 * (T - 600) = β ∧ 32 * (T - 760) = β)) :=
+  ⟨falling_pair_fits_no_law 74 44 437 600 (by decide) (by decide),
+   falling_pair_fits_no_law 44 32 600 760 (by decide) (by decide)⟩
+
+end NoBlowupFit

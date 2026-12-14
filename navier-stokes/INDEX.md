@@ -133,3 +133,6 @@ originals; nothing is copied here except the Lean of this repo.
 
 ## v0+22 (2026-12-11), appended
 - tests/strips.py (gate 27), lean StripCount + KnownBad12 (gate 2m), records/strips_v0p22/, records/calls-v0p22.md (scored)
+
+## v0+23 (2026-12-14), appended
+- records/verdict_v0p23/ (VERDICT_082.md, 2048 log), tests/remap_save.py, lean NoBlowupFit + KnownBad13 (gate 2n), records/calls-v0p23.md

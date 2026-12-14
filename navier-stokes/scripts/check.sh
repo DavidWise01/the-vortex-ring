@@ -21,6 +21,7 @@ kb9=$(LEAN_PATH=$PWD lean KnownBad9.lean 2>&1 | grep -c ': error'); echo "2j kno
 kb10=$(LEAN_PATH=$PWD lean KnownBad10.lean 2>&1 | grep -c ': error'); echo "2k known-bad v0+20 (fixed window sees the speed-up in 4 steps, jump adds an extra step): errors=$kb10 (must be 2)"; [ "$kb10" = 2 ] || fail=1   # v0+20
 kb11=$(LEAN_PATH=$PWD lean KnownBad11.lean 2>&1 | grep -c ': error'); echo "2l known-bad v0+21 (end time remembers the first sample, end time stable when the last reading moves): errors=$kb11 (must be 2)"; [ "$kb11" = 2 ] || fail=1   # v0+21
 kb12=$(LEAN_PATH=$PWD lean KnownBad12.lean 2>&1 | grep -c ': error'); echo "2m known-bad v0+22 (86 strips fit in 426 cells, 3 strips of 4 fit in 11): errors=$kb12 (must be 2)"; [ "$kb12" = 2 ] || fail=1   # v0+22
+kb13=$(LEAN_PATH=$PWD lean KnownBad13.lean 2>&1 | grep -c ': error'); echo "2n known-bad v0+23 (falling rates called rising, one blow-up law fits both windows): errors=$kb13 (must be 2)"; [ "$kb13" = 2 ] || fail=1   # v0+23
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'

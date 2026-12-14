@@ -199,3 +199,8 @@ Appended; nothing above changed.
 - The sheet is ONE piece above half its peak at every sample to t = 0.82; v0+21's "breaking into strips" was beads on a
   flat crest (strip counter, gate step 27). The depth — the steady measure — grows ever more slowly (rate 7.4 → 4.4 → 3.2)
   and the fixed T* rules find no end time on it. Lean StripCount: a grid band of 426 cells holds at most 85 resolvable strips.
+
+## v0+23 (2026-12-14), appended
+- Second verdict frozen: records/verdict_v0p23/VERDICT_082.md (t ≤ 0.82). Lean NoBlowupFit: falling growth rates fit no
+  power-law blow-up. A 2048 run from 0.80 gave one sample (agrees with 1536 to 0.05% in depth at 0.805) before the
+  workspace paused and stopped it.

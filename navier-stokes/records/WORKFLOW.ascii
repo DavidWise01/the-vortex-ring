@@ -464,3 +464,13 @@ WHAT THIS BOARD CANNOT SEE: past t = 0.82 (1536 zigzag 0.06 there). Through 0.82
 ever more slowly, and the sheet is one piece. Nothing in this window points to a collapse; nothing proves there is none later.
 TRACK 198 · remote gate         ✓ caught by a control: GitHub's gate failed step 27 — its runner has no scipy, and my step
                                 hid the error (2>/dev/null). Counter rewritten numpy-only, same counts; step now shows errors LIT
+
+v0+23 · 2026-12-14 · appended; nothing above changed
+TRACK 199 · second verdict      VERDICT_082.md frozen: one sheet, depth growth 7.4 → 4.4 → 3.2, no T* on width or depth,
+                                1536 losing resolution by 0.82; scoped to this can, this start, t ≤ 0.82                  LIT
+TRACK 200 · Lean NoBlowupFit    falling window rates fit no power-law blow-up (any T*, β); 74 > 44 > 32. KnownBad13      LIT
+TRACK 201 · 2048 hand-off       total to 12 digits; peak width −4.7% (call said < 1%); energy −4.0e-4                    DEAD (as called)
+TRACK 202 · 2048 at 0.805       depth +0.05%, width −0.8% vs 1536 — one sample, then the workspace paused and the run died AMBER
+SCOREBOARD v0+23  caught by a control: 0   caught by a person: 0   calls: 2 done/hit (V, L1), 1 missed (G1), 1 partial (G2),
+                  4 untested (G3-G6)
+WHAT THIS BOARD CANNOT SEE: anything past 0.82. The 2048 run that would have looked is one sample long.
