@@ -11,9 +11,17 @@ let ok=true;
 for(const focus of [false,true])for(const p of ['can','duel']){const[d,t]=run(0,p,200,focus);console.log(`29 ${focus?'focused':'uniform'} ${p}: |ΣrΓ drift| = ${d.toExponential(2)} after t = ${t.toFixed(3)} (must be < 1e-12)`);if(!(d<1e-12))ok=false}
 const[d]=run(1e-3,'can',200,true);console.log(`29 known-bad (hole in the outer wall, focused): drift ${d.toExponential(2)} (must be > 1e-6) ${d>1e-6?'caught':'MISSED'}`);if(!(d>1e-6))ok=false;
 console.log('29 CONSERVE TEST: '+(ok?'PASS':'FAIL'));
-function audit(old){const S=makeSolver(64,'can',8,.45,true);S.setOldCap(old);let worst=0;for(let k=1;k<=400;k++){S.step(0);if(k%40==0)worst=Math.max(worst,S.audit())}return[worst,S.t]}
+function audit(old){const S=makeSolver(64,'can',8,.45,true,'mc');S.setRecon(old?'mc-nocap':'mc');let worst=0;for(let k=1;k<=400;k++){S.step(0);if(k%40==0)worst=Math.max(worst,S.audit())}return[worst,S.t]}
 const[nw,tn]=audit(false),[ow]=audit(true);
 console.log(`30 face audit, focused N = 64 to t = ${tn.toFixed(3)}: faces outside their neighbours = ${nw} (must be 0)`);
-console.log(`30 known-bad (old centre-to-centre cap): faces outside = ${ow} (must be > 0) ${ow>0?'caught':'MISSED'}`);
+console.log(`30 known-bad (v0+26's centre-distance cap, no face cap): faces outside = ${ow} (must be > 0) ${ow>0?'caught':'MISSED'}`);
 const ok30=nw===0&&ow>0;console.log('30 FACE AUDIT: '+(ok30?'PASS':'FAIL'));
-process.exit(ok&&ok30?0:1);
+// v0+27 gate 31: the push term is the regrouped swirl exchange. Regrouping must hold to 1e-12 for the live state;
+// known-bad: one sign flipped on the z-faces must break it. And the push must converge to ∂z(Γ²)/r⁴ (error ÷ ≥ 3 per doubling).
+let ok31=true;{const S=makeSolver(64,'can',8,.45,true,'mc');for(let k=0;k<150;k++)S.step(0);const g=S.exchangeCheck(false),b=S.exchangeCheck(true);
+ console.log(`31 regrouping Σ F·H = Σ ψ·D: rel. error ${g.toExponential(2)} (must be < 1e-12); known-bad flipped sign: ${b.toExponential(2)} (must be > 1e-3) ${b>1e-3?'caught':'MISSED'}`);if(!(g<1e-12&&b>1e-3))ok31=false}
+{let prev=null;for(const N of [48,96]){const S=makeSolver(N,'can',8,.45,false,'mc'),n1=N+1,D=S.pushAt();let me=0,mv=0;
+ for(let i=1;i<N;i++)for(let j=1;j<N;j++){const r=S.rn[i],z=S.zn[j];if(r<.1)continue;const g=8*r*r*Math.exp(-((r-.45)**2+(z-.5)**2)/(2*.0144)),ex=2*g*g*(-(z-.5)/.0144)/r**4,nu=-D[i*n1+j]/(2*S.hc[i]*S.kc[j])/r;me=Math.max(me,Math.abs(nu-ex));mv=Math.max(mv,Math.abs(ex))}
+ const e=me/mv;console.log(`31 push vs ∂z(Γ²)/r⁴, N = ${N}: max rel. error ${e.toExponential(2)}`+(prev?` (ratio ${(prev/e).toFixed(2)}, must be ≥ 3)`:''));if(prev&&prev/e<3)ok31=false;prev=e}}
+console.log('31 EXCHANGE: '+(ok31?'PASS':'FAIL'));
+process.exit(ok&&ok30&&ok31?0:1);

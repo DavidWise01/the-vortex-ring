@@ -1146,3 +1146,37 @@ theorem old_cap_overshoots : ∃ d d' p : Int, 0 < d ∧ 0 < d' ∧ p * (d + d')
   ⟨3, 1, 3, by decide⟩
 
 end LimiterCap
+
+/-! ## v0+27 · Exchange — the push term pays out exactly what the swirl faces hand over.
+One column of corners j = 0..m with ψ = p j (p 0 = p m = 0: the walls). Between corners j and j+1 sits a swirl face
+carrying flux p (j+1) − p j and exchange h j (the face's share of swirl energy). The lab builds the push at corner j
+from the faces that meet there: D j = h (j−1) − h j, where corner m's lower face is m−1 and nothing sits past
+the walls. X1 is the energy the faces move: Σ_faces (flux × h). X2 is what the corners are paid: Σ_corners p j × D j.
+Abel summation (summation by parts) makes them equal when ψ vanishes at both walls. That is the regrouping gate 31
+checks on the live state, here proved for every column, every ψ, and every h. -/
+namespace Exchange
+open Conserve
+
+/-- E1: summation by parts (Abel) -/
+theorem abel (p h : Nat → Int) : ∀ m,
+    S m (fun j => (p (j + 1) - p j) * h j) = p m * h m - p 0 * h 0 - S m (fun j => p (j + 1) * (h (j + 1) - h j))
+  | 0 => by simp [S]
+  | m + 1 => by
+    simp only [S]
+    rw [abel p h m]
+    simp only [Int.sub_mul, Int.mul_sub]
+    omega
+
+/-- E2: with ψ zero at both walls, the faces' total equals minus the corners' total — the push term pays out exactly
+what the swirl faces hand over -/
+theorem faces_eq_corners (p h : Nat → Int) (m : Nat) (h0 : p 0 = 0) (hm : p m = 0) :
+    S m (fun j => (p (j + 1) - p j) * h j) = - S m (fun j => p (j + 1) * (h (j + 1) - h j)) := by
+  rw [abel p h m, h0, hm]; simp
+
+/-- E3: a ψ left nonzero at a wall breaks it — one face, ψ = (0, 1), h = (0, 1): the faces move 0, the corners pay −1 -/
+theorem wall_leak_breaks :
+    S 1 (fun j => ((if j + 1 = 1 then (1 : Int) else 0) - (if j = 1 then 1 else 0)) * (if j = 1 then 1 else 0))
+      ≠ - S 1 (fun j => (if j + 1 = 1 then (1 : Int) else 0) * ((if j + 1 = 1 then 1 else 0) - (if j = 1 then 1 else 0))) := by
+  decide
+
+end Exchange

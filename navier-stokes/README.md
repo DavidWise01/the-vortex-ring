@@ -219,3 +219,8 @@ Appended; nothing above changed.
 - lab.html live solver on a FOCUSED grid (toggle: focused / uniform, same cell count). Energy loss is NOT at the sheet:
   focus leaves it unchanged at t = 0.82 and makes it worse later; it does deepen the peak 2.2x. Limiter given a geometric
   cap (old one overshot on stretched cells). Gate 30 face audit; Lean LimiterCap + KnownBad16 (gate 2q). records/calls-v0p26.md.
+
+## v0+27 (2026-12-14), appended
+- lab.html: rolling rη moved to the corners; the push term is built from the swirl faces, so the exchange is exact (gate 31, Lean Exchange,
+  KnownBad17 / gate 2r). Koren rebuild = MC at t = 0.82. The early energy rise is real and lives in the carrying of η (a ring with
+  no swirl rises too), not in the push. records/calls-v0p27.md (4 LIT, 4 DEAD).

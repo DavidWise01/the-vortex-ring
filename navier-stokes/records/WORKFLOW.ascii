@@ -519,3 +519,20 @@ SCOREBOARD v0+26  caught by a control: 3 (gate 30 known-bad, planted; gate 29 ho
                   caught by a person: 0   calls: F1 F3 F4 F5 L1 L2 L3 LIT · F2 F6 DEAD · L4 DEAD to the bit, LIT to 1e-15
 WHAT THIS BOARD CANNOT SEE: whether the focused grid's deeper peak is the flow or the focus. Only the recorded gated
 runs (focused AND checked against finer grids) answer that, and they stop at t = 0.82.
+
+== v0+27 (2026-12-14) · ROLLING MOVED TO THE CORNERS · THE PUSH PAYS EXACTLY · THE RISE IS IN THE CARRYING ==
+TRACK 231 · Koren rebuild           t = 0.82 energy identical to MC (0.9085): the loss is not the limiter's order (S1)      DEAD
+TRACK 232 · matched readout         rises more than the cell readout: the early rise is real (R1)                          DEAD
+TRACK 233 · corner-η layout         rη on corners where ψ is solved; no 4-cell averaging into the solve                    LIT
+TRACK 234 · exact-exchange push     built from the swirl faces; regrouping exact 3e-16; converges 2nd order (R2)           LIT
+TRACK 235 · gate 31                 regrouping + convergence; known-bad flipped sign caught                       [control] LIT
+TRACK 236 · rise survives           5.3e-3 focused, 3.2e-3 uniform (R3); smoke with no swirl rises too                     DEAD
+TRACK 237 · rise located            the carrying of η (limiter sharpening + RK2), not the push, not ψ convergence         LIT
+TRACK 238 · wall-face NaN           hole known-bad returned NaN: the rebuild read past the wall; fixed           [control] caught
+TRACK 239 · Lean Exchange           Abel summation; faces = −corners when ψ vanishes on the walls; a wall leak breaks it   LIT
+TRACK 240 · energy at 0.82          corner layout 0.001–0.002 lower than v0+26 (R4)                                        DEAD (narrow)
+SCOREBOARD v0+27  caught by a control: 2 (gate 29 hole → NaN; gate 31 flipped sign, planted)   caught by a person: 0
+                  calls: S2 S3 R2 R5 LIT · S1 R1 R3 R4 DEAD
+WHAT THIS BOARD CANNOT SEE: an exact exchange says energy moves honestly between swirl and rolling. It says nothing
+about energy made or lost inside the carrying of either one, and that carrying is where both the early rise and the
+late loss now sit.
