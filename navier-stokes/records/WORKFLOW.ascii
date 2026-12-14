@@ -502,3 +502,20 @@ SCOREBOARD v0+25  caught by a control: 2 (gate 29 known-bad, planted; zero-warni
                   calls: B1 B2 B4 LIT, B3 LIT by meter / frames blind, B5 DEAD, B6 LIT
 WHAT THIS BOARD CANNOT SEE: conservation of the total says nothing about where the spin sits; a solver can keep Σ rΓ
 exactly and still smear the sheet. Energy (falling) is the gauge for that, and it is still the lab's weak spot.
+
+== v0+26 (2026-12-14) · THE LIVE SOLVER ON A FOCUSED GRID · THE LIMITER'S GEOMETRIC CAP ==
+TRACK 220 · focused live grid       same 96 x 96 cells, the gated solver's gentle focus; cells 4.4x smaller at the sheet LIT
+TRACK 221 · energy vs focus         t = 0.82: 0.913 focused vs 0.910 uniform; t = 2.15: 0.70 vs 0.84 (F2)                DEAD
+TRACK 222 · where energy goes       N 192 uniform 0.948 at 0.82; half dt no help: spread-out spatial smearing            LIT
+TRACK 223 · what focus buys         peak 174 vs 78 by t ~ 0.75; 3x cost (F5)                                             LIT
+TRACK 224 · ψ under-solved          30 sweeps read energy 0.5% HIGH on the stretched grid; 120 sweeps now                LIT
+TRACK 225 · early energy rise       +0.25% before t = 0.3 on the focused grid, any sweep count                           AMBER
+TRACK 226 · limiter overshoot       old cap let 1257 face values pass their neighbour on the focused grid; new cap 0     LIT
+TRACK 227 · gate 30 face audit      0 outside with the new cap; known-bad old cap 823                         [control] LIT
+TRACK 228 · Lean LimiterCap         new cap keeps the face between; old cap safe only if not wider; 3,1,3 overshoots     LIT
+TRACK 229 · axiom gate              first K1 proof used Classical.choice; refused, split                      [control] caught
+TRACK 230 · axis spike (v0+25)      gone on the focused N = 48 grid (F6): a coarse-uniform artefact                      DEAD (call)
+SCOREBOARD v0+26  caught by a control: 3 (gate 30 known-bad, planted; gate 29 hole, planted; axiom gate on K1)
+                  caught by a person: 0   calls: F1 F3 F4 F5 L1 L2 L3 LIT · F2 F6 DEAD · L4 DEAD to the bit, LIT to 1e-15
+WHAT THIS BOARD CANNOT SEE: whether the focused grid's deeper peak is the flow or the focus. Only the recorded gated
+runs (focused AND checked against finer grids) answer that, and they stop at t = 0.82.

@@ -1116,3 +1116,33 @@ theorem hole_leaks : S2 1 1 (fun i _j => (0 : Int) - (((if i + 1 = 1 then 1 else
   decide
 
 end Conserve
+
+/-! ## v0+26 · LimiterCap — why the limiter needed a geometric cap on a stretched grid.
+Integer model. A cell holds b, its neighbour across a face holds c ≥ b. The reconstructed face value is b + o,
+o = the offset (slope × half the cell width). Doubled units throughout: p = 2·o, d = this cell's width,
+d' = the neighbour's width, g = c − b. The OLD cap limited the slope by twice the slope between CENTRES, which in
+these units reads p·(d + d') ≤ 4·d·g. The NEW cap limits the offset itself: p ≤ 2·g. -/
+namespace LimiterCap
+
+/-- K1: the new cap keeps the face value between the two cell values -/
+theorem new_cap_between (b c p : Int) (_hbc : b ≤ c) (hp0 : 0 ≤ p) (hp : p ≤ 2 * (c - b)) :
+    2 * b ≤ 2 * b + p ∧ 2 * b + p ≤ 2 * c :=
+  ⟨by omega, by omega⟩
+
+/-- K2: the old cap is safe when this cell is no wider than its neighbour -/
+theorem old_cap_safe_if_not_wider (d d' p g : Int) (hd : 0 < d) (hdd : d ≤ d') (hp0 : 0 ≤ p)
+    (hold : p * (d + d') ≤ 4 * d * g) : p ≤ 2 * g := by
+  have h1 : p * (d + d) ≤ p * (d + d') := Int.mul_le_mul_of_nonneg_left (by omega) hp0
+  have h2 : d * (2 * p) ≤ d * (2 * (2 * g)) := by
+    have e1 : p * (d + d) = d * (2 * p) := by rw [Int.mul_comm p (d + d), Int.add_mul, ← Int.two_mul, Int.mul_left_comm]
+    have e2 : 4 * d * g = d * (2 * (2 * g)) := by
+      rw [Int.mul_comm 4 d, Int.mul_assoc, ← Int.mul_assoc 2 2 g]; rfl
+    rw [← e1, ← e2]; exact Int.le_trans h1 hold
+  have h3 : 2 * p ≤ 2 * (2 * g) := Int.le_of_mul_le_mul_left h2 hd
+  omega
+
+/-- K3: and it overshoots when this cell is wider: widths 3 and 1, step 1 — the old cap allows p = 3 > 2 -/
+theorem old_cap_overshoots : ∃ d d' p : Int, 0 < d ∧ 0 < d' ∧ p * (d + d') ≤ 4 * d * 1 ∧ 2 * 1 < p :=
+  ⟨3, 1, 3, by decide⟩
+
+end LimiterCap

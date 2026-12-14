@@ -146,3 +146,8 @@ originals; nothing is copied here except the Lean of this repo.
 - lab.html live solver now carries rΓ and rη in conserving (flux) form: Σ rΓ holds to ~1e-15 (gate 29, tests/lab_conserve.js,
   with a hole-in-the-wall known-bad). Recorded run 25 -> 30 frames (tests/record_frames.py, the recipe written down).
   Lean Conserve + KnownBad15 (gate 2p). records/calls-v0p25.md. graveyard: the semi-Lagrangian live carrying, the minmod limiter.
+
+## v0+26 (2026-12-14), appended
+- lab.html live solver on a FOCUSED grid (toggle: focused / uniform, same cell count). Energy loss is NOT at the sheet:
+  focus leaves it unchanged at t = 0.82 and makes it worse later; it does deepen the peak 2.2x. Limiter given a geometric
+  cap (old one overshot on stretched cells). Gate 30 face audit; Lean LimiterCap + KnownBad16 (gate 2q). records/calls-v0p26.md.
