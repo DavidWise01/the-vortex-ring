@@ -44,6 +44,8 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
  <div id="liveBox"><div class="sec"><span>Starting state</span><span class="mono">keys 1–4</span></div>
   <div class="grid2"><button class="btn on" data-p="can">1 · Our can</button><button class="btn" data-p="smoke">2 · Smoke ring</button><button class="btn" data-p="duel">3 · Two rings</button><button class="btn" data-p="decay">4 · Viscous</button></div>
   <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2"><button class="btn on" data-g="foc">Focused at the sheet</button><button class="btn" data-g="uni">Uniform</button></div>
+  <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2"><button class="btn on" data-c="flux">Limited flux (MC)</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button></div>
+  <label class="sl"><div class="h"><span>Smoothing κ (Arakawa only; ρ-form: can only remove energy)</span><b id="vK">0.00030</b></div><input id="sK" type="range" min="0" max="0.002" step="0.00005" value="0.0003"></label>
   <label class="sl"><div class="h"><span>Swirl strength A (Γ = A·r²·blob)</span><b id="vA">8.0</b></div><input id="sA" type="range" min="0" max="16" step="0.5" value="8"></label>
   <label class="sl"><div class="h"><span>Viscosity ν</span><b id="vNu">0.0000</b></div><input id="sNu" type="range" min="0" max="0.004" step="0.0001" value="0"></label>
   <label class="sl"><div class="h"><span>Ring centre r₀</span><b id="vR0">0.45</b></div><input id="sR0" type="range" min="0.2" max="0.75" step="0.01" value="0.45"></label>
@@ -59,7 +61,7 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
   <div class="stat"><span>energy E/E₀</span><b id="stE" style="color:var(--cyan)">1</b></div><div class="stat"><span>Σ rΓ drift (must stay ~0)</span><b id="stG" style="color:var(--violet)">1</b></div><div class="stat"><span>dt</span><b id="stDt">—</b></div></div></div>
  <div><div class="sec"><span>Meridional slice (r →, z ↑)</span><span class="legend"><i style="background:#38bdf8"></i>η&gt;0<i style="background:#fb7185"></i>η&lt;0</span></div><canvas id="slice" class="mini" width="300" height="300"></canvas></div>
  <div><div class="sec"><span>History</span><span class="legend"><i style="background:#fb7185"></i>depth<i style="background:#38bdf8"></i>E</span></div><canvas id="hist" class="mini" width="300" height="110"></canvas></div>
- <div class="note"><b>What runs here.</b> v0+27: a real axisymmetric solver of the equations above in your browser. Swirl rΓ lives in cells and is moved only through cell faces, whose fluxes come from the stream function ψ at the corners, so the total Σ rΓ holds to round-off (drift box). The rolling rη lives on the CORNERS, where ψ is solved, so the solve reads it directly. The push ∂z(Γ²)/r⁴ is built from the same swirl faces, so the rolling energy it adds is exactly the swirl energy the faces hand over (second order, checked against the formula). Default grid: focused like the gated solver's (same cell count); uniform on the toggle. What is still not right: energy rises about 0.3–0.5% early on. A run with no swirl at all also rises, so the cause is how the rolling is carried (the limiter and the time step), not the push. Late losses are smearing. The recorded mode is the gated run itself, 30 frames. <b>Ornament:</b> the glow, the particle jitter around the ring and the background gradient carry no information.</div>
+ <div class="note"><b>What runs here.</b> v0+28: a real axisymmetric solver in your browser, three-stage SSP-RK3 step. Swirl rΓ lives in cells and moves only through faces, so Σ rΓ holds to round-off (drift box). Rolling rη lives on the corners where ψ is solved, and the push ∂z(Γ²)/r⁴ trades energy with the swirl exactly. You choose how the rolling is carried. <i>Limited flux</i> (default) is the best measured: no early rise with the 3-stage step, energy 0.896 at t = 0.82 on the uniform grid, clean field. <i>Arakawa + smoothing</i> is the provable one: the carrying makes no energy at all, and the smoothing κ is written as ρ_t = κLρ with the solver's own operator, which is exactly viscosity and can only remove energy. Its cost: to look as clean as the flux scheme it needs κ ≈ 3e-4 and ends lower, 0.877. With κ = 0 it keeps all the energy but fills with grid-scale noise. Any remaining 1e-5-sized rise is the stream-function solve not being fully converged. The recorded mode is the gated run itself, 30 frames. <b>Ornament:</b> the glow, the particle jitter around the ring and the background gradient carry no information.</div>
 </aside>
 <script>
 (function(){'use strict';
@@ -82,15 +84,15 @@ function stretchNodes(N,f){const K=20000,cum=new Float64Array(K+1);const rho=x=>
 function faceRebuild(scheme,c,n,b,w,dp,dm){if(b===undefined)return c;const a=n-c,bb=c-b;if(a*bb<=0)return c;
  const ap=Math.abs(a)*w/(2*dp),bp=Math.abs(bb)*w/(2*dm),s=a>0?1:-1;
  const off=scheme==='koren'?Math.min(Math.abs(a),2*bp,(2*ap+bp)/3):scheme==='mc-nocap'?Math.min(2*ap,2*bp,.5*(ap+bp)) /* KNOWN-BAD: v0+26's centre-distance cap */:Math.min(Math.abs(a),2*ap,2*bp,.5*(ap+bp));return c+s*off}
-function makeSolver(N,preset,A,r0,focus,recon){
- recon=recon||'mc';
+function makeSolver(N,preset,A,r0,focus,recon,opts){
+ recon=recon||'mc';opts=opts||{};let carry=opts.carry||'flux',stepper=opts.stepper||'rk2',kappa=opts.kappa||0;
  const rn=focus?stretchNodes(N,FOCUS_R):Float64Array.from({length:N+1},(_,i)=>i/N),zn=focus?stretchNodes(N,FOCUS_Z):Float64Array.from({length:N+1},(_,i)=>i/N);
  const n1=N+1,NN=N*N,NC=n1*n1,rc=new Float64Array(N),zc=new Float64Array(N),dr=new Float64Array(N),dz=new Float64Array(N),hc=new Float64Array(n1),kc=new Float64Array(n1);
  for(let i=0;i<N;i++){rc[i]=(rn[i]+rn[i+1])/2;dr[i]=rn[i+1]-rn[i];zc[i]=(zn[i]+zn[i+1])/2;dz[i]=zn[i+1]-zn[i]}
  for(let i=1;i<N;i++){hc[i]=rc[i]-rc[i-1];kc[i]=zc[i]-zc[i-1]}
  const Q=new Float64Array(NN),G=new Float64Array(NN),P=new Float64Array(NC),Pc=new Float64Array(NN),M=new Float64Array(NC),E=new Float64Array(NC),
   Fr=new Float64Array(n1*N),Fz=new Float64Array(N*n1),D=new Float64Array(NC),
-  dQ=new Float64Array(NN),dM=new Float64Array(NC),Q1=new Float64Array(NN),M1=new Float64Array(NC);
+  dQ=new Float64Array(NN),dM=new Float64Array(NC),Q1=new Float64Array(NN),M1=new Float64Array(NC),Q0=new Float64Array(NN),M0=new Float64Array(NC);
  const s2=2*.12*.12,g5=2*.05*.05;
  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const r=rc[i],z=zc[j];let g=0;
   if(preset==='can'||preset==='decay')g=A*r*r*Math.exp(-((r-r0)**2+(z-.5)**2)/s2);
@@ -132,6 +134,7 @@ function makeSolver(N,preset,A,r0,focus,recon){
    if(Aa){oQ[a]-=F*gf}if(B){oQ[b]+=F*gf}
    }
   for(let i=0;i<N;i++)for(let j=0;j<N;j++)oQ[i*N+j]/=dr[i]*dz[j];
+  if(carry==='flux'){
   // rolling on corners: dual r-faces at r = rc[i] between corners (i, j) and (i+1, j); flux −(ψ̄(i,j) − ψ̄(i,j−1))
   for(let i=0;i<N;i++)for(let j=1;j<N;j++){const F=-(Pc[i*N+j]-Pc[i*N+j-1]);if(F===0)continue;const a=i*n1+j,b=(i+1)*n1+j;let ef;
    if(F>0)ef=faceRebuild(recon,E[a],E[b],i>0?E[a-n1]:undefined,i>0?hc[i]:dr[0],rn[i+1]-rn[i],i>0?rn[i]-rn[i-1]:1);
@@ -142,19 +145,45 @@ function makeSolver(N,preset,A,r0,focus,recon){
    if(F>0)ef=faceRebuild(recon,E[a],E[b],j>0?E[a-1]:undefined,j>0?kc[j]:dz[0],zn[j+1]-zn[j],j>0?zn[j]-zn[j-1]:1);
    else ef=faceRebuild(recon,E[b],E[a],j+1<N?E[b+1]:undefined,j+1<N?kc[j+1]:dz[N-1],zn[j+1]-zn[j],j+1<N?zn[j+2]-zn[j+1]:1);
    chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(j>0)oM[a]-=F*ef;if(j+1<N)oM[b]+=F*ef}
+  }
   for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,ar=hc[i]*kc[j];oM[k]=oM[k]/ar-D[k]/(2*ar)}   // transport + exact-exchange push
+  if(carry==='arakawa'){   // v0+28: M_t = −J_index(ψ, η) / (corner area), Arakawa's average of three forms; ψ = η = 0 on the walls
+   for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,p=P,e=E,E_=k+n1,W_=k-n1,N_=k+1,S_=k-1;
+    const jpp=(p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_]);
+    const jpx=p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1]);
+    const jxp=e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]);
+    oM[k]-=(jpp+jpx+jxp)/12/(hc[i]*kc[j])}}
+  const kv=kappa+(carry==='arakawa'?nuNow:0);
+  if(kv>0){   // ρ-form smoothing/viscosity: ρ = r·M = r²η, ρ_t = kv·Lρ with the solve's own L  ⇒  energy change −2kv⟨ρ,ρ⟩ ≤ 0
+   for(let i=1;i<N;i++){const r=rn[i];for(let j=1;j<N;j++){const k=i*n1+j,rh=x=>x;
+    const rk=r*Ma[k],rE=rn[i+1]*Ma[k+n1],rW=rn[i-1]*Ma[k-n1],rN=r*Ma[k+1],rS=r*Ma[k-1];
+    const Lr=cE[i]*(i+1<N?rE:0)+cW[i]*(i-1>0?rW:0)+cN[j]*(j+1<N?rN:0)+cS[j]*(j-1>0?rS:0)-(cE[i]+cW[i]+cN[j]+cS[j])*rk;oM[k]+=kv*Lr/r}}}
   if(nuNow>0){for(let i=0;i<N;i++){const r=rc[i];for(let j=0;j<N;j++){const k=i*N+j,hp=i<N-1?rc[i+1]-r:dr[i],hm=i>0?r-rc[i-1]:dr[i],kp=j<N-1?zc[j+1]-zc[j]:dz[j],km=j>0?zc[j]-zc[j-1]:dz[j];
     const gp=i<N-1?G[k+N]:-G[k],gm=i>0?G[k-N]:-G[k],gU=j<N-1?G[k+1]:-G[k],gD=j>0?G[k-1]:-G[k];
     oQ[k]+=r*nuNow*(d2(gm,G[k],gp,hm,hp)-(gp-gm)/((hp+hm)*r)+d2(gD,G[k],gU,km,kp))}}
-   for(let i=1;i<N;i++){const r=rn[i];for(let j=1;j<N;j++){const k=i*n1+j,hp=rn[i+1]-r,hm=r-rn[i-1],kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1];
+   if(carry==='flux')for(let i=1;i<N;i++){const r=rn[i];for(let j=1;j<N;j++){const k=i*n1+j,hp=rn[i+1]-r,hm=r-rn[i-1],kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1];
     oM[k]+=r*nuNow*(d2(E[k-n1],E[k],E[k+n1],hm,hp)+3*(E[k+n1]-E[k-n1])/((hp+hm)*r)+d2(E[k-1],E[k],E[k+1],km,kp))}}}}
- prim(Q,M);poisson(600);
+ prim(Q,M);poisson(globalThis.SW0||4000);
  const hmin=Math.min(...dr,...dz);
  const S={N,n1,rn,zn,rc,zc,dr,dz,hc,kc,h:1/N,hmin,Q,M,G,E,P,Fr,Fz,D,t:0,dt:0,recon,
-  step(nu){nuNow=nu;poisson(120);const lim=fluxes();const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,.004);
+  step(nu){nuNow=nu;
+   if(stepper==='rk3'){   // SSP-RK3, ψ re-solved at every stage so the energy pairing holds stage by stage
+    if(!S._fresh)poisson(globalThis.SW3||60);let lim=fluxes();const kv=kappa+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,.004);
+    Q0.set(Q);M0.set(M);
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);poisson(globalThis.SW3||60);fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);poisson(globalThis.SW3||60);fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]/3+2/3*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=M0[k]/3+2/3*(M[k]+dt*dM[k]);
+    prim(Q,M);poisson(globalThis.SW3||60);S._fresh=true;S.t+=dt;S.dt=dt;return dt}   // ψ re-solved for the NEW state: readout and next step both use it
+   poisson(120);const lim=fluxes();const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kappa>0?.2*hmin*hmin/kappa:1,.004);
    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q1[k]=Q[k]+dt*dQ[k];for(let k=0;k<NC;k++)M1[k]=M[k]+dt*dM[k];
    L(Q1,M1,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.5*Q[k]+.5*(Q1[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.5*M[k]+.5*(M1[k]+dt*dM[k]);
    prim(Q,M);S.t+=dt;S.dt=dt;return dt},
+  // A1 check: Σ ψ·J over the interior for the CURRENT ψ and η (or random ones), relative to Σ |ψ·J|
+  jacobianCheck(rand){const p=rand?new Float64Array(NC):P,e=rand?new Float64Array(NC):E;if(rand)for(let i=1;i<N;i++)for(let j=1;j<N;j++){p[i*n1+j]=Math.random()-.5;e[i*n1+j]=Math.random()-.5}
+   let s1=0,s2=0;for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,E_=k+n1,W_=k-n1,N_=k+1,S_=k-1;
+    const J=((p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_])+p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1])
+     +e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]))/12;s1+=p[k]*J;s2+=Math.abs(p[k]*J)}return Math.abs(s1)/(s2||1)},
+  setOpts(o){if(o.carry)carry=o.carry;if(o.stepper)stepper=o.stepper;if(o.kappa!==undefined)kappa=o.kappa},
   gsum(){let s=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+=Q[i*N+j]*dr[i]*dz[j];return s},
   // energy ×2, paired the way the solve pairs it: Σ Γ²/r · cell area + Σ ψ · M · corner area
   energy(){let s=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+=G[i*N+j]**2/rc[i]*dr[i]*dz[j];
@@ -172,8 +201,8 @@ function makeSolver(N,preset,A,r0,focus,recon){
 /*END SOLVER*/
 
 let N=96,h=1/96,S=null,t=0,dt=0,E0=1,G0=1,paused=false,mode='live',preset='can';
-const par={A:8,nu:0,r0:0.45,sp:2,focus:true};
-function init(){S=makeSolver(N,preset,par.A,par.r0,par.focus);h=S.h;t=0;dt=0;E0=S.energy()||1;G0=S.gsum();hist.length=0;
+const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003};
+function init(){S=makeSolver(N,preset,par.A,par.r0,par.focus,'mc',{carry:par.carry,stepper:'rk3',kappa:par.carry==='arakawa'?par.kappa:0});h=S.h;t=0;dt=0;E0=S.energy()||1;G0=S.gsum();hist.length=0;
  $('regime').textContent='walls on every side · axis at r = 0 · start: '+({can:'our can (pure swirl, no rings yet)',smoke:'one smoke ring, no swirl',duel:'two opposite rings and some swirl',decay:'our can with viscosity'})[preset]}
 function step(){dt=S.step(par.nu);t=S.t}
 /* width at the peak: quadratic fit around max|eta|, principal axis of strongest curvature, half-depth crossing */
@@ -223,6 +252,8 @@ function regime(cells){if(!isFinite(cells))return'no clear sheet yet';if(cells<4
 function setMode(m){mode=m;$('mLive').classList.toggle('on',m==='live');$('mRec').classList.toggle('on',m==='rec');$('liveBox').style.display=m==='live'?'':'none';$('recBox').style.display=m==='rec'?'':'none';
  const b=$('badge');b.textContent=m==='live'?'LIVE SOLVER':'RECORDED RUN';b.className='badge '+(m==='live'?'live':'rec');if(m==='live')init()}
 $('mLive').onclick=()=>setMode('live');$('mRec').onclick=()=>setMode('rec');
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{par.carry=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));init()});
+$('sK').oninput=e=>{par.kappa=+e.target.value;$('vK').textContent=par.kappa.toFixed(5);if(S&&par.carry==='arakawa')S.setOpts({kappa:par.kappa})};
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc';document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));init()});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{preset=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));if(preset==='decay'){par.nu=.002;$('sNu').value=.002}else if(preset!=='decay'&&par.nu===.002){par.nu=0;$('sNu').value=0}syncLabels();init()});
 const bind=(sid,key,lab,fmt,re)=>{$(sid).oninput=e=>{par[key]=+e.target.value;$(lab).textContent=fmt(par[key]);if(re)init()}};

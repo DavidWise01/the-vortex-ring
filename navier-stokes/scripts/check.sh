@@ -26,6 +26,7 @@ kb14=$(LEAN_PATH=$PWD lean KnownBad14.lean 2>&1 | grep -c ': error'); echo "2o k
 kb15=$(LEAN_PATH=$PWD lean KnownBad15.lean 2>&1 | grep -c ': error'); echo "2p known-bad v0+25 (a hole in the wall is harmless, inner faces survive telescoping): errors=$kb15 (must be 2)"; [ "$kb15" = 2 ] || fail=1   # v0+25
 kb16=$(LEAN_PATH=$PWD lean KnownBad16.lean 2>&1 | grep -c ': error'); echo "2q known-bad v0+26 (the old limiter cap is always safe, the new cap overshoots): errors=$kb16 (must be 2)"; [ "$kb16" = 2 ] || fail=1   # v0+26
 kb17=$(LEAN_PATH=$PWD lean KnownBad17.lean 2>&1 | grep -c ': error'); echo "2r known-bad v0+27 (the exchange needs no walls, a flipped sign is fine): errors=$kb17 (must be 2)"; [ "$kb17" = 2 ] || fail=1   # v0+27
+kb18=$(LEAN_PATH=$PWD lean KnownBad18.lean 2>&1 | grep -c ': error'); echo "2s known-bad v0+28 (a symmetric form vanishes too, RK2 shrinks): errors=$kb18 (must be 2)"; [ "$kb18" = 2 ] || fail=1   # v0+28
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -96,5 +97,5 @@ pm=$(python3 ../tests/peak_meter.py); pm_rc=$?; sed 's/^/   /' <<<"$pm"; [ $pm_r
 echo "27 the strip counter (3 planted strips -> 3; noisy single strip -> 1; a rippled ridge -> 1 where a maxima-counter says 7):"   # v0+22
 st=$(python3 ../tests/strips.py 2>&1); st_rc=$?; sed 's/^/   /' <<<"$st"; [ $st_rc = 0 ] || fail=1
 lc=$(cd .. && python3 tests/lab_check.py lab.html 2>&1); echo "$lc"; [ $? = 0 ] && grep -q "known-bad (frame quietly rescaled): caught" <<<"$lc" && grep -q "lab frames: ok" <<<"$lc" || fail=1   # v0+24 gate 28
-cv=$(cd .. && node tests/lab_conserve.js lab.html 2>&1); echo "$cv"; grep -q "CONSERVE TEST: PASS" <<<"$cv" && grep -q "FACE AUDIT: PASS" <<<"$cv" && grep -q "EXCHANGE: PASS" <<<"$cv" || fail=1   # v0+25 gate 29, v0+26 gate 30, v0+27 gate 31
+cv=$(cd .. && node tests/lab_conserve.js lab.html 2>&1); echo "$cv"; grep -q "CONSERVE TEST: PASS" <<<"$cv" && grep -q "FACE AUDIT: PASS" <<<"$cv" && grep -q "EXCHANGE: PASS" <<<"$cv" && grep -q "ARAKAWA: PASS" <<<"$cv" || fail=1   # v0+25 gate 29, v0+26 gate 30, v0+27 gate 31, v0+28 gate 32
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

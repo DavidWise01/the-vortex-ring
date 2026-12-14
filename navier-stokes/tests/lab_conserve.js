@@ -24,4 +24,16 @@ let ok31=true;{const S=makeSolver(64,'can',8,.45,true,'mc');for(let k=0;k<150;k+
  for(let i=1;i<N;i++)for(let j=1;j<N;j++){const r=S.rn[i],z=S.zn[j];if(r<.1)continue;const g=8*r*r*Math.exp(-((r-.45)**2+(z-.5)**2)/(2*.0144)),ex=2*g*g*(-(z-.5)/.0144)/r**4,nu=-D[i*n1+j]/(2*S.hc[i]*S.kc[j])/r;me=Math.max(me,Math.abs(nu-ex));mv=Math.max(mv,Math.abs(ex))}
  const e=me/mv;console.log(`31 push vs ∂z(Γ²)/r⁴, N = ${N}: max rel. error ${e.toExponential(2)}`+(prev?` (ratio ${(prev/e).toFixed(2)}, must be ≥ 3)`:''));if(prev&&prev/e<3)ok31=false;prev=e}}
 console.log('31 EXCHANGE: '+(ok31?'PASS':'FAIL'));
-process.exit(ok&&ok30&&ok31?0:1);
+// v0+28 gate 32: Arakawa carrying makes no energy. (a) Σψ·J on random fields < 1e-12 of Σ|ψ·J|, both grids. (b) smoke ring, no swirl,
+// Arakawa + RK3 + κ, stream function solved hard: energy never steps up. Known-bad: the same with the 2-stage step MUST rise.
+let ok32=true;
+for(const f of [false,true]){const S=makeSolver(64,'smoke',8,.45,f,'mc',{carry:'arakawa',stepper:'rk3',kappa:3e-4});const r=S.jacobianCheck(true);
+ console.log(`32 ${f?'focused':'uniform'} Σψ·J / Σ|ψ·J| on random fields: ${r.toExponential(2)} (must be < 1e-12)`);if(!(r<1e-12))ok32=false}
+function smoke(stepper){globalThis.SW0=6000;globalThis.SW3=200;const S=makeSolver(64,'smoke',8,.45,true,'mc',{carry:'arakawa',stepper,kappa:stepper==='rk3'?3e-4:0});
+ const e0=S.energy();let up=0,prev=1,rise=0;while(S.t<.2){S.step(0);const e=S.energy()/e0;if(e>prev*(1+1e-12))up++;prev=e;rise=Math.max(rise,e-1)}globalThis.SW0=undefined;globalThis.SW3=undefined;return[up,rise]}
+{const[u,r]=smoke('rk3'),[u2,r2]=smoke('rk2');
+ console.log(`32 smoke, focused, Arakawa + RK3 + κ: steps where energy went up = ${u}, max rise ${r.toExponential(2)} (must be 0 and ≤ 0)`);
+ console.log(`32 known-bad (2-stage step, no smoothing): max rise ${r2.toExponential(2)} (must be > 1e-5) ${r2>1e-5?'caught':'MISSED'}`);
+ if(!(u===0&&r<=0&&r2>1e-5))ok32=false}
+console.log('32 ARAKAWA: '+(ok32?'PASS':'FAIL'));
+process.exit(ok&&ok30&&ok31&&ok32?0:1);

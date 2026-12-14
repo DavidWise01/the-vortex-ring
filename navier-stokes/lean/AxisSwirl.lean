@@ -1180,3 +1180,39 @@ theorem wall_leak_breaks :
   decide
 
 end Exchange
+
+/-! ## v0+28 · Arakawa — why the new carrying makes no energy, and why the old step did.
+The energy that carrying adds is Σ_k ψ_k·J_k. For Arakawa's averaged Jacobian that sum is a quadratic form
+Σ_k Σ_l ψ_k ψ_l c(k,l) whose coefficients c (built from η) are SKEW: c(k,l) = −c(l,k). A1/R1: a skew quadratic form is zero,
+on any finite grid, whatever ψ. (Gate 32 measures that the lab's coded Jacobian has this property: Σψ·J ≈ 1e-17 of Σ|ψ·J|
+on random fields, uniform and focused.) T1/T2: the time step. On a pure carrying (rotation) mode, one step multiplies
+the squared size by |R(iy)|². RK2: (2 − y²)² + 4y² over 4. RK3: (6 − 3y²)² + (6y − y³)² over 36. At y = 1, RK2 gives 5/4
+(grows) and RK3 gives 34/36 (shrinks). -/
+namespace Arakawa
+open Conserve
+
+theorem S_neg (n : Nat) (a : Nat → Int) : S n (fun i => - a i) = - S n a := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [S, ih]; omega
+
+/-- R1: a skew quadratic form vanishes -/
+theorem skew_form_zero (n : Nat) (x : Nat → Int) (c : Nat → Nat → Int) (hc : ∀ k l, c k l = - c l k) :
+    S n (fun k => S n (fun l => x k * x l * c k l)) = 0 := by
+  have h1 : S n (fun k => S n (fun l => x k * x l * c k l)) = S n (fun l => S n (fun k => x k * x l * c k l)) :=
+    S_swap n n (fun k l => x k * x l * c k l)
+  have h2 : (fun l => S n (fun k => x k * x l * c k l)) = (fun l => - S n (fun k => x l * x k * c l k)) := by
+    funext l
+    rw [← S_neg]
+    congr 1; funext k
+    rw [hc k l, Int.mul_neg, Int.mul_comm (x k) (x l)]
+  rw [h2, S_neg] at h1
+  omega
+
+/-- T1: RK2 grows a carrying mode — at y = 1 the squared size goes ×5/4 -/
+theorem rk2_grows : (2 - 1 * 1 : Int) ^ 2 + 4 * (1 * 1) > 4 := by decide
+
+/-- T2: RK3 shrinks it — at y = 1 the squared size goes ×34/36 -/
+theorem rk3_shrinks : (6 - 3 * (1 * 1) : Int) ^ 2 + (6 * 1 - 1 * 1 * 1) ^ 2 < 36 := by decide
+
+end Arakawa

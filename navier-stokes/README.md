@@ -224,3 +224,8 @@ Appended; nothing above changed.
 - lab.html: rolling rη moved to the corners; the push term is built from the swirl faces, so the exchange is exact (gate 31, Lean Exchange,
   KnownBad17 / gate 2r). Koren rebuild = MC at t = 0.82. The early energy rise is real and lives in the carrying of η (a ring with
   no swirl rises too), not in the push. records/calls-v0p27.md (4 LIT, 4 DEAD).
+
+## v0+28 (2026-12-14), appended
+- lab.html: three-stage (SSP-RK3) step; choice of carrying for the rolling: limited flux (default, measured best) or Arakawa +
+  ρ-form smoothing (provably no energy made; smoothing = viscosity's own form). The early rise is gone. Start-up ψ now converged.
+  Gate 32; Lean Arakawa + KnownBad18 (gate 2s). records/calls-v0p28.md (6 LIT, 1 DEAD).

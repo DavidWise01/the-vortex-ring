@@ -536,3 +536,21 @@ SCOREBOARD v0+27  caught by a control: 2 (gate 29 hole → NaN; gate 31 flipped 
 WHAT THIS BOARD CANNOT SEE: an exact exchange says energy moves honestly between swirl and rolling. It says nothing
 about energy made or lost inside the carrying of either one, and that carrying is where both the early rise and the
 late loss now sit.
+
+== v0+28 (2026-12-14) · ARAKAWA CARRYING · ρ-FORM SMOOTHING = VISCOSITY · THREE-STAGE STEP · THE RISE IS GONE ==
+TRACK 241 · Arakawa Jacobian        index-space J on the stretched grid; Σψ·J ~ 1e-18 on random fields (A1)            LIT
+TRACK 242 · ρ-form smoothing        ρ_t = κLρ with the solve's own L: energy change −2κ⟨ρ,ρ⟩ ≤ 0; L(r²η) is exactly viscosity  LIT
+TRACK 243 · SSP-RK3                 RK2 grows carrying modes (1 + y⁴/4); RK3 shrinks them; ψ re-solved every stage      LIT
+TRACK 244 · rise, flux + RK3        can 3.2e-3 → 0 (A6)                                                                  LIT
+TRACK 245 · rise, Arakawa + RK3     smoke and can: no step up (A2, A3)                                                   LIT
+TRACK 246 · start-up ψ              600 sweeps don't converge on the focused grid; E0 read low; a fake 1% rise   [person] caught
+TRACK 247 · κ = 0 noise             Arakawa alone keeps every bit of energy and grows grid noise (A4)                    LIT
+TRACK 248 · clean costs energy      κ for a clean field: 0.877 vs flux's 0.896 at 0.82 (A5)                              DEAD
+TRACK 249 · gate 32                 Jacobian check + smoke never rises; known-bad RK2 rises 1.1e-3              [control] LIT
+TRACK 250 · Lean Arakawa            a skew quadratic form vanishes; RK2 grows ×5/4, RK3 shrinks ×34/36 at y = 1          LIT
+TRACK 251 · lab default             limited flux + RK3 (measured best); Arakawa + κ on the toggle (provable)             LIT
+TRACK 252 · v0+26/27 focused rise   partly start-up ψ, not dynamics: those turns' focused numbers carry this asterisk [nobody asked] noted
+SCOREBOARD v0+28  caught by a control: 0 (gate 32's known-bad is planted)   caught by a person: 1 (the start-up ψ)
+                  calls: A1 A3 A4 A6 A7 LIT · A2 LIT after fix · A5 DEAD
+WHAT THIS BOARD CANNOT SEE: "never rises" now holds, but whatever energy is lost is lost to the scheme's smoothing, not to the
+physics. With ν = 0 the true flow keeps all of it until the sheet goes below the grid, and no live grid here can say when that is.
