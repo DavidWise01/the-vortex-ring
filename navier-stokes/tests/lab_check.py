@@ -7,8 +7,8 @@ s=open(sys.argv[1] if len(sys.argv)>1 else 'lab.html').read()
 m=re.search(r'const REC=(\[.*?\]);\n',s,re.S); R=json.loads(m.group(1))
 def check(R):
     bad=[]
-    if len(R)!=25: bad.append('frames %d'%len(R))
-    if any(b['t']<=a['t'] for a,b in zip(R,R[1:])): bad.append('t not rising')
+    if len(R)!=30: bad.append('frames %d'%len(R))   # v0+25: 25 -> 30
+    if any((b['t'],b['N'])<=(a['t'],a['N']) for a,b in zip(R,R[1:])): bad.append('t not rising')   # v0+25: same t allowed on a finer grid
     for f in R:
         q=base64.b64decode(f['e']); top=max(abs((x if x<128 else x-256)) for x in q)
         if (top/127)**2*f['mx']>f['stored_peak' if 'stored_peak' in f else 'mx']*1.0000001: bad.append('frame %.3f beats its peak'%f['t'])

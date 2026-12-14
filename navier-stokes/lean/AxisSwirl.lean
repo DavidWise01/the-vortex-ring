@@ -1035,3 +1035,84 @@ theorem decode_top (mx : Nat) : 127 * 127 * mx = 16129 * mx := by
   rfl
 
 end LabBounds
+
+/-! ## v0+25 · Conserve — a flux-form step keeps the total, proved on a whole n×m grid.
+Cells (i, j), i < n, j < m. F i j = flux through the r-face at the low side of column i (faces 0..n),
+H i j = flux through the z-face at the low side of row j (faces 0..m). Walls carry zero: F 0 j = F n j = 0,
+H i 0 = H i m = 0. A step sets Q' i j = Q i j − ((F (i+1) j − F i j) + (H i (j+1) − H i j)).
+Integers stand in for the fixed-point totals; the lab's floats add only round-off (gate 29 measures that). -/
+namespace Conserve
+
+/-- running sum over 0..n-1 -/
+def S : Nat → (Nat → Int) → Int
+  | 0, _ => 0
+  | k + 1, g => S k g + g k
+
+/-- whole-grid sum -/
+def S2 (n m : Nat) (g : Nat → Nat → Int) : Int := S n (fun i => S m (fun j => g i j))
+
+theorem S_add (n : Nat) (a b : Nat → Int) : S n (fun i => a i + b i) = S n a + S n b := by
+  induction n with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; omega
+
+theorem S_sub (n : Nat) (a b : Nat → Int) : S n (fun i => a i - b i) = S n a - S n b := by
+  induction n with
+  | zero => simp [S]
+  | succ k ih => simp only [S, ih]; omega
+
+theorem S_zero (n : Nat) : S n (fun _ => 0) = 0 := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [S, ih]; omega
+
+theorem S_congr (n : Nat) (a b : Nat → Int) (h : ∀ i, i < n → a i = b i) : S n a = S n b := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [S]
+    rw [ih (fun i hi => h i (by omega)), h k (by omega)]
+
+/-- C1: telescoping — the faces inside cancel, only the two walls remain -/
+theorem tele (f : Nat → Int) : ∀ n, S n (fun i => f (i + 1) - f i) = f n - f 0
+  | 0 => by simp [S]
+  | k + 1 => by simp only [S, tele f k]; omega
+
+/-- sums can be taken in either order -/
+theorem S_swap (n m : Nat) (g : Nat → Nat → Int) :
+    S n (fun i => S m (fun j => g i j)) = S m (fun j => S n (fun i => g i j)) := by
+  induction n with
+  | zero => simp only [S]; exact (S_zero m).symm
+  | succ k ih =>
+    simp only [S]; rw [ih, ← S_add]
+
+/-- C2: the net flux summed over the whole grid is zero when every wall face carries zero -/
+theorem net_flux_zero (n m : Nat) (F H : Nat → Nat → Int)
+    (hF0 : ∀ j, F 0 j = 0) (hFn : ∀ j, F n j = 0) (hH0 : ∀ i, H i 0 = 0) (hHm : ∀ i, H i m = 0) :
+    S2 n m (fun i j => (F (i + 1) j - F i j) + (H i (j + 1) - H i j)) = 0 := by
+  unfold S2
+  have e1 : ∀ i, S m (fun j => (F (i + 1) j - F i j) + (H i (j + 1) - H i j))
+      = S m (fun j => F (i + 1) j - F i j) + S m (fun j => H i (j + 1) - H i j) := fun i => S_add m _ _
+  have e2 : ∀ i, S m (fun j => H i (j + 1) - H i j) = 0 := by
+    intro i; rw [tele (fun j => H i j) m, hHm, hH0]; rfl
+  simp only [e1, e2, Int.add_zero]
+  rw [S_swap n m (fun i j => F (i + 1) j - F i j)]
+  have e3 : ∀ j, S n (fun i => F (i + 1) j - F i j) = 0 := by
+    intro j; rw [tele (fun i => F i j) n, hFn, hF0]; rfl
+  simp only [e3]; exact S_zero m
+
+/-- C3: so one flux-form step leaves the grid total unchanged -/
+theorem step_conserves (n m : Nat) (Q F H : Nat → Nat → Int)
+    (hF0 : ∀ j, F 0 j = 0) (hFn : ∀ j, F n j = 0) (hH0 : ∀ i, H i 0 = 0) (hHm : ∀ i, H i m = 0) :
+    S2 n m (fun i j => Q i j - ((F (i + 1) j - F i j) + (H i (j + 1) - H i j))) = S2 n m Q := by
+  have h := net_flux_zero n m F H hF0 hFn hH0 hHm
+  unfold S2 at *
+  have e : ∀ i, S m (fun j => Q i j - ((F (i + 1) j - F i j) + (H i (j + 1) - H i j)))
+      = S m (fun j => Q i j) - S m (fun j => (F (i + 1) j - F i j) + (H i (j + 1) - H i j)) := fun i => S_sub m _ _
+  simp only [e]; rw [S_sub, h, Int.sub_zero]
+
+/-- C4: a hole in one wall face breaks it — with F n 0 = 1 on a 1×1 grid the total drops by exactly 1 -/
+theorem hole_leaks : S2 1 1 (fun i _j => (0 : Int) - (((if i + 1 = 1 then 1 else 0) - 0) + (0 - 0))) = -1 := by
+  decide
+
+end Conserve

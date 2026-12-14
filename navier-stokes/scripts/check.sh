@@ -23,6 +23,7 @@ kb11=$(LEAN_PATH=$PWD lean KnownBad11.lean 2>&1 | grep -c ': error'); echo "2l k
 kb12=$(LEAN_PATH=$PWD lean KnownBad12.lean 2>&1 | grep -c ': error'); echo "2m known-bad v0+22 (86 strips fit in 426 cells, 3 strips of 4 fit in 11): errors=$kb12 (must be 2)"; [ "$kb12" = 2 ] || fail=1   # v0+22
 kb13=$(LEAN_PATH=$PWD lean KnownBad13.lean 2>&1 | grep -c ': error'); echo "2n known-bad v0+23 (falling rates called rising, one blow-up law fits both windows): errors=$kb13 (must be 2)"; [ "$kb13" = 2 ] || fail=1   # v0+23
 kb14=$(LEAN_PATH=$PWD lean KnownBad14.lean 2>&1 | grep -c ': error'); echo "2o known-bad v0+24 (clamp lets a value escape, decoded frame beats its own peak): errors=$kb14 (must be 2)"; [ "$kb14" = 2 ] || fail=1   # v0+24
+kb15=$(LEAN_PATH=$PWD lean KnownBad15.lean 2>&1 | grep -c ': error'); echo "2p known-bad v0+25 (a hole in the wall is harmless, inner faces survive telescoping): errors=$kb15 (must be 2)"; [ "$kb15" = 2 ] || fail=1   # v0+25
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -93,4 +94,5 @@ pm=$(python3 ../tests/peak_meter.py); pm_rc=$?; sed 's/^/   /' <<<"$pm"; [ $pm_r
 echo "27 the strip counter (3 planted strips -> 3; noisy single strip -> 1; a rippled ridge -> 1 where a maxima-counter says 7):"   # v0+22
 st=$(python3 ../tests/strips.py 2>&1); st_rc=$?; sed 's/^/   /' <<<"$st"; [ $st_rc = 0 ] || fail=1
 lc=$(cd .. && python3 tests/lab_check.py lab.html 2>&1); echo "$lc"; [ $? = 0 ] && grep -q "known-bad (frame quietly rescaled): caught" <<<"$lc" && grep -q "lab frames: ok" <<<"$lc" || fail=1   # v0+24 gate 28
+cv=$(cd .. && node tests/lab_conserve.js lab.html 2>&1); echo "$cv"; grep -q "CONSERVE TEST: PASS" <<<"$cv" || fail=1   # v0+25 gate 29
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

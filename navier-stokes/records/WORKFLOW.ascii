@@ -486,3 +486,19 @@ TRACK 209 · the uploaded page       its physics is a hand-tuned toy ODE; fracta
 SCOREBOARD v0+24  caught by a control: 1 (gate 28 known-bad, planted)   caught by a person: 0   calls: 5 LIT, 1 DEAD (C2)
 WHAT THIS BOARD CANNOT SEE: the live solver is a teaching model on a coarse grid; it is not the gated solver and its
 numbers past the 4-cell line are the grid's, not the flow's.
+
+== v0+25 (2026-12-14) · THE LIVE SOLVER KEEPS ITS SPIN · 30 RECORDED FRAMES · LEAN CONSERVE ==
+TRACK 210 · conserving live solver  Q = rΓ, M = rη in cells, ψ on corners, face fluxes from corner ψ, MC limiter, RK2  LIT
+TRACK 211 · Σ rΓ held (gate 29)     drift ~1e-15 to t = 1.2 (can, two rings); hole in the wall caught at 3.7e-3 [control] LIT
+TRACK 212 · energy, live            N 96: 0.985 @ 0.46, 0.85 @ 2.15; N 144: 0.925 @ 1.0 — the limiter's smearing costs energy AMBER
+TRACK 213 · C2 (v0+24) closed       the +20% spin drift is gone; the old carrying is in the graveyard                  LIT
+TRACK 214 · frame recipe recovered  tests/record_frames.py rebuilds the shipped t = 0.81 frame cell for cell            LIT
+TRACK 215 · 30 frames               + 1536 at 0.8025/0.8075/0.8125/0.8175 + 2048 at 0.805                              LIT
+TRACK 216 · frames saturate on ties both mirror rings reach 127 at 0.805: the 96² frame can't say which is stronger [nobody asked] noted
+TRACK 217 · Lean Conserve           telescoping, sum swap, net flux zero with sealed walls, step keeps the total       LIT
+TRACK 218 · B5 first-try call       one unused-name warning; the zero-warning gate refused it              [control] DEAD
+TRACK 219 · axis spike at N = 48    max |η| 395 near t = 3.2 on the coarsest live grid; not chased     [nobody asked] open
+SCOREBOARD v0+25  caught by a control: 2 (gate 29 known-bad, planted; zero-warning gate on B5)   caught by a person: 0
+                  calls: B1 B2 B4 LIT, B3 LIT by meter / frames blind, B5 DEAD, B6 LIT
+WHAT THIS BOARD CANNOT SEE: conservation of the total says nothing about where the spin sits; a solver can keep Σ rΓ
+exactly and still smear the sheet. Energy (falling) is the gauge for that, and it is still the lab's weak spot.

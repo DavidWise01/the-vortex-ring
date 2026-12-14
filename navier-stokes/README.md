@@ -209,3 +209,8 @@ Appended; nothing above changed.
 - lab.html: a 3D toroidal vortex lab. Live mode runs the real axisymmetric swirl equations in the browser (coarse,
   teaching grade); recorded mode replays 25 frames of the gated 768/1024/1536 runs. Gate 28 checks the frames; Lean
   LabBounds + KnownBad14 (gate 2o). records/calls-v0p24.md (C2 DEAD: the live solver drifts total swirl +20%).
+
+## v0+25 (2026-12-14), appended
+- lab.html live solver now carries rΓ and rη in conserving (flux) form: Σ rΓ holds to ~1e-15 (gate 29, tests/lab_conserve.js,
+  with a hole-in-the-wall known-bad). Recorded run 25 -> 30 frames (tests/record_frames.py, the recipe written down).
+  Lean Conserve + KnownBad15 (gate 2p). records/calls-v0p25.md. graveyard: the semi-Lagrangian live carrying, the minmod limiter.
