@@ -1467,3 +1467,35 @@ theorem blend_is_weights (A2 A1 A0 B1 B2 : Int) :
 theorem stretched_breaks : 3 * (-7 + 5 * 1 + 2 * 7 : Int) ≠ 18 * 1 := by decide
 
 end WenoExact
+
+/-! ## v0+35 · WidthAware — the repair for what WenoExact.Q3 broke.
+Cells [−p−q, −q], [−q, 0], [0, s] of ANY widths p, q, s, face at 0 (any face is moved to 0 by a shift, and a shifted
+quadratic is still a quadratic). The width-aware middle candidate: face ≈ (−nm·Ā₋₁ + n0·Ā₀ + np·Ā₊₁)/den with
+nm = qs(q+s), n0 = s(p² + 3pq + ps + 3q² + 2qs), np = q(p+q)², den = (p+q)(q+s)(p+q+s). It comes from interpolating
+the running integral through the four edges and differentiating at the face. Every numeral inside a product is written
+as a repeated sum, so that after expansion every monomial is a product of variables and omega can match them. -/
+namespace WidthAware
+/-- six times the cell average of a·x² + b·x + c over [−p−q, −q], [−q, 0], [0, s] (numerals as repeated sums) -/
+def A6m (a b c p q : Int) : Int := (a+a)*(p*p + (p*q+p*q+p*q) + (q*q+q*q+q*q)) - (b+b+b)*(p+q+q) + (c+c+c+c+c+c)
+def A60 (a b c q : Int) : Int := (a+a)*(q*q) - (b+b+b)*q + (c+c+c+c+c+c)
+def A6p (a b c s : Int) : Int := (a+a)*(s*s) + (b+b+b)*s + (c+c+c+c+c+c)
+/-- the width-aware middle candidate's numerators (−nm, n0, np); the common denominator is (p+q)(q+s)(p+q+s) -/
+def nm (_p q s : Int) : Int := q*s*(q+s)   -- enters with a MINUS sign
+def n0 (p q s : Int) : Int := s*(p*p + (p*q+p*q+p*q) + p*s + (q*q+q*q+q*q) + (q*s+q*s))
+def np (p q _s : Int) : Int := q*((p+q)*(p+q))
+def den (p q s : Int) : Int := (p+q)*(q+s)*(p+q+s)
+/-- W1: on ANY widths p, q, s the width-aware candidate reproduces every quadratic's face value (the minus-signed
+    term moved across, scaled by 6 and by the common denominator) -/
+theorem exact_quadratic (a b c p q s : Int) :
+    n0 p q s * A60 a b c q + np p q s * A6p a b c s = (c+c+c+c+c+c) * den p q s + nm p q s * A6m a b c p q := by
+  simp only [nm, n0, np, den, A6m, A60, A6p, Int.mul_add, Int.mul_sub, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- W2: equal widths give back the uniform p1, (−1, 5, 2)/6: numerators −2, 10, 4 over 12 -/
+theorem uniform_reduces : nm 1 1 1 = 2 ∧ n0 1 1 1 = 10 ∧ np 1 1 1 = 4 ∧ den 1 1 1 = 12 := by decide
+/-- the common denominator is positive whenever the widths are, so dividing by it is legal -/
+theorem den_pos (p q s : Int) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) : 0 < den p q s :=
+  Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)
+/-- Q3 repaired: the v0+34 stretched cells (widths 1, 2, 1 round the face) and x² shifted so the face sits at 0,
+    i.e. a = 1, b = 2, c = 1. The width-aware weights give the face value 1 exactly (Q3's uniform p1 gave 2/3). -/
+theorem q3_repaired : n0 1 2 1 * A60 1 2 1 2 + np 1 2 1 * A6p 1 2 1 1 = (1+1+1+1+1+1) * den 1 2 1 + nm 1 2 1 * A6m 1 2 1 1 2 := by decide
+end WidthAware

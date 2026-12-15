@@ -193,3 +193,8 @@ originals; nothing is copied here except the Lean of this repo.
   the swirl side loses 3–5× more than the rolling side. csolver/swirl.c: multigrid ψ-solve with line smoothing, = converged SOR to
   4.7e-13 (gate 36); N = 384 in 438 s against 1677 s for C SOR (3.8×). Lean WenoExact + KnownBad24 (gate 2y). records/calls-v0p34.md
   (6 LIT, 3 DEAD); records/mg_v0p34/.
+
+## v0+35 (2026-12-15), appended
+- lab.html: face rebuild option "Γ WENO5 · η MC" (uniform 96: E 0.9036 vs 0.8957, but one new early step-up, so it is an option
+  only); ψ-solve now multigrid by default (tol 1e-6, = C to ~1e-15, gate 38), SOR on a button; N slider to 384. Lean WidthAware +
+  KnownBad25 (gate 2z): the width-aware middle candidate is exact for quadratics on any widths. records/calls-v0p35.md (6 LIT, 3 DEAD).

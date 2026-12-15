@@ -643,3 +643,22 @@ SCOREBOARD v0+34  caught by a control: 2 (converged-SOR comparison caught the po
                   rule never fired — killed and replaced)   caught by a person: 0   calls: 6 LIT · 3 DEAD
 WHAT THIS BOARD CANNOT SEE: whether a limiter that eases off at the swirl FRONT (not the η sheet) would cut the loss. The map says
 where; it does not say that any rebuild can keep that energy and stay free of new wiggles.
+
+== v0+35 (2026-12-15) · WENO5 ON THE SWIRL ONLY · MULTIGRID IN THE LAB · THE WIDTH-AWARE FIX ==
+TRACK 305 · Γ WENO5 · η MC          uniform 96: E(0.82) 0.9036 vs MC 0.8957 (X1); swirl loss −13%, rolling +17%, total −8% (X3) LIT
+TRACK 306 · the stop rule           one new step-up (4 vs 3) at t = 0.016, +3.4e-6 ~~> stopped: option only, MC stays default [control] DEAD
+TRACK 307 · gentle grid             same option: 0 step-ups, E 0.9096 vs 0.9038; v0+33's 91 were η's, not Γ's (X4)              DEAD→found
+TRACK 308 · lab multigrid           line-for-line port of the C; = C to 2e-16 / 9e-15 (G1), = converged SOR to 1.7e-12 (G2)      LIT
+TRACK 309 · gate 38                 lab MG vs C MG + vs converged SOR; lab-SOR-vs-C-MG known-bad caught (6.4e-5)                  LIT
+TRACK 310 · Node speed              N = 192: 1.63×, not 2× (G3); SOR stepped energy up 9 times, MG 0                               DEAD
+TRACK 311 · lab N = 384             slider to 384, multigrid default; runs at ~t 0.002/s headless                    [nobody asked] LIT
+TRACK 312 · Lean WidthAware         any widths p q s: the width-aware middle candidate is exact for every quadratic (W1),
+                                    reduces to (−1, 5, 2)/6 on equal cells (W2), gives 1 on Q3's cells; KnownBad25 refuses
+                                    "exact for cubics" and "drop the q + s"                                                       LIT
+TRACK 313 · core-Lean trick         omega matched the expansion only once every numeral inside a product became a repeated sum
+                                    (3·p·q → p·q + p·q + p·q) and the minus-signed term moved across             [control] LIT
+SCOREBOARD v0+35  caught by a control: 3 (the stop rule; omega refusing numerals inside products, then a negation inside one)
+                  caught by a person: 1 (the browser test hung at N = 384 on SOR — found by reading the click timeout)   calls: 6 LIT · 3 DEAD
+WHAT THIS BOARD CANNOT SEE: whether WENO5 on Γ would be clean on the uniform grid with a gentler START (the one new step-up sits in
+the first four steps, where the ring is set down). The lab still uses equal-spacing WENO weights on stretched grids; W1 says
+what the right weights are, and they are not in the solver yet.

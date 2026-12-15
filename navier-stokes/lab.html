@@ -45,12 +45,13 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
   <div class="grid2"><button class="btn on" data-p="can">1 · Our can</button><button class="btn" data-p="smoke">2 · Smoke ring</button><button class="btn" data-p="duel">3 · Two rings</button><button class="btn" data-p="decay">4 · Viscous</button></div>
   <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-g="foc">Focused</button><button class="btn" data-g="gentle">Gentle focus</button><button class="btn" data-g="uni">Uniform</button></div>
   <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2"><button class="btn on" data-c="flux">Limited flux (MC)</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button></div>
-  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2"><button class="btn on" data-r="mc">MC (2nd order)</button><button class="btn" data-r="weno5">WENO5-Z (5th)</button></div>
+  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-r="mc">MC (2nd order)</button><button class="btn" data-r="weno5">WENO5-Z (5th)</button><button class="btn" data-r="mix">Γ WENO5 · η MC</button></div>
+  <div class="sec" style="margin-top:8px"><span>ψ solve</span><span class="mono">v0+35</span></div><div class="grid2"><button class="btn on" data-s="mg">Multigrid (tol 1e-6)</button><button class="btn" data-s="sor">SOR (fixed sweeps)</button></div>
   <label class="sl"><div class="h"><span>Smoothing κ (Arakawa only; ρ-form: can only remove energy)</span><b id="vK">0.00030</b></div><input id="sK" type="range" min="0" max="0.002" step="0.00005" value="0.0003"></label>
   <label class="sl"><div class="h"><span>Swirl strength A (Γ = A·r²·blob)</span><b id="vA">8.0</b></div><input id="sA" type="range" min="0" max="16" step="0.5" value="8"></label>
   <label class="sl"><div class="h"><span>Viscosity ν</span><b id="vNu">0.0000</b></div><input id="sNu" type="range" min="0" max="0.004" step="0.0001" value="0"></label>
   <label class="sl"><div class="h"><span>Ring centre r₀</span><b id="vR0">0.45</b></div><input id="sR0" type="range" min="0.2" max="0.75" step="0.01" value="0.45"></label>
-  <label class="sl"><div class="h"><span>Grid N (cells per side)</span><b id="vN">96</b></div><input id="sN" type="range" min="48" max="160" step="16" value="96"></label>
+  <label class="sl"><div class="h"><span>Grid N (cells per side)</span><b id="vN">96</b></div><input id="sN" type="range" min="48" max="384" step="16" value="96"></label>
   <label class="sl"><div class="h"><span>Steps per frame</span><b id="vSp">2</b></div><input id="sSp" type="range" min="1" max="8" step="1" value="2"></label>
   <div class="row"><button class="btn" id="bReset">Restart (R)</button><button class="btn" id="bPause">Pause (Space)</button></div></div>
  <div id="recBox" style="display:none"><div class="sec"><span>Recorded run</span><span class="mono" id="recSrc">—</span></div>
@@ -116,6 +117,39 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
   for(let j=1;j<N;j++){const k=i*n1+j,nw=(ce*P[k+n1]+cw*P[k-n1]+cN[j]*P[k+1]+cS[j]*P[k-1]+r*M[k])/(ce+cw+cN[j]+cS[j]);P[k]+=w*(nw-P[k])}}}
  function poissonConv(maxit,tol){const w=globalThis.OMEGA||2/(1+3/N);for(let s=0;s<maxit;s++){let ch=0,mp=1e-300;for(let i=1;i<N;i++){const r=rn[i],ce=cE[i],cw=cW[i];
   for(let j=1;j<N;j++){const k=i*n1+j,nw=(ce*P[k+n1]+cw*P[k-n1]+cN[j]*P[k+1]+cS[j]*P[k-1]+r*M[k])/(ce+cw+cN[j]+cS[j]),d=w*(nw-P[k]);P[k]+=d;ch=Math.max(ch,Math.abs(d));mp=Math.max(mp,Math.abs(P[k]))}}if(ch<tol*mp)return s+1}return maxit}   // v0+29: solve until the sweep changes nothing
+
+ // v0+35: geometric multigrid for the ψ-solve, a line-for-line port of csolver/swirl.c (v0+34): every 2^l-th corner, same
+ // 5-point coefficients rebuilt per level, alternating line Gauss–Seidel (z-lines then r-lines, Thomas), 2 + 2 per level,
+ // weighted (hh·kk/r) full-weighting restriction, bilinear prolongation, V-cycles until max|res| < tol·max|rhs|.
+ const MG={levels:null,cycles:0,solves:0};let mgOn=opts.solver==='mg',MGTOL=opts.mgtol||1e-6;
+ function mkLev(n,step){const m=n+1,x=new Float64Array(m),y=new Float64Array(m);for(let i=0;i<=n;i++){x[i]=rn[i*step];y[i]=zn[i*step]}
+  const l={n,r:x,cE:new Float64Array(m),cW:new Float64Array(m),cN:new Float64Array(m),cS:new Float64Array(m),u:new Float64Array(m*m),f:new Float64Array(m*m),res:new Float64Array(m*m),w:new Float64Array(m*m)};
+  for(let i=1;i<n;i++){const hp=x[i+1]-x[i],hm=x[i]-x[i-1],hh=(hp+hm)/2,r=x[i];l.cE[i]=r/((r+hp/2)*hp*hh);l.cW[i]=r/((r-hm/2)*hm*hh)}
+  for(let j=1;j<n;j++){const kp=y[j+1]-y[j],km=y[j]-y[j-1],kk=(kp+km)/2;l.cN[j]=1/(kp*kk);l.cS[j]=1/(km*kk)}
+  for(let i=1;i<n;i++)for(let j=1;j<n;j++)l.w[i*m+j]=(x[i+1]-x[i-1])/2*(y[j+1]-y[j-1])/2/x[i];return l}
+ const ta=new Float64Array(N),tb=new Float64Array(N),tc=new Float64Array(N),td=new Float64Array(N),tx=new Float64Array(N);
+ function mgInit(){const L=[];let n=N,step=1;while(true){L.push(mkLev(n,step));if(n%2||n/2<3||L.length===16)break;n/=2;step*=2}MG.levels=L}
+ function tri(n){for(let k=1;k<n;k++){const m=ta[k]/tb[k-1];tb[k]-=m*tc[k-1];td[k]-=m*td[k-1]}tx[n-1]=td[n-1]/tb[n-1];for(let k=n-2;k>=0;k--)tx[k]=(td[k]-tc[k]*tx[k+1])/tb[k]}
+ function smoothLine(l,it){const n=l.n,m=n+1,u=l.u,f=l.f;for(let s=0;s<it;s++){
+  for(let i=1;i<n;i++){const ce=l.cE[i],cw=l.cW[i];for(let j=1;j<n;j++){const k=i*m+j,q=j-1;ta[q]=-l.cS[j];tb[q]=ce+cw+l.cN[j]+l.cS[j];tc[q]=-l.cN[j];td[q]=f[k]+ce*u[k+m]+cw*u[k-m]}
+   ta[0]=0;tc[n-2]=0;tri(n-1);for(let j=1;j<n;j++)u[i*m+j]=tx[j-1]}
+  for(let j=1;j<n;j++){const cn=l.cN[j],cs=l.cS[j];for(let i=1;i<n;i++){const k=i*m+j,q=i-1;ta[q]=-l.cW[i];tb[q]=l.cE[i]+l.cW[i]+cn+cs;tc[q]=-l.cE[i];td[q]=f[k]+cn*u[k+1]+cs*u[k-1]}
+   ta[0]=0;tc[n-2]=0;tri(n-1);for(let i=1;i<n;i++)u[i*m+j]=tx[i-1]}}}
+ function resid(l){const n=l.n,m=n+1,u=l.u;let mx=0;for(let i=1;i<n;i++){const ce=l.cE[i],cw=l.cW[i];for(let j=1;j<n;j++){const k=i*m+j;
+  const r=l.f[k]-((ce+cw+l.cN[j]+l.cS[j])*u[k]-ce*u[k+m]-cw*u[k-m]-l.cN[j]*u[k+1]-l.cS[j]*u[k-1]);l.res[k]=r;mx=Math.max(mx,Math.abs(r))}}return mx}
+ function vcycle(L_){const LV=MG.levels,l=LV[L_];if(L_===LV.length-1){smoothLine(l,40);return}
+  smoothLine(l,2);resid(l);const c=LV[L_+1],nc=c.n,mf=l.n+1,mc=nc+1,r=l.res,w=l.w;
+  for(let I=1;I<nc;I++)for(let J=1;J<nc;J++){const k=(2*I)*mf+2*J;
+   const R=(4*r[k]*w[k]+2*(r[k+1]*w[k+1]+r[k-1]*w[k-1]+r[k+mf]*w[k+mf]+r[k-mf]*w[k-mf])+r[k+mf+1]*w[k+mf+1]+r[k+mf-1]*w[k+mf-1]+r[k-mf+1]*w[k-mf+1]+r[k-mf-1]*w[k-mf-1])/4;
+   c.f[I*mc+J]=R/c.w[I*mc+J]}
+  c.u.fill(0);vcycle(L_+1);
+  for(let I=0;I<nc;I++)for(let J=0;J<nc;J++){const a=c.u[I*mc+J],b=c.u[(I+1)*mc+J],cc=c.u[I*mc+J+1],d=c.u[(I+1)*mc+J+1],k=(2*I)*mf+2*J;
+   l.u[k]+=a;l.u[k+mf]+=.5*(a+b);l.u[k+1]+=.5*(a+cc);l.u[k+mf+1]+=.25*(a+b+cc+d)}
+  for(let i=0;i<=l.n;i++){l.u[i*mf]=0;l.u[i*mf+l.n]=0;l.u[i]=0;l.u[l.n*mf+i]=0}
+  smoothLine(l,2)}
+ function mgSolve(tol){if(!MG.levels)mgInit();const l=MG.levels[0];l.u=P;let fm=1e-300;for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j;l.f[k]=rn[i]*M[k];fm=Math.max(fm,Math.abs(l.f[k]))}
+  for(let c=0;c<40;c++){vcycle(0);MG.cycles++;if(resid(l)<tol*fm)break}MG.solves++}
+ function solvePsi(sw){if(mgOn)mgSolve(MGTOL);else poisson(sw)}
  function fluxes(){let lim=1;
   for(let i=0;i<=N;i++)for(let j=0;j<N;j++){const F=-(P[i*n1+j+1]-P[i*n1+j]);Fr[i*N+j]=F;if(i>0&&i<N&&F!==0)lim=Math.min(lim,Math.min(dr[i-1],dr[i])*dz[j]*rn[i]/Math.abs(F))}
   for(let i=0;i<N;i++)for(let j=0;j<=N;j++){const F=P[(i+1)*n1+j]-P[i*n1+j];Fz[i*n1+j]=F;if(j>0&&j<N&&F!==0)lim=Math.min(lim,Math.min(dz[j-1],dz[j])*dr[i]*rc[i]/Math.abs(F))}
@@ -124,7 +158,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  let nuNow=0,auditOn=false,bad=0,lossOn=false;const LQ=new Float64Array(N*N),LM=new Float64Array((N+1)*(N+1));   // v0+34 loss map
  const chk=(f,c,n)=>{if(auditOn){const tol=1e-12*(1+Math.abs(c)+Math.abs(n));if(f>Math.max(c,n)+tol||f<Math.min(c,n)-tol)bad++}};
  function d2(xm,x0,xp,hm,hp){return 2*((xp-x0)/hp-(x0-xm)/hm)/(hp+hm)}
- function L(Qa,Ma,oQ,oM){const W5=recon==='weno5',R0=W5?'mc':recon;prim(Qa,Ma);oQ.fill(0);oM.fill(0);D.fill(0);
+ function L(Qa,Ma,oQ,oM){const W5E=recon==='weno5',W5=W5E||recon==='mix',R0=(recon==='weno5'||recon==='mix')?'mc':recon;prim(Qa,Ma);oQ.fill(0);oM.fill(0);D.fill(0);
   // swirl on cells: r-faces (i = 0..N), cells a = (i−1, j), b = (i, j)
   for(let i=0;i<=N;i++)for(let j=0;j<N;j++){const F=Fr[i*N+j],Aa=i>0,B=i<N,a=(i-1)*N+j,b=i*N+j;
    if(Aa&&B){const H=(G[a]+G[b])*(G[b]/(rc[i]*rc[i])-G[a]/(rc[i-1]*rc[i-1]));D[i*n1+j]+=H;D[i*n1+j+1]-=H}   // exchange, regardless of F
@@ -152,15 +186,15 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
   if(carry==='flux'){
   // rolling on corners: dual r-faces at r = rc[i] between corners (i, j) and (i+1, j); flux −(ψ̄(i,j) − ψ̄(i,j−1))
   for(let i=0;i<N;i++)for(let j=1;j<N;j++){const F=-(Pc[i*N+j]-Pc[i*N+j-1]);if(F===0)continue;const a=i*n1+j,b=(i+1)*n1+j;let ef;
-   if(W5&&F>0&&i>=2&&i+2<=N)ef=weno5(E[a-2*n1],E[a-n1],E[a],E[b],E[b+n1]);
-   else if(W5&&F<0&&i>=1&&i+3<=N)ef=weno5(E[b+2*n1],E[b+n1],E[b],E[a],E[a-n1]);
+   if(W5E&&F>0&&i>=2&&i+2<=N)ef=weno5(E[a-2*n1],E[a-n1],E[a],E[b],E[b+n1]);
+   else if(W5E&&F<0&&i>=1&&i+3<=N)ef=weno5(E[b+2*n1],E[b+n1],E[b],E[a],E[a-n1]);
    else if(F>0)ef=faceRebuild(R0,E[a],E[b],i>0?E[a-n1]:undefined,i>0?hc[i]:dr[0],rn[i+1]-rn[i],i>0?rn[i]-rn[i-1]:1);
    else ef=faceRebuild(R0,E[b],E[a],i+1<N?E[b+n1]:undefined,i+1<N?hc[i+1]:dr[N-1],rn[i+1]-rn[i],i+1<N?rn[i+2]-rn[i+1]:1);
    chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}if(i>0)oM[a]-=F*ef;if(i+1<N)oM[b]+=F*ef}
   // dual z-faces at z = zc[j] between corners (i, j) and (i, j+1); flux ψ̄(i,j) − ψ̄(i−1,j)
   for(let i=1;i<N;i++)for(let j=0;j<N;j++){const F=Pc[i*N+j]-Pc[(i-1)*N+j];if(F===0)continue;const a=i*n1+j,b=i*n1+j+1;let ef;
-   if(W5&&F>0&&j>=2&&j+2<=N)ef=weno5(E[a-2],E[a-1],E[a],E[b],E[b+1]);
-   else if(W5&&F<0&&j>=1&&j+3<=N)ef=weno5(E[b+2],E[b+1],E[b],E[a],E[a-1]);
+   if(W5E&&F>0&&j>=2&&j+2<=N)ef=weno5(E[a-2],E[a-1],E[a],E[b],E[b+1]);
+   else if(W5E&&F<0&&j>=1&&j+3<=N)ef=weno5(E[b+2],E[b+1],E[b],E[a],E[a-1]);
    else if(F>0)ef=faceRebuild(R0,E[a],E[b],j>0?E[a-1]:undefined,j>0?kc[j]:dz[0],zn[j+1]-zn[j],j>0?zn[j]-zn[j-1]:1);
    else ef=faceRebuild(R0,E[b],E[a],j+1<N?E[b+1]:undefined,j+1<N?kc[j+1]:dz[N-1],zn[j+1]-zn[j],j+1<N?zn[j+2]-zn[j+1]:1);
    chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}if(j>0)oM[a]-=F*ef;if(j+1<N)oM[b]+=F*ef}
@@ -187,12 +221,12 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  const S={N,n1,rn,zn,rc,zc,dr,dz,hc,kc,h:1/N,hmin,Q,M,G,E,P,Fr,Fz,D,t:0,dt:0,recon,
   step(nu){nuNow=nu;
    if(stepper==='rk3'){   // SSP-RK3, ψ re-solved at every stage so the energy pairing holds stage by stage
-    if(!S._fresh)poisson(globalThis.SW3||Math.round(60*N/96));let lim=fluxes();const kv=kappa+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,.004);
+    if(!S._fresh)solvePsi(globalThis.SW3||Math.round(60*N/96));let lim=fluxes();const kv=kappa+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,.004);
     Q0.set(Q);M0.set(M);
-    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));fluxes();
-    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);solvePsi(globalThis.SW3||Math.round(60*N/96));fluxes();
+    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);solvePsi(globalThis.SW3||Math.round(60*N/96));fluxes();
     L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]/3+2/3*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=M0[k]/3+2/3*(M[k]+dt*dM[k]);
-    prim(Q,M);poisson(globalThis.SW3||Math.round(60*N/96));S._fresh=true;S.t+=dt;S.dt=dt;return dt}   // ψ re-solved for the NEW state: readout and next step both use it
+    prim(Q,M);solvePsi(globalThis.SW3||Math.round(60*N/96));S._fresh=true;S.t+=dt;S.dt=dt;return dt}   // ψ re-solved for the NEW state: readout and next step both use it
    poisson(120);const lim=fluxes();const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kappa>0?.2*hmin*hmin/kappa:1,.004);
    L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q1[k]=Q[k]+dt*dQ[k];for(let k=0;k<NC;k++)M1[k]=M[k]+dt*dM[k];
    L(Q1,M1,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.5*Q[k]+.5*(Q1[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.5*M[k]+.5*(M1[k]+dt*dM[k]);
@@ -212,6 +246,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
   pushAt(){fluxes();L(Q,M,dQ,dM);return D},   // the assembled exchange (for the R2 convergence test)
   audit(){auditOn=true;bad=0;fluxes();L(Q,M,dQ,dM);auditOn=false;return bad},
   setRecon(x){recon=x},
+  setSolver(x,tol){mgOn=x==='mg';if(tol)MGTOL=tol},mg:MG,mgSolve,solveConv(){return poissonConv(200000,1e-13)},
   // the regrouping behind the push term: Σ over swirl faces F·H must equal Σ over corners ψ·D (any ψ). flipZ = known-bad.
   exchangeCheck(flipZ){fluxes();prim(Q,M);let x1=0,x2=0;const D2=new Float64Array(NC);
    for(let i=1;i<N;i++)for(let j=0;j<N;j++){const a=(i-1)*N+j,b=i*N+j,H=(G[a]+G[b])*(G[b]/(rc[i]*rc[i])-G[a]/(rc[i-1]*rc[i-1]));x1+=Fr[i*N+j]*H;D2[i*n1+j]+=H;D2[i*n1+j+1]-=H}
@@ -222,15 +257,16 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  return S}
 /*END SOLVER*/
 
+
 let N=96,h=1/96,S=null,t=0,dt=0,E0=1,G0=1,paused=false,mode='live',preset='can';
-const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003,recon:'mc'};
+const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003,recon:'mc',solver:'mg'};
 let lossView=false,lossC=null,lossTick=0,lossFrac='';   // v0+34: the energy-loss map on the slice
 let cross=[],recMark=null,recRing=null,prevT=0,prevDep=0;   // v0+30: toy peak linearly interpolated to each frame's time
 function isRecordProblem(){return preset==='can'&&Math.abs(par.A-8)<1e-9&&Math.abs(par.r0-.45)<1e-9&&par.nu===0}
 function showCross(){const el=$('vsRec');if(!isRecordProblem()){el.textContent='Overlay off: the gated run used the default can (strength 8, radius 0.45, ν = 0).';return}
  if(!cross.length){el.textContent='Waiting for t = '+frames[0].t.toFixed(3)+' (first recorded frame)…';return}
  el.textContent='  t      toy    record  toy/rec  |z−½| toy/rec\n'+cross.slice(-8).map(c=>`${c.t.toFixed(3).padEnd(6)} ${c.toy.toFixed(1).padStart(6)} ${c.rec.toFixed(1).padStart(7)}  ${(c.toy/c.rec).toFixed(2).padStart(5)}   ${Math.abs(c.tz-.5).toFixed(3)}/${Math.abs(c.rz-.5).toFixed(3)}`).join('\n')}
-function init(){cross=[];recMark=null;prevT=0;prevDep=0;if(recRing)recRing.visible=false;S=makeSolver(N,preset,par.A,par.r0,par.focus,par.recon,{carry:par.carry,stepper:'rk3',kappa:par.carry==='arakawa'?par.kappa:0});h=S.h;t=0;dt=0;E0=S.energy()||1;G0=S.gsum();hist.length=0;
+function init(){cross=[];recMark=null;prevT=0;prevDep=0;if(recRing)recRing.visible=false;S=makeSolver(N,preset,par.A,par.r0,par.focus,par.recon,{carry:par.carry,stepper:'rk3',kappa:par.carry==='arakawa'?par.kappa:0,solver:par.solver,mgtol:1e-6});h=S.h;t=0;dt=0;E0=S.energy()||1;G0=S.gsum();hist.length=0;
  $('regime').textContent='walls on every side · axis at r = 0 · start: '+({can:'our can (pure swirl, no rings yet)',smoke:'one smoke ring, no swirl',duel:'two opposite rings and some swirl',decay:'our can with viscosity'})[preset]}
 function step(){dt=S.step(par.nu);t=S.t}
 /* width at the peak: quadratic fit around max|eta|, principal axis of strongest curvature, half-depth crossing */
@@ -293,6 +329,7 @@ function regime(cells){if(!isFinite(cells))return'no clear sheet yet';if(cells<4
 function setMode(m){mode=m;$('mLive').classList.toggle('on',m==='live');$('mRec').classList.toggle('on',m==='rec');$('liveBox').style.display=m==='live'?'':'none';$('recBox').style.display=m==='rec'?'':'none';
  const b=$('badge');b.textContent=m==='live'?'LIVE SOLVER':'RECORDED RUN';b.className='badge '+(m==='live'?'live':'rec');if(m==='live')init()}
 $('mLive').onclick=()=>setMode('live');$('mRec').onclick=()=>{setMode('rec');if(recRing)recRing.visible=false};
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{par.solver=b.dataset.s;document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x===b));S.setSolver(par.solver,1e-6)});   // v0+35: switch the ψ-solve live
 document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{par.recon=b.dataset.r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x===b));init()});
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{par.carry=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));init()});
 $('sK').oninput=e=>{par.kappa=+e.target.value;$('vK').textContent=par.kappa.toFixed(5);if(S&&par.carry==='arakawa')S.setOpts({kappa:par.kappa})};
