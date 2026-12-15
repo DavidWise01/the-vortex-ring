@@ -677,4 +677,82 @@ document.getElementById("asc5").textContent=
 0     ROW-BY-ROW WORK LEFT ~~> v0+3's PROOF IS NOW A COROLLARY                                  LIT
 END: A SYMMETRY IS A LOCK; SPIN–ORBIT PICKS IT; THE FAST SOFT LANDING SKATES PAST THE TRAP DOOR`;
 </script>
+
+<!-- ===================== v0+6 · 2026-12-15 · appended (v0 to v0+5 above untouched) ===================== -->
+<header><h1>v0+6 · the default <b>rechecked</b>, and the nuclei</h1>
+<div class="sub">gate PASS · 9 LIT · 4 DEAD (2 superseded by 200-draw reruns) · Lean: the room holds for any number of steps</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+6</h2>
+<p><b>The new default ramp (6 units) passed its re-test.</b> I'd only checked some of its wins on the 4-unit version, so I checked them again on the 6. With frozen shaking it keeps 92% (the old ramp 54%); with slow wobble it keeps 94% (old 66%). At the trap door it leaks 21 times less than the old ramp, and even less than the 4-unit landing did. I'd guessed it would leak more, and I was wrong in the good direction.</p>
+<p><b>Then the atoms joined in.</b> The boxes are made of atoms, and each atom's centre is a tiny magnet, all pointing randomly. So every run, each box sits in a slightly different random magnet.</p>
+<p>The random magnets do two things. Their <b>sideways</b> part opens the trap door a little, and the fast soft landing leaks <b>10 times less</b> there. Their <b>up-down</b> part wobbles the uneven magnet that does the swap. That wobble hits the long half-turns, which are the same for every ramp, so <b>no ramp can fix it</b>. At a wobble a tenth the size of the gradient, the swap loses about 5%.</p>
+<p>My first test of that used only 24 random draws and came out at half the right answer. With 200 draws it landed right on the formula. A few big draws carry most of the average, so you need lots of them.</p>
+<p>And the proof now says: however many steps you take, a symmetric push never lets anyone out of the room.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+6</h3><div class="k">what the default fixes, and what no ramp can</div>
+<table>
+<tr><td>frozen noise σ .1</td><td>C6 0.925 · A 0.541 <span class="st LIT">LIT</span></td></tr>
+<tr><td>1/f noise σ .1</td><td>C6 0.945 · A 0.657 <span class="st LIT">LIT</span></td></tr>
+<tr><td>trap door (spin–orbit)</td><td>C6 1.27e-4 · C4 1.49e-4 · A 2.67e-3 <span class="st LIT">LIT</span></td></tr>
+<tr><td>trap door (hyperfine)</td><td>C6 9.2e-6 · A 9.2e-5 <span class="st LIT">LIT</span></td></tr>
+<tr><td>gradient jitter</td><td>both lose 4.8% at σ_hf = 0.1·ΔB: ramp-independent <span class="st LIT">LIT</span></td></tr>
+<tr><td>whole pulse, unscanned hold</td><td>0.9795 / 0.0202 <span class="st DEAD">DEAD by a hair</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+6</b><div>scorer runs 3 (v6, v6b ×2) · gate 1 (3 min) · Lean compile 1, clean first time · ≈ 18 tool calls this turn</div><div>wasted: the 24-draw hyperfine scoring; one record overwrite (fixed)</div><div>next: a spin-echo in the half-swaps, ≈ 1 sim change + 2 calls</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: the hyperfine gradient jitter is untouched by any ramp. The ramp work has reached its limit here. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+6</h3><div class="k">calls before runs · scored after</div><table id="calls6"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DotV6</b><div>room_forever: any n steps of any S_z-commuting integer matrix</div><div>swap_never_reaches_rb: every t, e, d, b, every n</div><div>KnownBad7: so_step_keeps_room ✗ · gradient_step_does_nothing ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"each atom's centre is a tiny magnet"</b> → <b>nuclear spins</b>; their summed field is the <b>Overhauser field</b>, and its run-to-run spread is <b>hyperfine noise</b> (σ_hf).</div>
+<div><b>"wobbles the uneven magnet"</b> → <b>ΔB_z fluctuations</b>, the dominant <b>T2*</b> limit of singlet-triplet qubits. The standard cure is a <b>spin echo</b>, not a ramp.</div>
+<div><b>"lots of draws"</b> → the <b>standard error</b> of a skewed mean: 24 draws gave ±30%, 200 gave ±9%.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · swap loss vs nuclei</h3><div class="k">exact Gaussian average (line) · 200-draw five-level points · same for both ramps · drag</div>
+<canvas id="u3" width="420" height="300"></canvas><div class="out" id="uo3"></div></div>
+<div class="w w4"><h3>W4 · 2D · dial the nuclei</h3><div class="k">live: swap loss (both ramps) and trap-door leak (A vs C6), closed forms</div>
+<canvas id="u4" width="420" height="230"></canvas><label>σ_hf (× ΔB) <input type="range" id="us" min="1" max="50" value="10"></label><div class="out" id="uo4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the default's report card</h3><div class="k">A (gold) vs C6 (green) on every test it was claimed to beat · drag</div>
+<canvas id="u5" width="420" height="300"></canvas><div class="out" id="uo5"></div>
+<div class="orn">ORNAMENT: the glow · nuclear drift DURING a pulse NOT modelled</div></div>
+</div>
+<pre class="ascii" id="asc6"></pre>
+<script>
+"use strict";
+const V6={"K1": [0.979451532604028, 0.020210584223724945, 1.545153259669397], "V": {"A_QS": 0.5411447046959791, "A_1f": 0.6567983761364729, "C6_QS": 0.9246154480781434, "C6_1f": 0.9447037212679625}, "trap": {"A": 0.002674353172809196, "C4": 0.00014873035722056332, "C6": 0.00012677202908203234}, "H": {"base": {"A": 0.9759561611299665, "C6": 0.9794515326033254}, "s001": {"A": [0.9517025228773477, 9.240494806184401e-05], "C6": [0.9554685438002734, 9.239702338773453e-06]}, "s003": {"A": [0.7599355528250172, 0.0009833112999400714], "C6": [0.762932074602781, 9.489870861625926e-05]}, "loss001": {"A": 0.024253638252618837, "C6": 0.023982988803052052}, "loss003": {"A": 0.2160206083049493, "C6": 0.2165194580005444}, "pred_loss": 0.049348022005446794}, "H1b": [0.048393677677027735, 0.004543642949535511, 0.04699097210553854], "H2b": [0.2884315346599441, 0.020484819758965354, 0.2943154463246876]};
+const C6=[["K1","whole pulse ≥.98/≤.02","DEAD",".9795/.0202"],["K2","frozen: C6 ≥ .88, ≥ A+.25","LIT",".925/.541"],["K3","1/f: C6 ≥ .90, ≥ A+.25","LIT",".945/.657"],["K4","trap: C6 > C4, ≤ .2A","DEAD","C6 < C4"],["H1","24 draws, σ .001","DEAD","0.024"],["H2","24 draws, σ .003","DEAD","0.216"],["H1b","200 draws, σ .001","LIT","0.048/0.047"],["H2b","200 draws, σ .003","LIT","0.288/0.294"],["H3","hyperfine trap A/C6 ≥ 3","LIT","10.0"],["H4","KB z-only: no leak","LIT","1e-28"],["L18","room holds for n steps","LIT","Lean"],["L19","swap never reaches r, b","LIT","Lean"],["L20","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls6").innerHTML=C6.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const loss=f=>{const s=Math.SQRT2*f;return(1-Math.exp(-(Math.PI**2)*s*s/2))/2};
+const u3=document.getElementById("u3"),k3b=u3.getContext("2d");let ru3=.5,du3=null;
+u3.onpointerdown=e=>du3=e.clientX;addEventListener("pointermove",e=>{if(du3===null)return;ru3+=(e.clientX-du3)*.01;du3=e.clientX;drawU3()});addEventListener("pointerup",()=>du3=null);
+function drawU3(){const W=u3.width,H=u3.height;k3b.clearRect(0,0,W,H);const P=(f,l,z)=>proj([(f/.5-.5)*2.4,l*3.2-.8,z],ru3,.35,W/2,H/2,110);
+ [-.3,.3].forEach((z,j)=>{k3b.beginPath();for(let i=0;i<=100;i++){const f=.5*i/100,q=P(f,loss(f),z);i?k3b.lineTo(q[0],q[1]):k3b.moveTo(q[0],q[1])}const col=j?"#7ee2a8":"#d6a85a";k3b.strokeStyle=col;k3b.lineWidth=2;k3b.shadowColor=col;k3b.shadowBlur=8;k3b.stroke();k3b.shadowBlur=0});
+ [[.1,V6.H1b],[.3,V6.H2b]].forEach(([f,r])=>{const q=P(f,r[0],.3);k3b.fillStyle="#fff";k3b.beginPath();k3b.arc(q[0],q[1],5,0,7);k3b.fill();const a=P(f,r[0]-r[1],.3),b=P(f,r[0]+r[1],.3);k3b.strokeStyle="#fff";k3b.beginPath();k3b.moveTo(a[0],a[1]);k3b.lineTo(b[0],b[1]);k3b.stroke()});
+ k3b.fillStyle="#aa9cae";k3b.font="10px monospace";k3b.fillText("x: σ_hf / ΔB, 0 → 0.5 · y: swap loss · gold A, green C6 (the same curve)",8,H-8)}
+drawU3();document.getElementById("uo3").textContent=`200 draws (C6): σ .1·ΔB → ${V6.H1b[0].toFixed(4)} ± ${V6.H1b[1].toFixed(4)} (exact ${V6.H1b[2].toFixed(4)})\n                σ .3·ΔB → ${V6.H2b[0].toFixed(3)} ± ${V6.H2b[1].toFixed(3)} (exact ${V6.H2b[2].toFixed(3)})\n24 draws at the same settings: A ${V6.H.loss001.A.toFixed(3)}, C6 ${V6.H.loss001.C6.toFixed(3)}: too few.`;
+const u4=document.getElementById("u4"),k4b=u4.getContext("2d");
+function drawU4(){const f=+document.getElementById("us").value/100,W=u4.width,H=u4.height;k4b.clearRect(0,0,W,H);const sig=f*.01,g2=4*sig*sig/8,lzA=2*(1-Math.exp(-2*Math.PI*g2/.0447)),lzC=2*(1-Math.exp(-2*Math.PI*g2/(.441*4/6)));
+ const bars=[["swap loss (both)",loss(f),"#ff7f45"],["trap leak A",lzA,"#d6a85a"],["trap leak C6",lzC,"#7ee2a8"]];
+ bars.forEach(([l,v,col],i)=>{const x=30+i*130,h=(H-60)*Math.max(0,(Math.log10(v)+7)/7);k4b.fillStyle=col;k4b.shadowColor=col;k4b.shadowBlur=10;k4b.fillRect(x,H-30-h,90,h);k4b.shadowBlur=0;k4b.fillStyle="#f1e8f2";k4b.font="11px monospace";k4b.textAlign="center";k4b.fillText(l,x+45,H-14);k4b.fillText(v.toExponential(1),x+45,H-36-h)});k4b.textAlign="left";
+ k4b.fillStyle="#aa9cae";k4b.font="10px monospace";k4b.fillText("log scale, 1e-7 → 1",8,14);
+ document.getElementById("uo4").textContent=`σ_hf = ${f.toFixed(2)} × ΔB\nswap loss (exact Gaussian average, same for any ramp): ${loss(f).toFixed(4)}\ntrap-door leak, 2 Landau–Zener passages: A ${lzA.toExponential(2)}, C6 ${lzC.toExponential(2)}\nfive-level at 0.10: A ${V6.H.s001.A[1].toExponential(2)}, C6 ${V6.H.s001.C6[1].toExponential(2)}`}
+document.getElementById("us").oninput=drawU4;drawU4();
+const u5=document.getElementById("u5"),k5b=u5.getContext("2d");let ru5=.5,du5=null;
+u5.onpointerdown=e=>du5=e.clientX;addEventListener("pointermove",e=>{if(du5===null)return;ru5+=(e.clientX-du5)*.01;du5=e.clientX;drawU5()});addEventListener("pointerup",()=>du5=null);
+function drawU5(){const W=u5.width,H=u5.height;k5b.clearRect(0,0,W,H);
+ const tests=[["frozen",V6.V.A_QS,V6.V.C6_QS],["1/f",V6.V.A_1f,V6.V.C6_1f],["trap SO",1-Math.min(1,V6.trap.A*100),1-Math.min(1,V6.trap.C6*100)],["trap HF",1-Math.min(1,V6.H.s001.A[1]*1000),1-Math.min(1,V6.H.s001.C6[1]*1000)]];
+ tests.forEach(([l,a,c],i)=>{[[a,"#d6a85a",-.25],[c,"#7ee2a8",.25]].forEach(([v,col,z])=>{const x=(i-1.5)*.6,b=proj([x,-.7,z],ru5,.35,W/2,H/2+20,110),t=proj([x,-.7+v*1.4,z],ru5,.35,W/2,H/2+20,110);k5b.strokeStyle=col;k5b.lineWidth=14*b[3];k5b.beginPath();k5b.moveTo(b[0],b[1]);k5b.lineTo(t[0],t[1]);k5b.stroke()});
+  const lb=proj([(i-1.5)*.6,-.85,0],ru5,.35,W/2,H/2+20,110);k5b.fillStyle="#aa9cae";k5b.font="10px monospace";k5b.textAlign="center";k5b.fillText(l,lb[0],lb[1]+10)});k5b.textAlign="left";
+ k5b.fillStyle="#aa9cae";k5b.fillText("taller = better (visibility; trap bars = 1 − 100·leak or 1 − 1000·leak)",8,14)}
+drawU5();document.getElementById("uo5").textContent=`frozen: A ${V6.V.A_QS.toFixed(3)} · C6 ${V6.V.C6_QS.toFixed(3)}\n1/f:    A ${V6.V.A_1f.toFixed(3)} · C6 ${V6.V.C6_1f.toFixed(3)}\ntrap (spin–orbit): A ${V6.trap.A.toExponential(2)} · C6 ${V6.trap.C6.toExponential(2)}\ntrap (hyperfine):  A ${V6.H.s001.A[1].toExponential(2)} · C6 ${V6.H.s001.C6[1].toExponential(2)}\nwhole pulse at the computed hold: ${V6.K1[0].toFixed(4)} / ${V6.K1[1].toFixed(4)} (scan the hold to recover 0.98)`;
+document.getElementById("asc6").textContent=
+`v0+6 NUMBERING: each line is numbered by how many times better the default does (old ÷ new), 1 = no difference
+1.7   FROZEN NOISE ~~> 0.925 vs 0.541                                                         LIT
+1.4   SLOW 1/f NOISE ~~> 0.945 vs 0.657                                                        LIT
+21    TRAP DOOR, SPIN–ORBIT ~~> 1.3e-4 vs 2.7e-3 (AND BELOW THE 4-UNIT LANDING)                    LIT (my "more" was DEAD)
+10    TRAP DOOR, NUCLEI ~~> 9.2e-6 vs 9.2e-5                                                    LIT
+1     NUCLEAR GRADIENT JITTER ~~> 4.8% LOSS EITHER WAY: THE HALF-TURNS, NOT THE RAMPS            LIT
+1.1   a spin echo in the half-turns, not a better ramp, is the cure (rec 1)
+0     STEPS THAT LEAVE THE ROOM ~~> NONE, FOR ANY NUMBER OF STEPS (LEAN, INDUCTION)               LIT
+24    NUCLEAR DRAWS ~~> TOO FEW FOR A SKEWED MEAN ~~> 200 LAND ON THE FORMULA                       [C]
+END: THE DEFAULT PASSED ITS RE-TEST; THE NUCLEI FIND THE ONE PLACE NO RAMP CAN REACH`;
+</script>
 </body></html>

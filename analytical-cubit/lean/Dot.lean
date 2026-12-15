@@ -339,3 +339,45 @@ theorem block_closed_from_sz (t e d b : Int) (v : Fin 5 → Int) (h0 : v 0 = 0) 
   exact ⟨by omega, by omega⟩
 
 end DotV5
+
+/-
+  v0+6 · 2026-12-15 · appended. Rec 3: "stays in the room for all time", discrete version.
+  Any number of steps of any integer matrix that commutes with S_z keeps an S_z = 0 state at S_z = 0.
+-/
+namespace DotV6
+open DotV1 DotV2 DotV3 DotV4 DotV5
+
+/-- n steps of A applied to v -/
+def iter (A : Fin 5 → Fin 5 → Int) : Nat → (Fin 5 → Int) → (Fin 5 → Int)
+  | 0, v => v
+  | n + 1, v => mv5 A (iter A n v)
+
+/-- L18: induction on closure_of_comm -/
+theorem room_forever (A : Fin 5 → Fin 5 → Int) (v : Fin 5 → Int) (c01 : commZ A 0 1 = 0) (c02 : commZ A 0 2 = 0) (c03 : commZ A 0 3 = 0) (c04 : commZ A 0 4 = 0) (c30 : commZ A 3 0 = 0) (c31 : commZ A 3 1 = 0) (c32 : commZ A 3 2 = 0) (c34 : commZ A 3 4 = 0)
+    (hv0 : mv5 Z5 v 0 = 0) (hv3 : mv5 Z5 v 3 = 0) :
+    ∀ n, mv5 Z5 (iter A n v) 0 = 0 ∧ mv5 Z5 (iter A n v) 3 = 0 := by
+  intro n
+  induction n with
+  | zero => exact ⟨hv0, hv3⟩
+  | succ k ih =>
+    have h := closure_of_comm A (iter A k v) c01 c02 c03 c04 c30 c31 c32 c34 ih.1 ih.2
+    exact ⟨h.1, h.2.2.2.1⟩
+
+set_option linter.unusedSimpArgs false in
+/-- L19: under the full swap Hamiltonian (every integer t, e, d, b), no number of steps reaches r or b -/
+theorem swap_never_reaches_rb (t e d b : Int) (v : Fin 5 → Int) (h0 : v 0 = 0) (h3 : v 3 = 0) :
+    ∀ n, iter (Hall t e d b) n v 0 = 0 ∧ iter (Hall t e d b) n v 3 = 0 := by
+  intro n
+  have hv0 : mv5 Z5 v 0 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44, h0, h3]; omega
+  have hv3 : mv5 Z5 v 3 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44, h0, h3]; omega
+  have k := room_forever (Hall t e d b) v (sz_commutes t e d b).2.1 (sz_commutes t e d b).2.2.1 (sz_commutes t e d b).2.2.2.1 (sz_commutes t e d b).2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hv0 hv3 n
+  have z0 : ∀ w : Fin 5 → Int, mv5 Z5 w 0 = 2 * w 0 := by intro w; simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44]; omega
+  have z3 : ∀ w : Fin 5 → Int, mv5 Z5 w 3 = -2 * w 3 := by intro w; simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44]; omega
+  have k0 := k.1; have k3 := k.2
+  rw [z0] at k0; rw [z3] at k3
+  exact ⟨by omega, by omega⟩
+
+/-- the (0,2) singlet as a vector, for the known-bad -/
+def bw5 : Fin 5 → Int := fun i => if i.val = 4 then 1 else 0
+
+end DotV6

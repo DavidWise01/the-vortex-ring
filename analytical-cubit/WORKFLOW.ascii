@@ -69,3 +69,13 @@ T33 landing    ~~> T = 6: single-pass leak 4.6e-5 < old ramp 1.0e-4, same-job sm
 T34 Lean       ~~> closure derived from commutation for ANY integer matrix; block_closed re-derived as a corollary ~~> LIT
 SCOREBOARD v0+5: caught by a control 0 · caught by a person 0 · retracted LIT none
 The board cannot see: hyperfine (nuclear) fields, which also open the S–T− crossing, and are not in the model.
+
+---- v0+6 · 2026-12-15 · appended ----
+T35 recheck   ~~> C6 at T = 6: frozen 0.925 vs 0.541, 1/f 0.945 vs 0.657, trap door 0.047 × A ~~> LIT;
+                  whole pulse 0.9795 / 0.0202 at an unscanned hold ~~> K1 DEAD by a hair
+T36 hyperfine ~~> trap-door leak A/C6 = 10.0 ~~> LIT; gradient jitter in the half-swaps hits both ramps alike:
+                  0.048 (200 draws) vs 0.047 exact ~~> LIT (24-draw H1/H2 DEAD) [C]
+T37 Lean      ~~> any number of steps of a commuting Hamiltonian keeps S_z = 0 (induction) ~~> LIT
+T38 control   ~~> gate's 60-draw run overwrote the 200-draw record; keyed by N now [C]
+SCOREBOARD v0+6: caught by a control 2 · caught by a person 0 · retracted LIT none
+The board cannot see: nuclear fields that drift DURING a pulse, and any echo that could cancel the gradient jitter.
