@@ -283,3 +283,9 @@ Appended; nothing above changed.
   up to 2.1e-4 on the focused grid, and the gap vanishes with Arakawa carrying (gate 41). lab.html: κ_s slider, η damping confined to
   stretched cells (provably energy-removing). Lean EqualOnStretched + KnownBad28 (gate 2ac): the default's candidates keep constants
   exact, not lines; exact for lines iff p + 2s = 3q. records/calls-v0p38.md (6 LIT, 3 DEAD).
+
+## v0+39 (2026-12-15), appended
+- η carried as Arakawa + limited correction ("arakawa+", the new lab default with full WENO5 and width weights only): the energy
+  budget closes to ~1e-6 (flux form: +2.1e-4), 0 step-ups on all three grids with no extra damping, peaks 19–21% sharper on stretched
+  grids (gate 42). Flux-form energy figures v0+24..v0+38 included a hidden gain (+1.6e-3 over a focused run). Lean FluxForms +
+  KnownBad29 (gate 2ad). records/calls-v0p39.md (6 LIT, 3 DEAD).

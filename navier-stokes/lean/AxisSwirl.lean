@@ -1643,3 +1643,34 @@ theorem p1_line_iff (p q s : Int) :
 /-- E3 (the Q3 cells): widths 1, 2, 1 fail it — the line x is off by −3/12 -/
 theorem q3_line_fails : ¬ ((1:Int) + 1 + 1 = 2 + 2 + 2) := by decide
 end EqualOnStretched
+
+/-! ## v0+39 · FluxForms — what the v0+38 budget measured, in the smallest setting.
+FLAG kept with the proof: the recommendation asked for "the centred flux form is not energy-neutral on a stretched 1D mesh". In the
+width-weighted energy Σ hᵢuᵢ² with a divergence-free flux that is FALSE: the widths cancel (K1). The leak needs a second
+ingredient, which is the solver's real one: its energy is Σψη, ψ from a symmetric solve (a weight K), not Σhη². K2: equal widths,
+still neutral for every symmetric circulant K. K3: stretch one cell and the same carrying makes energy in the K-energy. -/
+namespace FluxForms
+/-! A 1D periodic ring of three cells, widths h₀ h₁ h₂, a constant (divergence-free) carrying flux c, values u₀ u₁ u₂.
+Centred flux form: hᵢ·u̇ᵢ = −c·(uᵢ₊₁ − uᵢ₋₁)/2, which is a skew-symmetric operator on the plain values. -/
+/-- K1: in the width-weighted energy Σ hᵢuᵢ² the rate is Σ uᵢ·(hᵢu̇ᵢ)·2 = −c·Σ uᵢ(uᵢ₊₁ − uᵢ₋₁): the widths cancel, and the sum
+    is zero for ANY values — the skew-symmetric form is energy-neutral on any widths -/
+theorem plain_neutral (u0 u1 u2 : Int) : u0 * (u1 - u2) + u1 * (u2 - u0) + u2 * (u0 - u1) = 0 := by
+  simp only [Int.mul_sub]
+  rw [Int.mul_comm u1 u0, Int.mul_comm u2 u0, Int.mul_comm u2 u1]
+  omega
+/-- the solver's energy is not Σhu² but Σψη with ψ from a symmetric solve — here a symmetric circulant weight K = (a, b, b).
+    K2: on EQUAL widths the same carrying is still neutral in that energy, for every a, b and every u -/
+theorem weighted_uniform (a b u0 u1 u2 : Int) :
+    (a*u0 + b*u1 + b*u2) * (u1 - u2) + (b*u0 + a*u1 + b*u2) * (u2 - u0) + (b*u0 + b*u1 + a*u2) * (u0 - u1) = 0 := by
+  simp only [Int.mul_add, Int.mul_sub, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- K3: STRETCH one cell (widths 1, 1, 2) and the weighted rate, Σ (Ku)ᵢ (uᵢ₊₁ − uᵢ₋₁)/hᵢ (×2), is NOT zero:
+    a = 3, b = −1 (K positive definite: eigenvalues 1, 4, 4), u = (1, 2, 0) gives 2·2 + 2·(−5) + 3 = −3 -/
+theorem weighted_stretched_leaks :
+    2 * ((3*1 + (-1)*2 + (-1)*0) * (2 - 0)) + 2 * (((-1)*1 + 3*2 + (-1)*0) * (0 - 1)) + ((-1)*1 + (-1)*2 + 3*0) * (1 - 2) ≠ (0:Int) := by
+  decide
+/-- the same numbers on EQUAL widths (all ×2): 4 − 10 + 6 = 0, as K2 says -/
+theorem weighted_equal_check :
+    2 * ((3*1 + (-1)*2 + (-1)*0) * (2 - 0)) + 2 * (((-1)*1 + 3*2 + (-1)*0) * (0 - 1)) + 2 * (((-1)*1 + (-1)*2 + 3*0) * (1 - 2)) = (0:Int) := by
+  decide
+end FluxForms

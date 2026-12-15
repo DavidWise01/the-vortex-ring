@@ -721,3 +721,21 @@ SCOREBOARD v0+38  caught by a control: 2 (the paper check on the recommendation;
 RETRACTED: "the exact candidates hand energy back" (v0+36/37 reading) — they hand back none; they hide less of a gain made elsewhere.
 WHAT THIS BOARD CANNOT SEE: whether a limited correction ADDED to Arakawa carrying (centred part energy-exact, the correction only
 damps) keeps WENO's sharpness with no step-ups on any grid. The budget says it should; nothing has run it.
+
+== v0+39 (2026-12-15) · ARAKAWA + LIMITED CORRECTION · FULL WENO5 WITH NO STEP-UPS · THE TWO FLUX FORMS IN LEAN ==
+TRACK 341 · paper flags             "the correction can only damp" — not per face, only in total (measured, A5); "centred flux
+                                    leaks on a stretched 1D mesh" — not in Σhu² (K1/K2)                           [control] LIT
+TRACK 342 · arakawa+                Arakawa Jacobian + F·(ef − centred) on the dual faces; correction rate = the loss map's rolling
+TRACK 343 · budget closes           focused leftover −2e-6 / −6e-7 (A1); whole run −2e-5 vs flux +1.6e-3                       LIT
+TRACK 344 · full WENO5, 3 grids     0 step-ups uniform, gentle, focused, κ_s = 0 (A2); rolling map ≤ 0 every step (A5)          LIT
+TRACK 345 · energy vs flux form     lower on stretched grids (A3) — the flux numbers held a hidden gain                        DEAD
+TRACK 346 · sharpness               peaks +4%, +21%, +19% over flux WENO5 (A4 called "within 5%")                              DEAD (up)
+TRACK 347 · a third scheme          uniform MC: arakawa+ ≠ flux (2.3e-4) ≠ Arakawa (1.7e-2) (A6)                              LIT
+TRACK 348 · new lab default         full WENO5 + arakawa+ + width weights only; κ_s slider at 0                                 —
+TRACK 349 · gate 42                 budget < 1e-5, 0 step-ups, rolling ≤ 0, flux-form known-bad 2.2e-4                           LIT
+TRACK 350 · Lean FluxForms          plain energy: skew form neutral on any widths (K1); ψη-type energy: neutral on equal widths
+                                    for any symmetric circulant weight (K3), leaks on widths 1, 1, 2 (−3); KnownBad29        LIT/DEAD(K2)
+SCOREBOARD v0+39  caught by a control: 2 (both paper flags)   caught by a person: 0   calls: 6 LIT · 3 DEAD
+RETRACTED: every flux-form energy figure as a pure "loss" (v0+24..v0+38) — each held part of a gain made by the carrying.
+WHAT THIS BOARD CANNOT SEE: whether the Γ side has the same kind of hidden term on stretched grids at long times (the budget
+leftover with arakawa+ is −2e-5 over the whole run: small, negative, not yet split between Γ and η).

@@ -44,8 +44,8 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
  <div id="liveBox"><div class="sec"><span>Starting state</span><span class="mono">keys 1–4</span></div>
   <div class="grid2"><button class="btn on" data-p="can">1 · Our can</button><button class="btn" data-p="smoke">2 · Smoke ring</button><button class="btn" data-p="duel">3 · Two rings</button><button class="btn" data-p="decay">4 · Viscous</button></div>
   <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-g="foc">Focused</button><button class="btn" data-g="gentle">Gentle focus</button><button class="btn" data-g="uni">Uniform</button></div>
-  <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2"><button class="btn on" data-c="flux">Limited flux (MC)</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button></div>
-  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-r="mc">MC (2nd order)</button><button class="btn" data-r="weno5">WENO5-Z (5th)</button><button class="btn on" data-r="mix">Γ WENO5 · η MC</button></div>
+  <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-c="flux">Limited flux</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button><button class="btn on" data-c="arakawa+">Arakawa + limited correction</button></div>
+  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-r="mc">MC (2nd order)</button><button class="btn on" data-r="weno5">WENO5-Z (5th)</button><button class="btn" data-r="mix">Γ WENO5 · η MC</button></div>
   <div class="sec" style="margin-top:8px"><span>WENO weights on stretched grids</span><span class="mono">v0+37</span></div><div class="grid2"><button class="btn" data-w="uniform">Equal-spacing</button><button class="btn on" data-w="dlin">Width weights only</button><button class="btn" data-w="width">Width-aware (exact)</button><button class="btn" data-w="full">Exact + width β</button></div>
   <div class="sec" style="margin-top:8px"><span>η damping where cells stretch, κ<sub>s</sub></span><span class="mono" id="vKs">0</span></div><input id="sKs" type="range" min="0" max="0.0002" step="0.00001" value="0">
   <div class="sec" style="margin-top:8px"><span>ψ solve</span><span class="mono">v0+35</span></div><div class="grid2"><button class="btn on" data-s="mg">Multigrid (tol 1e-6)</button><button class="btn" data-s="sor">SOR (fixed sweeps)</button></div>
@@ -218,30 +218,31 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
    if(Aa){oQ[a]-=F*gf}if(B){oQ[b]+=F*gf}
    }
   for(let i=0;i<N;i++)for(let j=0;j<N;j++)oQ[i*N+j]/=dr[i]*dz[j];
-  if(carry==='flux'){
+  if(carry==='flux'||carry==='arakawa+'){   /* v0+39: arakawa+ uses these faces for the CORRECTION only: F·(ef − ½(η_a+η_b)) */
+  const corr=carry==='arakawa+';
   // rolling on corners: dual r-faces at r = rc[i] between corners (i, j) and (i+1, j); flux −(ψ̄(i,j) − ψ̄(i,j−1))
   for(let i=0;i<N;i++)for(let j=1;j<N;j++){const F=-(Pc[i*N+j]-Pc[i*N+j-1]);if(F===0)continue;const a=i*n1+j,b=(i+1)*n1+j;let ef;
    if(W5E&&F>0&&i>=2&&i+2<=N)ef=weno5w(E[a-2*n1],E[a-n1],E[a],E[b],E[b+n1],TEr[0][i+1]);
    else if(W5E&&F<0&&i>=1&&i+3<=N)ef=weno5w(E[b+2*n1],E[b+n1],E[b],E[a],E[a-n1],TEr[1][i+1]);
    else if(F>0)ef=faceRebuild(R0,E[a],E[b],i>0?E[a-n1]:undefined,i>0?hc[i]:dr[0],rn[i+1]-rn[i],i>0?rn[i]-rn[i-1]:1);
    else ef=faceRebuild(R0,E[b],E[a],i+1<N?E[b+n1]:undefined,i+1<N?hc[i+1]:dr[N-1],rn[i+1]-rn[i],i+1<N?rn[i+2]-rn[i+1]:1);
-   chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}if(i>0)oM[a]-=F*ef;if(i+1<N)oM[b]+=F*ef}
+   chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}const ff=corr?ef-.5*(E[a]+E[b]):ef;if(i>0)oM[a]-=F*ff;if(i+1<N)oM[b]+=F*ff}
   // dual z-faces at z = zc[j] between corners (i, j) and (i, j+1); flux ψ̄(i,j) − ψ̄(i−1,j)
   for(let i=1;i<N;i++)for(let j=0;j<N;j++){const F=Pc[i*N+j]-Pc[(i-1)*N+j];if(F===0)continue;const a=i*n1+j,b=i*n1+j+1;let ef;
    if(W5E&&F>0&&j>=2&&j+2<=N)ef=weno5w(E[a-2],E[a-1],E[a],E[b],E[b+1],TEz[0][j+1]);
    else if(W5E&&F<0&&j>=1&&j+3<=N)ef=weno5w(E[b+2],E[b+1],E[b],E[a],E[a-1],TEz[1][j+1]);
    else if(F>0)ef=faceRebuild(R0,E[a],E[b],j>0?E[a-1]:undefined,j>0?kc[j]:dz[0],zn[j+1]-zn[j],j>0?zn[j]-zn[j-1]:1);
    else ef=faceRebuild(R0,E[b],E[a],j+1<N?E[b+1]:undefined,j+1<N?kc[j+1]:dz[N-1],zn[j+1]-zn[j],j+1<N?zn[j+2]-zn[j+1]:1);
-   chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}if(j>0)oM[a]-=F*ef;if(j+1<N)oM[b]+=F*ef}
+   chk(ef,F>0?E[a]:E[b],F>0?E[b]:E[a]);if(lossOn){const de=2*F*(ef-.5*(E[a]+E[b]))*(P[b]-P[a]);LM[a]+=de/2;LM[b]+=de/2}const ff=corr?ef-.5*(E[a]+E[b]):ef;if(j>0)oM[a]-=F*ff;if(j+1<N)oM[b]+=F*ff}
   }
   for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,ar=hc[i]*kc[j];oM[k]=oM[k]/ar-D[k]/(2*ar)}   // transport + exact-exchange push
-  if(carry==='arakawa'){   // v0+28: M_t = −J_index(ψ, η) / (corner area), Arakawa's average of three forms; ψ = η = 0 on the walls
+  if(carry==='arakawa'||carry==='arakawa+'){   // v0+28: M_t = −J_index(ψ, η) / (corner area), Arakawa's average of three forms; ψ = η = 0 on the walls
    for(let i=1;i<N;i++)for(let j=1;j<N;j++){const k=i*n1+j,p=P,e=E,E_=k+n1,W_=k-n1,N_=k+1,S_=k-1;
     const jpp=(p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_]);
     const jpx=p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1]);
     const jxp=e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]);
     oM[k]-=(jpp+jpx+jxp)/12/(hc[i]*kc[j])}}
-  const kv=kappa+(carry==='arakawa'?nuNow:0);
+  const kv=kappa+(carry!=='flux'?nuNow:0);
   if(etaDamp>0){   /* v0+38: ρ-form damping confined to stretched cells: the solve's L with each face weighted by sR/sZ ∈ [0,1]
    (how much the cells stretch across it); both rows sharing a face get the same factor, so L_s stays symmetric in the
    weighted sense and non-positive ⇒ energy change −2κ_s⟨ρ, −L_s ρ⟩ ≤ 0 */
@@ -263,7 +264,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  const S={N,n1,rn,zn,rc,zc,dr,dz,hc,kc,h:1/N,hmin,Q,M,G,E,P,Fr,Fz,D,t:0,dt:0,recon,
   step(nu){nuNow=nu;
    if(stepper==='rk3'){   // SSP-RK3, ψ re-solved at every stage so the energy pairing holds stage by stage
-    if(!S._fresh)solvePsi(globalThis.SW3||Math.round(60*N/96));let lim=fluxes();const kv=kappa+etaDamp+(carry==='arakawa'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,(opts.dtStart&&S.t<opts.dtStart[1])?opts.dtStart[0]:.004);   /* v0+36: optional smaller first steps */
+    if(!S._fresh)solvePsi(globalThis.SW3||Math.round(60*N/96));let lim=fluxes();const kv=kappa+etaDamp+(carry!=='flux'?nu:0);const dt=Math.min(.35*lim,nu>0?.2*hmin*hmin/nu:1,kv>0?.2*hmin*hmin/kv:1,(opts.dtStart&&S.t<opts.dtStart[1])?opts.dtStart[0]:.004);   /* v0+36: optional smaller first steps */
     Q0.set(Q);M0.set(M);
     L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(let k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);solvePsi(globalThis.SW3||Math.round(60*N/96));fluxes();
     L(Q,M,dQ,dM);for(let k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(let k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);solvePsi(globalThis.SW3||Math.round(60*N/96));fluxes();
@@ -303,8 +304,9 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
 
 
 
+
 let N=96,h=1/96,S=null,t=0,dt=0,E0=1,G0=1,paused=false,mode='live',preset='can';
-const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003,recon:'mix',solver:'mg',wenoW:'dlin',reconPicked:false,recon0:'mix',etaDamp:0};
+const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'arakawa+',kappa:0.0003,recon:'weno5',solver:'mg',wenoW:'dlin',reconPicked:false,recon0:'mix',etaDamp:0};
 let lossView=false,lossC=null,lossTick=0,lossFrac='';   // v0+34: the energy-loss map on the slice
 let cross=[],recMark=null,recRing=null,prevT=0,prevDep=0;   // v0+30: toy peak linearly interpolated to each frame's time
 function isRecordProblem(){return preset==='can'&&Math.abs(par.A-8)<1e-9&&Math.abs(par.r0-.45)<1e-9&&par.nu===0}
@@ -380,9 +382,10 @@ document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{par.carry=b.data
 $('sKs').oninput=e=>{par.etaDamp=+e.target.value;$('vKs').textContent=par.etaDamp.toFixed(5);init()};   // v0+38: rebuilds the run
 $('sK').oninput=e=>{par.kappa=+e.target.value;$('vK').textContent=par.kappa.toFixed(5);if(S&&par.carry==='arakawa')S.setOpts({kappa:par.kappa})};
 function pickRecon(r){par.recon=r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r===r))}
-// v0+37: the default face rebuild is Γ WENO5 · η MC on every grid, with equal-spacing candidates and width-aware linear
+// v0+39: default now full WENO5 with η carried as Arakawa + limited correction (0 step-ups on all grids, energy budget
+// closed to ~1e-5). v0+37 note kept: the previous default face rebuild was Γ WENO5 · η MC on every grid, with equal-spacing candidates and width-aware linear
 // weights ('Width weights only'): 0 energy step-ups at N = 96 on uniform, gentle and focused grids with multigrid
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc'?true:b.dataset.g==='gentle'?'gentle':false;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));if(!par.reconPicked)pickRecon('mix');init()});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc'?true:b.dataset.g==='gentle'?'gentle':false;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));if(!par.reconPicked)pickRecon('weno5');init()});
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{par.wenoW=b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));init()});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{preset=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));if(preset==='decay'){par.nu=.002;$('sNu').value=.002}else if(preset!=='decay'&&par.nu===.002){par.nu=0;$('sNu').value=0}syncLabels();init()});
 const bind=(sid,key,lab,fmt,re)=>{$(sid).oninput=e=>{par[key]=+e.target.value;$(lab).textContent=fmt(par[key]);if(re)init()}};
