@@ -1383,3 +1383,49 @@ theorem nsd (n : Nat) (A : Nat → Nat → Int) (hs : ∀ k l, A k l = A l k) (h
   omega
 
 end NSD
+
+/-! ## v0+33 · StencilSigns — the solver's real stencil has positive off-diagonals, so NSD applies to the actual grid.
+Corner positions x : Nat → Int with x 0 = 0 (the axis) and strictly increasing (any stretching). Doubled units: the east
+coefficient cE_i = r_i / (r_{i+½} h⁺ h̄_i) becomes 4·x_i over (x_i + x_{i+1})·h⁺·(h⁺ + h⁻). The west coefficient is the same with
+the west face, and the z-coefficients are 2 over k^±·(k⁺ + k⁻). P1: every interior corner sits at r > 0. P2–P4: every numerator
+and denominator is positive, so every off-diagonal coefficient is positive. NSD's hypothesis "off-diagonals ≥ 0" then holds for
+the grid the lab builds; gate 34 checks the same thing numerically. -/
+namespace StencilSigns
+
+/-- P1: strictly increasing from 0 ⇒ every corner after the axis is at positive radius -/
+theorem pos_after_axis (x : Nat → Int) (h0 : x 0 = 0) (hs : ∀ i, x i < x (i + 1)) : ∀ i, 0 < i → 0 < x i
+  | 0, h => absurd h (Nat.lt_irrefl 0)
+  | k + 1, _ => by
+    rcases Nat.eq_zero_or_pos k with hk | hk
+    · subst hk; have := hs 0; omega
+    · have := pos_after_axis x h0 hs k hk; have := hs k; omega
+
+/-- P2: east coefficient: numerator and denominator positive -/
+theorem east_pos (x : Nat → Int) (h0 : x 0 = 0) (hs : ∀ i, x i < x (i + 1)) (i : Nat) (hi : 0 < i) :
+    0 < 4 * x i ∧ 0 < (x i + x (i + 1)) * (x (i + 1) - x i) * ((x (i + 1) - x i) + (x i - x (i - 1))) := by
+  have p := pos_after_axis x h0 hs i hi
+  have a := hs i
+  have b : x (i - 1) < x i := by have := hs (i - 1); rwa [Nat.sub_add_cancel hi] at this
+  refine ⟨by omega, Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)⟩
+
+/-- P3: west coefficient: numerator and denominator positive (the west midpoint is > 0 even at the first corner, x 0 = 0) -/
+theorem west_pos (x : Nat → Int) (h0 : x 0 = 0) (hs : ∀ i, x i < x (i + 1)) (i : Nat) (hi : 0 < i) :
+    0 < 4 * x i ∧ 0 < (x (i - 1) + x i) * (x i - x (i - 1)) * ((x (i + 1) - x i) + (x i - x (i - 1))) := by
+  have p := pos_after_axis x h0 hs i hi
+  have a := hs i
+  have b : x (i - 1) < x i := by have := hs (i - 1); rwa [Nat.sub_add_cancel hi] at this
+  have c : 0 ≤ x (i - 1) := by
+    rcases Nat.eq_zero_or_pos (i - 1) with h | h
+    · rw [h, h0]; exact Int.le_refl 0
+    · exact Int.le_of_lt (pos_after_axis x h0 hs (i - 1) h)
+  refine ⟨by omega, Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)⟩
+
+/-- P4: north and south coefficients: denominators positive for any strictly increasing z -/
+theorem z_pos (z : Nat → Int) (hs : ∀ j, z j < z (j + 1)) (j : Nat) (hj : 0 < j) :
+    0 < (z (j + 1) - z j) * ((z (j + 1) - z j) + (z j - z (j - 1))) ∧
+    0 < (z j - z (j - 1)) * ((z (j + 1) - z j) + (z j - z (j - 1))) := by
+  have a := hs j
+  have b : z (j - 1) < z j := by have := hs (j - 1); rwa [Nat.sub_add_cancel hj] at this
+  exact ⟨Int.mul_pos (by omega) (by omega), Int.mul_pos (by omega) (by omega)⟩
+
+end StencilSigns

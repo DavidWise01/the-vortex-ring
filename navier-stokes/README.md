@@ -249,3 +249,8 @@ Appended; nothing above changed.
 - lab.html: third grid option, gentle focus (coarsest cell 2× uniform): best energy at N = 192 (0.9429). The record's own error bar:
   ±1.5% in peak up to t = 0.80 (1024 vs 1536), 0.045% at 0.805 (1536 vs 2048). Lean NSD + KnownBad22 (gate 2w); gate 34 checks the
   lab's weighted L. records/calls-v0p32.md (7 LIT).
+
+## v0+33 (2026-12-15), appended
+- lab.html: face rebuild toggle MC / WENO5-Z. WENO5 at N = 96: energy 0.906 (MC 0.896), peak +47% at t = 0.82; not a substitute for 4× cells.
+  csolver/swirl.c: C port, equal to the JS to ~1e-15 (gate 35), only 1.5–1.8× faster (the SOR solve dominates). Lean StencilSigns +
+  KnownBad23 (gate 2x). records/calls-v0p33.md (4 LIT, 3 DEAD).

@@ -612,3 +612,14 @@ TRACK 286 · the request's condition "row sums ≤ 0" alone is not enough: off-d
 SCOREBOARD v0+32  caught by a control: 1 (zero-warning gate)   caught by a person: 0   calls: all 7 LIT
 WHAT THIS BOARD CANNOT SEE: whether ANY grid layout at a phone's cell count can stop the smearing loss. Three layouts all lose
 5.7–6.4% by t = 0.82 at N = 192; the remaining lever is the scheme, not the grid.
+
+== v0+33 (2026-12-15) · A SHARPER REBUILD · THE C PORT · SIGNS OF THE REAL STENCIL ==
+TRACK 287 · WENO5-Z rebuild         uniform 96: E(0.82) 0.9062 vs MC 0.8957; peak 0.82 83 vs 56 (W1 DEAD, W2 LIT)               mixed
+TRACK 288 · WENO5 energy steps up   4 up-steps uniform; 91 on the gentle grid (equal-spacing weights on a stretched grid) (W4)  DEAD
+TRACK 289 · C port                  line-for-line; matches JS to ~1e-15 (C1); gate 35 compiles it and compares          [control] LIT
+TRACK 290 · C speed                 1.53× at N = 192, 1.81× at 96 — the SOR sweeps are the cost (C2)                             DEAD
+TRACK 291 · Lean StencilSigns       strictly increasing corners from the axis ⇒ every off-diagonal coefficient > 0 (S1)          LIT
+TRACK 292 · NSD on the real grid    NSD (v0+32) + StencilSigns + Symmetric(Z): the lab's operator provably can't add energy  [nobody asked] LIT
+SCOREBOARD v0+33  caught by a control: 0   caught by a person: 0   calls: W2 W3 C1 S1 LIT · W1 W4 C2 DEAD
+WHAT THIS BOARD CANNOT SEE: why the energy loss is so insensitive to the rebuild's order. The leading suspect is now the steep
+sheet itself, where every limiter falls back to low order, but that has not been measured.
