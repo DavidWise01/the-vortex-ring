@@ -23,6 +23,50 @@ static void prim(double*Qa,double*Ma){for(int i=0;i<N;i++){double ir=1/rc[i];for
  memset(E,0,NC*sizeof(double));for(int i=1;i<N;i++){double ir=1/rn[i];for(int j=1;j<N;j++)E[i*n1+j]=Ma[i*n1+j]*ir;}}
 static void poisson(int it){double w=2/(1+3.0/N);for(int s=0;s<it;s++)for(int i=1;i<N;i++){double r=rn[i],ce=cE[i],cw=cW[i];
  for(int j=1;j<N;j++){int k=i*n1+j;double nw=(ce*P[k+n1]+cw*P[k-n1]+cN[j]*P[k+1]+cS[j]*P[k-1]+r*M[k])/(ce+cw+cN[j]+cS[j]);P[k]+=w*(nw-P[k]);}}}
+
+/* ---- v0+34: geometric multigrid for the stream-function solve (same discrete equation as the SOR) ----
+   Level l keeps every 2^l-th corner of the (possibly stretched) grid and rebuilds the same 5-point coefficients on it.
+   Gauss–Seidel smoothing (2 before, 2 after), full-weighting restriction, bilinear prolongation in index space, V-cycles until
+   max|residual| < tol·max|rhs|. */
+static double *ta,*tb,*tc,*td,*tx;
+typedef struct{int n;double *r,*cE,*cW,*cN,*cS,*u,*f,*res,*w;} Lev;
+static Lev lv[16];static int nlev,useMG=0,mgCycles=0,mgSolves=0;
+static void mkLev(Lev*l,int n,int step){l->n=n;int m=n+1;double*x=al(m),*y=al(m);for(int i=0;i<=n;i++){x[i]=rn[i*step];y[i]=zn[i*step];}
+ l->r=x;l->cE=al(m);l->cW=al(m);l->cN=al(m);l->cS=al(m);
+ for(int i=1;i<n;i++){double hp=x[i+1]-x[i],hm=x[i]-x[i-1],hh=(hp+hm)/2,r=x[i];l->cE[i]=r/((r+hp/2)*hp*hh);l->cW[i]=r/((r-hm/2)*hm*hh);}
+ for(int j=1;j<n;j++){double kp=y[j+1]-y[j],km=y[j]-y[j-1],kk=(kp+km)/2;l->cN[j]=1/(kp*kk);l->cS[j]=1/(km*kk);}
+ l->u=al(m*m);l->f=al(m*m);l->res=al(m*m);l->w=al(m*m);   /* finite-volume weight hh·kk/r: makes w·A symmetric */
+ for(int i=1;i<n;i++)for(int j=1;j<n;j++)l->w[i*m+j]=(x[i+1]-x[i-1])/2*(y[j+1]-y[j-1])/2/x[i];free(y);}
+static void mgInit(void){ta=al(N);tb=al(N);tc=al(N);td=al(N);tx=al(N);nlev=0;int n=N,step=1;while(1){mkLev(&lv[nlev],n,step);nlev++;if(n%2||n/2<3||nlev==16)break;n/=2;step*=2;}}
+static void smooth(Lev*l,int it){int n=l->n,m=n+1;double*u=l->u,*f=l->f;for(int s=0;s<it;s++)for(int i=1;i<n;i++){double ce=l->cE[i],cw=l->cW[i];
+ for(int j=1;j<n;j++){int k=i*m+j;u[k]=(ce*u[k+m]+cw*u[k-m]+l->cN[j]*u[k+1]+l->cS[j]*u[k-1]+f[k])/(ce+cw+l->cN[j]+l->cS[j]);}}}
+
+/* v0+34c: alternating line Gauss–Seidel (z-lines then r-lines, each solved exactly by the Thomas algorithm).
+   Point smoothing fails on the stretched grids, where cells reach aspect ratios near 10. */
+static void tri(int n){for(int k=1;k<n;k++){double m=ta[k]/tb[k-1];tb[k]-=m*tc[k-1];td[k]-=m*td[k-1];}tx[n-1]=td[n-1]/tb[n-1];for(int k=n-2;k>=0;k--)tx[k]=(td[k]-tc[k]*tx[k+1])/tb[k];}
+static void smoothLine(Lev*l,int it){int n=l->n,m=n+1;double*u=l->u,*f=l->f;for(int s=0;s<it;s++){
+ for(int i=1;i<n;i++){double ce=l->cE[i],cw=l->cW[i];for(int j=1;j<n;j++){int k=i*m+j,q=j-1;ta[q]=-l->cS[j];tb[q]=ce+cw+l->cN[j]+l->cS[j];tc[q]=-l->cN[j];td[q]=f[k]+ce*u[k+m]+cw*u[k-m];}
+  ta[0]=0;tc[n-2]=0;tri(n-1);for(int j=1;j<n;j++)u[i*m+j]=tx[j-1];}
+ for(int j=1;j<n;j++){double cn=l->cN[j],cs=l->cS[j];for(int i=1;i<n;i++){int k=i*m+j,q=i-1;ta[q]=-l->cW[i];tb[q]=l->cE[i]+l->cW[i]+cn+cs;tc[q]=-l->cE[i];td[q]=f[k]+cn*u[k+1]+cs*u[k-1];}
+  ta[0]=0;tc[n-2]=0;tri(n-1);for(int i=1;i<n;i++)u[i*m+j]=tx[i-1];}}}
+static double resid(Lev*l){int n=l->n,m=n+1;double*u=l->u,mx=0;for(int i=1;i<n;i++)for(int j=1;j<n;j++){int k=i*m+j;double ce=l->cE[i],cw=l->cW[i];
+ double r=l->f[k]-((ce+cw+l->cN[j]+l->cS[j])*u[k]-ce*u[k+m]-cw*u[k-m]-l->cN[j]*u[k+1]-l->cS[j]*u[k-1]);l->res[k]=r;mx=fmax(mx,fabs(r));}return mx;}
+static int NU=2,GAM=1,LINE=1;   // v0+34: line smoothing, 2+2 per level, V-cycles
+#define SMOOTH(l,k) (LINE?smoothLine(l,k):smooth(l,k))
+static void vcycle(int L_){Lev*l=&lv[L_];if(L_==nlev-1){SMOOTH(l,40);return;}
+ SMOOTH(l,NU);resid(l);Lev*c=&lv[L_+1];int nc=c->n,mf=l->n+1,mc=nc+1;
+ for(int I=1;I<nc;I++)for(int J=1;J<nc;J++){int k=(2*I)*mf+2*J;double*r=l->res;
+  double*w=l->w;double R=(4*r[k]*w[k]+2*(r[k+1]*w[k+1]+r[k-1]*w[k-1]+r[k+mf]*w[k+mf]+r[k-mf]*w[k-mf])+r[k+mf+1]*w[k+mf+1]+r[k+mf-1]*w[k+mf-1]+r[k-mf+1]*w[k-mf+1]+r[k-mf-1]*w[k-mf-1])/4;
+  c->f[I*mc+J]=R/c->w[I*mc+J];}   /* v0+34b: restrict the WEIGHTED residual (sum over the coarse control volume), then unweight */
+ memset(c->u,0,mc*mc*8);for(int g=0;g<GAM;g++)vcycle(L_+1);
+ for(int I=0;I<nc;I++)for(int J=0;J<nc;J++){double a=c->u[I*mc+J],b=c->u[(I+1)*mc+J],cc=c->u[I*mc+J+1],d=c->u[(I+1)*mc+J+1];int k=(2*I)*mf+2*J;
+  l->u[k]+=a;l->u[k+mf]+=.5*(a+b);l->u[k+1]+=.5*(a+cc);l->u[k+mf+1]+=.25*(a+b+cc+d);}
+ for(int i=0;i<=l->n;i++){l->u[i*mf]=0;l->u[i*mf+l->n]=0;l->u[i]=0;l->u[l->n*mf+i]=0;}
+ SMOOTH(l,NU);}
+static void mgSolve(double tol){Lev*l=&lv[0];int m=N+1;l->u=P;double fm=1e-300;for(int i=1;i<N;i++)for(int j=1;j<N;j++){int k=i*m+j;l->f[k]=rn[i]*M[k];fm=fmax(fm,fabs(l->f[k]));}
+ for(int c=0;c<40;c++){vcycle(0);mgCycles++;if(resid(l)<tol*fm)break;}mgSolves++;}
+static double MGTOL=1e-11;
+static void solvePsi(int sw){if(useMG)mgSolve(MGTOL);else poisson(sw);}
 static double fluxes(void){double lim=1;
  for(int i=0;i<=N;i++)for(int j=0;j<N;j++){double F=-(P[i*n1+j+1]-P[i*n1+j]);Fr[i*N+j]=F;if(i>0&&i<N&&F!=0)lim=mn(lim,mn(dr[i-1],dr[i])*dz[j]*rn[i]/fabs(F));}
  for(int i=0;i<N;i++)for(int j=0;j<=N;j++){double F=P[(i+1)*n1+j]-P[i*n1+j];Fz[i*n1+j]=F;if(j>0&&j<N&&F!=0)lim=mn(lim,mn(dz[j-1],dz[j])*dr[i]*rc[i]/fabs(F));}
@@ -63,7 +107,8 @@ static void L(double*Qa,double*Ma,double*oQ,double*oM){prim(Qa,Ma);memset(oQ,0,N
 static double energy(void){double s=0;for(int i=0;i<N;i++)for(int j=0;j<N;j++){double g=G[i*N+j];s+=g*g/rc[i]*dr[i]*dz[j];}
  for(int i=1;i<N;i++)for(int j=1;j<N;j++)s+=P[i*n1+j]*M[i*n1+j]*hc[i]*kc[j];return s;}
 static double gsum(void){double s=0;for(int i=0;i<N;i++)for(int j=0;j<N;j++)s+=Q[i*N+j]*dr[i]*dz[j];return s;}
-int main(int argc,char**argv){N=atoi(argv[1]);char grid=argv[2][0];W5=argc>3&&!strcmp(argv[3],"weno5");double T=argc>4?atof(argv[4]):.82;
+int main(int argc,char**argv){
+ if(getenv("MGTOL"))MGTOL=atof(getenv("MGTOL"));N=atoi(argv[1]);char grid=argv[2][0];W5=argc>3&&!strcmp(argv[3],"weno5");double T=argc>4?atof(argv[4]):.82;const char*mode=argc>5?argv[5]:"sor";useMG=!strcmp(mode,"mg");if(getenv("NU"))NU=atoi(getenv("NU"));if(getenv("GAM"))GAM=atoi(getenv("GAM"));if(getenv("LINE"))LINE=atoi(getenv("LINE"));
  n1=N+1;NN=N*N;NC=n1*n1;rn=al(n1);zn=al(n1);rc=al(N);zc=al(N);dr=al(N);dz=al(N);hc=al(n1);kc=al(n1);
  Q=al(NN);G=al(NN);P=al(NC);Pc=al(NN);M=al(NC);E=al(NC);Fr=al(n1*N);Fz=al(N*n1);D=al(NC);dQ=al(NN);dM=al(NC);Q0=al(NN);M0=al(NC);cE=al(n1);cW=al(n1);cN=al(n1);cS=al(n1);
  const double BR[2][2]={{0.70,0.15},{0.71,0.035}},BZ[4][2]={{1./3,0.10},{2./3,0.10},{0.33,0.03},{0.67,0.03}};
@@ -74,16 +119,22 @@ int main(int argc,char**argv){N=atoi(argv[1]);char grid=argv[2][0];W5=argc>3&&!s
  double s2=2*.12*.12;for(int i=0;i<N;i++)for(int j=0;j<N;j++){double r=rc[i],z=zc[j],g=8*r*r*exp(-((r-.45)*(r-.45)+(z-.5)*(z-.5))/s2);Q[i*N+j]=r*g;}
  for(int i=1;i<N;i++){double hp=rn[i+1]-rn[i],hm=rn[i]-rn[i-1],hh=(hp+hm)/2,r=rn[i];cE[i]=r/((r+hp/2)*hp*hh);cW[i]=r/((r-hm/2)*hm*hh);}
  for(int j=1;j<N;j++){double kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1],kk=(kp+km)/2;cN[j]=1/(kp*kk);cS[j]=1/(km*kk);}
+ mgInit();
  prim(Q,M);   /* can preset: M = 0, so the converged start is ψ = 0 (the JS start returns after one sweep) */
  double hmin=1e9;for(int i=0;i<N;i++){hmin=mn(hmin,dr[i]);hmin=mn(hmin,dz[i]);}
  int sw=(int)floor(60.0*N/96+0.5),fresh=0;double t=0,e0=energy(),g0=gsum();clock_t c0=clock();const double marks[3]={.3,.5,.82};int mi=0;long ups=0;double prev=1;
  printf("{\"N\":%d,\"grid\":\"%c\",\"recon\":\"%s\"",N,grid,W5?"weno5":"mc");
  while(mi<3&&marks[mi]<=T+1e-9){
-  if(!fresh)poisson(sw);double lim=fluxes();double dt=mn(.35*lim,.004);   /* ν = 0, κ = 0 */
+  if(!fresh)solvePsi(sw);double lim=fluxes();double dt=mn(.35*lim,.004);   /* ν = 0, κ = 0 */
   memcpy(Q0,Q,NN*8);memcpy(M0,M,NC*8);
-  L(Q,M,dQ,dM);for(int k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(int k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);poisson(sw);fluxes();
-  L(Q,M,dQ,dM);for(int k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(int k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);poisson(sw);fluxes();
+  L(Q,M,dQ,dM);for(int k=0;k<NN;k++)Q[k]=Q0[k]+dt*dQ[k];for(int k=0;k<NC;k++)M[k]=M0[k]+dt*dM[k];prim(Q,M);solvePsi(sw);fluxes();
+  L(Q,M,dQ,dM);for(int k=0;k<NN;k++)Q[k]=.75*Q0[k]+.25*(Q[k]+dt*dQ[k]);for(int k=0;k<NC;k++)M[k]=.75*M0[k]+.25*(M[k]+dt*dM[k]);prim(Q,M);solvePsi(sw);fluxes();
   L(Q,M,dQ,dM);for(int k=0;k<NN;k++)Q[k]=Q0[k]/3+2./3*(Q[k]+dt*dQ[k]);for(int k=0;k<NC;k++)M[k]=M0[k]/3+2./3*(M[k]+dt*dM[k]);
-  prim(Q,M);poisson(sw);fresh=1;t+=dt;double e=energy()/e0;if(e>prev*(1+1e-12))ups++;prev=e;
+  prim(Q,M);solvePsi(sw);fresh=1;t+=dt;double e=energy()/e0;if(e>prev*(1+1e-12))ups++;prev=e;
   if(t>=marks[mi]){double pk=0;for(int i=1;i<N;i++)for(int j=1;j<N;j++)pk=fmax(pk,fabs(E[i*n1+j]));printf(",\"t%g\":{\"E\":%.17g,\"peak\":%.17g,\"t\":%.17g}",marks[mi],e,pk,t);mi++;}}
- printf(",\"ups\":%ld,\"drift\":%.3e,\"sec\":%.1f}\n",ups,gsum()/g0-1,(double)(clock()-c0)/CLOCKS_PER_SEC);return 0;}
+ if(!strcmp(mode,"rate")){int m=N+1;memset(P,0,m*m*8);Lev*l=&lv[0];l->u=P;double fm=1e-300;for(int i=1;i<N;i++)for(int j=1;j<N;j++){int k=i*m+j;l->f[k]=rn[i]*M[k];fm=fmax(fm,fabs(l->f[k]));}
+  printf(",\"rate\":[");for(int c=0;c<25;c++){vcycle(0);printf("%s%.2e",c?",":"",resid(l)/fm);}printf("]");}
+ if(!strcmp(mode,"cmp")){int m=N+1;double*ref=al(m*m);memset(P,0,m*m*8);double*prv=al(m*m);for(int it=0;it<20000;it++){memcpy(prv,P,m*m*8);poisson(50);double ch=0,mp=1e-300;for(int k=0;k<m*m;k++){ch=fmax(ch,fabs(P[k]-prv[k]));mp=fmax(mp,fabs(P[k]));}if(ch<1e-15*mp)break;}
+  memcpy(ref,P,m*m*8);double pm=0;for(int k=0;k<m*m;k++)pm=fmax(pm,fabs(ref[k]));memset(P,0,m*m*8);clock_t a=clock();mgSolve(1e-12);double mgs=(double)(clock()-a)/CLOCKS_PER_SEC;double d=0;for(int k=0;k<m*m;k++)d=fmax(d,fabs(P[k]-ref[k]));
+  printf(",\"cmp\":{\"rel\":%.3e,\"cycles\":%d,\"mgsec\":%.3f,\"levels\":%d}",d/pm,mgCycles,mgs,nlev);}
+ printf(",\"ups\":%ld,\"drift\":%.3e,\"sec\":%.1f,\"mgCyclesPerSolve\":%.2f}\n",ups,gsum()/g0-1,(double)(clock()-c0)/CLOCKS_PER_SEC,mgSolves?(double)mgCycles/mgSolves:0);return 0;}

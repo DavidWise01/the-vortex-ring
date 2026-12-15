@@ -623,3 +623,23 @@ TRACK 292 · NSD on the real grid    NSD (v0+32) + StencilSigns + Symmetric(Z): 
 SCOREBOARD v0+33  caught by a control: 0   caught by a person: 0   calls: W2 W3 C1 S1 LIT · W1 W4 C2 DEAD
 WHAT THIS BOARD CANNOT SEE: why the energy loss is so insensitive to the rebuild's order. The leading suspect is now the steep
 sheet itself, where every limiter falls back to low order, but that has not been measured.
+
+== v0+34 (2026-12-15) · WHERE THE ENERGY GOES · A MULTIGRID SOLVE · WHAT WENO5 IS EXACT FOR ==
+TRACK 293 · loss map                per face: (limited − centred) energy rate, split to the two cells/corners; sums to 1.01–1.02
+                                    of the measured rate (E2); gate 37 at N = 48 (1.046), swirl-only known-bad 0.825 caught     LIT
+TRACK 294 · where the loss sits     15–18% inside the η sheet (E1); 94.5% of the swirl loss in the steepest-Γ tenth of cells  DEAD→found
+TRACK 295 · which side loses        swirl 5.4e-2 vs rolling 1.1e-2 at t = 0.5 (E3: the call had it backwards)                     DEAD
+TRACK 296 · point-smoother MG       ÷1.18 per cycle on the focused grid; weighted restriction didn't fix it      [control] caught  DEAD
+TRACK 297 · line-smoother MG        alternating z/r line Gauss–Seidel: ÷4 focused, ÷20 uniform; = converged SOR to 4.7e-13 (M1) LIT
+TRACK 298 · gate 36                 MG vs converged SOR < 1e-10 uniform + focused; point smoother known-bad caught                  LIT
+TRACK 299 · full runs N = 96        MG vs fixed-sweep SOR: E(0.82) 2e-5 apart, and that is SOR's under-solve (M2)                  LIT
+TRACK 300 · N = 384 timing          C SOR 1677 s, MG 811 s (tol 1e-11), 438 s (tol 1e-6): 3.8×, not 5× (M3)                         DEAD
+TRACK 301 · scaling shape           MG/SOR ratio 1.0 at 96 → 3.8 at 384: ×4 for ×4 cells, as N³ vs N² says        [nobody asked] LIT
+TRACK 302 · SOR's quiet error       at 384 the fixed-sweep SOR steps energy UP 6 times; MG 0                       [nobody asked] LIT
+TRACK 303 · Lean WenoExact          p0, p1, p2 exact for quadratics (Q1); 1:6:3 blend exact for quartics (Q2); stretched cells 1,1,2,1,1
+                                    break p1 (2/3 for 1) (Q3); KnownBad24 refuses "p0 exact for cubics" and the stretched lie       LIT
+TRACK 304 · lab                     new "Slice: loss map" toggle draws the map live on the slice                                     LIT
+SCOREBOARD v0+34  caught by a control: 2 (converged-SOR comparison caught the point smoother; the cmp reference loop's own stop
+                  rule never fired — killed and replaced)   caught by a person: 0   calls: 6 LIT · 3 DEAD
+WHAT THIS BOARD CANNOT SEE: whether a limiter that eases off at the swirl FRONT (not the η sheet) would cut the loss. The map says
+where; it does not say that any rebuild can keep that energy and stay free of new wiggles.

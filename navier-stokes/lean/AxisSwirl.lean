@@ -1429,3 +1429,41 @@ theorem z_pos (z : Nat → Int) (hs : ∀ j, z j < z (j + 1)) (j : Nat) (hj : 0 
   exact ⟨Int.mul_pos (by omega) (by omega), Int.mul_pos (by omega) (by omega)⟩
 
 end StencilSigns
+
+/-! ## v0+34 · WenoExact — what WENO5 reproduces, and what breaks on a stretched grid.
+Uniform unit cells centred at i = −2…2. The face is x = ½, the right edge of cell 0. Scaled cell averages of a polynomial:
+×12 for a quadratic a·x² + b·x + c, so A(i) = a(12i² + 1) + 12b·i + 12c and the face value is F = 3a + 6b + 12c.
+×240 for a quartic Σ aₖxᵏ. The three candidate formulas are p0 = (2A₋₂ − 7A₋₁ + 11A₀)/6, p1 = (−A₋₁ + 5A₀ + 2A₁)/6 and
+p2 = (2A₀ + 5A₁ − A₂)/6. Q1: each is exact for every quadratic (third order). Q2: the linear-weight blend 1/10, 6/10, 3/10 is
+exact for every quartic (fifth order). The weights are the linear ones that WENO-Z reduces to wherever the field is smooth.
+Q3: on cells of widths 1, 1, 2, 1, 1 the uniform p1 gives 2/3 for x² where the face value is 1. -/
+namespace WenoExact
+
+/-- Q1a–c: every candidate reproduces every quadratic's face value (scaled ×12, times 6) -/
+theorem p0_quadratic (a b c : Int) :
+    2 * (49 * a - 24 * b + 12 * c) - 7 * (13 * a - 12 * b + 12 * c) + 11 * (a + 12 * c) = 6 * (3 * a + 6 * b + 12 * c) := by omega
+theorem p1_quadratic (a b c : Int) :
+    - (13 * a - 12 * b + 12 * c) + 5 * (a + 12 * c) + 2 * (13 * a + 12 * b + 12 * c) = 6 * (3 * a + 6 * b + 12 * c) := by omega
+theorem p2_quadratic (a b c : Int) :
+    2 * (a + 12 * c) + 5 * (13 * a + 12 * b + 12 * c) - (49 * a + 24 * b + 12 * c) = 6 * (3 * a + 6 * b + 12 * c) := by omega
+
+/-- Q2: the linear-weight blend, 2A₋₂ − 13A₋₁ + 47A₀ + 27A₁ − 3A₂ = 60·F, reproduces every quartic (×240 scaling) -/
+theorem blend_quartic (a4 a3 a2 a1 a0 : Int) :
+    2 * (4323 * a4 - 2040 * a3 + 980 * a2 - 480 * a1 + 240 * a0)
+    - 13 * (363 * a4 - 300 * a3 + 260 * a2 - 240 * a1 + 240 * a0)
+    + 47 * (3 * a4 + 20 * a2 + 240 * a0)
+    + 27 * (363 * a4 + 300 * a3 + 260 * a2 + 240 * a1 + 240 * a0)
+    - 3 * (4323 * a4 + 2040 * a3 + 980 * a2 + 480 * a1 + 240 * a0)
+    = 60 * (15 * a4 + 30 * a3 + 60 * a2 + 120 * a1 + 240 * a0) := by omega
+
+/-- the blend is p0, p1, p2 weighted 1 : 6 : 3 (so the weights 1/10, 6/10, 3/10 sum to 1 and give exactly that blend) -/
+theorem blend_is_weights (A2 A1 A0 B1 B2 : Int) :
+    1 * (2 * A2 - 7 * A1 + 11 * A0) + 6 * (- A1 + 5 * A0 + 2 * B1) + 3 * (2 * A0 + 5 * B1 - B2)
+      = 2 * A2 - 13 * A1 + 47 * A0 + 27 * B1 - 3 * B2 ∧ (1 : Int) + 6 + 3 = 10 := by
+  constructor <;> omega
+
+/-- Q3: what breaks. Cells [−3,−2], [−2,−1], [−1,1], [1,2], [2,3] (widths 1, 1, 2, 1, 1). The averages of x² are 19/3, 7/3, 1/3, 7/3, 19/3,
+    and the face at x = 1 has value 1. The uniform p1 = (−7/3 + 5/3 + 14/3)/6 = 2/3 ≠ 1. Scaled ×18: 3·(−7 + 5 + 14) ≠ 18. -/
+theorem stretched_breaks : 3 * (-7 + 5 * 1 + 2 * 7 : Int) ≠ 18 * 1 := by decide
+
+end WenoExact

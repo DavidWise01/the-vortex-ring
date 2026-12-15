@@ -186,3 +186,10 @@ originals; nothing is copied here except the Lean of this repo.
 - lab.html: face rebuild toggle MC / WENO5-Z. WENO5 at N = 96: energy 0.906 (MC 0.896), peak +47% at t = 0.82; not a substitute for 4× cells.
   csolver/swirl.c: C port, equal to the JS to ~1e-15 (gate 35), only 1.5–1.8× faster (the SOR solve dominates). Lean StencilSigns +
   KnownBad23 (gate 2x). records/calls-v0p33.md (4 LIT, 3 DEAD).
+  KnownBad23 (gate 2x). records/calls-v0p33.md (4 LIT, 3 DEAD).
+
+## v0+34 (2026-12-15), appended
+- Energy-loss map (lab toggle "Slice: loss map", gate 37): the loss sits at the steep SWIRL front, not inside the η sheet (15–18%);
+  the swirl side loses 3–5× more than the rolling side. csolver/swirl.c: multigrid ψ-solve with line smoothing, = converged SOR to
+  4.7e-13 (gate 36); N = 384 in 438 s against 1677 s for C SOR (3.8×). Lean WenoExact + KnownBad24 (gate 2y). records/calls-v0p34.md
+  (6 LIT, 3 DEAD); records/mg_v0p34/.
