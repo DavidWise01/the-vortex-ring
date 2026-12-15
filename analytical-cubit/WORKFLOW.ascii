@@ -40,3 +40,14 @@ T20 control ~~> t = 0 known-bad carried the t > 0 formula [C]; omega on a 5-way 
 SCOREBOARD v0+2: caught by a control 2 · caught by a person 0 · retracted LIT none
 The board cannot see: noise that changes WITHIN one pulse (only run-to-run noise is modelled), nor the 0.017 rad of
 offset the formula leaves unexplained.
+
+---- v0+3 · 2026-12-15 · appended ----
+T21 ramp     ~~> far-steep only: −11% smear, ×3.1 leak ~~> R1 LIT, R2 DEAD (my rec 1 as worded)
+T22 landing  ~~> zero-speed landing: smear ×0.105, leak ×0.1; whole pulse swap 0.983 / return 0.017;
+                 visibility at σ 0.1: 0.907 vs 0.563 ~~> LIT
+T23 offset   ~~> second order adds 0.005 (→ +0.134); exact 2-level gives +0.136; remainder in the five-level dressing ~~> AMBER
+T24 Lean     ~~> the full swap Hamiltonian keeps {S(1,1), T0, S(0,2)} closed for every t, e, d, b ~~> LIT
+T25 control  ~~> 2-level shortcut drifted 3.7e-2 on the fast ramp; R6 redone in five levels [C]
+SCOREBOARD v0+3: caught by a control 1 · caught by a person 0 · retracted LIT none
+The board cannot see: whether the landing ramp's advantage survives noise that changes within a pulse, or a
+finite rise time in the real voltage source.

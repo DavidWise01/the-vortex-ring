@@ -179,3 +179,47 @@ def Hsame (i j : Fin 5) : Int :=
   | 1, 4 => 1 | 4, 1 => 1 | 2, 4 => 1 | 4, 2 => 1 | _, _ => 0
 
 end DotV2
+
+/-
+  v0+3 · 2026-12-15 · appended. Rec 3: the whole swap Hamiltonian (tunnelling t, tilt e, gradient d, uniform field b)
+  keeps the singlet/g block closed: a state with no r and no b component never gains one. Basis uu, ud, du, dd, (0,2).
+-/
+namespace DotV3
+open DotV1 DotV2
+
+/-- the full swap Hamiltonian, integer-scaled: b·(S1z+S2z)·2 on uu/dd, d on ud/du (the gradient), and the v0+1 switch -/
+def Hall (t e d b : Int) (i j : Fin 5) : Int :=
+  match i.val, j.val with
+  | 0, 0 => b | 3, 3 => -b | 1, 1 => d | 2, 2 => -d
+  | 1, 4 => t | 4, 1 => t | 2, 4 => -t | 4, 2 => -t | 4, 4 => -e | _, _ => 0
+
+theorem k00 (t e d b : Int) : Hall t e d b 0 0 = b := rfl
+theorem k01 (t e d b : Int) : Hall t e d b 0 1 = 0 := rfl
+theorem k02 (t e d b : Int) : Hall t e d b 0 2 = 0 := rfl
+theorem k03 (t e d b : Int) : Hall t e d b 0 3 = 0 := rfl
+theorem k04 (t e d b : Int) : Hall t e d b 0 4 = 0 := rfl
+theorem k30 (t e d b : Int) : Hall t e d b 3 0 = 0 := rfl
+theorem k31 (t e d b : Int) : Hall t e d b 3 1 = 0 := rfl
+theorem k32 (t e d b : Int) : Hall t e d b 3 2 = 0 := rfl
+theorem k33 (t e d b : Int) : Hall t e d b 3 3 = -b := rfl
+theorem k34 (t e d b : Int) : Hall t e d b 3 4 = 0 := rfl
+
+/-- L10: for EVERY integer t, e, d, b and EVERY integer state v with no r (index 0) and no b (index 3) part,
+    the Hamiltonian gives back a vector with no r and no b part. The block {S(1,1), T0, S(0,2)} is closed. -/
+theorem block_closed (t e d b : Int) (v : Fin 5 → Int) (h0 : v 0 = 0) (h3 : v 3 = 0) :
+    mv5 (Hall t e d b) v 0 = 0 ∧ mv5 (Hall t e d b) v 3 = 0 := by
+  refine ⟨?_, ?_⟩ <;> simp only [mv5, k00, k01, k02, k03, k04, k30, k31, k32, k33, k34, h0, h3] <;> omega
+
+/-- L11: with the gradient and the uniform field off, it is exactly the v0+1 switch -/
+theorem extends_switch (t e : Int) : Hall t e 0 0 0 0 = H5 t e 0 0 ∧ Hall t e 0 0 0 1 = H5 t e 0 1 ∧ Hall t e 0 0 0 2 = H5 t e 0 2 ∧ Hall t e 0 0 0 3 = H5 t e 0 3 ∧ Hall t e 0 0 0 4 = H5 t e 0 4 ∧ Hall t e 0 0 1 0 = H5 t e 1 0 ∧ Hall t e 0 0 1 1 = H5 t e 1 1 ∧ Hall t e 0 0 1 2 = H5 t e 1 2 ∧ Hall t e 0 0 1 3 = H5 t e 1 3 ∧ Hall t e 0 0 1 4 = H5 t e 1 4 ∧ Hall t e 0 0 2 0 = H5 t e 2 0 ∧ Hall t e 0 0 2 1 = H5 t e 2 1 ∧ Hall t e 0 0 2 2 = H5 t e 2 2 ∧ Hall t e 0 0 2 3 = H5 t e 2 3 ∧ Hall t e 0 0 2 4 = H5 t e 2 4 ∧ Hall t e 0 0 3 0 = H5 t e 3 0 ∧ Hall t e 0 0 3 1 = H5 t e 3 1 ∧ Hall t e 0 0 3 2 = H5 t e 3 2 ∧ Hall t e 0 0 3 3 = H5 t e 3 3 ∧ Hall t e 0 0 3 4 = H5 t e 3 4 ∧ Hall t e 0 0 4 0 = H5 t e 4 0 ∧ Hall t e 0 0 4 1 = H5 t e 4 1 ∧ Hall t e 0 0 4 2 = H5 t e 4 2 ∧ Hall t e 0 0 4 3 = H5 t e 4 3 ∧ Hall t e 0 0 4 4 = H5 t e 4 4 := by
+  refine ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
+
+/-- transverse uniform field (total Sx, ×2): couples uu↔ud, uu↔du, ud↔dd, du↔dd. Kept for the known-bad. -/
+def Hx (i j : Fin 5) : Int :=
+  match i.val, j.val with
+  | 0, 1 => 1 | 1, 0 => 1 | 0, 2 => 1 | 2, 0 => 1 | 1, 3 => 1 | 3, 1 => 1 | 2, 3 => 1 | 3, 2 => 1 | _, _ => 0
+
+/-- ... but even it cannot touch the singleton: total spin 0 -/
+theorem transverse_spares_singlet : ∀ i, mv5 Hx sg5 i = 0 := by decide
+
+end DotV3

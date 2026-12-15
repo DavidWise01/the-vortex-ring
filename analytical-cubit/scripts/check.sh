@@ -15,6 +15,8 @@ kbo2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1); kb2=$(grep -c ': error' <<<"$kb
 echo "2b known-bad v0+1 (gradient commutes, (0,2) counted as spin up): errors=$kb2 by-decide=$kd2 (must be 2 and 2)"; [ "$kb2" = 2 ] && [ "$kd2" = 2 ] || fail=1   # v0+1
 kbo3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1); kb3=$(grep -c ': error' <<<"$kbo3"); kd3=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo3")
 echo "2c known-bad v0+2 (switch kills the singleton, same-sign tunnel spares T0): errors=$kb3 by-decide=$kd3 (must be 2 and 2)"; [ "$kb3" = 2 ] && [ "$kd3" = 2 ] || fail=1   # v0+2
+kbo4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1); kb4=$(grep -c ': error' <<<"$kbo4"); kd4=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo4")
+echo "2d known-bad v0+3 (transverse field keeps g, gradient spares the singleton): errors=$kb4 by-decide=$kd4 (must be 2 and 2)"; [ "$kb4" = 2 ] && [ "$kd4" = 2 ] || fail=1   # v0+3
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -39,4 +41,6 @@ echo "3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0
 echo "4 simulator calls:"; sim=$(python3 ../tests/run_calls.py); rc=$?; sed 's/^/   /' <<<"$sim"; [ $rc = 0 ] || fail=1
 echo "4b simulator calls v0+1 (five levels, the pulse):"; sim1=$(python3 ../tests/run_calls_v1.py); rc1=$?; sed 's/^/   /' <<<"$sim1"; [ $rc1 = 0 ] || fail=1   # v0+1
 echo "4c simulator calls v0+2 (offset derived, tilt noise):"; sim2=$(python3 ../tests/run_calls_v2.py); rc2=$?; sed 's/^/   /' <<<"$sim2"; [ $rc2 = 0 ] || fail=1   # v0+2
+echo "4d simulator calls v0+3 (ramp shape, the last 0.017):"; sim3=$(python3 ../tests/run_calls_v3.py); rc3=$?; sed 's/^/   /' <<<"$sim3"; [ $rc3 = 0 ] || fail=1   # v0+3
+echo "4e simulator calls v0+3 (zero-speed landing in a whole pulse, five-level):"; sim3c=$(python3 ../tests/run_calls_v3c.py); rc3c=$?; sed 's/^/   /' <<<"$sim3c"; [ $rc3c = 0 ] || fail=1   # v0+3
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }
