@@ -19,6 +19,25 @@ static double faceRebuild(double c,double n,int hasb,double b,double w,double dp
 static double weno5(double v1,double v2,double v3,double v4,double v5){double p0=(2*v1-7*v2+11*v3)/6,p1=(-v2+5*v3+2*v4)/6,p2=(2*v3+5*v4-v5)/6;
  double q0=v1-2*v2+v3,q1=v1-4*v2+3*v3,b0=13./12*q0*q0+.25*q1*q1; double r0=v2-2*v3+v4,r1=v2-v4,b1=13./12*r0*r0+.25*r1*r1; double s0=v3-2*v4+v5,s1=3*v3-4*v4+v5,b2=13./12*s0*s0+.25*s1*s1;
  double eps=1e-12*(1+v3*v3),t5=fabs(b0-b2),x0=t5/(b0+eps),x1=t5/(b1+eps),x2=t5/(b2+eps),a0=.1*(1+x0*x0),a1=.6*(1+x1*x1),a2=.3*(1+x2*x2);return(a0*p0+a1*p1+a2*p2)/(a0+a1+a2);}
+
+/* v0+41: width-aware LINEAR weights (lab "width weights only"): equal-spacing candidates, d solved from the actual widths so the
+   5-cell blend is exact for quartics (same construction as the JS wenoTable). On a uniform grid d = (0.1, 0.6, 0.3). */
+static double avgM(double lo,double hi,int m){return(pow(hi,m+1)-pow(lo,m+1))/((m+1)*(hi-lo));}
+static void solveLin(int n,double A[5][5],double*b,double*x){double M_[5][5],B_[5];for(int r=0;r<n;r++){B_[r]=b[r];for(int c=0;c<n;c++)M_[r][c]=A[r][c];}
+ for(int c=0;c<n;c++){int p=c;for(int r=c+1;r<n;r++)if(fabs(M_[r][c])>fabs(M_[p][c]))p=r;for(int k=0;k<n;k++){double t=M_[c][k];M_[c][k]=M_[p][k];M_[p][k]=t;}{double t=B_[c];B_[c]=B_[p];B_[p]=t;}
+  for(int r=c+1;r<n;r++){double f=M_[r][c]/M_[c][c];for(int k=c;k<n;k++)M_[r][k]-=f*M_[c][k];B_[r]-=f*B_[c];}}
+ for(int r=n-1;r>=0;r--){double t=B_[r];for(int k=r+1;k<n;k++)t-=M_[r][k]*x[k];x[r]=t/M_[r][r];}}
+static void faceCoef(int n,double cl[5][2],double*x){double A[5][5],b[5];for(int m=0;m<n;m++){for(int k=0;k<n;k++)A[m][k]=avgM(cl[k][0],cl[k][1],m);b[m]=m==0;}solveLin(n,A,b,x);}
+static int wtab(const double*e,int ne,int f,int dir,double*d){int nc=ne-1,idx[5];for(int k=0;k<5;k++)idx[k]=dir>0?f-3+k:f+2-k;for(int k=0;k<5;k++)if(idx[k]<0||idx[k]>=nc)return 0;
+ double xf=e[f],h=e[f]-e[f-1];if(h==0)h=1;double cl[5][2],c0[3],c2[3],c5[5],t3[5][2];for(int k=0;k<5;k++){cl[k][0]=(e[idx[k]]-xf)/h;cl[k][1]=(e[idx[k]+1]-xf)/h;}
+ for(int k=0;k<3;k++){t3[k][0]=cl[k][0];t3[k][1]=cl[k][1];}faceCoef(3,t3,c0);for(int k=0;k<3;k++){t3[k][0]=cl[k+2][0];t3[k][1]=cl[k+2][1];}faceCoef(3,t3,c2);faceCoef(5,cl,c5);
+ d[0]=c5[0]/c0[0];d[2]=c5[4]/c2[2];d[1]=1-d[0]-d[2];return 1;}
+static int DLIN=0,AKP=0;static double*TGr[2],*TGz[2],*TEr[2],*TEz[2];static char*VGr[2],*VGz[2],*VEr[2],*VEz[2];
+static void mkTab(const double*e,int ne,double**T,char**V){for(int s=0;s<2;s++){T[s]=calloc(3*ne,8);V[s]=calloc(ne,1);for(int f=0;f<ne;f++)V[s][f]=DLIN&&wtab(e,ne,f,s?-1:1,T[s]+3*f);}}
+static double weno5w(double v1,double v2,double v3,double v4,double v5,double*T,char*V,int f){if(!V[f])return weno5(v1,v2,v3,v4,v5);const double*d=T+3*f;
+ double p0=(2*v1-7*v2+11*v3)/6,p1=(-v2+5*v3+2*v4)/6,p2=(2*v3+5*v4-v5)/6;
+ double q0=v1-2*v2+v3,q1=v1-4*v2+3*v3,b0=13./12*q0*q0+.25*q1*q1; double r0=v2-2*v3+v4,r1=v2-v4,b1=13./12*r0*r0+.25*r1*r1; double s0=v3-2*v4+v5,s1=3*v3-4*v4+v5,b2=13./12*s0*s0+.25*s1*s1;
+ double eps=1e-12*(1+v3*v3),t5=fabs(b0-b2),x0=t5/(b0+eps),x1=t5/(b1+eps),x2=t5/(b2+eps),a0=d[0]*(1+x0*x0),a1=d[1]*(1+x1*x1),a2=d[2]*(1+x2*x2);return(a0*p0+a1*p1+a2*p2)/(a0+a1+a2);}
 static void prim(double*Qa,double*Ma){for(int i=0;i<N;i++){double ir=1/rc[i];for(int j=0;j<N;j++)G[i*N+j]=Qa[i*N+j]*ir;}
  memset(E,0,NC*sizeof(double));for(int i=1;i<N;i++){double ir=1/rn[i];for(int j=1;j<N;j++)E[i*n1+j]=Ma[i*n1+j]*ir;}}
 static void poisson(int it){double w=2/(1+3.0/N);for(int s=0;s<it;s++)for(int i=1;i<N;i++){double r=rn[i],ce=cE[i],cw=cW[i];
@@ -76,8 +95,8 @@ static void L(double*Qa,double*Ma,double*oQ,double*oM){prim(Qa,Ma);memset(oQ,0,N
   if(Aa&&B){double H=(G[a]+G[b])*(G[b]/(rc[i]*rc[i])-G[a]/(rc[i-1]*rc[i-1]));D[i*n1+j]+=H;D[i*n1+j+1]-=H;}
   if(F==0)continue;double gf;
   if(!(Aa&&B))gf=F>0?(Aa?G[a]:0):(B?G[b]:0);
-  else if(W5&&F>0&&i>=3&&i<=N-2)gf=weno5(G[a-2*N],G[a-N],G[a],G[b],G[b+N]);
-  else if(W5&&F<0&&i>=2&&i<=N-3)gf=weno5(G[b+2*N],G[b+N],G[b],G[a],G[a-N]);
+  else if(W5&&F>0&&i>=3&&i<=N-2)gf=weno5w(G[a-2*N],G[a-N],G[a],G[b],G[b+N],TGr[0],VGr[0],i);
+  else if(W5&&F<0&&i>=2&&i<=N-3)gf=weno5w(G[b+2*N],G[b+N],G[b],G[a],G[a-N],TGr[1],VGr[1],i);
   else if(F>0)gf=faceRebuild(G[a],G[b],i>1,i>1?G[a-N]:0,dr[i-1],rc[i]-rc[i-1],i>1?rc[i-1]-rc[i-2]:1);
   else gf=faceRebuild(G[b],G[a],i<N-1,i<N-1?G[b+N]:0,dr[i],rc[i]-rc[i-1],i<N-1?rc[i+1]-rc[i]:1);
   if(Aa)oQ[a]-=F*gf;if(B)oQ[b]+=F*gf;}
@@ -85,25 +104,30 @@ static void L(double*Qa,double*Ma,double*oQ,double*oM){prim(Qa,Ma);memset(oQ,0,N
   if(Aa&&B){double w=1/(rc[i]*rc[i]),H=(G[a]+G[b])*(G[b]-G[a])*w;D[(i+1)*n1+j]+=H;D[i*n1+j]-=H;}
   if(F==0)continue;double gf;
   if(!(Aa&&B))gf=F>0?(Aa?G[a]:0):(B?G[b]:0);
-  else if(W5&&F>0&&j>=3&&j<=N-2)gf=weno5(G[a-2],G[a-1],G[a],G[b],G[b+1]);
-  else if(W5&&F<0&&j>=2&&j<=N-3)gf=weno5(G[b+2],G[b+1],G[b],G[a],G[a-1]);
+  else if(W5&&F>0&&j>=3&&j<=N-2)gf=weno5w(G[a-2],G[a-1],G[a],G[b],G[b+1],TGz[0],VGz[0],j);
+  else if(W5&&F<0&&j>=2&&j<=N-3)gf=weno5w(G[b+2],G[b+1],G[b],G[a],G[a-1],TGz[1],VGz[1],j);
   else if(F>0)gf=faceRebuild(G[a],G[b],j>1,j>1?G[a-1]:0,dz[j-1],zc[j]-zc[j-1],j>1?zc[j-1]-zc[j-2]:1);
   else gf=faceRebuild(G[b],G[a],j<N-1,j<N-1?G[b+1]:0,dz[j],zc[j]-zc[j-1],j<N-1?zc[j+1]-zc[j]:1);
   if(Aa)oQ[a]-=F*gf;if(B)oQ[b]+=F*gf;}
  for(int i=0;i<N;i++)for(int j=0;j<N;j++)oQ[i*N+j]/=dr[i]*dz[j];
  for(int i=0;i<N;i++)for(int j=1;j<N;j++){double F=-(Pc[i*N+j]-Pc[i*N+j-1]);if(F==0)continue;int a=i*n1+j,b=(i+1)*n1+j;double ef;
-  if(W5&&F>0&&i>=2&&i+2<=N)ef=weno5(E[a-2*n1],E[a-n1],E[a],E[b],E[b+n1]);
-  else if(W5&&F<0&&i>=1&&i+3<=N)ef=weno5(E[b+2*n1],E[b+n1],E[b],E[a],E[a-n1]);
+  if(W5&&F>0&&i>=2&&i+2<=N)ef=weno5w(E[a-2*n1],E[a-n1],E[a],E[b],E[b+n1],TEr[0],VEr[0],i+1);
+  else if(W5&&F<0&&i>=1&&i+3<=N)ef=weno5w(E[b+2*n1],E[b+n1],E[b],E[a],E[a-n1],TEr[1],VEr[1],i+1);
   else if(F>0)ef=faceRebuild(E[a],E[b],i>0,i>0?E[a-n1]:0,i>0?hc[i]:dr[0],rn[i+1]-rn[i],i>0?rn[i]-rn[i-1]:1);
   else ef=faceRebuild(E[b],E[a],i+1<N,i+1<N?E[b+n1]:0,i+1<N?hc[i+1]:dr[N-1],rn[i+1]-rn[i],i+1<N?rn[i+2]-rn[i+1]:1);
-  if(i>0)oM[a]-=F*ef;if(i+1<N)oM[b]+=F*ef;}
+  {double ff=AKP?ef-.5*(E[a]+E[b]):ef;if(i>0)oM[a]-=F*ff;if(i+1<N)oM[b]+=F*ff;}}
  for(int i=1;i<N;i++)for(int j=0;j<N;j++){double F=Pc[i*N+j]-Pc[(i-1)*N+j];if(F==0)continue;int a=i*n1+j,b=i*n1+j+1;double ef;
-  if(W5&&F>0&&j>=2&&j+2<=N)ef=weno5(E[a-2],E[a-1],E[a],E[b],E[b+1]);
-  else if(W5&&F<0&&j>=1&&j+3<=N)ef=weno5(E[b+2],E[b+1],E[b],E[a],E[a-1]);
+  if(W5&&F>0&&j>=2&&j+2<=N)ef=weno5w(E[a-2],E[a-1],E[a],E[b],E[b+1],TEz[0],VEz[0],j+1);
+  else if(W5&&F<0&&j>=1&&j+3<=N)ef=weno5w(E[b+2],E[b+1],E[b],E[a],E[a-1],TEz[1],VEz[1],j+1);
   else if(F>0)ef=faceRebuild(E[a],E[b],j>0,j>0?E[a-1]:0,j>0?kc[j]:dz[0],zn[j+1]-zn[j],j>0?zn[j]-zn[j-1]:1);
   else ef=faceRebuild(E[b],E[a],j+1<N,j+1<N?E[b+1]:0,j+1<N?kc[j+1]:dz[N-1],zn[j+1]-zn[j],j+1<N?zn[j+2]-zn[j+1]:1);
-  if(j>0)oM[a]-=F*ef;if(j+1<N)oM[b]+=F*ef;}
- for(int i=1;i<N;i++)for(int j=1;j<N;j++){int k=i*n1+j;double ar=hc[i]*kc[j];oM[k]=oM[k]/ar-D[k]/(2*ar);}}
+  {double ff=AKP?ef-.5*(E[a]+E[b]):ef;if(j>0)oM[a]-=F*ff;if(j+1<N)oM[b]+=F*ff;}}
+ for(int i=1;i<N;i++)for(int j=1;j<N;j++){int k=i*n1+j;double ar=hc[i]*kc[j];oM[k]=oM[k]/ar-D[k]/(2*ar);}
+ if(AKP)for(int i=1;i<N;i++)for(int j=1;j<N;j++){int k=i*n1+j,E_=k+n1,W_=k-n1,N_=k+1,S_=k-1;const double*p=P,*e=E;   /* v0+41: Arakawa, as in the JS */
+  double jpp=(p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_]);
+  double jpx=p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1]);
+  double jxp=e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]);
+  oM[k]-=(jpp+jpx+jxp)/12/(hc[i]*kc[j]);}}
 static double energy(void){double s=0;for(int i=0;i<N;i++)for(int j=0;j<N;j++){double g=G[i*N+j];s+=g*g/rc[i]*dr[i]*dz[j];}
  for(int i=1;i<N;i++)for(int j=1;j<N;j++)s+=P[i*n1+j]*M[i*n1+j]*hc[i]*kc[j];return s;}
 static double gsum(void){double s=0;for(int i=0;i<N;i++)for(int j=0;j<N;j++)s+=Q[i*N+j]*dr[i]*dz[j];return s;}
@@ -120,10 +144,13 @@ int main(int argc,char**argv){
  for(int i=1;i<N;i++){double hp=rn[i+1]-rn[i],hm=rn[i]-rn[i-1],hh=(hp+hm)/2,r=rn[i];cE[i]=r/((r+hp/2)*hp*hh);cW[i]=r/((r-hm/2)*hm*hh);}
  for(int j=1;j<N;j++){double kp=zn[j+1]-zn[j],km=zn[j]-zn[j-1],kk=(kp+km)/2;cN[j]=1/(kp*kk);cS[j]=1/(km*kk);}
  mgInit();
+ if(getenv("CARRY")&&!strcmp(getenv("CARRY"),"arakawa+"))AKP=1;if(getenv("WENOW")&&!strcmp(getenv("WENOW"),"dlin"))DLIN=1;
+ {double*eR=al(n1+1),*eZ=al(n1+1);for(int k=0;k<=n1;k++){eR[k]=k==0?2*rn[0]-rc[0]:k==n1?2*rn[N]-rc[N-1]:rc[k-1];eZ[k]=k==0?2*zn[0]-zc[0]:k==n1?2*zn[N]-zc[N-1]:zc[k-1];}
+  mkTab(rn,n1,TGr,VGr);mkTab(zn,n1,TGz,VGz);mkTab(eR,n1+1,TEr,VEr);mkTab(eZ,n1+1,TEz,VEz);}
  prim(Q,M);   /* can preset: M = 0, so the converged start is ψ = 0 (the JS start returns after one sweep) */
  double hmin=1e9;for(int i=0;i<N;i++){hmin=mn(hmin,dr[i]);hmin=mn(hmin,dz[i]);}
  int sw=(int)floor(60.0*N/96+0.5),fresh=0;double t=0,e0=energy(),g0=gsum();clock_t c0=clock();const double marks[3]={.3,.5,.82};int mi=0;long ups=0;double prev=1;
- printf("{\"N\":%d,\"grid\":\"%c\",\"recon\":\"%s\"",N,grid,W5?"weno5":"mc");
+ printf("{\"N\":%d,\"grid\":\"%c\",\"recon\":\"%s\",\"carry\":\"%s\",\"wenoW\":\"%s\"",N,grid,W5?"weno5":"mc",AKP?"arakawa+":"flux",DLIN?"dlin":"uniform");
  while(mi<3&&marks[mi]<=T+1e-9){
   if(!fresh)solvePsi(sw);double lim=fluxes();double dt=mn(.35*lim,.004);   /* ν = 0, κ = 0 */
   memcpy(Q0,Q,NN*8);memcpy(M0,M,NC*8);
@@ -137,4 +164,6 @@ int main(int argc,char**argv){
  if(!strcmp(mode,"cmp")){int m=N+1;double*ref=al(m*m);memset(P,0,m*m*8);double*prv=al(m*m);for(int it=0;it<20000;it++){memcpy(prv,P,m*m*8);poisson(50);double ch=0,mp=1e-300;for(int k=0;k<m*m;k++){ch=fmax(ch,fabs(P[k]-prv[k]));mp=fmax(mp,fabs(P[k]));}if(ch<1e-15*mp)break;}
   memcpy(ref,P,m*m*8);double pm=0;for(int k=0;k<m*m;k++)pm=fmax(pm,fabs(ref[k]));memset(P,0,m*m*8);clock_t a=clock();mgSolve(1e-12);double mgs=(double)(clock()-a)/CLOCKS_PER_SEC;double d=0;for(int k=0;k<m*m;k++)d=fmax(d,fabs(P[k]-ref[k]));
   printf(",\"cmp\":{\"rel\":%.3e,\"cycles\":%d,\"mgsec\":%.3f,\"levels\":%d}",d/pm,mgCycles,mgs,nlev);}
+ if(getenv("DUMP")){FILE*fp=fopen(getenv("DUMP"),"w");fprintf(fp,"{\"N\":%d,\"t\":%.10g,\"rn\":[",N,t);for(int i=0;i<=N;i++)fprintf(fp,"%s%.10g",i?",":"",rn[i]);fprintf(fp,"],\"zn\":[");for(int i=0;i<=N;i++)fprintf(fp,"%s%.10g",i?",":"",zn[i]);
+  fprintf(fp,"],\"E\":[");for(int k=0;k<NC;k++)fprintf(fp,"%s%.8g",k?",":"",E[k]);fprintf(fp,"]}");fclose(fp);}
  printf(",\"ups\":%ld,\"drift\":%.3e,\"sec\":%.1f,\"mgCyclesPerSolve\":%.2f}\n",ups,gsum()/g0-1,(double)(clock()-c0)/CLOCKS_PER_SEC,mgSolves?(double)mgCycles/mgSolves:0);return 0;}

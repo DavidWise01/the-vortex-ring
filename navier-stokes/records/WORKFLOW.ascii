@@ -757,3 +757,17 @@ SCOREBOARD v0+40  caught by a control: 1 (the mirrored ±8e-4 — opposite signs
 RETRACTED: v0+39 "whole-run leftover −2e-5" as a property of the scheme — it was mostly the time sum.
 WHAT THIS BOARD CANNOT SEE: what N the late-time energy converges at. 192 is not enough on any grid (orders 0.2–0.4 at t = 0.82);
 N = 384 with the honest scheme has not been run, and the general-N Arakawa skew is proved only on the 5×5 grid.
+
+== v0+41 (2026-12-15) · THE HONEST SCHEME AT N = 384 · CELLS ACROSS THE SHEET · ARAKAWA SKEW FOR EVERY N ==
+TRACK 361 · C port                  arakawa+ (Arakawa J + F·(ef − centred)) and width linear weights; C = JS to 4e-16 / 1.5e-15 (P1, gate 44) LIT
+TRACK 362 · full runs               C = the v0+40 JS runs at 96 and 192 to ~1e-15 in E (P2); C 1.8× faster                       LIT
+TRACK 363 · uniform N = 384         E(0.82) 0.97298, 0 step-ups, 457 s (H1, H3)                                                  LIT
+TRACK 364 · gap shrinks             0.0422 → 0.0261, ×1.62 (H2)                                                                  LIT
+TRACK 365 · the loss → 0            ν = 0 ⇒ the converged energy is 1; loss 0.095 / 0.053 / 0.027 ~~> ×1.79, ×1.97: first order [nobody asked] LIT
+TRACK 366 · sheet, uniform          δ 0.0225 / 0.0144 / 0.0113, cells across 2.2 / 2.8 / 4.3 (T1, T2)                           LIT
+TRACK 367 · sheet, focused          3.6 cells at 96, 10.2 at 192 (T3); δ wider at 192 than at 96 — flow-set, or split?           AMBER
+TRACK 368 · Lean ArakawaAnyN        12 shifted pairs per weight (pointwise), box-sum shift lemmas, skew for EVERY n (G1);
+                                    KnownBad31: shift without margins (3 ≠ 1), weight at the neighbour (≠ 0)                   LIT
+SCOREBOARD v0+41  caught by a control: 0   caught by a person: 0   calls: 9 LIT · 0 DEAD
+WHAT THIS BOARD CANNOT SEE: whether the focused grid's wider sheet at N = 192 is the flow's own thickness (converged) or a sheet
+that has split in two. One half-maximum width through one point cannot tell; a profile across the whole sheet can.

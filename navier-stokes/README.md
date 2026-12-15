@@ -295,3 +295,9 @@ Appended; nothing above changed.
   correction; the flux form's gain sits entirely on the rolling side (gate 43). v0+39's −2e-5 was a one-ended time sum.
   Convergence redone with the honest scheme (N = 48, 96, 192, three grids): E(0.82) not yet asymptotic at 192 (orders 0.2–0.4),
   0 step-ups throughout. Lean ArakawaSkew + KnownBad30 (gate 2ae). records/calls-v0p40.md (6 LIT, 5 DEAD).
+
+## v0+41 (2026-12-15), appended
+- csolver/swirl.c: the honest scheme in C (CARRY=arakawa+, WENOW=dlin, DUMP=file), = the lab to ~1e-15 (gate 44). Uniform N = 384:
+  E(0.82) = 0.97298, 0 step-ups. With ν = 0 the exact energy is 1, and the loss 1 − E halves with each halving of the cell
+  (0.095 / 0.053 / 0.027): first-order convergence. Sheet 2.2 / 2.8 / 4.3 cells across on the uniform grid; 3.6 / 10.2 on the focused.
+  Lean ArakawaAnyN + KnownBad31 (gate 2af): Arakawa skew for every grid size. records/calls-v0p41.md (9 LIT, 0 DEAD).

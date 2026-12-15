@@ -1709,3 +1709,412 @@ theorem area_weighted_skew (p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 
   have := psi_skew p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 e22 e23 e31 e32 e33
   omega
 end ArakawaSkew
+
+/-! ## v0+41 · ArakawaAnyN — the v0+40 skew for EVERY grid size, by pairing.
+Grid functions p (ψ) and e (η) on the whole integer plane, zero outside the n×n interior [1, n]². ψ·J and η·J at a point each
+expand to 24 cubic terms that fall into 12 classes of two: one product taken at two different shifts, with signs +1 and −1
+(pair_p, pair_e — pointwise, any i, j). A sum over a box whose margins are wider than every shift (bsum over [−10, n+10)²)
+does not care about a shift when the product vanishes near the box's edges (bsum_shift, built on the 1D s1_shift). So every
+class sums to zero and so does the whole thing (skew_p, skew_e), for every n. The box is the whole grid: outside the
+interior every summand is 0. -/
+namespace ArakawaAnyN
+def s1 (g : Int → Int) (lo : Int) : Nat → Int
+  | 0 => 0
+  | k+1 => s1 g lo k + g (lo + k)
+theorem s1_congr (f g : Int → Int) (lo : Int) (n : Nat) (h : ∀ k : Nat, k < n → f (lo + k) = g (lo + k)) : s1 f lo n = s1 g lo n := by
+  induction n with
+  | zero => rfl
+  | succ k ih =>
+    simp only [s1]
+    rw [ih (fun m hm => h m (by omega)), h k (by omega)]
+theorem s1_add (f g : Int → Int) (lo : Int) (n : Nat) : s1 (fun x => f x + g x) lo n = s1 f lo n + s1 g lo n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [s1]; rw [ih]; omega
+theorem s1_sub (f g : Int → Int) (lo : Int) (n : Nat) : s1 (fun x => f x - g x) lo n = s1 f lo n - s1 g lo n := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [s1]; rw [ih]; omega
+theorem s1_zero (lo : Int) (n : Nat) : s1 (fun _ => 0) lo n = 0 := by
+  induction n with
+  | zero => rfl
+  | succ k ih => simp only [s1]; rw [ih]; rfl
+/-- shifting the summand by one changes the sum only at the two ends -/
+theorem s1_shift1 (g : Int → Int) (lo : Int) (n : Nat) : s1 (fun x => g (x + 1)) lo n = s1 g lo n - g lo + g (lo + n) := by
+  induction n with
+  | zero => simp only [s1]; have : lo + ((0 : Nat) : Int) = lo := by omega
+            rw [this]; omega
+  | succ k ih =>
+    simp only [s1]; rw [ih]
+    have e : lo + ((k + 1 : Nat) : Int) = lo + (k : Int) + 1 := by omega
+    rw [e]; omega
+/-- shifting by d ≥ 0 changes nothing when g vanishes on the d points at each end -/
+theorem s1_shift (g : Int → Int) (lo : Int) (n : Nat) (d : Nat)
+    (h : ∀ x : Int, ((lo ≤ x ∧ x < lo + d) ∨ (lo + n ≤ x ∧ x < lo + n + d)) → g x = 0) :
+    s1 (fun x => g (x + d)) lo n = s1 g lo n := by
+  induction d with
+  | zero => apply s1_congr; intro k _; show g (lo + k + 0) = g (lo + k); rw [Int.add_zero]
+  | succ d ih =>
+    have ih' := ih (fun x hx => h x (by rcases hx with ⟨a, b⟩ | ⟨a, b⟩; exact Or.inl ⟨a, by omega⟩; exact Or.inr ⟨a, by omega⟩))
+    have step := s1_shift1 (fun x => g (x + d)) lo n
+    have e1 : (fun x => g (x + ((d + 1 : Nat) : Int))) = (fun x => (fun y => g (y + d)) (x + 1)) := by
+      funext x; show g (x + ((d + 1 : Nat) : Int)) = g (x + 1 + d); rw [show x + ((d + 1 : Nat) : Int) = x + 1 + d by omega]
+    rw [e1, step, ih']
+    have z1 : g (lo + d) = 0 := h _ (Or.inl ⟨by omega, by omega⟩)
+    have z2 : g (lo + n + d) = 0 := h _ (Or.inr ⟨by omega, by omega⟩)
+    show s1 g lo n - g (lo + (d : Int)) + g (lo + (n : Int) + (d : Int)) = s1 g lo n
+    rw [z1, z2]; omega
+
+def bsum (h : Int → Int → Int) (lo : Int) (n : Nat) : Int := s1 (fun a => s1 (fun b => h a b) lo n) lo n
+theorem bsum_add (f g : Int → Int → Int) (lo : Int) (n : Nat) : bsum (fun a b => f a b + g a b) lo n = bsum f lo n + bsum g lo n := by
+  unfold bsum
+  rw [← s1_add]
+  apply s1_congr; intro k _; exact s1_add _ _ _ _
+theorem bsum_sub (f g : Int → Int → Int) (lo : Int) (n : Nat) : bsum (fun a b => f a b - g a b) lo n = bsum f lo n - bsum g lo n := by
+  unfold bsum
+  rw [← s1_sub]
+  apply s1_congr; intro k _; exact s1_sub _ _ _ _
+/-- a 2D shift by (c, d), each ≤ 4, leaves the box sum alone when h vanishes within 4 of the box's edges -/
+theorem bsum_shift (h : Int → Int → Int) (lo : Int) (n c d : Nat) (hc : c ≤ 4) (hd : d ≤ 4)
+    (hv : ∀ a b : Int, (a < lo + 4 ∨ lo + n ≤ a + 4 ∨ b < lo + 4 ∨ lo + n ≤ b + 4) → h a b = 0) :
+    bsum (fun a b => h (a + c) (b + d)) lo n = bsum h lo n := by
+  unfold bsum
+  have inner : ∀ a : Int, s1 (fun b => h (a + c) (b + d)) lo n = s1 (fun b => h (a + c) b) lo n := by
+    intro a; apply s1_shift (fun b => h (a + c) b)
+    intro x hx; apply hv
+    rcases hx with ⟨_, b2⟩ | ⟨b1, _⟩
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  rw [s1_congr _ (fun a => s1 (fun b => h (a + c) b) lo n) lo n (fun k _ => inner _)]
+  apply s1_shift (fun a => s1 (fun b => h a b) lo n)
+  intro x hx
+  have z : ∀ b : Int, h x b = 0 := by
+    intro b; apply hv
+    rcases hx with ⟨_, b2⟩ | ⟨b1, _⟩
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+  show s1 (fun b => h x b) lo n = 0
+  rw [s1_congr (fun b => h x b) (fun _ => 0) lo n (fun k _ => z _)]
+  exact s1_zero lo n
+
+/-- the solver's Arakawa Jacobian ×12 at (i, j), on whole-plane grid functions -/
+def J (p e : Int → Int → Int) (i j : Int) : Int := (((p (i + 1) (j) - p (i + (-1)) (j)) * (e (i) (j + 1) - e (i) (j + (-1))) - (p (i) (j + 1) - p (i) (j + (-1))) * (e (i + 1) (j) - e (i + (-1)) (j))) + (p (i + 1) (j) * (e (i + 1) (j + 1) - e (i + 1) (j + (-1))) - p (i + (-1)) (j) * (e (i + (-1)) (j + 1) - e (i + (-1)) (j + (-1))) - p (i) (j + 1) * (e (i + 1) (j + 1) - e (i + (-1)) (j + 1)) + p (i) (j + (-1)) * (e (i + 1) (j + (-1)) - e (i + (-1)) (j + (-1)))) + (e (i) (j + 1) * (p (i + 1) (j + 1) - p (i + (-1)) (j + 1)) - e (i) (j + (-1)) * (p (i + 1) (j + (-1)) - p (i + (-1)) (j + (-1))) - e (i + 1) (j) * (p (i + 1) (j + 1) - p (i + 1) (j + (-1))) + e (i + (-1)) (j) * (p (i + (-1)) (j + 1) - p (i + (-1)) (j + (-1)))))
+def Cp0 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * p (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-2))
+theorem Cp0_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp0 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp0; rw [z]; simp only [Int.zero_mul]
+def Cp1 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * p (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-1))
+theorem Cp1_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp1 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp1; rw [z]; simp only [Int.zero_mul]
+def Cp2 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * p (a + (-1)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Cp2_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp2 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp2; rw [z]; simp only [Int.zero_mul]
+def Cp3 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * p (a + (-2)) (b + (-2)) * p (a + (-1)) (b + (-2))
+theorem Cp3_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp3 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp3; rw [z]; simp only [Int.zero_mul]
+def Cp4 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * p (a + (-2)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Cp4_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp4 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp4; rw [z]; simp only [Int.zero_mul]
+def Cp5 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Cp5_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp5 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp5; rw [z]; simp only [Int.zero_mul]
+def Cp6 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-2)) * p (a + (-2)) (b + (-2)) * p (a + (-2)) (b + (-1))
+theorem Cp6_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp6 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp6; rw [z]; simp only [Int.zero_mul]
+def Cp7 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-2)) * p (a + (-2)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Cp7_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp7 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp7; rw [z]; simp only [Int.zero_mul]
+def Cp8 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-2)) * p (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-1))
+theorem Cp8_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp8 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp8; rw [z]; simp only [Int.zero_mul]
+def Cp9 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-2)) * p (a + (-2)) (b + (-1))
+theorem Cp9_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp9 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp9; rw [z]; simp only [Int.zero_mul]
+def Cp10 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-2)) * p (a + (-1)) (b + (-2))
+theorem Cp10_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp10 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp10; rw [z]; simp only [Int.zero_mul]
+def Cp11 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-2))
+theorem Cp11_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Cp11 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Cp11; rw [z]; simp only [Int.zero_mul]
+/-- the pairing, pointwise: p·J is a sum of 12 differences of one product taken at two shifts -/
+theorem pair_p (p e : Int → Int → Int) (i j : Int) : p (i) (j) * J p e i j = (Cp0 p e (i + 1) (j + 2) - Cp0 p e (i + 2) (j + 1)) + (Cp1 p e (i + 1) (j + 1) - Cp1 p e (i + 2) (j + 1)) + (Cp2 p e (i + 1) (j + 2) - Cp2 p e (i + 1) (j + 1)) + (Cp3 p e (i + 2) (j + 2) - Cp3 p e (i + 1) (j + 2)) + (Cp4 p e (i + 2) (j + 2) - Cp4 p e (i + 1) (j + 1)) + (Cp5 p e (i + 1) (j + 2) - Cp5 p e (i + 1) (j + 1)) + (Cp6 p e (i + 2) (j + 1) - Cp6 p e (i + 2) (j + 2)) + (Cp7 p e (i + 1) (j + 1) - Cp7 p e (i + 2) (j + 2)) + (Cp8 p e (i + 1) (j + 1) - Cp8 p e (i + 2) (j + 1)) + (Cp9 p e (i + 2) (j + 1) - Cp9 p e (i + 2) (j + 2)) + (Cp10 p e (i + 2) (j + 2) - Cp10 p e (i + 1) (j + 2)) + (Cp11 p e (i + 2) (j + 1) - Cp11 p e (i + 1) (j + 2)) := by
+  simp only [J, Cp0, Cp1, Cp2, Cp3, Cp4, Cp5, Cp6, Cp7, Cp8, Cp9, Cp10, Cp11, Int.add_assoc, Int.reduceAdd, Int.add_zero]
+  simp only [Int.mul_add, Int.mul_sub, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- J1a for EVERY n: ψ and η zero outside the n×n interior, the sum of p·J over the whole grid (a box with a wide
+    margin, where everything outside the interior is 0) is 0 -/
+theorem skew_p (p e : Int → Int → Int) (n : Nat) (_hp : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → p x y = 0) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    bsum (fun a b => p a b * J p e a b) (-10) (n + 20) = 0 := by
+  have hpt : (fun a b => p a b * J p e a b) = (fun a b => (Cp0 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp0 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp1 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp1 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp2 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp2 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp3 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp3 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Cp4 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp4 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp5 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp5 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp6 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp6 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Cp7 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp7 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Cp8 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp8 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Cp9 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp9 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Cp10 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Cp10 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Cp11 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Cp11 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)))) := by
+    funext a b; rw [pair_p]; rfl
+  rw [hpt]
+  simp only [bsum_add, bsum_sub]
+  rw [bsum_shift (Cp0 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp0_v p e n he), bsum_shift (Cp0 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp0_v p e n he), bsum_shift (Cp1 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp1_v p e n he), bsum_shift (Cp1 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp1_v p e n he), bsum_shift (Cp2 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp2_v p e n he), bsum_shift (Cp2 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp2_v p e n he), bsum_shift (Cp3 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp3_v p e n he), bsum_shift (Cp3 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp3_v p e n he), bsum_shift (Cp4 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp4_v p e n he), bsum_shift (Cp4 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp4_v p e n he), bsum_shift (Cp5 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp5_v p e n he), bsum_shift (Cp5 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp5_v p e n he), bsum_shift (Cp6 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp6_v p e n he), bsum_shift (Cp6 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp6_v p e n he), bsum_shift (Cp7 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp7_v p e n he), bsum_shift (Cp7 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp7_v p e n he), bsum_shift (Cp8 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Cp8_v p e n he), bsum_shift (Cp8 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp8_v p e n he), bsum_shift (Cp9 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp9_v p e n he), bsum_shift (Cp9 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp9_v p e n he), bsum_shift (Cp10 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Cp10_v p e n he), bsum_shift (Cp10 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp10_v p e n he), bsum_shift (Cp11 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Cp11_v p e n he), bsum_shift (Cp11 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Cp11_v p e n he)]
+  omega
+def Ce0 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-2))
+theorem Ce0_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce0 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce0; rw [z]; simp only [Int.zero_mul]
+def Ce1 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-2)) (b + (-1)) * p (a + (-1)) (b + (-1))
+theorem Ce1_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce1 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce1; rw [z]; simp only [Int.zero_mul]
+def Ce2 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-1)) (b + (-2)) * p (a + (-2)) (b + (-1))
+theorem Ce2_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce2 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce2; rw [z]; simp only [Int.zero_mul]
+def Ce3 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-1)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Ce3_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce3 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce3; rw [z]; simp only [Int.zero_mul]
+def Ce4 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-1))
+theorem Ce4_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce4 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce4; rw [z]; simp only [Int.zero_mul]
+def Ce5 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-2)) * e (a + (-1)) (b + (-1)) * p (a + (-1)) (b + (-2))
+theorem Ce5_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce5 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce5; rw [z]; simp only [Int.zero_mul]
+def Ce6 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * e (a + (-1)) (b + (-2)) * p (a + (-2)) (b + (-2))
+theorem Ce6_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce6 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce6; rw [z]; simp only [Int.zero_mul]
+def Ce7 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * e (a + (-1)) (b + (-2)) * p (a + (-1)) (b + (-1))
+theorem Ce7_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce7 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce7; rw [z]; simp only [Int.zero_mul]
+def Ce8 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-2))
+theorem Ce8_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce8 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce8; rw [z]; simp only [Int.zero_mul]
+def Ce9 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-2)) (b + (-1)) * e (a + (-1)) (b + (-1)) * p (a + (-1)) (b + (-2))
+theorem Ce9_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce9 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-2)) (b + (-1)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce9; rw [z]; simp only [Int.zero_mul]
+def Ce10 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-2)) * e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-2))
+theorem Ce10_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce10 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce10; rw [z]; simp only [Int.zero_mul]
+def Ce11 (p e : Int → Int → Int) (a b : Int) : Int := e (a + (-1)) (b + (-2)) * e (a + (-1)) (b + (-1)) * p (a + (-2)) (b + (-1))
+theorem Ce11_v (p e : Int → Int → Int) (n : Nat) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    ∀ a b : Int, (a < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ a + 4 ∨ b < -10 + 4 ∨ -10 + ((n + 20 : Nat) : Int) ≤ b + 4) → Ce11 p e a b = 0 := by
+  intro a b hab
+  have z : e (a + (-1)) (b + (-2)) = 0 := by
+    apply he
+    rcases hab with h | h | h | h
+    · exact Or.inl (by omega)
+    · exact Or.inr (Or.inl (by omega))
+    · exact Or.inr (Or.inr (Or.inl (by omega)))
+    · exact Or.inr (Or.inr (Or.inr (by omega)))
+  unfold Ce11; rw [z]; simp only [Int.zero_mul]
+/-- the pairing, pointwise: e·J is a sum of 12 differences of one product taken at two shifts -/
+theorem pair_e (p e : Int → Int → Int) (i j : Int) : e (i) (j) * J p e i j = (Ce0 p e (i + 2) (j + 2) - Ce0 p e (i + 2) (j + 1)) + (Ce1 p e (i + 2) (j + 2) - Ce1 p e (i + 2) (j + 1)) + (Ce2 p e (i + 1) (j + 2) - Ce2 p e (i + 2) (j + 2)) + (Ce3 p e (i + 1) (j + 2) - Ce3 p e (i + 2) (j + 2)) + (Ce4 p e (i + 1) (j + 1) - Ce4 p e (i + 2) (j + 2)) + (Ce5 p e (i + 2) (j + 2) - Ce5 p e (i + 1) (j + 1)) + (Ce6 p e (i + 2) (j + 1) - Ce6 p e (i + 1) (j + 2)) + (Ce7 p e (i + 1) (j + 2) - Ce7 p e (i + 2) (j + 1)) + (Ce8 p e (i + 2) (j + 1) - Ce8 p e (i + 1) (j + 1)) + (Ce9 p e (i + 2) (j + 1) - Ce9 p e (i + 1) (j + 1)) + (Ce10 p e (i + 1) (j + 1) - Ce10 p e (i + 1) (j + 2)) + (Ce11 p e (i + 1) (j + 1) - Ce11 p e (i + 1) (j + 2)) := by
+  simp only [J, Ce0, Ce1, Ce2, Ce3, Ce4, Ce5, Ce6, Ce7, Ce8, Ce9, Ce10, Ce11, Int.add_assoc, Int.reduceAdd, Int.add_zero]
+  simp only [Int.mul_add, Int.mul_sub, Int.mul_assoc, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- J1b for EVERY n: ψ and η zero outside the n×n interior, the sum of e·J over the whole grid (a box with a wide
+    margin, where everything outside the interior is 0) is 0 -/
+theorem skew_e (p e : Int → Int → Int) (n : Nat) (_hp : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → p x y = 0) (he : ∀ x y : Int, (x < 1 ∨ (n : Int) < x ∨ y < 1 ∨ (n : Int) < y) → e x y = 0) :
+    bsum (fun a b => e a b * J p e a b) (-10) (n + 20) = 0 := by
+  have hpt : (fun a b => e a b * J p e a b) = (fun a b => (Ce0 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce0 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce1 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce1 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce2 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce2 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Ce3 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce3 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Ce4 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce4 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Ce5 p e (a + ((2 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce5 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce6 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce6 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Ce7 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)) - Ce7 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce8 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce8 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce9 p e (a + ((2 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce9 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int))) + (Ce10 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce10 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int))) + (Ce11 p e (a + ((1 : Nat) : Int)) (b + ((1 : Nat) : Int)) - Ce11 p e (a + ((1 : Nat) : Int)) (b + ((2 : Nat) : Int)))) := by
+    funext a b; rw [pair_e]; rfl
+  rw [hpt]
+  simp only [bsum_add, bsum_sub]
+  rw [bsum_shift (Ce0 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce0_v p e n he), bsum_shift (Ce0 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce0_v p e n he), bsum_shift (Ce1 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce1_v p e n he), bsum_shift (Ce1 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce1_v p e n he), bsum_shift (Ce2 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce2_v p e n he), bsum_shift (Ce2 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce2_v p e n he), bsum_shift (Ce3 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce3_v p e n he), bsum_shift (Ce3 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce3_v p e n he), bsum_shift (Ce4 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce4_v p e n he), bsum_shift (Ce4 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce4_v p e n he), bsum_shift (Ce5 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce5_v p e n he), bsum_shift (Ce5 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce5_v p e n he), bsum_shift (Ce6 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce6_v p e n he), bsum_shift (Ce6 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce6_v p e n he), bsum_shift (Ce7 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce7_v p e n he), bsum_shift (Ce7 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce7_v p e n he), bsum_shift (Ce8 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce8_v p e n he), bsum_shift (Ce8 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce8_v p e n he), bsum_shift (Ce9 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce9_v p e n he), bsum_shift (Ce9 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce9_v p e n he), bsum_shift (Ce10 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce10_v p e n he), bsum_shift (Ce10 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce10_v p e n he), bsum_shift (Ce11 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce11_v p e n he), bsum_shift (Ce11 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce11_v p e n he)]
+  omega
+end ArakawaAnyN
