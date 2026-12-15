@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>logical cubit · v0 · 2026-12-15</title>
+<style>
+/* ground tone this build: umber ink #15110c (one per build) */
+:root{--ground:#15110c;--earth:#c89a4e;--earth2:#7a5a2a;--wood:#3fae8c;--wood2:#1d5c4a;--metal:#d9dde2;--metal2:#7d8691;--fire:#ff7a3d;--fire2:#a8321a;--water:#5b8cff;--water2:#1b2a6b;--ink:#efe6d2;--dim:#a99c84}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 18% 0%,#2a2116 0%,var(--ground) 55%) fixed;color:var(--ink);font:13px/1.5 "JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+header{padding:22px 26px 6px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-weight:300;font-size:30px;letter-spacing:.04em}
+header h1 b{font-weight:700;color:var(--earth);text-shadow:0 0 18px rgba(200,154,78,.55)}
+header .sub{color:var(--dim);font-size:12px}
+.eli{margin:10px 26px 16px;padding:20px 26px;border:2px solid var(--earth);border-radius:6px;background:linear-gradient(135deg,rgba(200,154,78,.16),rgba(200,154,78,.04));box-shadow:0 0 30px rgba(200,154,78,.18);font-size:16px;line-height:1.65;font-family:Georgia,"Iowan Old Style",serif}
+.eli h2{margin:0 0 6px;font:700 13px "JetBrains Mono",monospace;letter-spacing:.3em;color:var(--earth)}
+.eli p{margin:7px 0}
+.eli b{color:#ffd99a}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 12px 14px}
+@media(max-width:1300px){.row{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+.w{border-radius:6px;padding:12px 13px 14px;min-height:560px;position:relative;overflow:hidden}
+.w h3{margin:0 0 2px;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.w .k{font-size:10.5px;color:var(--dim);margin-bottom:8px}
+.w1{background:linear-gradient(180deg,rgba(200,154,78,.17),rgba(122,90,42,.08));border:1px solid var(--earth2)}.w1 h3{color:var(--earth)}
+.w2{background:linear-gradient(180deg,rgba(63,174,140,.15),rgba(29,92,74,.07));border:1px solid var(--wood2)}.w2 h3{color:var(--wood)}
+.w3{background:linear-gradient(180deg,rgba(217,221,226,.10),rgba(125,134,145,.05));border:1px solid var(--metal2)}.w3 h3{color:var(--metal)}
+.w4{background:linear-gradient(180deg,rgba(255,122,61,.14),rgba(168,50,26,.07));border:1px solid var(--fire2)}.w4 h3{color:var(--fire)}
+.w5{background:linear-gradient(180deg,rgba(91,140,255,.14),rgba(27,42,107,.12));border:1px solid var(--water2)}.w5 h3{color:var(--water)}
+canvas{width:100%;display:block;border-radius:4px;background:rgba(0,0,0,.28);touch-action:none}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td{padding:3px 2px;border-bottom:1px dotted rgba(239,230,210,.15);vertical-align:top}
+.st{font-weight:700;font-size:9.5px;padding:0 4px;border:1px solid currentColor;border-radius:2px}
+.LIT{color:#7ee2a8}.AMB{color:#ffc65c}.DEAD{color:#ff6a5c}
+button{font:inherit;font-size:11px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid rgba(239,230,210,.35);border-radius:3px;padding:4px 8px;cursor:pointer;margin:2px 2px 2px 0}
+button:hover{border-color:var(--ink)}
+.out{font-size:11px;white-space:pre-wrap;background:rgba(0,0,0,.3);border-radius:3px;padding:6px 7px;margin-top:6px;min-height:40px}
+.glow{text-shadow:0 0 10px currentColor}
+.board{font-size:11px;margin-top:8px;border-top:1px solid var(--earth2);padding-top:6px}
+.board div{margin:3px 0}
+.orn{position:absolute;right:8px;bottom:6px;font-size:9px;color:var(--dim);letter-spacing:.15em}
+input[type=range]{width:100%}
+pre.ascii{font-size:10.5px;color:var(--dim);margin:0 26px 30px;white-space:pre-wrap}
+</style></head><body>
+<header>
+ <h1>logical <b>cubit</b> · 7 palms hold 1</h1>
+ <div class="sub">v0 · 2026-12-15 · append-only from here · gate: PASS (11 theorems, 0 outside axioms) · 14 LIT · 0 AMBER · 1 DEAD</div>
+</header>
+
+<section class="eli">
+<h2>EXPLAIN LIKE I'M FIVE</h2>
+<p>You want to keep <b>one secret: yes or no.</b> A single card is easy to lose: a cat bumps it and "yes" becomes "no".</p>
+<p>So you write the secret across <b>7 cards</b> in a special pattern, like the 7 palms that make one cubit. Then you ask <b>3 little questions</b>. Each question looks at 4 of the cards and asks "is this group even?"</p>
+<p>Three yes-or-no answers can point at <b>8 things</b>: "nobody touched anything", or one of the 7 cards. So if the cat bumps <b>one</b> card, the 3 answers name exactly which one. You flip it back. The secret is safe, and <b>you never looked at the secret itself</b>, only at the groups.</p>
+<p>If the cat bumps <b>two</b> cards, the answers point at a third, wrong card. Fixing that card makes it worse and the secret flips. So this only helps when the cat is <b>rare</b>: below about <b>6 bumps in every 100 cards</b>, 7 cards beat 1 card.</p>
+<p>The quantum part: a quantum cat can bump a card <i>halfway</i>. Asking the 3 questions makes the halfway bump decide to be a whole bump or no bump at all. Either way, the fix works.</p>
+</section>
+
+<div class="row">
+<!-- W1 SOURCE -->
+<div class="w w1"><h3>W1 · source</h3><div class="k">origin · stamps · ledger · feedback board</div>
+<canvas id="c1" width="420" height="230"></canvas>
+<div class="out" id="o1"></div>
+<table>
+<tr><td>origin</td><td>"lets build out a logical cubit", 2026-12-15</td></tr>
+<tr><td>read</td><td>cubit = the measure first: 7 palms in one royal cubit → 7 physical qubits in one logical. Quantum sense second, both live</td></tr>
+<tr><td>physics 0</td><td>a qubit = 2 complex numbers; 7 = 128; checks = products of Pauli X or Z on 4 qubits</td></tr>
+<tr><td>gate</td><td><span class="st LIT">LIT</span> PASS: compile 0/0, known-bad 2/2, axioms clean, 12 calls, gate known-bad noisy</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER (work, not clock)</b>
+<div>built: simulator (1 file), call runner, gate known-bad, Lean 11 theorems + 2 known-bad, this page</div>
+<div>tool calls this build ≈ 30 · gate runs 1 · reruns 1 (C6 rescoped) · nothing re-derived from disk</div>
+<div>wasted: 1 rerun, because the C6 range was the call and not the gate's business</div>
+<div>next turn: a noisy ancilla (circuit-level) ≈ 1 sim file + 1 gate line</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b>
+<div>W3 dissents: the curve should be read flat. Kept 3D with a flat button. <i>Recorded, not resolved.</i></div>
+<div>W5 dissents: the torus is drawn but its code is NOT built (toric code). Labelled.</div></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+
+<!-- W2 CONTRIBUTIONS -->
+<div class="w w2"><h3>W2 · contributions</h3><div class="k">calls written before the runs · scored after</div>
+<table id="calls"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Cubit</b>
+<div>rows_orthogonal · logical_commutes · logical_anticommutes</div>
+<div>decodes_every_single · single_cleared</div>
+<div>every_pair_flips · every_pair_is_logical · palm_cannot_tell</div>
+<div>KnownBad1: palm_names_the_digit ✗ · some_pair_cleared ✗ (both rejected by decide)</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div>"break-even" here = the <b>pseudo-threshold</b>: the error rate where one encoded qubit fails as often as one bare qubit. It is NOT the <b>threshold</b> (where bigger codes keep getting better). One code size can't show a threshold.</div></div></div>
+
+<!-- W3 1D -->
+<div class="w w3"><h3>W3 · 1D · the curve</h3><div class="k">exact failure rate vs bare error rate · every pattern counted, live</div>
+<canvas id="c3" width="420" height="330"></canvas>
+<button id="run3">recount all 16,512 patterns</button><button id="flat3">flat / 3D</button>
+<div class="out" id="o3"></div></div>
+
+<!-- W4 2D + interactive -->
+<div class="w w4"><h3>W4 · 2D · hit it</h3><div class="k">tap a qubit: I → X → Z → Y · drag to tilt · live 128-amplitude state</div>
+<canvas id="c4" width="420" height="330"></canvas>
+<label>logical state θ <input type="range" id="th" min="0" max="314" value="110"></label>
+<button id="fix">measure 6 checks + fix</button><button id="clr">clear</button><button id="sweep">sweep all 21 + all 21 pairs</button>
+<div class="out" id="o4"></div></div>
+
+<!-- W5 3D -->
+<div class="w w5"><h3>W5 · 3D · what W1–W4 left out</h3><div class="k">the three 4-qubit faces as colours · the torus where the code would grow</div>
+<canvas id="c5" width="420" height="330"></canvas>
+<div class="out" id="o5"></div>
+<div class="orn">ORNAMENT: the slow spin · the torus code is NOT built</div></div>
+</div>
+
+<pre class="ascii" id="asc"></pre>
+
+<script>
+"use strict";
+// ---------- recorded by the Python simulator (records/results-v0.json) ----------
+const REC={A:[0,0,21,7,28,0,7,1],cw:[0,0,147,693,2226,3822,3675,1725],p5:0.06460,p6:0.08108};
+const CALLS=[["C1","encoder = projector","LIT","1.0"],["C2","21 Pauli errors fixed, 1 ancilla","LIT","1.0"],["C3","any 1-qubit unitary fixed, every branch","LIT","1−1e-15"],["C4","every 2-qubit error flips","LIT","21/21"],["C5","bit-flip break-even in [.04,.07]","LIT","0.0646"],["C6","depolarising break-even in [.04,.08]","DEAD","0.0811"],["C7","H on all 7 = logical H","LIT","1.0"],["C8","S on all 7 = logical S†","LIT","1.0 / 0.343"],["C9","CNOT on 7 pairs = logical CNOT","LIT","1.0"],["C10","KB: T on all 7 ≠ logical T","LIT","0.5625"],["C11","KB: palm can't fix","LIT","3/4 stay"],["C12","KB: swapped lookup fails","LIT","2/7 stay"],["L1","rows orthogonal (Lean)","LIT","decide"],["L2","singles fixed, pairs flip (Lean)","LIT","decide"],["L3","Lean known-bad rejected","LIT","2/2"]];
+document.getElementById("calls").innerHTML=CALLS.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]==="AMBER"?"AMB":c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+
+// ---------- ground 0: the code ----------
+const N=7, ROWS=[0,1,2].map(a=>[...Array(N).keys()].filter(j=>((j+1)>>a)&1));
+const RM=ROWS.map(r=>r.reduce((m,q)=>m|(1<<q),0));
+const pop=x=>{let c=0;while(x){c+=x&1;x>>=1}return c};
+const synBits=e=>RM.map(m=>pop(e&m)&1);
+const lookup=s=>{const v=s[0]|(s[1]<<1)|(s[2]<<2);return v?v-1:-1};
+function fails(e){const q=lookup(synBits(e));const r=q<0?e:e^(1<<q);return (pop(r)&1)===1}
+
+// state vector: re/im Float64Array of 128
+function codeState(theta){const re=new Float64Array(128),im=new Float64Array(128);
+ const a=Math.cos(theta/2),b=Math.sin(theta/2),w=1/Math.sqrt(8);
+ for(let k=0;k<8;k++){let c=0;for(let r=0;r<3;r++)if((k>>r)&1)c^=RM[r];re[c]+=a*w;re[127^c]+=b*w}
+ return[re,im]}
+function applyP(s,kind,q){const[re,im]=s,R=new Float64Array(128),I=new Float64Array(128),m=1<<q;
+ for(let i=0;i<128;i++){const bit=(i>>q)&1;let r=re[i],x=im[i];
+  if(kind==="Z"){if(bit){r=-r;x=-x}R[i]=r;I[i]=x}
+  else if(kind==="X"){R[i^m]=r;I[i^m]=x}
+  else{ // Y|0>=i|1>, Y|1>=-i|0>
+   if(bit){R[i^m]=x;I[i^m]=-r}else{R[i^m]=-x;I[i^m]=r}}}
+ return[R,I]}
+function expect(s,kind,mask){let t=s;for(let q=0;q<N;q++)if((mask>>q)&1)t=applyP(t,kind,q);let v=0;for(let i=0;i<128;i++)v+=s[0][i]*t[0][i]+s[1][i]*t[1][i];return v}
+function fidel(a,b){let r=0,x=0;for(let i=0;i<128;i++){r+=a[0][i]*b[0][i]+a[1][i]*b[1][i];x+=a[0][i]*b[1][i]-a[1][i]*b[0][i]}return r*r+x*x}
+
+// ---------- 3D helpers ----------
+function proj(p,ry,rx,cx,cy,sc){let[x,y,z]=p;const c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];const c2=Math.cos(rx),s2=Math.sin(rx);[y,z]=[y*c2-z*s2,y*s2+z*c2];const f=3.2/(3.2+z);return[cx+x*sc*f,cy-y*sc*f,z,f]}
+
+// ---------- triangle geometry: corners q0,q1,q3; edge mids q2,q4,q5; centre q6 ----------
+const P={0:[-1,-.62,0],1:[1,-.62,0],3:[0,1.12,0]};
+P[2]=[0,-.62,0];P[4]=[-.5,.25,0];P[5]=[.5,.25,0];P[6]=[0,-.04,0];
+const FACE=[[0,2,6,4],[1,5,6,2],[3,4,6,5]];
+const FCOL=["255,122,61","63,174,140","91,140,255"];
+
+// ---------- W4 interactive ----------
+const c4=document.getElementById("c4"),g4=c4.getContext("2d");let ry4=-.35,rx4=.45,err=new Array(7).fill("I"),last=null;
+const KS=["I","X","Z","Y"],KC={I:"#efe6d2",X:"#ff7a3d",Z:"#5b8cff",Y:"#c86bff"};
+function draw4(){const W=c4.width,H=c4.height;g4.clearRect(0,0,W,H);
+ const pts={};for(const q of [0,1,2,3,4,5,6])pts[q]=proj(P[q],ry4,rx4,W/2,H/2+10,120);
+ FACE.forEach((f,i)=>{g4.beginPath();f.forEach((q,k)=>k?g4.lineTo(pts[q][0],pts[q][1]):g4.moveTo(pts[q][0],pts[q][1]));g4.closePath();
+  const lit=last&&last.syn[i+3]|last&&last.syn[i];g4.fillStyle=`rgba(${FCOL[i]},${lit?.42:.13})`;g4.fill();g4.strokeStyle=`rgba(${FCOL[i]},.8)`;g4.lineWidth=1.2;g4.stroke()});
+ for(const q of [0,1,2,3,4,5,6]){const[x,y,,f]=pts[q];const k=err[q];g4.beginPath();g4.arc(x,y,13*f,0,7);
+  g4.fillStyle=k==="I"?"rgba(20,16,12,.9)":KC[k];g4.shadowColor=KC[k];g4.shadowBlur=k==="I"?0:18;g4.fill();g4.shadowBlur=0;
+  g4.strokeStyle=KC[k];g4.lineWidth=2;g4.stroke();g4.fillStyle=k==="I"?"#efe6d2":"#15110c";g4.font="bold 11px monospace";g4.textAlign="center";g4.fillText(k==="I"?q:k,x,y+4)}
+ g4.fillStyle="#a99c84";g4.font="10px monospace";g4.textAlign="left";g4.fillText("face lights = that check fired (X-check or Z-check)",8,H-8)}
+let drag=null;
+c4.addEventListener("pointerdown",ev=>{const r=c4.getBoundingClientRect(),mx=(ev.clientX-r.left)*c4.width/r.width,my=(ev.clientY-r.top)*c4.height/r.height;
+ for(const q of [0,1,2,3,4,5,6]){const[x,y]=proj(P[q],ry4,rx4,c4.width/2,c4.height/2+10,120);if(Math.hypot(mx-x,my-y)<16){err[q]=KS[(KS.indexOf(err[q])+1)%4];last=null;draw4();show4();return}}
+ drag=[ev.clientX,ev.clientY]});
+addEventListener("pointermove",ev=>{if(!drag)return;ry4+=(ev.clientX-drag[0])*.01;rx4+=(ev.clientY-drag[1])*.01;drag=[ev.clientX,ev.clientY];draw4()});
+addEventListener("pointerup",()=>drag=null);
+const theta=()=>document.getElementById("th").value/100;
+function runFix(errs){const psi=codeState(theta());let s=psi;errs.forEach((k,q)=>{if(k!=="I")s=applyP(s,k,q)});
+ const syn=[...RM.map(m=>expect(s,"X",m)),...RM.map(m=>expect(s,"Z",m))].map(v=>v<0?1:0);
+ const qz=lookup(syn.slice(0,3)),qx=lookup(syn.slice(3));let t=s;if(qx>=0)t=applyP(t,"X",qx);if(qz>=0)t=applyP(t,"Z",qz);
+ const zbar=codeState(0),obar=codeState(Math.PI);
+ // logical flip test via X-bar and Z-bar on the residual
+ let xf=t;for(let q=0;q<7;q++)xf=applyP(xf,"X",q);let zf=t;for(let q=0;q<7;q++)zf=applyP(zf,"Z",q);
+ return{syn,qx,qz,F:fidel(t,psi),clean:fidel(t,psi)>1-1e-9||(0)}}
+function show4(){const w=err.map((k,q)=>k!=="I"?k+q:"").filter(Boolean);document.getElementById("o4").textContent=`errors placed: ${w.join(" ")||"none"}\npress "measure 6 checks + fix"`}
+document.getElementById("fix").onclick=()=>{last=runFix(err);draw4();const L=last;
+ document.getElementById("o4").textContent=`X-checks ${L.syn.slice(0,3).join("")} → Z fix on ${L.qz<0?"nobody":"q"+L.qz}\nZ-checks ${L.syn.slice(3).join("")} → X fix on ${L.qx<0?"nobody":"q"+L.qx}\nfidelity with the original logical state: ${L.F.toFixed(12)}\n${L.F>1-1e-9?"SAFE: the secret is back":"the fix landed on a wrong qubit (a 2+ error): logical damage"}`};
+document.getElementById("clr").onclick=()=>{err.fill("I");last=null;draw4();show4()};
+document.getElementById("th").oninput=()=>{last=null;show4()};
+document.getElementById("sweep").onclick=()=>{let ok=0,tot=0;for(let q=0;q<7;q++)for(const k of["X","Y","Z"]){const e=new Array(7).fill("I");e[q]=k;tot++;if(runFix(e).F>1-1e-9)ok++}
+ let fl=0,pt=0;for(let i=0;i<7;i++)for(let j=i+1;j<7;j++){const e=new Array(7).fill("I");e[i]="X";e[j]="X";pt++;if(fails((1<<i)|(1<<j)))fl++}
+ document.getElementById("o4").textContent=`single errors fixed: ${ok}/${tot} (θ = ${theta().toFixed(2)})\ntwo-qubit X errors that end in a logical flip: ${fl}/${pt}\nsame as Python C2 and C4 ${ok===21&&fl===21?"✓":"✗ MISMATCH"}`};
+
+// ---------- W3 curve ----------
+const c3=document.getElementById("c3"),g3=c3.getContext("2d");let flat=false,ry3=.5,A=REC.A.slice(),CW=REC.cw.slice();
+const pl5=p=>A.reduce((s,a,k)=>s+a*p**k*(1-p)**(7-k),0),pl6=p=>CW.reduce((s,a,k)=>s+a*(p/3)**k*(1-p)**(7-k),0);
+function bis(f,lo,hi){for(let i=0;i<200;i++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}return(lo+hi)/2}
+function draw3(){const W=c3.width,H=c3.height;g3.clearRect(0,0,W,H);const R=flat?0:ry3,X=flat?0:.35;
+ const pp=(p,v,z)=>proj([(p/.2-.5)*2,(v/.3-.5)*1.6,z],R,X,W/2,H/2,140);
+ // floor grid
+ g3.strokeStyle="rgba(217,221,226,.12)";for(let i=0;i<=4;i++){let a=pp(i*.05,0,-.3),b=pp(i*.05,0,.3);g3.beginPath();g3.moveTo(a[0],a[1]);g3.lineTo(b[0],b[1]);g3.stroke();a=pp(i*.05,0,0);b=pp(i*.05,.3,0);g3.beginPath();g3.moveTo(a[0],a[1]);g3.lineTo(b[0],b[1]);g3.stroke()}
+ const line=(f,z,col,w)=>{g3.beginPath();for(let i=0;i<=80;i++){const p=.2*i/80,v=Math.min(f(p),.3);const q=pp(p,v,z);i?g3.lineTo(q[0],q[1]):g3.moveTo(q[0],q[1])}g3.strokeStyle=col;g3.lineWidth=w;g3.shadowColor=col;g3.shadowBlur=8;g3.stroke();g3.shadowBlur=0};
+ line(p=>p,-.3,"rgba(239,230,210,.55)",1);line(p=>p,.3,"rgba(239,230,210,.55)",1);
+ line(pl5,-.3,"#ff7a3d",2.2);line(pl6,.3,"#5b8cff",2.2);
+ const s5=bis(p=>pl5(p)-p,1e-6,.4),s6=bis(p=>pl6(p)-p,1e-6,.4);
+ [[s5,-.3,"#ff7a3d"],[s6,.3,"#5b8cff"]].forEach(([s,z,c])=>{const q=pp(s,s,z);g3.beginPath();g3.arc(q[0],q[1],5,0,7);g3.fillStyle=c;g3.fill()});
+ g3.font="10px monospace";g3.fillStyle="#ff7a3d";g3.fillText("bit-flip only  p* "+s5.toFixed(4),8,14);g3.fillStyle="#5b8cff";g3.fillText("depolarising   p* "+s6.toFixed(4),8,27);
+ g3.fillStyle="#a99c84";g3.fillText("pale line: one bare qubit (fails with p) · x: p 0→0.2",8,H-8);
+ return[s5,s6]}
+function count3(){const a=new Array(8).fill(0);for(let e=0;e<128;e++)if(fails(e))a[pop(e)]++;
+ const c=new Array(8).fill(0);for(let k=0;k<16384;k++){let ex=0,ez=0,w=0;for(let q=0;q<7;q++){const t=(k>>(2*q))&3;if(t){w++}if(t===1||t===2)ex|=1<<q;if(t===2||t===3)ez|=1<<q}if(fails(ex)||fails(ez))c[w]++}
+ A=a;CW=c;const[s5,s6]=draw3();const same=JSON.stringify(a)===JSON.stringify(REC.A)&&JSON.stringify(c)===JSON.stringify(REC.cw);
+ document.getElementById("o3").textContent=`bit-flip, failing patterns by weight: [${a}]\ndepolarising: [${c}]\nbreak-even p*: ${s5.toFixed(5)} / ${s6.toFixed(5)}\nmatches the Python record: ${same&&Math.abs(s5-REC.p5)<1e-4&&Math.abs(s6-REC.p6)<1e-4?"YES ✓":"NO ✗"}\nbelow p*, 7 palms beat 1. Above it, the code makes things worse.`}
+document.getElementById("run3").onclick=count3;document.getElementById("flat3").onclick=()=>{flat=!flat;draw3()};
+
+// ---------- W5 3D ----------
+const c5=document.getElementById("c5"),g5=c5.getContext("2d");let t5=0;
+function draw5(){const W=c5.width,H=c5.height;g5.clearRect(0,0,W,H);const ry=t5*.4,rx=.55;
+ // torus wireframe (ornament + the not-built next code)
+ const Rr=1.25,rr=.38;for(let i=0;i<24;i++){g5.beginPath();for(let j=0;j<=32;j++){const u=2*Math.PI*i/24,v=2*Math.PI*j/32;const p=[(Rr+rr*Math.cos(v))*Math.cos(u),rr*Math.sin(v)-.55,(Rr+rr*Math.cos(v))*Math.sin(u)];const q=proj(p,ry,rx,W/2,H/2+20,95);j?g5.lineTo(q[0],q[1]):g5.moveTo(q[0],q[1])}g5.strokeStyle="rgba(91,140,255,.22)";g5.lineWidth=1;g5.stroke()}
+ for(let j=0;j<12;j++){g5.beginPath();for(let i=0;i<=48;i++){const u=2*Math.PI*i/48,v=2*Math.PI*j/12;const p=[(Rr+rr*Math.cos(v))*Math.cos(u),rr*Math.sin(v)-.55,(Rr+rr*Math.cos(v))*Math.sin(u)];const q=proj(p,ry,rx,W/2,H/2+20,95);i?g5.lineTo(q[0],q[1]):g5.moveTo(q[0],q[1])}g5.strokeStyle="rgba(91,140,255,.14)";g5.stroke()}
+ // triangle hovering, faces tented up by face index to show 3 colours
+ const lift=q=>[P[q][0]*.75,P[q][1]*.75+.55+(q===6?.25:0),0];
+ const pts={};for(const q of [0,1,2,3,4,5,6])pts[q]=proj(lift(q),ry,rx,W/2,H/2+20,95);
+ FACE.map((f,i)=>({f,i,z:f.reduce((s,q)=>s+pts[q][2],0)})).sort((a,b)=>b.z-a.z).forEach(({f,i})=>{g5.beginPath();f.forEach((q,k)=>k?g5.lineTo(pts[q][0],pts[q][1]):g5.moveTo(pts[q][0],pts[q][1]));g5.closePath();g5.fillStyle=`rgba(${FCOL[i]},.35)`;g5.fill();g5.strokeStyle=`rgba(${FCOL[i]},.9)`;g5.stroke()});
+ for(const q of [0,1,2,3,4,5,6]){const[x,y,,f]=pts[q];g5.beginPath();g5.arc(x,y,6*f,0,7);g5.fillStyle="#efe6d2";g5.shadowColor="#9cc0ff";g5.shadowBlur=12;g5.fill();g5.shadowBlur=0}
+ t5+=.012;requestAnimationFrame(draw5)}
+document.getElementById("o5").textContent="three faces = the three checks (each 4 qubits, the 4 digits of a palm).\nthe centre qubit sits in all three; the corners in one.\nthe torus below: the same idea spread over a donut grows a code\nwhose size you can turn up. That is where a real threshold lives.\nNot built here (see recommendations).";
+
+// ---------- W1 mini: the cubit rod ----------
+const c1=document.getElementById("c1"),g1=c1.getContext("2d");
+(function(){const W=c1.width,H=c1.height;g1.fillStyle="rgba(0,0,0,0)";g1.clearRect(0,0,W,H);const x0=20,x1=W-20,y=100,h=46,pw=(x1-x0)/7;
+ const grd=g1.createLinearGradient(0,y,0,y+h);grd.addColorStop(0,"#d9ab5c");grd.addColorStop(1,"#7a5a2a");g1.fillStyle=grd;g1.fillRect(x0,y,x1-x0,h);
+ for(let i=0;i<7;i++){const x=x0+i*pw;g1.strokeStyle="#2a1d0c";g1.lineWidth=2;g1.beginPath();g1.moveTo(x,y);g1.lineTo(x,y+h);g1.stroke();
+  for(let d=1;d<4;d++){g1.lineWidth=.8;g1.beginPath();g1.moveTo(x+d*pw/4,y);g1.lineTo(x+d*pw/4,y+12);g1.stroke()}
+  g1.fillStyle="#15110c";g1.font="bold 12px monospace";g1.textAlign="center";g1.fillText("q"+i,x+pw/2,y+33)}
+ g1.fillStyle="#c89a4e";g1.font="11px monospace";g1.textAlign="left";g1.fillText("one cubit = 7 palms × 4 digits = 28",x0,y-34);
+ g1.fillText("one logical qubit = 7 physical, read by 3 checks of 4",x0,y-18);
+ g1.fillStyle="#a99c84";g1.fillText("lose any 1 palm's mark: the rod still measures true",x0,y+h+22);
+ g1.fillText("lose 2: it measures confidently WRONG",x0,y+h+38)})();
+document.getElementById("o1").textContent="W4 live check runs on load: all 21 single errors → fixed, all 21 pairs → flipped.";
+
+// boot
+draw4();show4();count3();draw5();document.getElementById("sweep").click();
+document.getElementById("asc").textContent=
+`CUBIT NUMBERING: 7s = the code, 4s = a palm's checks, 21s = the error counts, 0.06s = break-even
+7  ONE LOGICAL QUBIT IN 7 PHYSICAL  ~~> 3 CHECKS, EACH OVER 4  ~~> X-CHECKS AND Z-CHECKS SHARE ONE TABLE
+21 SINGLE ERRORS (7 x X,Y,Z)  ~~> ALL FIXED, ONE REUSED ANCILLA, EVERY BRANCH          LIT
+21 TWO-QUBIT X ERRORS  ~~> ALL BECOME A LOGICAL FLIP                                  LIT
+0.0646  BIT-FLIP BREAK-EVEN  ~~> INSIDE THE CALL                                    LIT
+0.0811  DEPOLARISING BREAK-EVEN  ~~> PAST MY 0.08 EDGE                              DEAD
+0.0811.1  rescore by counting a Y error once, not twice (done in the record)
+4  PALM (ONE CHECK OVER 4 DIGITS)  ~~> SEES AN ERROR, CANNOT NAME IT                 LIT (known-bad)
+END: SEVEN PALMS FIX ONE; TWO WRONG PALMS FOOL THE ROD`;
+</script>
+</body></html>

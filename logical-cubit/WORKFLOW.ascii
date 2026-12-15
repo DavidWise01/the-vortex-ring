@@ -1,0 +1,19 @@
+LOGICAL CUBIT · WORKFLOW · v0 · 2026-12-15
+LEGEND  LIT = verified · AMBER = constructed, not verified · DEAD = disproven  · [C] = caught by a control · [P] = caught by a person
+
+TRACKS
+T1 code    ~~> 3 checks over 4, column j = j+1 ~~> projector state == encoder circuit (C1) ~~> LIT
+T2 fix     ~~> 6 checks, ONE ancilla reused ~~> 21 Pauli errors (C2), 300 unitaries every branch (C3) ~~> LIT
+T3 fail    ~~> every 2-qubit X error flips the logical (C4) ~~> Lean proves it for all 21 ~~> LIT
+T4 curve   ~~> exact counts, 128 and 16,384 patterns ~~> p* 0.0646 (C5 LIT) / 0.0811 (C6 DEAD) [C]
+T5 gates   ~~> H, S (= S-dagger), CNOT transversal (C7-C9) ~~> T is not (C10, known-bad) ~~> LIT
+T6 palm    ~~> 4 digits, one check: sees, can't name (C11, Lean palm_cannot_tell) ~~> LIT   [nobody asked]
+T7 page    ~~> the browser recounts every pattern live and matches the Python record ~~> LIT
+
+SCOREBOARD
+caught by a control : 1  (C6 range, by exact enumeration)
+caught by a person  : 0
+retracted LIT       : none
+
+The board cannot see: any noise in the checks themselves. Every ancilla here is perfect. Real hardware's
+break-even sits far lower once the checks can lie.
