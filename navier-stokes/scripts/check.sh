@@ -40,6 +40,7 @@ kb28=$(LEAN_PATH=$PWD lean KnownBad28.lean 2>&1 | grep -c ': error'); echo "2ac 
 kb29=$(LEAN_PATH=$PWD lean KnownBad29.lean 2>&1 | grep -c ': error'); echo "2ad known-bad v0+39 (plain energy leaks on stretched widths; K-energy neutral on stretched widths): errors=$kb29 (must be 2)"; [ "$kb29" = 2 ] || fail=1   # v0+39
 kb30=$(LEAN_PATH=$PWD lean KnownBad30.lean 2>&1 | grep -c ': error'); echo "2ae known-bad v0+40 (J++ alone is psi-skew; the area cancels with a mismatched weight): errors=$kb30 (must be 2)"; [ "$kb30" = 2 ] || fail=1   # v0+40
 kb31=$(LEAN_PATH=$PWD lean KnownBad31.lean 2>&1 | grep -c ': error'); echo "2af known-bad v0+41 (shift without margins; skew with the weight at the neighbour): errors=$kb31 (must be 2)"; [ "$kb31" = 2 ] || fail=1   # v0+41
+kb32=$(LEAN_PATH=$PWD lean KnownBad32.lean 2>&1 | grep -c ': error'); echo "2ag known-bad v0+42 (psi-eta face term like the enstrophy one; MC never leans downwind): errors=$kb32 (must be 2)"; [ "$kb32" = 2 ] || fail=1   # v0+42
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -121,4 +122,5 @@ ed11=$(cd .. && node tests/eta_damp.js 2>&1); echo "$ed11"; grep -q "41 ETA DAMP
 ap12=$(cd .. && node tests/arakawa_plus.js 2>&1); echo "$ap12"; grep -q "42 ARAKAWA + CORRECTION: PASS" <<<"$ap12" || fail=1   # v0+39 gate 42
 sb13=$(cd .. && node tests/split_budget.js 2>&1); echo "$sb13"; grep -q "43 SPLIT BUDGET: PASS" <<<"$sb13" || fail=1   # v0+40 gate 43
 cp14=$(cd .. && node tests/c_port41.js 2>&1); echo "$cp14"; grep -q "44 C PORT, HONEST SCHEME: PASS" <<<"$cp14" || fail=1   # v0+41 gate 44
+sp15=$(cd .. && python3 tests/sheet_profile.py 2>&1); echo "$sp15"; grep -q "45 SHEET PROFILE METER: PASS" <<<"$sp15" || fail=1   # v0+42 gate 45
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

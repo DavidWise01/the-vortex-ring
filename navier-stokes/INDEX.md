@@ -234,3 +234,9 @@ originals; nothing is copied here except the Lean of this repo.
   E(0.82) = 0.97298, 0 step-ups. With ν = 0 the exact energy is 1, and the loss 1 − E halves with each halving of the cell
   (0.095 / 0.053 / 0.027): first-order convergence. Sheet 2.2 / 2.8 / 4.3 cells across on the uniform grid; 3.6 / 10.2 on the focused.
   Lean ArakawaAnyN + KnownBad31 (gate 2af): Arakawa skew for every grid size. records/calls-v0p41.md (9 LIT, 0 DEAD).
+
+## v0+42 (2026-12-15), appended
+- tools/sheet_profile.py (gate 45): profile across the sheet along its normal. At the finest grids the sheet's half-maximum width is
+  ~0.010–0.012 on BOTH grids (uniform 192/384: 0.0108/0.0105; focused 192/384: 0.0117/0.0102): no longer set by the grid. A double
+  layer (two peaks ~0.01 apart) shows at the finest N. Focused N = 384 (C): E 0.9686, loss halves per halving (÷1.70, ÷1.89). The lab's
+  loss map now counts faces: ~half add energy at any step; the sum damps. Lean OneFace + KnownBad32 (gate 2ag). calls-v0p42 (8 LIT, 3 DEAD).

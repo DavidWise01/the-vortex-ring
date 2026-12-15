@@ -2118,3 +2118,37 @@ theorem skew_e (p e : Int → Int → Int) (n : Nat) (_hp : ∀ x y : Int, (x < 
   rw [bsum_shift (Ce0 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce0_v p e n he), bsum_shift (Ce0 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce0_v p e n he), bsum_shift (Ce1 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce1_v p e n he), bsum_shift (Ce1 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce1_v p e n he), bsum_shift (Ce2 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce2_v p e n he), bsum_shift (Ce2 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce2_v p e n he), bsum_shift (Ce3 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce3_v p e n he), bsum_shift (Ce3 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce3_v p e n he), bsum_shift (Ce4 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce4_v p e n he), bsum_shift (Ce4 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce4_v p e n he), bsum_shift (Ce5 p e) (-10) (n + 20) 2 2 (by decide) (by decide) (Ce5_v p e n he), bsum_shift (Ce5 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce5_v p e n he), bsum_shift (Ce6 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce6_v p e n he), bsum_shift (Ce6 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce6_v p e n he), bsum_shift (Ce7 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce7_v p e n he), bsum_shift (Ce7 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce7_v p e n he), bsum_shift (Ce8 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce8_v p e n he), bsum_shift (Ce8 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce8_v p e n he), bsum_shift (Ce9 p e) (-10) (n + 20) 2 1 (by decide) (by decide) (Ce9_v p e n he), bsum_shift (Ce9 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce9_v p e n he), bsum_shift (Ce10 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce10_v p e n he), bsum_shift (Ce10 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce10_v p e n he), bsum_shift (Ce11 p e) (-10) (n + 20) 1 1 (by decide) (by decide) (Ce11_v p e n he), bsum_shift (Ce11 p e) (-10) (n + 20) 1 2 (by decide) (by decide) (Ce11_v p e n he)]
   omega
 end ArakawaAnyN
+
+/-! ## v0+42 · OneFace — what a single limited face can and cannot do.
+FLAG kept with the proof: the recommendation asked to prove the correction "can't create energy on a single face". In the solver's
+ψη energy that is false (W2). What holds face by face is the η² budget, and only when the face leans upwind (W1); an MC-type face
+leans downwind exactly when its slope ratio φ > 1 (W3). Measured (v0+42 records): ~45–48% of active faces add energy at a step,
+~37–41% add η²; the positive face terms total about half the negative ones. Damping is a property of the sum, not of each face. -/
+namespace OneFace
+/-! One dual face carrying η from cell a to cell b with flux F. Centred value c = (η_a + η_b)/2, limited value ef; write
+2(ef − c) = s·(η_a − η_b) (s ∈ [−1, 1] for any bounded face value; s = 1 is fully upwind). The limited correction's face term is
+2F(ef − c)·(w_b − w_a): w = η gives the η² (enstrophy) budget, w = ψ the solver's energy Σψη. -/
+/-- W1: in the η² budget the face term is −F·s·d² (d = η_a − η_b), which is ≤ 0 whenever F·s ≥ 0: a face that leans upwind can only
+    damp η², whatever the values -/
+theorem enstrophy_face (F s d : Int) (h : 0 ≤ F * s) : F * (s * d) * (-d) ≤ 0 := by
+  have hd : 0 ≤ d * d := by
+    rcases Int.le_total 0 d with h1 | h1
+    · exact Int.mul_nonneg h1 h1
+    · exact Int.mul_nonneg_of_nonpos_of_nonpos h1 h1
+  have e : F * (s * d) * (-d) = -((F * s) * (d * d)) := by
+    rw [Int.mul_neg]; congr 1; simp only [Int.mul_assoc]
+  rw [e]
+  have := Int.mul_nonneg h hd
+  omega
+/-- W2: in the solver's ψη energy one face can ADD energy even fully upwind (s = 1, F = 1): η_a = 1, η_b = 0, ψ_a = 0, ψ_b = 1
+    gives F·s·(η_a − η_b)·(ψ_b − ψ_a) = 1 > 0 -/
+theorem energy_face_can_add : (0:Int) < 1 * (1 * (1 - 0)) * (1 - 0) := by decide
+/-- W3: an MC-type face value ef = η_a + (φ/2)(η_b − η_a) (doubled: 2·ef = 2η_a + φ(η_b − η_a)) has s = 1 − φ -/
+theorem mc_lean (ea eb phi : Int) : 2 * ea + phi * (eb - ea) - (ea + eb) = (1 - phi) * (ea - eb) := by
+  simp only [Int.mul_sub, Int.sub_mul, Int.one_mul]
+  rw [Int.mul_comm phi ea, Int.mul_comm phi eb]
+  omega
+/-- …so it leans downwind (s < 0) exactly when φ > 1 -/
+theorem mc_downwind (phi : Int) : 1 - phi < 0 ↔ 1 < phi :=
+  ⟨fun h => by omega, fun h => by omega⟩
+end OneFace

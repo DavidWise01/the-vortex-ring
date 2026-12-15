@@ -771,3 +771,21 @@ TRACK 368 · Lean ArakawaAnyN        12 shifted pairs per weight (pointwise), bo
 SCOREBOARD v0+41  caught by a control: 0   caught by a person: 0   calls: 9 LIT · 0 DEAD
 WHAT THIS BOARD CANNOT SEE: whether the focused grid's wider sheet at N = 192 is the flow's own thickness (converged) or a sheet
 that has split in two. One half-maximum width through one point cannot tell; a profile across the whole sheet can.
+
+== v0+42 (2026-12-15) · THE SHEET PROFILED ACROSS · FOCUSED N = 384 · WHAT ONE FACE CAN DO ==
+TRACK 369 · profile meter           Hessian normal + bilinear profile, peaks with a 30% dip rule, FWHM; synthetic sheets: 4% / 4° at
+                                    96, 1.1% / 0.3° at 384; two sheets 4w apart = 2; 1.2w apart reads 1 (gate 45)               LIT
+TRACK 370 · focused sheet           1 peak at 192 (R1); FWHM 0.0065 → 0.0117 → 0.0102 (R2: not within 25% at 96→192)          LIT/DEAD
+TRACK 371 · uniform sheet           FWHM 0.0208 → 0.0108 → 0.0105: STOPPED shrinking (R3 called it still shrinking)           DEAD
+TRACK 372 · the flow's thickness    ~0.010–0.012 on both grids at the finest N: 3 cells (uniform 384), 14 (focused 384)   [nobody asked] found
+TRACK 373 · a double layer          two peaks 0.010–0.014 apart at uniform 192, 384 and focused 384                       [nobody asked] AMBER
+TRACK 374 · focused N = 384 (C)     E 0.96857, loss ÷1.70 then ÷1.89, 0 step-ups, 1561 s (N1–N3)                                LIT
+TRACK 375 · face counts             ~48% (focused) / 41% (uniform) of active faces add energy every step (F1); 41% / 37% add η² (F2) LIT/DEAD
+TRACK 376 · Lean OneFace            η² face term −F·s·d² ≤ 0 when F·s ≥ 0 (W1); ψη term can be > 0 fully upwind (W2); MC s = 1 − φ,
+                                    downwind iff φ > 1 (W3); KnownBad32                                                         LIT
+TRACK 377 · an iff via omega        mc_downwind pulled Classical.choice (omega on ↔) ~~> split into two directions [control] LIT
+SCOREBOARD v0+42  caught by a control: 2 (paper flag on the recommendation; gate 3b on the ↔)   caught by a person: 0
+                  calls: 8 LIT · 3 DEAD
+WHAT THIS BOARD CANNOT SEE: whether the double layer is physics (a sheet that has rolled into two) or the scheme's (WENO's
+compressive faces stacking a second ridge). One profile through one point at one time cannot tell; profiles along the whole
+sheet, and at earlier times, could.
