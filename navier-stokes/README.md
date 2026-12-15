@@ -277,3 +277,9 @@ Appended; nothing above changed.
   0 energy step-ups at N = 96 on all three grids (gate 40). New options: width-aware smoothness indicators ("Exact + width β").
   Step-up recount with multigrid: 3, 4, 9 → 0; gentle WENO5 91 → 98. Lean WenoBlend + KnownBad27 (gate 2ab): exact candidates on
   any widths + WENO-Z weights ⇒ exact blend. records/calls-v0p37.md (6 LIT, 4 DEAD).
+
+## v0+38 (2026-12-15), appended
+- The stretched-grid step-ups' energy comes from the centred flux-form carrying of η (not the limiter): ΔE exceeds the loss map by
+  up to 2.1e-4 on the focused grid, and the gap vanishes with Arakawa carrying (gate 41). lab.html: κ_s slider, η damping confined to
+  stretched cells (provably energy-removing). Lean EqualOnStretched + KnownBad28 (gate 2ac): the default's candidates keep constants
+  exact, not lines; exact for lines iff p + 2s = 3q. records/calls-v0p38.md (6 LIT, 3 DEAD).

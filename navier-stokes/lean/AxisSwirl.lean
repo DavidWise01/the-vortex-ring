@@ -1605,3 +1605,41 @@ theorem blend_exact (a b c w1 w2 w3 w4 w5 d0 d1 d2 b0 b1 b2 e t : Int)
     by unfold D0; exact Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega), den_pos _ _ _ hw2 hw3 hw4,
     by unfold D2; exact Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)⟩
 end WenoBlend
+
+/-! ## v0+38 · EqualOnStretched — what the default face rebuild gives up.
+The default (v0+37) uses the equal-spacing candidates on stretched cells. They are NOT exact for straight lines there (the v0+37
+recommendation said they were; the flag in calls-v0p38 caught it on paper). Exact: constants, on any widths (E1). The line error,
+×12, is exactly b times a width combination (E2): middle p − 3q + 2s, left −2w1 + 3w2 − w3, right −2w3 + 3w4 − w5. Exact for
+every line iff p + 2s = 3q (E3). On a smoothly stretched grid that combination is about the width's rate of change times a
+width, so the error is still second order there. -/
+namespace EqualOnStretched
+/-! Twice the cell average of the line b·x + c over [l, r] is b(l + r) + 2c. Cells of ANY widths, face at 0. -/
+/-- E1: the three equal-spacing candidates' coefficients each sum to 6 (= 1 after the /6): constants come out exact on any widths -/
+theorem const_exact : (2:Int) - 7 + 11 = 6 ∧ (-1:Int) + 5 + 2 = 6 ∧ (2:Int) + 5 - 1 = 6 := by decide
+/-- E2 (middle): cells [−(p+q), −q], [−q, 0], [0, s]; the uniform (−1, 5, 2) candidate on a line, ×12, is 12c + b(p − 3q + 2s) -/
+theorem p1_line (b c p q s : Int) :
+    -(-(b*(p+q+q)) + (c+c)) + 5*(-(b*q) + (c+c)) + 2*(b*s + (c+c)) + b*(q+q+q) = 12*c + b*(p+s+s) := by
+  simp only [Int.mul_add]
+  omega
+/-- E2 (left): cells of widths w1, w2, w3 ending at the face; the uniform (2, −7, 11) candidate gives 12c + b(−2w1 + 3w2 − w3) -/
+theorem p0_line (b c w1 w2 w3 : Int) :
+    2*(-(b*(w1+w2+w2+w3+w3)) + (c+c)) - 7*(-(b*(w2+w3+w3)) + (c+c)) + 11*(-(b*w3) + (c+c)) + b*(w1+w1+w3)
+      = 12*c + b*(w2+w2+w2) := by
+  simp only [Int.mul_add]
+  omega
+/-- E2 (right): cells of widths w3, w4, w5 from one cell left of the face; the uniform (2, 5, −1) candidate gives 12c + b(−2w3 + 3w4 − w5) -/
+theorem p2_line (b c w3 w4 w5 : Int) :
+    2*(-(b*w3) + (c+c)) + 5*(b*w4 + (c+c)) - (b*(w4+w4+w5) + (c+c)) + b*(w3+w3+w5) = 12*c + b*(w4+w4+w4) := by
+  simp only [Int.mul_add]
+  omega
+/-- E3: the middle candidate is exact for EVERY line on widths p, q, s exactly when p + 2s = 3q -/
+theorem p1_line_iff (p q s : Int) :
+    (∀ b c : Int, -(-(b*(p+q+q)) + (c+c)) + 5*(-(b*q) + (c+c)) + 2*(b*s + (c+c)) = 12*c) ↔ p + s + s = q + q + q := by
+  constructor
+  · intro h; have h1 := h 1 0; simp only [Int.one_mul] at h1; omega
+  · intro h b c; have := p1_line b c p q s
+    have e : b*(p+s+s) = b*(q+q+q) := by rw [h]
+    omega
+/-- E3 (the Q3 cells): widths 1, 2, 1 fail it — the line x is off by −3/12 -/
+theorem q3_line_fails : ¬ ((1:Int) + 1 + 1 = 2 + 2 + 2) := by decide
+end EqualOnStretched

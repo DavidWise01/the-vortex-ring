@@ -36,6 +36,7 @@ kb24=$(LEAN_PATH=$PWD lean KnownBad24.lean 2>&1 | grep -c ': error'); echo "2y k
 kb25=$(LEAN_PATH=$PWD lean KnownBad25.lean 2>&1 | grep -c ': error'); echo "2z known-bad v0+35 (width-aware candidate exact for cubics, the denominator can drop q + s): errors=$kb25 (must be 2)"; [ "$kb25" = 2 ] || fail=1   # v0+35
 kb26=$(LEAN_PATH=$PWD lean KnownBad26.lean 2>&1 | grep -c ': error'); echo "2aa known-bad v0+36 (a zero linear weight stays positive; with eps = 0 and flat data the weights normalise): errors=$kb26 (must be 2)"; [ "$kb26" = 2 ] || fail=1   # v0+36
 kb27=$(LEAN_PATH=$PWD lean KnownBad27.lean 2>&1 | grep -c ': error'); echo "2ab known-bad v0+37 (blend exact with one candidate off; p0 exact for cubics): errors=$kb27 (must be 2)"; [ "$kb27" = 2 ] || fail=1   # v0+37
+kb28=$(LEAN_PATH=$PWD lean KnownBad28.lean 2>&1 | grep -c ': error'); echo "2ac known-bad v0+38 (equal p1 exact for lines on Q3 cells; exact for lines implies exact for quadratics): errors=$kb28 (must be 2)"; [ "$kb28" = 2 ] || fail=1   # v0+38
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -113,4 +114,5 @@ lm7=$(cd .. && node tests/loss_map.js 2>&1); echo "$lm7"; grep -q "37 LOSS MAP: 
 lmg8=$(cd .. && node tests/lab_mg.js 2>&1); echo "$lmg8"; grep -q "38 LAB MULTIGRID: PASS" <<<"$lmg8" || fail=1   # v0+35 gate 38
 ww9=$(cd .. && node tests/weno_width.js 2>&1); echo "$ww9"; grep -q "39 WIDTH-AWARE WENO: PASS" <<<"$ww9" || fail=1   # v0+36 gate 39
 wb10=$(cd .. && node tests/weno_beta.js 2>&1); echo "$wb10"; grep -q "40 WENO INDICATORS + DEFAULT: PASS" <<<"$wb10" || fail=1   # v0+37 gate 40
+ed11=$(cd .. && node tests/eta_damp.js 2>&1); echo "$ed11"; grep -q "41 ETA DAMPING + RESIDUAL: PASS" <<<"$ed11" || fail=1   # v0+38 gate 41
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

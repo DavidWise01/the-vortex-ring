@@ -702,3 +702,22 @@ SCOREBOARD v0+37  caught by a control: 2 (identical "full"/"width" counts + a th
                   counterexample flagged an unflipped product)   caught by a person: 0   calls: 6 LIT · 4 DEAD
 WHAT THIS BOARD CANNOT SEE: WHY exact candidates hand energy back on stretched cells. And η: full WENO5 still steps up 96–184
 times on stretched grids with every weight choice tried, so the η side needs its own answer.
+
+== v0+38 (2026-12-15) · WHERE THE GAIN IS · η DAMPED WHERE CELLS STRETCH · WHAT THE DEFAULT GIVES UP ==
+TRACK 332 · paper flag              the default's candidates are NOT exact for lines on stretched cells (rec. said they were)
+                                    ~~> Lean proves the true statement                                             [control] LIT
+TRACK 333 · loss map at step-ups    total negative at all 150 step-ups; no patch separates exact from width-weights-only (P1, P2) DEAD
+TRACK 334 · energy budget           ΔE − ∫map: uniform 6.4e-5, gentle 1.5e-4, focused 2.1e-4; dt ×½ ×¼ same rate; ψ tol same
+TRACK 335 · the source              Arakawa carrying: −1.2e-6 ~~> the centred FLUX-FORM carrying of η makes energy on stretched
+                                    cells; the exact candidates just damp less and let it show                   [nobody asked] found
+TRACK 336 · stretch-confined damping L_s symmetric, ≤ 0 (D1); κ_s 1e-4 → 0 step-ups both grids (D2)                          LIT
+TRACK 337 · its cost                gentle 3e-5 beats Γ-only (0.9096 vs 0.9088); focused 5e-5 doesn't (0.9070 vs 0.9083) (D3)    DEAD
+TRACK 338 · lab                     κ_s slider (0–2e-4); default stays Γ WENO5 · η MC, width weights only, κ_s = 0                 —
+TRACK 339 · gate 41                 L_s symmetry/sign + one-row known-bad + the flux-vs-Arakawa budget                           LIT
+TRACK 340 · Lean EqualOnStretched   constants exact any widths (E1); line errors b(p−3q+2s)/12 etc. (E2); exact for all lines ⇔
+                                    p + 2s = 3q, Q3 cells fail (E3); KnownBad28 refuses "exact on Q3" and "lines ⇒ quadratics" LIT
+SCOREBOARD v0+38  caught by a control: 2 (the paper check on the recommendation; the budget residual)   caught by a person: 0
+                  calls: 6 LIT · 3 DEAD
+RETRACTED: "the exact candidates hand energy back" (v0+36/37 reading) — they hand back none; they hide less of a gain made elsewhere.
+WHAT THIS BOARD CANNOT SEE: whether a limited correction ADDED to Arakawa carrying (centred part energy-exact, the correction only
+damps) keeps WENO's sharpness with no step-ups on any grid. The budget says it should; nothing has run it.
