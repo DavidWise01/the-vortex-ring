@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>analytical cubit · v0 · 2026-12-15</title>
+<style>
+/* ground tone this build: aubergine night #150e17 (one per build) */
+:root{--ground:#150e17;--earth:#d6a85a;--earth2:#7b5a2c;--wood:#47b894;--wood2:#1f5e4c;--metal:#dde1e6;--metal2:#7f8893;--fire:#ff7f45;--fire2:#a3341c;--water:#6a95ff;--water2:#1d2c70;--ink:#f1e8f2;--dim:#aa9cae}
+*{box-sizing:border-box}
+html,body{margin:0;background:radial-gradient(ellipse at 80% 0%,#2c1b30 0%,var(--ground) 60%) fixed;color:var(--ink);font:13px/1.5 "JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+header{padding:22px 26px 6px;display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:10px}
+header h1{margin:0;font-weight:300;font-size:28px;letter-spacing:.03em}
+header h1 b{font-weight:700;color:var(--earth);text-shadow:0 0 18px rgba(214,168,90,.5)}
+header .sub{color:var(--dim);font-size:12px}
+.eli{margin:10px 26px 16px;padding:20px 26px;border:2px solid var(--earth);border-radius:6px;background:linear-gradient(135deg,rgba(214,168,90,.17),rgba(214,168,90,.04));box-shadow:0 0 30px rgba(214,168,90,.18);font-size:16px;line-height:1.65;font-family:Georgia,"Iowan Old Style",serif}
+.eli h2{margin:0 0 6px;font:700 13px "JetBrains Mono",monospace;letter-spacing:.3em;color:var(--earth)}
+.eli p{margin:7px 0}.eli b{color:#ffdca0}
+.row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:0 12px 14px}
+@media(max-width:1300px){.row{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.row{grid-template-columns:1fr}}
+.w{border-radius:6px;padding:12px 13px 14px;min-height:560px;position:relative;overflow:hidden}
+.w h3{margin:0 0 2px;font-size:11px;letter-spacing:.28em;text-transform:uppercase}
+.w .k{font-size:10.5px;color:var(--dim);margin-bottom:8px}
+.w1{background:linear-gradient(180deg,rgba(214,168,90,.17),rgba(123,90,44,.08));border:1px solid var(--earth2)}.w1 h3{color:var(--earth)}
+.w2{background:linear-gradient(180deg,rgba(71,184,148,.15),rgba(31,94,76,.07));border:1px solid var(--wood2)}.w2 h3{color:var(--wood)}
+.w3{background:linear-gradient(180deg,rgba(221,225,230,.10),rgba(127,136,147,.05));border:1px solid var(--metal2)}.w3 h3{color:var(--metal)}
+.w4{background:linear-gradient(180deg,rgba(255,127,69,.14),rgba(163,52,28,.07));border:1px solid var(--fire2)}.w4 h3{color:var(--fire)}
+.w5{background:linear-gradient(180deg,rgba(106,149,255,.14),rgba(29,44,112,.12));border:1px solid var(--water2)}.w5 h3{color:var(--water)}
+canvas{width:100%;display:block;border-radius:4px;background:rgba(0,0,0,.3);touch-action:none}
+table{width:100%;border-collapse:collapse;font-size:11px}
+td{padding:3px 2px;border-bottom:1px dotted rgba(241,232,242,.15);vertical-align:top}
+.st{font-weight:700;font-size:9.5px;padding:0 4px;border:1px solid currentColor;border-radius:2px}
+.LIT{color:#7ee2a8}.AMB{color:#ffc65c}.DEAD{color:#ff6a5c}
+button{font:inherit;font-size:11px;background:rgba(0,0,0,.35);color:var(--ink);border:1px solid rgba(241,232,242,.35);border-radius:3px;padding:4px 8px;cursor:pointer;margin:2px 2px 2px 0}
+.out{font-size:11px;white-space:pre-wrap;background:rgba(0,0,0,.3);border-radius:3px;padding:6px 7px;margin-top:6px;min-height:40px}
+.board{font-size:11px;margin-top:8px;border-top:1px solid var(--earth2);padding-top:6px}.board div{margin:3px 0}
+.orn{position:absolute;right:8px;bottom:6px;font-size:9px;color:var(--dim);letter-spacing:.15em}
+label{display:block;font-size:11px;color:var(--dim)}input[type=range]{width:100%}
+.parse{font-size:15px;text-align:center;margin:6px 0 10px;color:#fff}
+.parse span{padding:0 2px}
+pre.ascii{font-size:10.5px;color:var(--dim);margin:0 26px 30px;white-space:pre-wrap}
+</style></head><body>
+<header>
+ <h1>analytical <b>cubit</b> · 1×1×{[(CccC)]}×1×1 = {{r,g,b,singleton}}</h1>
+ <div class="sub">v0 · 2026-12-15 · append-only from here · gate: PASS (11 theorems, 0 outside axioms) · 11 LIT · 0 DEAD · 2 instrument bugs caught by controls</div>
+</header>
+
+<section class="eli">
+<h2>EXPLAIN LIKE I'M FIVE</h2>
+<p>Take two tiny boxes side by side, so small that one electron each is a crowd. That's <b>C c c C</b>: box, electron, electron, box. It looks the same in a mirror.</p>
+<p>Each electron is a little spinning top that points <b>up</b> or <b>down</b>. Two tops make <b>4 ways</b> to be. Those 4 ways sort themselves into a team of <b>3</b> and a loner of <b>1</b>: <b>r, g, b</b> and the <b>singleton</b>.</p>
+<p>The 3 on the team look the same in a mirror, like CccC does. The loner turns into its own opposite in a mirror.</p>
+<p>The fun part: wave a big magnet over the boxes. Two of the team (r and b) <b>feel it</b>: one goes up, one goes down. But g and the loner <b>can't feel it at all</b>. A magnet that pushes both tops the same way can't see them. So the loner and g are a hiding place: shaky magnets around them do nothing.</p>
+<p>The only thing that can reach the loner is a magnet that is <b>stronger on one box than the other</b>. That is also how you steer it on purpose.</p>
+<p>And the boxes' colour? Make a box smaller and its light goes from <b>red to green to blue</b>. Squeezing makes the light bluer.</p>
+</section>
+
+<div class="row">
+<div class="w w1"><h3>W1 · source</h3><div class="k">the reading · stamps · ledger · feedback board</div>
+<div class="parse"><span style="color:#776">1×1×</span><span style="color:#6a95ff">{</span><span style="color:#47b894">[</span><span style="color:#ff7f45">(</span><b>CccC</b><span style="color:#ff7f45">)</span><span style="color:#47b894">]</span><span style="color:#6a95ff">}</span><span style="color:#776">×1×1</span></div>
+<table>
+<tr><td>× and 1</td><td>tensor product with one-state slots: 1⊗1⊗V⊗1⊗1 = V. Only the middle carries anything <span class="st AMB">AMBER read</span></td></tr>
+<tr><td style="color:#ff7f45">( )</td><td>the electron pair, spin space 2⊗2 = 4</td></tr>
+<tr><td style="color:#47b894">[ ]</td><td>the double dot: two boxes, C … C</td></tr>
+<tr><td style="color:#6a95ff">{ }</td><td>the field around it: uniform B and gradient ΔB</td></tr>
+<tr><td>CccC</td><td>dot · electron · electron · dot; a palindrome, so mirror-symmetric (Lean: cccc_palindrome)</td></tr>
+<tr><td>{{r,g,b,singleton}}</td><td>4 = 3 + 1: r = T+ (both up), g = T0, b = T− (both down), singleton = S <span class="st AMB">AMBER read</span></td></tr>
+<tr><td>cubit, measure first</td><td>4 articulations, 1 unseen at the tip ↔ 4 states, 1 a uniform field can't see. <i>Resonance, ornament.</i></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER (work, not clock)</b>
+<div>built: closed-form model, 8 scored calls, Lean 11 theorems + 2 known-bad, gate, this page</div>
+<div>gate runs 1 · reruns 1 (2 instrument bugs, both caught by calls A2/A4)</div>
+<div>reused: the logical-cubit gate script and page frame (no re-derivation)</div>
+<div>next: a time-dependent pulse (the S–T0 gate in motion) ≈ 1 sim function + 1 call</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b>
+<div>W5 dissents: the closed-form colour law runs too blue for small dots. Real blue dots are smaller than drawn. <i>Recorded, not resolved.</i></div>
+<div>W2 dissents: "singleton" may have meant a single-photon emitter (a dot that gives one photon at a time). Not built. <i>Recorded.</i></div></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+
+<div class="w w2"><h3>W2 · contributions</h3><div class="k">calls written before the runs · scored after</div>
+<table id="calls"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Dot</b>
+<div>three_up · one_down</div><div>singlet_blind · t0_blind · tp_sees · tm_sees</div><div>three_mirror · singlet_flips · split · cccc_palindrome</div>
+<div>KnownBad1: singlet_symmetric ✗ · tp_blind ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>singleton</b> → <b>singlet</b>. A singleton is any set with one member. A <b>singlet</b> is the physics name for the one state of two spins with total spin 0, the state a uniform field can't see. The singlet is a singleton (a 1-state block), so both words are live. Physicists say singlet.</div>
+<div><b>r, g, b</b> → <b>triplet</b> (T+, T0, T−): the three total-spin-1 states. "3 + 1" in physics notation: 2⊗2 = 3⊕1.</div></div></div>
+
+<div class="w w3"><h3>W3 · 1D → 3D · the levels</h3><div class="k">energy of the 4 states vs field B and exchange J · Jacobi frame (the eigenbasis) · drag to turn</div>
+<canvas id="c3" width="420" height="340"></canvas>
+<button id="flat3">B-slice / 3D</button>
+<div class="out" id="o3"></div></div>
+
+<div class="w w4"><h3>W4 · 2D · steer the singleton</h3><div class="k">start in S; watch it turn into T0 · exact formula vs step-by-step integration, live</div>
+<canvas id="c4" width="420" height="250"></canvas>
+<label>exchange J <input type="range" id="J" min="0" max="300" value="60"></label>
+<label>gradient ΔB <input type="range" id="dB" min="0" max="300" value="120"></label>
+<label>uniform B <input type="range" id="B" min="0" max="300" value="200"></label>
+<button id="noise">shake: uniform noise vs gradient noise</button>
+<div class="out" id="o4"></div></div>
+
+<div class="w w5"><h3>W5 · 3D · the dots and their colour</h3><div class="k">CdSe, closed-form size→colour · two dots, one electron each · drag to turn</div>
+<canvas id="c5" width="420" height="300"></canvas>
+<button id="cr">r 620 nm</button><button id="cg">g 530 nm</button><button id="cb">b 460 nm</button>
+<div class="out" id="o5"></div>
+<div class="orn">ORNAMENT: glow colour = emission colour</div></div>
+</div>
+<pre class="ascii" id="asc"></pre>
+
+<script>
+"use strict";
+const REC={dia:{r:6.700,g:4.600,b:3.705}};
+const CALLS=[["A1","exchange splits 3 + 1","LIT","4e-16"],["A2","mirror: three +1, one −1","LIT","exact"],["A3","uniform B: T± move, T0 and S don't","LIT","4e-16"],["A4","gradient mixes S↔T0 (closed form)","LIT","2e-15"],["A5","uniform noise can't touch S–T0","LIT","1.000…"],["A6","KB: gradient noise does","LIT","e⁻²"],["A7","dot diameters r/g/b","AMBER","6.7/4.6/3.7"],["A8","KB: no squeeze, no colour","LIT","none"],["L1","Lean: 3 at +1, 1 at −3","LIT","decide"],["L2","Lean: blind, mirror, palindrome","LIT","decide"],["L3","Lean known-bad rejected","LIT","2/2"]];
+document.getElementById("calls").innerHTML=CALLS.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]==="AMBER"?"AMB":c[2]}">${c[2]==="AMBER"?"LIT·AMB":c[2]}</span> ${c[3]}</td></tr>`).join("");
+function proj(p,ry,rx,cx,cy,sc){let[x,y,z]=p;const c=Math.cos(ry),s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];const c2=Math.cos(rx),s2=Math.sin(rx);[y,z]=[y*c2-z*s2,y*s2+z*c2];const f=3.4/(3.4+z);return[cx+x*sc*f,cy-y*sc*f,z,f]}
+const COL={r:"#ff5050",g:"#4fe08a",b:"#5f8cff",s:"#f1e8f2"};
+
+// ---------- W3: the four level sheets E(B,J) in the eigenbasis ----------
+const c3=document.getElementById("c3"),g3=c3.getContext("2d");let ry3=.7,rx3=.35,slice=false,dr3=null;
+const lev=(B,J)=>[["r",J/4+B],["g",J/4],["b",J/4-B],["s",-3*J/4]];
+function draw3(){const W=c3.width,H=c3.height;g3.clearRect(0,0,W,H);const n=12;
+ const P=(B,J,E)=>proj([B*1.6,E*1.1,J*1.2],slice?0:ry3,slice?0:rx3,W/2,H/2,95);
+ lev(0,0).forEach(([k],idx)=>{g3.strokeStyle=COL[k];g3.lineWidth=k==="s"?2:1.1;g3.globalAlpha=.85;
+  for(let a=0;a<=n;a++){g3.beginPath();for(let b=0;b<=n;b++){const B=-1+2*b/n,J=-1+2*a/n;const E=lev(B,J)[idx][1];const q=P(B,J,E);b?g3.lineTo(q[0],q[1]):g3.moveTo(q[0],q[1])}g3.stroke();if(slice)break}
+  if(!slice)for(let b=0;b<=n;b+=3){g3.beginPath();for(let a=0;a<=n;a++){const B=-1+2*b/n,J=-1+2*a/n;const E=lev(B,J)[idx][1];const q=P(B,J,E);a?g3.lineTo(q[0],q[1]):g3.moveTo(q[0],q[1])}g3.stroke()}});
+ g3.globalAlpha=1;g3.font="10px monospace";[["r","r = T+  rises with B"],["g","g = T0  flat in B"],["b","b = T−  falls with B"],["s","singleton = S  flat in B, falls with J"]].forEach(([k,t],i)=>{g3.fillStyle=COL[k];g3.fillText(t,8,14+i*13)});
+ g3.fillStyle="#aa9cae";g3.fillText(slice?"slice J = −1: B runs left→right":"axes: B across · J into the page · energy up",8,H-8)}
+c3.onpointerdown=e=>dr3=[e.clientX,e.clientY];addEventListener("pointermove",e=>{if(!dr3)return;ry3+=(e.clientX-dr3[0])*.01;rx3+=(e.clientY-dr3[1])*.01;dr3=[e.clientX,e.clientY];draw3()});addEventListener("pointerup",()=>{dr3=null;dr5=null});
+document.getElementById("flat3").onclick=()=>{slice=!slice;draw3()};
+document.getElementById("o3").textContent="In the eigenbasis (Jacobi frame) the 4×4 energy matrix is diagonal, so each state is one sheet.\nr and b tilt with B; g and the singleton do not tilt in B at all.\nThe singleton sits 1·J below the three (gap J, from J/4 to −3J/4).";
+
+// ---------- W4: S -> T0 under J and dB; exact vs RK4 on the full 4x4 ----------
+// basis uu,ud,du,dd ; H = J S1.S2 + B Sz_tot + (dB/2)(S1z - S2z)
+function Hm(J,B,dB){return[[J/4+B,0,0,0],[0,-J/4+dB/2,J/2,0],[0,J/2,-J/4-dB/2,0],[0,0,0,J/4-B]]}
+function rk4(H,re,im,dt){const f=(r,i)=>{const dr=[0,0,0,0],di=[0,0,0,0];for(let a=0;a<4;a++)for(let b=0;b<4;b++){dr[a]+=H[a][b]*i[b];di[a]-=H[a][b]*r[b]}return[dr,di]};
+ const add=(r,i,k,s)=>[r.map((v,j)=>v+s*k[0][j]),i.map((v,j)=>v+s*k[1][j])];
+ const k1=f(re,im),a=add(re,im,k1,dt/2),k2=f(a[0],a[1]),b=add(re,im,k2,dt/2),k3=f(b[0],b[1]),c=add(re,im,k3,dt),k4=f(c[0],c[1]);
+ return[re.map((v,j)=>v+dt/6*(k1[0][j]+2*k2[0][j]+2*k3[0][j]+k4[0][j])),im.map((v,j)=>v+dt/6*(k1[1][j]+2*k2[1][j]+2*k3[1][j]+k4[1][j]))]}
+const c4=document.getElementById("c4"),g4=c4.getContext("2d");
+const val=id=>document.getElementById(id).value/100;
+function exactP(J,dB,t){const w=Math.hypot(J,dB);return w?dB*dB/(w*w)*Math.sin(w*t/2)**2:0}
+function draw4(){const J=val("J"),dB=val("dB"),B=val("B"),W=c4.width,H=c4.height,T=12;g4.clearRect(0,0,W,H);
+ const X=t=>20+(W-30)*t/T,Y=p=>H-20-(H-40)*p;g4.strokeStyle="rgba(241,232,242,.15)";g4.strokeRect(20,20,W-30,H-40);
+ g4.beginPath();for(let i=0;i<=300;i++){const t=T*i/300;const q=[X(t),Y(exactP(J,dB,t))];i?g4.lineTo(...q):g4.moveTo(...q)}g4.strokeStyle="#ff7f45";g4.lineWidth=2.2;g4.shadowColor="#ff7f45";g4.shadowBlur=8;g4.stroke();g4.shadowBlur=0;
+ const H4=Hm(J,B,dB),s=Math.SQRT1_2;let re=[0,s,-s,0],im=[0,0,0,0],dt=.004,err=0,leak=0;
+ for(let n=0;n*dt<=T+1e-9;n++){const t=n*dt;if(n%100===0){const a=(re[1]+re[2])*s,b=(im[1]+im[2])*s,p=a*a+b*b;err=Math.max(err,Math.abs(p-exactP(J,dB,t)));leak=Math.max(leak,re[0]**2+im[0]**2+re[3]**2+im[3]**2);g4.fillStyle="#fff";g4.fillRect(X(t)-1.5,Y(p)-1.5,3,3)}[re,im]=rk4(H4,re,im,dt)}
+ g4.fillStyle="#aa9cae";g4.font="10px monospace";g4.fillText("line: closed form P(S→T0)   dots: step-by-step 4×4 integration",22,14);
+ document.getElementById("o4").textContent=`J ${J.toFixed(2)}  ΔB ${dB.toFixed(2)}  B ${B.toFixed(2)}\nmax |closed form − integration| ${err.toExponential(1)}\nweight that went to r or b: ${leak.toExponential(1)} (the uniform B is invisible to this pair)\nmax swing ΔB²/(J²+ΔB²) = ${(dB*dB/(J*J+dB*dB||1)).toFixed(4)}`}
+["J","dB","B"].forEach(id=>document.getElementById(id).oninput=draw4);
+document.getElementById("noise").onclick=()=>{const t=2,sig=1,N=4000;let u=[0,0],gr=[0,0],pm=[0,0];
+ for(let i=0;i<N;i++){const z=Math.sqrt(-2*Math.log(Math.random()))*Math.cos(2*Math.PI*Math.random())*sig;
+  // uniform noise: S and T0 both m=0 -> relative phase 0 ; T+ and T- relative phase 2Bt
+  const m={S:0,T0:0,Tp:1,Tm:-1};const ph=(a,b)=>(m[a]-m[b])*z*t;u[0]+=Math.cos(ph('S','T0'));u[1]+=Math.sin(ph('S','T0'));pm[0]+=Math.cos(ph('Tp','Tm'));pm[1]+=Math.sin(ph('Tp','Tm'));gr[0]+=Math.cos(z*t);gr[1]+=Math.sin(z*t)}
+ const cu=Math.hypot(u[0],u[1])/N,cpm=Math.hypot(...pm)/N,cg=Math.hypot(...gr)/N;
+ document.getElementById("o4").textContent=`shaken ${N} times, σ = 1, t = 2:\nuniform noise · S–T0 coherence ${cu.toFixed(4)} (exact 1)\nuniform noise · r–b coherence ${cpm.toFixed(4)} (exact e^-8 = ${Math.exp(-8).toFixed(4)})\ngradient noise · S–T0 coherence ${cg.toFixed(4)} (exact e^-2 = ${Math.exp(-2).toFixed(4)})  ← the known-bad making noise\n(phases from each state's field charge m: S 0, T0 0, T+ +1, T− −1; Monte Carlo floor ≈ ±${(1/Math.sqrt(N)).toFixed(3)})`};
+
+// ---------- W5: the two dots, sized by colour ----------
+const c5=document.getElementById("c5"),g5=c5.getContext("2d");let ry5=.4,dr5=null,pick="g",t5=0;
+c5.onpointerdown=e=>dr5=[e.clientX,e.clientY];addEventListener("pointermove",e=>{if(!dr5)return;ry5+=(e.clientX-dr5[0])*.01;dr5=[e.clientX,e.clientY]});
+const brus=R=>{const a=0.0380998*Math.PI**2*(1/.13+1/.45),b=1.786*1.439964/10.6;return 1239.842/(1.74+a/R/R-b/R)};
+function draw5(){const W=c5.width,H=c5.height;g5.clearRect(0,0,W,H);const d=REC.dia[pick],R=d/2,lam=brus(R),col=COL[pick];
+ const sc=26;[-1,1].forEach((side,i)=>{const cx=side*(R*1.15);
+  const pts=[];for(let a=0;a<14;a++)for(let b=0;b<24;b++){const th=Math.PI*a/13,ph=2*Math.PI*b/24;pts.push([cx+R*Math.sin(th)*Math.cos(ph),R*Math.cos(th),R*Math.sin(th)*Math.sin(ph)])}
+  const c0=proj([cx,0,0],ry5,.3,W/2,H/2,sc);const grd=g5.createRadialGradient(c0[0],c0[1],2,c0[0],c0[1],R*sc*c0[3]*1.6);grd.addColorStop(0,col+"cc");grd.addColorStop(1,col+"00");g5.fillStyle=grd;g5.beginPath();g5.arc(c0[0],c0[1],R*sc*c0[3]*1.6,0,7);g5.fill();
+  pts.forEach(p=>{const q=proj(p,ry5,.3,W/2,H/2,sc);g5.fillStyle=`rgba(255,255,255,${.12+.25*(q[3]-.8)})`;g5.fillRect(q[0],q[1],1.4,1.4)});
+  const e=proj([cx+.35*R*Math.cos(t5*2+i*Math.PI),.35*R*Math.sin(t5*3),.3*R*Math.sin(t5*2+i)],ry5,.3,W/2,H/2,sc);g5.beginPath();g5.arc(e[0],e[1],5,0,7);g5.fillStyle="#fff";g5.shadowColor="#fff";g5.shadowBlur=10;g5.fill();g5.shadowBlur=0;
+  g5.strokeStyle="#fff";g5.beginPath();g5.moveTo(e[0],e[1]);g5.lineTo(e[0],e[1]+(i?9:-9));g5.stroke()});
+ g5.fillStyle="#aa9cae";g5.font="10px monospace";g5.fillText(`C c | c C   each dot ${d.toFixed(2)} nm across → ${lam.toFixed(0)} nm light`,8,H-8);
+ t5+=.02;requestAnimationFrame(draw5)}
+function setPick(k){pick=k;const d=REC.dia[k];document.getElementById("o5").textContent=`closed form E = Eg + ħ²π²(1/mₑ+1/mₕ)/(2R²) − 1.786·e²/(4πε₀εR)\nCdSe: Eg 1.74 eV, mₑ 0.13, mₕ 0.45, ε 10.6\n${k}: diameter ${d.toFixed(3)} nm → ${brus(d/2).toFixed(1)} nm (recomputed live)\nsmaller box → bluer light. Without the squeeze term no size reaches any of r, g, b (A8).\nAMBER against real dots: this law over-squeezes small dots, so real blue dots are smaller.`}
+["r","g","b"].forEach(k=>document.getElementById("c"+k).onclick=()=>setPick(k));
+draw3();draw4();setPick("g");draw5();
+document.getElementById("asc").textContent=
+`DOT NUMBERING: 1s = the trivial slots, 4 = the states, 3 = the team, 1 again = the loner
+1x1   ONE-STATE SLOTS ~~> CHANGE NOTHING ~~> ONLY THE MIDDLE COUNTS                          AMBER read
+4     CccC: DOT · ELECTRON · ELECTRON · DOT ~~> TWO SPINS ~~> 4 STATES                         LIT
+3     r g b = T+ T0 T−  ~~> MIRROR +1 ~~> ENERGY +J/4                                          LIT
+1     SINGLETON = S ~~> MIRROR −1 ~~> ENERGY −3J/4 ~~> A UNIFORM FIELD CAN'T SEE IT              LIT
+1.1   steer S↔T0 with a field DIFFERENCE between the dots (A4); a uniform field does nothing
+2     INSTRUMENT BUGS ~~> BOTH CAUGHT BY CALLS (FLOAT COMPARE, MISSING ½ ON ΔB)                  [C]
+3.7   BLUE DOT, nm ACROSS ~~> CLOSED FORM ~~> TOO BIG VS REAL DOTS                             AMBER
+END: FOUR WAYS TO SPIN, THREE THAT FEEL THE MAGNET, ONE THAT HIDES FROM IT`;
+</script></body></html>

@@ -1,0 +1,21 @@
+ANALYTICAL CUBIT · WORKFLOW · v0 · 2026-12-15
+LEGEND  LIT = verified · AMBER = constructed, not verified · DEAD = disproven  · [C] = caught by a control · [P] = caught by a person
+
+TRACKS
+T0 reading ~~> 1x1x{[(CccC)]}x1x1 = 1⊗1⊗V⊗1⊗1 = V; CccC = dot e e dot; {{r,g,b,singleton}} = 3 + 1 ~~> AMBER (his to confirm)
+T1 split   ~~> exchange J: three at J/4, one at −3J/4 (A1, Lean three_up/one_down) ~~> LIT
+T2 mirror  ~~> three +1, singlet −1; CccC is a palindrome (A2, Lean) ~~> LIT  [C] float-compare bug caught
+T3 field   ~~> uniform B moves T±, never T0 or S (A3, Lean singlet_blind/t0_blind) ~~> LIT
+T4 steer   ~~> ΔB mixes S↔T0, closed form vs matrix exponential (A4) ~~> LIT  [C] missing ½ on ΔB caught
+T5 noise   ~~> uniform noise can't touch S–T0 (A5); gradient noise can (A6 known-bad) ~~> LIT
+T6 colour  ~~> size→colour closed form, r/g/b diameters 6.7/4.6/3.7 nm (A7) ~~> LIT vs call, AMBER vs real dots
+T7 bulk    ~~> no squeeze, no colour (A8 known-bad) ~~> LIT
+T8 photon  ~~> "singleton" as a single-photon emitter ~~> not built  [nobody asked]
+
+SCOREBOARD
+caught by a control : 2  (A2 float compare, A4 missing ½)
+caught by a person  : 1  (the reading itself: "logical cubit" was meant as "analytical cubit")
+retracted LIT       : none
+
+The board cannot see: whether this reading is the one meant. Every check confirms the physics of the
+reading, none confirms the reading.

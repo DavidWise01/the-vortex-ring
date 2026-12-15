@@ -1,0 +1,36 @@
+#!/bin/bash
+# The gate · analytical cubit · v0 2026-12-15. All checks must hold.
+#  1  Dot.lean compiles, 0 errors, 0 warnings
+#  2  KnownBad1.lean (two FALSE claims) rejected with exactly 2 errors, each by `decide` finding them false
+#  3a no axiom lines in source; 3b every theorem rests on propext / Quot.sound at most
+#  4  the simulator scores A1-A8, including 3 known-bads that must make noise
+
+set -u; cd "$(dirname "$0")/../lean"; fail=0
+command -v lean >/dev/null || { echo "0 NO LEAN ON PATH: nothing can be checked"; echo "GATE: FAIL"; exit 1; }
+out=$(lean -o Dot.olean Dot.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
+echo "1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
+kbo=$(LEAN_PATH=$PWD lean KnownBad1.lean 2>&1); kb=$(grep -c ': error' <<<"$kbo"); kd=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo")
+echo "2 known-bad (singlet symmetric, T+ blind): errors=$kb by-decide=$kd (must be 2 and 2)"; [ "$kb" = 2 ] && [ "$kd" = 2 ] || fail=1
+src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
+cat > /tmp/ax_$$.lean <<'LEAN'
+import Lean
+import Dot
+open Lean in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let some idx := env.getModuleIdx? `Dot | throwError "module not found"
+  let mut n := 0; let mut bad := 0
+  for (c, ci) in env.constants.map₁.toList do
+    if env.getModuleIdxFor? c == some idx then
+      if let .thmInfo _ := ci then
+        n := n + 1
+        for a in (← collectAxioms c) do
+          if a != ``propext && a != ``Quot.sound then
+            bad := bad + 1
+            IO.println s!"OUTSIDE {c} uses {a}"
+  IO.println s!"AXSUM {n} {bad}"
+LEAN
+ax=$(LEAN_PATH=$PWD lean /tmp/ax_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
+echo "3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
+echo "4 simulator calls:"; sim=$(python3 ../tests/run_calls.py); rc=$?; sed 's/^/   /' <<<"$sim"; [ $rc = 0 ] || fail=1
+rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

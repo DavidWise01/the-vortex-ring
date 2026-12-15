@@ -1,0 +1,19 @@
+name: dot-gate
+on:
+  push:
+    paths: ["analytical-cubit/**", ".github/workflows/analytical-dot-gate.yml"]
+  pull_request:
+    paths: ["analytical-cubit/**"]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: install Lean 4.34.0
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: install numpy
+        run: python3 -m pip install --quiet numpy
+      - name: run the gate (Lean clean, known-bads noisy, calls scored)
+        run: bash analytical-cubit/scripts/check.sh
