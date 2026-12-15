@@ -198,3 +198,9 @@ originals; nothing is copied here except the Lean of this repo.
 - lab.html: face rebuild option "Γ WENO5 · η MC" (uniform 96: E 0.9036 vs 0.8957, but one new early step-up, so it is an option
   only); ψ-solve now multigrid by default (tol 1e-6, = C to ~1e-15, gate 38), SOR on a button; N slider to 384. Lean WidthAware +
   KnownBad25 (gate 2z): the width-aware middle candidate is exact for quadratics on any widths. records/calls-v0p35.md (6 LIT, 3 DEAD).
+
+## v0+36 (2026-12-15), appended
+- lab.html: width-aware WENO5 weights (exact for quadratics on any widths, gate 39) as an option; equal-spacing stays default
+  because width-aware weights add energy step-ups on stretched grids. The early step-ups blamed on WENO5 in v0+35 were the SOR's:
+  with multigrid there are none. Face rebuild now follows the grid (Γ WENO5 · η MC on uniform/gentle, MC on focused). Lean WenoZ
+  + KnownBad26 (gate 2aa). records/calls-v0p36.md (7 LIT, 3 DEAD).

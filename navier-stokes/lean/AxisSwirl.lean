@@ -1499,3 +1499,48 @@ theorem den_pos (p q s : Int) (hp : 0 < p) (hq : 0 < q) (hs : 0 < s) : 0 < den p
     i.e. a = 1, b = 2, c = 1. The width-aware weights give the face value 1 exactly (Q3's uniform p1 gave 2/3). -/
 theorem q3_repaired : n0 1 2 1 * A60 1 2 1 2 + np 1 2 1 * A6p 1 2 1 1 = (1+1+1+1+1+1) * den 1 2 1 + nm 1 2 1 * A6m 1 2 1 1 2 := by decide
 end WidthAware
+
+/-! ## v0+36 · WenoZ — the nonlinear weights the solver actually uses.
+WENO-Z: α_k = d_k (1 + (τ/(β_k+ε))²), ω_k = α_k / Σα, with β_k ≥ 0 the smoothness of candidate k, τ = |β₀ − β₂|, ε > 0
+and the linear weights d_k > 0 (0.1, 0.6, 0.3 on equal cells; the width-aware ones, all > 0 on the lab's grids, gate 39).
+Over the integers with every denominator (β_k+ε)² cleared. Z1: positive, sum positive, each ≤ the sum. Z2: τ = 0 gives
+back exactly the linear weights. -/
+namespace WenoZ
+/-- squares are never negative (core Lean, by cases on the sign) -/
+theorem sq_nonneg (x : Int) : 0 ≤ x * x := by
+  rcases Int.le_total 0 x with h | h
+  · exact Int.mul_nonneg h h
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+/-- the WENO-Z weight before normalising, with denominators cleared:
+    α_k = d_k (1 + (τ/(β_k+ε))²)  ↦  A_k = d_k ((β_k+ε)² + τ²) · Π_{j≠k} (β_j+ε)² -/
+def sq (x : Int) : Int := x * x
+def A0 (d0 b0 b1 b2 e t : Int) : Int := d0 * (sq (b0 + e) + sq t) * (sq (b1 + e) * sq (b2 + e))
+def A1 (d1 b0 b1 b2 e t : Int) : Int := d1 * (sq (b1 + e) + sq t) * (sq (b0 + e) * sq (b2 + e))
+def A2 (d2 b0 b1 b2 e t : Int) : Int := d2 * (sq (b2 + e) + sq t) * (sq (b0 + e) * sq (b1 + e))
+theorem sq_pos (x : Int) (h : 0 < x) : 0 < sq x := Int.mul_pos h h
+theorem part_pos (d b e t c1 c2 : Int) (hd : 0 < d) (hb : 0 ≤ b) (he : 0 < e) (h1 : 0 < c1) (h2 : 0 < c2) :
+    0 < d * (sq (b + e) + sq t) * (sq c1 * sq c2) := by
+  have hs : 0 < sq (b + e) := sq_pos _ (by omega)
+  have ht : 0 ≤ sq t := sq_nonneg t
+  exact Int.mul_pos (Int.mul_pos hd (by omega)) (Int.mul_pos (sq_pos _ h1) (sq_pos _ h2))
+/-- Z1: for ANY smoothness values β ≥ 0, any τ, any ε > 0 and positive linear weights, every weight is positive (so ≥ 0),
+    the sum is positive (the division is legal) and each weight is at most the sum (so ω_k = A_k / ΣA lies in [0, 1]).
+    The three ω_k = A_k / ΣA then sum to ΣA / ΣA = 1. -/
+theorem weights_ok (d0 d1 d2 b0 b1 b2 e t : Int) (h0 : 0 < d0) (h1 : 0 < d1) (h2 : 0 < d2)
+    (g0 : 0 ≤ b0) (g1 : 0 ≤ b1) (g2 : 0 ≤ b2) (he : 0 < e) :
+    0 < A0 d0 b0 b1 b2 e t ∧ 0 < A1 d1 b0 b1 b2 e t ∧ 0 < A2 d2 b0 b1 b2 e t ∧
+    0 < A0 d0 b0 b1 b2 e t + A1 d1 b0 b1 b2 e t + A2 d2 b0 b1 b2 e t ∧
+    A0 d0 b0 b1 b2 e t ≤ A0 d0 b0 b1 b2 e t + A1 d1 b0 b1 b2 e t + A2 d2 b0 b1 b2 e t ∧
+    A1 d1 b0 b1 b2 e t ≤ A0 d0 b0 b1 b2 e t + A1 d1 b0 b1 b2 e t + A2 d2 b0 b1 b2 e t ∧
+    A2 d2 b0 b1 b2 e t ≤ A0 d0 b0 b1 b2 e t + A1 d1 b0 b1 b2 e t + A2 d2 b0 b1 b2 e t := by
+  have p0 : 0 < A0 d0 b0 b1 b2 e t := part_pos d0 b0 e t _ _ h0 g0 he (by omega) (by omega)
+  have p1 : 0 < A1 d1 b0 b1 b2 e t := part_pos d1 b1 e t _ _ h1 g1 he (by omega) (by omega)
+  have p2 : 0 < A2 d2 b0 b1 b2 e t := part_pos d2 b2 e t _ _ h2 g2 he (by omega) (by omega)
+  exact ⟨p0, p1, p2, by omega, by omega, by omega, by omega⟩
+/-- Z2: on smooth data (τ = 0) every weight is its linear weight times ONE common factor, so ω_k = d_k / (d0 + d1 + d2) -/
+theorem smooth_is_linear (d0 d1 d2 b0 b1 b2 e : Int) :
+    let P := sq (b0 + e) * sq (b1 + e) * sq (b2 + e)
+    A0 d0 b0 b1 b2 e 0 = d0 * P ∧ A1 d1 b0 b1 b2 e 0 = d1 * P ∧ A2 d2 b0 b1 b2 e 0 = d2 * P := by
+  simp only [A0, A1, A2, sq, Int.mul_zero, Int.add_zero]
+  refine ⟨?_, ?_, ?_⟩ <;> ac_rfl
+end WenoZ

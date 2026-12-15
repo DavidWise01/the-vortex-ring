@@ -662,3 +662,24 @@ SCOREBOARD v0+35  caught by a control: 3 (the stop rule; omega refusing numerals
 WHAT THIS BOARD CANNOT SEE: whether WENO5 on Γ would be clean on the uniform grid with a gentler START (the one new step-up sits in
 the first four steps, where the ring is set down). The lab still uses equal-spacing WENO weights on stretched grids; W1 says
 what the right weights are, and they are not in the solver yet.
+
+== v0+36 (2026-12-15) · WIDTH-AWARE WENO5 · WHOSE STEP-UP · WENO-Z WEIGHTS IN LEAN ==
+TRACK 314 · width-aware tables      every candidate solved exact-for-quadratics on the real widths; linear weights exact for
+                                    quartics; focused grid: 1.5e-14 (N1), equal-spacing misses by 2.7e-3 (N2), all d > 0 (N3)  LIT
+TRACK 315 · gate 39                 the quadratic test + the step-up check (multigrid 0, SOR known-bad 1)                         LIT
+TRACK 316 · width-aware on energy   gentle full WENO5 98 → 120 step-ups (N4); Γ-only gentle 0 → 81, focused 16 → 150  [nobody asked] DEAD
+TRACK 317 · decision                width-aware = an option; equal-spacing stays the default                                    —
+TRACK 318 · the extra step-up       with multigrid: 0 for MC and for Γ WENO5 · η MC (uniform 96) — it was SOR's (S1)               LIT
+TRACK 319 · smaller first steps     under SOR they ADD step-ups (S2: 5, S3: 4) — the signature of an under-solved ψ               DEAD
+TRACK 320 · the default             stop rule passes on uniform (0) and gentle (0), fails on focused (16 × 1.7e-8) ~~> the lab's
+                                    face rebuild follows the grid until you pick one                                            LIT
+TRACK 321 · Lean WenoZ              any β ≥ 0, τ, ε > 0, d > 0: weights > 0, sum > 0, each ≤ sum (Z1); τ = 0 ⇒ linear (Z2);
+                                    KnownBad26 refuses "d = 0 still positive" and "ε = 0 still normalises"                         LIT
+TRACK 322 · a comment ate a line    an inline // in a one-line function swallowed prim(…) and the dt cap: energy ×2.6e9 in one
+                                    step ~~> caught by the first 3-step smoke run, switched to /* */                [control] LIT
+SCOREBOARD v0+36  caught by a control: 2 (the smoke run; omega pulling Classical.choice through a 7-way ∧, split by hand)
+                  caught by a person: 1 (v0+35's stop-rule reading — the rule fired on the solver, not the scheme)
+                  calls: 7 LIT · 3 DEAD
+RETRACTED: v0+35's "one new step-up from Γ WENO5" (it was SOR's; TRACK 318).
+WHAT THIS BOARD CANNOT SEE: why weights that are MORE accurate make a stretched grid step energy up MORE. The leading suspect is
+the equal-spacing smoothness indicators sitting on width-aware candidates; width-aware indicators have not been built.

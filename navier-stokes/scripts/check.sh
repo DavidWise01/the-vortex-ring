@@ -34,6 +34,7 @@ kb22=$(LEAN_PATH=$PWD lean KnownBad22.lean 2>&1 | grep -c ': error'); echo "2w k
 kb23=$(LEAN_PATH=$PWD lean KnownBad23.lean 2>&1 | grep -c ': error'); echo "2x known-bad v0+33 (a folded grid has a positive denominator, the axis has positive radius): errors=$kb23 (must be 2)"; [ "$kb23" = 2 ] || fail=1   # v0+33
 kb24=$(LEAN_PATH=$PWD lean KnownBad24.lean 2>&1 | grep -c ': error'); echo "2y known-bad v0+34 (p0 alone is exact for cubics, uniform p1 is exact on stretched cells): errors=$kb24 (must be 2)"; [ "$kb24" = 2 ] || fail=1   # v0+34
 kb25=$(LEAN_PATH=$PWD lean KnownBad25.lean 2>&1 | grep -c ': error'); echo "2z known-bad v0+35 (width-aware candidate exact for cubics, the denominator can drop q + s): errors=$kb25 (must be 2)"; [ "$kb25" = 2 ] || fail=1   # v0+35
+kb26=$(LEAN_PATH=$PWD lean KnownBad26.lean 2>&1 | grep -c ': error'); echo "2aa known-bad v0+36 (a zero linear weight stays positive; with eps = 0 and flat data the weights normalise): errors=$kb26 (must be 2)"; [ "$kb26" = 2 ] || fail=1   # v0+36
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'
@@ -109,4 +110,5 @@ cp5=$(cd .. && node tests/c_port.js 2>&1); echo "$cp5"; grep -q "35 C PORT: PASS
 mg6=$(cd .. && node tests/c_mg.js 2>&1); echo "$mg6"; grep -q "36 MULTIGRID: PASS" <<<"$mg6" || fail=1   # v0+34 gate 36
 lm7=$(cd .. && node tests/loss_map.js 2>&1); echo "$lm7"; grep -q "37 LOSS MAP: PASS" <<<"$lm7" || fail=1   # v0+34 gate 37
 lmg8=$(cd .. && node tests/lab_mg.js 2>&1); echo "$lmg8"; grep -q "38 LAB MULTIGRID: PASS" <<<"$lmg8" || fail=1   # v0+35 gate 38
+ww9=$(cd .. && node tests/weno_width.js 2>&1); echo "$ww9"; grep -q "39 WIDTH-AWARE WENO: PASS" <<<"$ww9" || fail=1   # v0+36 gate 39
 rm -f /tmp/ax_$$.lean AxisSwirl.olean AxisSwirl.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }
