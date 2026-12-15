@@ -598,3 +598,17 @@ TRACK 277 · Lean SymmetricZ         north(j)·w = south(j+1)·w; with Y2, every
 SCOREBOARD v0+31  caught by a control: 0   caught by a person: 0   calls: F1 F3 F4 G1 G2 Z1 LIT · F2 DEAD
 WHAT THIS BOARD CANNOT SEE: the record itself is a computed run (gated, 768–1536) and has its own grid error at t = 0.82,
 where the finest record grid was already near its limit. "94% of the record" is code-to-code, not a fact about water.
+
+== v0+32 (2026-12-15) · GENTLE FOCUS · THE RECORD'S OWN ERROR BAR · L IS NEGATIVE SEMI-DEFINITE ==
+TRACK 278 · gentle focus            half the crowding; coarsest cell 2.0× uniform; toggle in the lab                          LIT
+TRACK 279 · gentle N = 192          E(0.82) 0.9429 (best of the three); peak 0.5 174, 0.82 255 (J1, J2)                      LIT
+TRACK 280 · gentle N = 96           E(0.82) 0.9038 vs focused 0.9028 (J3)                                                     LIT (tiny)
+TRACK 281 · record error bar        1024 vs 1536 peak within 1.5% to t = 0.80; 1536 vs 2048 0.045% at 0.805 (B1, B2)          LIT
+TRACK 282 · whose gap               the toy's late shortfall is the toy's; past 0.805 the record has no finer check  [nobody asked] noted
+TRACK 283 · Lean NSD                symmetric, off-diagonal ≥ 0, row sums ≤ 0 ⇒ xᵀAx ≤ 0 (K1)                                  LIT
+TRACK 284 · zero-warning gate       K1's first build left two unused simp args                                     [control] caught
+TRACK 285 · gate 34                 the lab's own weighted L meets all three conditions; ×1.01 known-bad caught (K2)           LIT
+TRACK 286 · the request's condition "row sums ≤ 0" alone is not enough: off-diagonals ≥ 0 needed (KnownBad22)       [flag] LIT
+SCOREBOARD v0+32  caught by a control: 1 (zero-warning gate)   caught by a person: 0   calls: all 7 LIT
+WHAT THIS BOARD CANNOT SEE: whether ANY grid layout at a phone's cell count can stop the smearing loss. Three layouts all lose
+5.7–6.4% by t = 0.82 at N = 192; the remaining lever is the scheme, not the grid.

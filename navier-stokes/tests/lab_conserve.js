@@ -48,4 +48,17 @@ function run33(N,f,sw,om){if(sw)globalThis.SW3=sw;if(om)globalThis.OMEGA=om;cons
  console.log(`33 known-bad (ψ under-solved: 30 sweeps, ω = 1.85): max rise ${rb.toExponential(2)} (must be > 1e-5) ${rb>1e-5?'caught':'MISSED'}`);
  if(!(r<=1e-9&&e48<e96&&rb>1e-5))ok33=false}
 console.log('33 CONVERGENCE: '+(ok33?'PASS':'FAIL'));
-process.exit(ok&&ok30&&ok31&&ok32&&ok33?0:1);
+// v0+32 gate 34: the weighted operator A = w·L on the lab's real coefficients (focused N = 64): off-diagonals ≥ 0, row sums ≤ 0,
+// symmetric to round-off ⇒ by Lean NSD.nsd it is negative semi-definite. Known-bad: one east coefficient scaled by 1.01 must break symmetry.
+function check34(scaleBad){const S=makeSolver(64,'can',8,.45,true,'mc',{carry:'flux',stepper:'rk3'}),C=S.coef(),N=64,cE=Float64Array.from(C.cE);if(scaleBad)cE[20]*=1.01;
+ const w=(i,j)=>C.hc[i]*C.kc[j]/C.rn[i];let negOff=0,posRow=0,asym=0;
+ for(let i=1;i<N;i++)for(let j=1;j<N;j++){const W=w(i,j),e=W*cE[i],ww=W*C.cW[i],n=W*C.cN[j],sth=W*C.cS[j],diag=-(e+ww+n+sth);
+  if(Math.min(e,ww,n,sth)<0)negOff++;const row=diag+(i+1<N?e:0)+(i-1>0?ww:0)+(j+1<N?n:0)+(j-1>0?sth:0);if(row>1e-9*Math.abs(diag))posRow++;
+  if(i+1<N){const back=w(i+1,j)*C.cW[i+1];asym=Math.max(asym,Math.abs(e-back)/Math.abs(e))}if(j+1<N){const back=w(i,j+1)*C.cS[j+1];asym=Math.max(asym,Math.abs(n-back)/Math.abs(n))}}
+ return[negOff,posRow,asym]}
+let ok34=true;{const[a,b,c]=check34(false),[,,cb]=check34(true);
+ console.log(`34 weighted L (focused N = 64): negative off-diagonals ${a}, positive row sums ${b}, max asymmetry ${c.toExponential(2)} (must be 0, 0, < 1e-12)`);
+ console.log(`34 known-bad (one east coefficient ×1.01): asymmetry ${cb.toExponential(2)} (must be > 1e-6) ${cb>1e-6?'caught':'MISSED'}`);
+ if(!(a===0&&b===0&&c<1e-12&&cb>1e-6))ok34=false}
+console.log('34 NSD: '+(ok34?'PASS':'FAIL'));
+process.exit(ok&&ok30&&ok31&&ok32&&ok33&&ok34?0:1);

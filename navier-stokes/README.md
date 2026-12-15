@@ -244,3 +244,8 @@ Appended; nothing above changed.
 - lab.html: toy/record ratio drawn against t in the history panel with N = 192 and N = 384 reference curves. Focused N = 384 grid:
   peak reaches 94% of the record at t = 0.5 and 73% at 0.7; energy order 0.90 (lower than uniform). Lean SymmetricZ + KnownBad21 (gate 2v).
   records/calls-v0p31.md (6 LIT, 1 DEAD).
+
+## v0+32 (2026-12-15), appended
+- lab.html: third grid option, gentle focus (coarsest cell 2× uniform): best energy at N = 192 (0.9429). The record's own error bar:
+  ±1.5% in peak up to t = 0.80 (1024 vs 1536), 0.045% at 0.805 (1536 vs 2048). Lean NSD + KnownBad22 (gate 2w); gate 34 checks the
+  lab's weighted L. records/calls-v0p32.md (7 LIT).

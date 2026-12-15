@@ -1311,3 +1311,75 @@ theorem five_point_symmetric (x r hb z kb : Nat → Int) (k : Int) :
   ⟨fun i => symmetric_r x r hb k i, fun i j => symmetric_z z kb (hb i) (r i) j⟩
 
 end SymmetricZ
+
+/-! ## v0+32 · NSD — a symmetric operator with non-negative off-diagonals and non-positive row sums never adds energy.
+For any x: 2·Σ_k Σ_l A k l·x_k·x_l = 2·Σ_k r_k·x_k² − Σ_k Σ_l A k l·(x_k − x_l)²  with r_k = Σ_l A k l  (D1, using symmetry).
+The first sum is ≤ 0 because every r_k ≤ 0. The second is ≥ 0 because diagonal terms vanish and off-diagonal A ≥ 0 (D2).
+So xᵀAx ≤ 0 (D3). The off-diagonal condition is needed: without it the claim is false (KnownBad22). The solver's weighted L
+meets all three conditions, and gate 34 checks that on the coefficients the lab actually uses. -/
+namespace NSD
+open Conserve Smoothing Arakawa
+
+theorem S_mul_right (c : Int) (f : Nat → Int) : ∀ n, S n f * c = S n (fun l => f l * c)
+  | 0 => by simp [S]
+  | k + 1 => by simp only [S]; rw [Int.add_mul, S_mul_right c f k]
+
+theorem S_nonneg (f : Nat → Int) : ∀ n, (∀ i, i < n → 0 ≤ f i) → 0 ≤ S n f
+  | 0, _ => by simp [S]
+  | k + 1, h => by
+    simp only [S]; have h1 := S_nonneg f k (fun i hi => h i (by omega)); have h2 := h k (by omega); omega
+
+theorem S_nonpos (f : Nat → Int) : ∀ n, (∀ i, i < n → f i ≤ 0) → S n f ≤ 0
+  | 0, _ => by simp [S]
+  | k + 1, h => by
+    simp only [S]; have h1 := S_nonpos f k (fun i hi => h i (by omega)); have h2 := h k (by omega); omega
+
+theorem sq_nonneg' (a : Int) : 0 ≤ a * a := by
+  rcases Int.le_total 0 a with h | h
+  · exact Int.mul_nonneg h h
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+
+/-- pointwise expansion of A·(a − b)² -/
+theorem expand (A a b : Int) : A * ((a - b) * (a - b)) = A * (a * a) - 2 * (A * (a * b)) + A * (b * b) := by
+  simp only [Int.sub_mul, Int.mul_sub, Int.two_mul]
+  rw [Int.mul_comm b a]; omega
+
+/-- D1: the identity -/
+theorem identity (n : Nat) (A : Nat → Nat → Int) (hs : ∀ k l, A k l = A l k) (x : Nat → Int) :
+    S n (fun k => S n (fun l => A k l * ((x k - x l) * (x k - x l))))
+      = 2 * S n (fun k => S n (fun l => A k l) * (x k * x k)) - 2 * S n (fun k => S n (fun l => A k l * (x k * x l))) := by
+  have e0 : ∀ k, S n (fun l => A k l * ((x k - x l) * (x k - x l)))
+      = S n (fun l => A k l * (x k * x k)) - 2 * S n (fun l => A k l * (x k * x l)) + S n (fun l => A k l * (x l * x l)) := by
+    intro k
+    rw [S_mul_left 2, ← S_sub, ← S_add]
+    congr 1; funext l; exact expand _ _ _
+  have e1 : ∀ k, S n (fun l => A k l * (x k * x k)) = S n (fun l => A k l) * (x k * x k) := by
+    intro k; rw [S_mul_right]
+  have e3 : S n (fun k => S n (fun l => A k l * (x l * x l))) = S n (fun k => S n (fun l => A k l) * (x k * x k)) := by
+    rw [S_swap]; congr 1; funext l; rw [S_mul_right]; congr 1; funext k; rw [hs k l]
+  simp only [e0]
+  rw [S_add, S_sub, ← S_mul_left 2, e3]
+  simp only [e1]
+  omega
+
+/-- D2: the squared-difference sum is ≥ 0 when every off-diagonal entry is ≥ 0 -/
+theorem sqdiff_nonneg (n : Nat) (A : Nat → Nat → Int) (hoff : ∀ k l, k ≠ l → 0 ≤ A k l) (x : Nat → Int) :
+    0 ≤ S n (fun k => S n (fun l => A k l * ((x k - x l) * (x k - x l)))) := by
+  apply S_nonneg; intro k _; apply S_nonneg; intro l _
+  by_cases h : k = l
+  · subst h; simp
+  · exact Int.mul_nonneg (hoff k l h) (sq_nonneg' _)
+
+/-- D3: negative semi-definite -/
+theorem nsd (n : Nat) (A : Nat → Nat → Int) (hs : ∀ k l, A k l = A l k) (hoff : ∀ k l, k ≠ l → 0 ≤ A k l)
+    (hrow : ∀ k, S n (fun l => A k l) ≤ 0) (x : Nat → Int) :
+    S n (fun k => S n (fun l => A k l * (x k * x l))) ≤ 0 := by
+  have h1 := identity n A hs x
+  have h2 := sqdiff_nonneg n A hoff x
+  have h3 : S n (fun k => S n (fun l => A k l) * (x k * x k)) ≤ 0 := by
+    apply S_nonpos; intro k _
+    have := sq_nonneg' (x k); have := hrow k
+    exact Int.mul_nonpos_of_nonpos_of_nonneg (hrow k) (sq_nonneg' (x k))
+  omega
+
+end NSD

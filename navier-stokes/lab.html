@@ -43,7 +43,7 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
   <div class="grid2"><button class="btn on" id="mLive">Live solver</button><button class="btn amber" id="mRec">Recorded run</button></div></div>
  <div id="liveBox"><div class="sec"><span>Starting state</span><span class="mono">keys 1–4</span></div>
   <div class="grid2"><button class="btn on" data-p="can">1 · Our can</button><button class="btn" data-p="smoke">2 · Smoke ring</button><button class="btn" data-p="duel">3 · Two rings</button><button class="btn" data-p="decay">4 · Viscous</button></div>
-  <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2"><button class="btn on" data-g="foc">Focused at the sheet</button><button class="btn" data-g="uni">Uniform</button></div>
+  <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-g="foc">Focused</button><button class="btn" data-g="gentle">Gentle focus</button><button class="btn" data-g="uni">Uniform</button></div>
   <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2"><button class="btn on" data-c="flux">Limited flux (MC)</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button></div>
   <label class="sl"><div class="h"><span>Smoothing κ (Arakawa only; ρ-form: can only remove energy)</span><b id="vK">0.00030</b></div><input id="sK" type="range" min="0" max="0.002" step="0.00005" value="0.0003"></label>
   <label class="sl"><div class="h"><span>Swirl strength A (Γ = A·r²·blob)</span><b id="vA">8.0</b></div><input id="sA" type="range" min="0" max="16" step="0.5" value="8"></label>
@@ -87,7 +87,8 @@ function faceRebuild(scheme,c,n,b,w,dp,dm){if(b===undefined)return c;const a=n-c
  const off=scheme==='koren'?Math.min(Math.abs(a),2*bp,(2*ap+bp)/3):scheme==='mc-nocap'?Math.min(2*ap,2*bp,.5*(ap+bp)) /* KNOWN-BAD: v0+26's centre-distance cap */:Math.min(Math.abs(a),2*ap,2*bp,.5*(ap+bp));return c+s*off}
 function makeSolver(N,preset,A,r0,focus,recon,opts){
  recon=recon||'mc';opts=opts||{};let carry=opts.carry||'flux',stepper=opts.stepper||'rk2',kappa=opts.kappa||0;
- const rn=focus?stretchNodes(N,FOCUS_R):Float64Array.from({length:N+1},(_,i)=>i/N),zn=focus?stretchNodes(N,FOCUS_Z):Float64Array.from({length:N+1},(_,i)=>i/N);
+ const gentle=focus==='gentle',fR=gentle?{bumps:FOCUS_R.bumps,A:3}:FOCUS_R,fZ=gentle?{bumps:FOCUS_Z.bumps,A:2.2}:FOCUS_Z;   // v0+31+: gentle = half the crowding, coarsest cell ≈ 2× uniform
+ const rn=focus?stretchNodes(N,fR):Float64Array.from({length:N+1},(_,i)=>i/N),zn=focus?stretchNodes(N,fZ):Float64Array.from({length:N+1},(_,i)=>i/N);
  const n1=N+1,NN=N*N,NC=n1*n1,rc=new Float64Array(N),zc=new Float64Array(N),dr=new Float64Array(N),dz=new Float64Array(N),hc=new Float64Array(n1),kc=new Float64Array(n1);
  for(let i=0;i<N;i++){rc[i]=(rn[i]+rn[i+1])/2;dr[i]=rn[i+1]-rn[i];zc[i]=(zn[i]+zn[i+1])/2;dz[i]=zn[i+1]-zn[i]}
  for(let i=1;i<N;i++){hc[i]=rc[i]-rc[i-1];kc[i]=zc[i]-zc[i-1]}
@@ -187,6 +188,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
     const J=((p[E_]-p[W_])*(e[N_]-e[S_])-(p[N_]-p[S_])*(e[E_]-e[W_])+p[E_]*(e[E_+1]-e[E_-1])-p[W_]*(e[W_+1]-e[W_-1])-p[N_]*(e[N_+n1]-e[N_-n1])+p[S_]*(e[S_+n1]-e[S_-n1])
      +e[N_]*(p[N_+n1]-p[N_-n1])-e[S_]*(p[S_+n1]-p[S_-n1])-e[E_]*(p[E_+1]-p[E_-1])+e[W_]*(p[W_+1]-p[W_-1]))/12;s1+=p[k]*J;s2+=Math.abs(p[k]*J)}return Math.abs(s1)/(s2||1)},
   startSweeps,
+  coef(){return{cE,cW,cN,cS,rn,zn,hc,kc,n1}},   // v0+32: for the gate's sign/symmetry check
   setOpts(o){if(o.carry)carry=o.carry;if(o.stepper)stepper=o.stepper;if(o.kappa!==undefined)kappa=o.kappa},
   gsum(){let s=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++)s+=Q[i*N+j]*dr[i]*dz[j];return s},
   // energy ×2, paired the way the solve pairs it: Σ Γ²/r · cell area + Σ ψ · M · corner area
@@ -276,7 +278,7 @@ function setMode(m){mode=m;$('mLive').classList.toggle('on',m==='live');$('mRec'
 $('mLive').onclick=()=>setMode('live');$('mRec').onclick=()=>{setMode('rec');if(recRing)recRing.visible=false};
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{par.carry=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));init()});
 $('sK').oninput=e=>{par.kappa=+e.target.value;$('vK').textContent=par.kappa.toFixed(5);if(S&&par.carry==='arakawa')S.setOpts({kappa:par.kappa})};
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc';document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));init()});
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc'?true:b.dataset.g==='gentle'?'gentle':false;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));init()});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{preset=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));if(preset==='decay'){par.nu=.002;$('sNu').value=.002}else if(preset!=='decay'&&par.nu===.002){par.nu=0;$('sNu').value=0}syncLabels();init()});
 const bind=(sid,key,lab,fmt,re)=>{$(sid).oninput=e=>{par[key]=+e.target.value;$(lab).textContent=fmt(par[key]);if(re)init()}};
 bind('sA','A','vA',v=>v.toFixed(1),true);bind('sNu','nu','vNu',v=>v.toFixed(4),false);bind('sR0','r0','vR0',v=>v.toFixed(2),true);bind('sSp','sp','vSp',v=>v,false);
