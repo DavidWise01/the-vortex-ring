@@ -11,6 +11,8 @@ out=$(lean -o Dot.olean Dot.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(gr
 echo "1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
 kbo=$(LEAN_PATH=$PWD lean KnownBad1.lean 2>&1); kb=$(grep -c ': error' <<<"$kbo"); kd=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo")
 echo "2 known-bad (singlet symmetric, T+ blind): errors=$kb by-decide=$kd (must be 2 and 2)"; [ "$kb" = 2 ] && [ "$kd" = 2 ] || fail=1
+kbo2=$(LEAN_PATH=$PWD lean KnownBad2.lean 2>&1); kb2=$(grep -c ': error' <<<"$kbo2"); kd2=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo2")
+echo "2b known-bad v0+1 (gradient commutes, (0,2) counted as spin up): errors=$kb2 by-decide=$kd2 (must be 2 and 2)"; [ "$kb2" = 2 ] && [ "$kd2" = 2 ] || fail=1   # v0+1
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -33,4 +35,5 @@ LEAN
 ax=$(LEAN_PATH=$PWD lean /tmp/ax_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
 echo "3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
 echo "4 simulator calls:"; sim=$(python3 ../tests/run_calls.py); rc=$?; sed 's/^/   /' <<<"$sim"; [ $rc = 0 ] || fail=1
+echo "4b simulator calls v0+1 (five levels, the pulse):"; sim1=$(python3 ../tests/run_calls_v1.py); rc1=$?; sed 's/^/   /' <<<"$sim1"; [ $rc1 = 0 ] || fail=1   # v0+1
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

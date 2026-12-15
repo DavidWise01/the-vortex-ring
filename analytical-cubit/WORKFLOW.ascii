@@ -19,3 +19,14 @@ retracted LIT       : none
 
 The board cannot see: whether this reading is the one meant. Every check confirms the physics of the
 reading, none confirms the reading.
+
+---- v0+1 · 2026-12-15 · appended ----
+T9  reading  ~~> 5 = 4 around 1: r g b black/white around the singleton; black/white = S(0,2) ~~> AMBER (his to confirm)
+T10 switch   ~~> J(ε) = ε/2 + √(ε²/4 + 2t²), on/off 283 (B1, B2) ~~> LIT
+T11 swap     ~~> ΔB alone, time π/ΔB: 0.9975 (B3) ~~> LIT; J pulse area picks swap 0.986 or return 0.012 ~~> LIT
+T12 Ramsey   ~~> cos²(φ/2) ~~> B4 B4b B4c B4d DEAD [C][C]; fitted offset 0.146 rad → 0.0019 ~~> AMBER
+T13 leak     ~~> smooth 2e-5 / instant 0.46 (B5, B6) ~~> LIT [C] tanh endpoint jump, [C] zero-hold known-bad
+T14 Lean     ~~> uniform field commutes with exchange AND with tunnelling+detuning for all integers ~~> LIT
+T15 my rec 2 ~~> exchange can't swap S ~~> DEAD, caught by reading the algebra [P]
+SCOREBOARD v0+1: caught by a control 2 · caught by a person 1 · retracted LIT none
+The board cannot see: real dots' charge noise on ε, which would jitter J itself. Not modelled.

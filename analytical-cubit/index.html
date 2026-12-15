@@ -179,4 +179,130 @@ document.getElementById("asc").textContent=
 2     INSTRUMENT BUGS ~~> BOTH CAUGHT BY CALLS (FLOAT COMPARE, MISSING ½ ON ΔB)                  [C]
 3.7   BLUE DOT, nm ACROSS ~~> CLOSED FORM ~~> TOO BIG VS REAL DOTS                             AMBER
 END: FOUR WAYS TO SPIN, THREE THAT FEEL THE MAGNET, ONE THAT HIDES FROM IT`;
-</script></body></html>
+</script>
+<!-- ===================== v0+1 · 2026-12-15 · appended (v0 above is untouched) ===================== -->
+<header><h1>v0+1 · <b>five</b>, four around one · the pulse</h1>
+<div class="sub">his correction: "its a 5 implicit r.g.b. black/white around 1" · gate PASS · 10 LIT · 5 DEAD · rec 2 held in corrected form</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+1</h2>
+<p>There are <b>five</b> ways to be, not four. In the middle is the loner, the <b>singleton</b>: one electron in each box, holding hands in the special way. Around it sit four: <b>r, g, b</b>, the team of three, and <b>black/white</b>.</p>
+<p><b>Black/white</b> is when both electrons squeeze into <b>one</b> box. One box goes dark (black) and the other is stuffed full (white).</p>
+<p>That squeeze is a <b>light switch</b>. Tilt the boxes so the squeeze is easy and the loner gets a little "hum" (the switch is ON). Tilt them back and the hum stops (OFF).</p>
+<p>To turn the loner into g you need the <b>uneven magnet</b>. The hum can't do it alone. But how <b>long</b> you leave the hum on decides what happens next: the loner either turns all the way into g, or comes straight back.</p>
+<p>And the boxes have to be tilted <b>gently where it matters</b>. Tilt too fast near the middle and the electrons fall into the wrong box (we watched 46% of them do it).</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+1</h3><div class="k">four around one, drawn in 3D · drag to turn</div>
+<canvas id="q1" width="420" height="300"></canvas>
+<table>
+<tr><td>centre 1</td><td>{[(CccC)]} = S(1,1): one electron per dot, the singleton <span class="st AMB">AMBER read</span></td></tr>
+<tr><td>r g b</td><td>T+ T0 T− (as v0)</td></tr>
+<tr><td>black/white</td><td>S(0,2): both electrons in one dot, one dot dark, one full <span class="st AMB">AMBER read</span></td></tr>
+<tr><td>the four 1s</td><td>1×1×_×1×1: the four slots around the centre are the four around one</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+1</b><div>runs of the call scorer 6 (four were re-examinations after failures) · gate 1 · Lean compile 1 · ≈ 28 tool calls this turn</div>
+<div>wasted: B4b (bad parameters, my choice), the tanh ramp (a known trap)</div><div>next: charge noise on ε, ≈ 1 sim function + 1 call</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W4 dissents: the cos²(φ/2) law needed a fitted offset to hold. <i>Recorded, not resolved.</i></div>
+<div>W2 dissents: recommendation 2 as I wrote it was wrong (graveyard/003).</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+1</h3><div class="k">calls before runs · four re-examinations kept</div>
+<table id="calls1"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DotV1</b>
+<div>uniform_commutes_exchange · uniform_commutes_switch (every integer t, e)</div><div>gradient_does_not_commute · gradient_turns_singlet_to_t0</div><div>KnownBad2: gradient_commutes ✗ · bw_spin_up ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>black/white</b> → <b>the (0,2) charge state</b> (also "doubly occupied singlet"). Your word names what you'd see: one dot empty, one full. The physics name says which electrons are where.</div>
+<div><b>the switch</b> → <b>detuning ε</b>: the voltage tilt between the dots. It turns <b>exchange J</b> on and off through the (0,2) state.</div>
+<div><b>my</b> "exchange pulse swaps S into g" → wrong. S is an <b>eigenstate</b> of J; only the gradient ΔB rotates S toward T0.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the switch</h3><div class="k">exchange J against detuning ε, both dots' charge drawn as depth · drag</div>
+<canvas id="q3" width="420" height="320"></canvas><div class="out" id="qo3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the pulse</h3><div class="k">half-swap · J pulse · half-swap · live 2-level reduction vs recorded 5-level runs</div>
+<canvas id="q4" width="420" height="300"></canvas><button id="qrun">run 48 pulse lengths live</button><div class="out" id="qo4"></div></div>
+<div class="w w5"><h3>W5 · 3D · black/white</h3><div class="k">slide ε: watch the singleton's electrons crowd into one dot · drag to turn</div>
+<canvas id="q5" width="420" height="290"></canvas><label>detuning ε <input type="range" id="qe" min="-800" max="800" value="-300"></label><div class="out" id="qo5"></div>
+<div class="orn">ORNAMENT: the glow · charge noise NOT modelled</div></div>
+</div>
+<pre class="ascii" id="asc1"></pre>
+<script>
+"use strict";
+const V1={"d": [[34.6296, 0.01166], [35.4147, 0.23031], [36.1998, 0.6064], [36.985, 0.91954], [37.7701, 0.98637], [38.5552, 0.76781], [39.3403, 0.39183], [40.1254, 0.07859], [40.9106, 0.01167]], "b4": [[21.2369, 0.01418], [22.0195, 0.20331], [22.8021, 0.50977], [23.5848, 0.75382], [24.3674, 0.79235], [25.15, 0.60273], [25.9326, 0.29619], [26.7152, 0.05251], [27.4979, 0.0146]], "fit": [0.14600000000000002, 0.001910680485151306]}
+;
+const C1=[["B1","5 levels, closed form","LIT","7e-15"],["B2","switch ratio > 250","LIT","283"],["B3","ΔB swaps S→T0","LIT","0.9975"],["B4","cos²(φ/2), long ramps","DEAD","0.55"],["B4b","short cosine ramps","DEAD","leak 0.40"],["B4c","5 = 2-level to 1e-3","DEAD","5.9e-3"],["B4d","adiabatic ramps","DEAD","0.073"],["fit","one offset +0.146 rad","AMBER","0.0019"],["B5","smooth leak < 1e-3","LIT","2e-5"],["B6","KB instant step leaks","LIT","0.46"],["B7","flat when switch dead","DEAD","0.117"],["B7b","KB dead switch: on = off","LIT","0 / 0.71"],["rec2","pulse area picks swap/return","LIT","0.986/0.012"],["L4","field commutes, all t, e","LIT","Lean"],["L5","gradient doesn't","LIT","Lean"],["L6","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls1").innerHTML=C1.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]==="AMBER"?"AMB":c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Jf=(e,t=1)=>e/2+Math.sqrt(e*e/4+2*t*t);
+const cS=(e,t=1)=>{const g=Math.sqrt(e*e/4+2*t*t),lo=-e/2-g;const a=Math.SQRT2*t,v=[a,lo];const n=Math.hypot(...v);return Math.abs(v[0]/n)}; // S(1,1) weight of dressed singlet
+// W1: quincunx
+const q1=document.getElementById("q1"),h1=q1.getContext("2d");let qr=0,qd=null;
+q1.onpointerdown=e=>qd=e.clientX;addEventListener("pointermove",e=>{if(qd===null)return;qr+=(e.clientX-qd)*.01;qd=e.clientX});addEventListener("pointerup",()=>qd=null);
+(function d1(){const W=q1.width,H=q1.height;h1.clearRect(0,0,W,H);
+ const nodes=[["S(1,1)",[0,0,0],"#f1e8f2"],["r",[1,0,0],"#ff5050"],["g",[0,0,1],"#4fe08a"],["b",[-1,0,0],"#5f8cff"],["bw",[0,0,-1],null]];
+ const P=nodes.map(n=>[n,proj(n[1],qr,.5,W/2,H/2+10,95)]).sort((a,b)=>b[1][2]-a[1][2]);
+ nodes.slice(1).forEach(n=>{const a=proj([0,0,0],qr,.5,W/2,H/2+10,95),b=proj(n[1],qr,.5,W/2,H/2+10,95);h1.strokeStyle="rgba(241,232,242,.25)";h1.beginPath();h1.moveTo(a[0],a[1]);h1.lineTo(b[0],b[1]);h1.stroke()});
+ P.forEach(([n,p])=>{const r=(n[0].startsWith("S")?26:18)*p[3];h1.beginPath();h1.arc(p[0],p[1],r,0,7);
+  if(n[2]){h1.fillStyle=n[2];h1.shadowColor=n[2];h1.shadowBlur=16;h1.fill();h1.shadowBlur=0}
+  else{h1.fillStyle="#000";h1.fill();h1.beginPath();h1.arc(p[0],p[1],r,-Math.PI/2,Math.PI/2);h1.fillStyle="#fff";h1.fill();h1.strokeStyle="#aaa";h1.beginPath();h1.arc(p[0],p[1],r,0,7);h1.stroke()}
+  h1.fillStyle="#f1e8f2";h1.font="11px monospace";h1.textAlign="center";h1.fillText(n[0]==="bw"?"black/white S(0,2)":n[0],p[0],p[1]+r+13)});
+ qr+=.004;requestAnimationFrame(d1)})();
+// W3: J(eps)
+const q3=document.getElementById("q3"),h3=q3.getContext("2d");let r3=.5,d3=null;
+q3.onpointerdown=e=>d3=e.clientX;addEventListener("pointermove",e=>{if(d3===null)return;r3+=(e.clientX-d3)*.01;d3=e.clientX;draw3b()});addEventListener("pointerup",()=>d3=null);
+function draw3b(){const W=q3.width,H=q3.height;h3.clearRect(0,0,W,H);const P=(x,y,z)=>proj([x,y,z],r3,.35,W/2,H/2+20,120);
+ const X=e=>e/300,Yj=e=>Math.log10(Jf(e))/2.2+.6;
+ [[0,"#d6a85a","J(ε)"],[1,"#f1e8f2","S(1,1) share"]].forEach(([z,col,lab])=>{h3.beginPath();for(let i=0;i<=200;i++){const e=-600+1200*i/200;const y=z?cS(e)*1.4-.7:Yj(e);const p=P(X(e),y,z*.6-.3);i?h3.lineTo(p[0],p[1]):h3.moveTo(p[0],p[1])}h3.strokeStyle=col;h3.lineWidth=2;h3.shadowColor=col;h3.shadowBlur=8;h3.stroke();h3.shadowBlur=0});
+ [[-400,"OFF"],[0,"ON"]].forEach(([e,l])=>{const p=P(X(e),Yj(e),-.3);h3.fillStyle="#ff7f45";h3.beginPath();h3.arc(p[0],p[1],5,0,7);h3.fill();h3.fillText(l,p[0]+7,p[1]-6)});
+ h3.fillStyle="#aa9cae";h3.font="10px monospace";h3.fillText("gold: log J(ε) · white: how much of the singleton is still one-per-dot",8,H-8)}
+draw3b();document.getElementById("qo3").textContent=`J(ε) = ε/2 + √(ε²/4 + 2t²)  (t = 1)
+OFF at ε = −400: J = ${Jf(-400).toFixed(4)} ≈ 2t²/|ε|
+ON  at ε = 0:    J = ${Jf(0).toFixed(4)} = √2·t   ratio ${(Jf(0)/Jf(-400)).toFixed(0)}
+past ε ≈ +2 the singleton becomes black/white: both electrons in one dot`;
+// W4: pulse (2-level dressed reduction, exact 2x2 steps), arctan ramps
+function exp2(Hd,Ho,Hs,psi,h){// H=[[Hd,Ho],[Ho,Hs]] real symmetric
+ const m=(Hd+Hs)/2,d=(Hd-Hs)/2,w=Math.hypot(d,Ho),c=Math.cos(w*h),s=w?Math.sin(w*h)/w:h;
+ const ph=[Math.cos(m*h),-Math.sin(m*h)];// global e^{-imh}
+ const a=psi[0],b=psi[1];// U = c I - i s (d σz + Ho σx)
+ const ua=[c*a[0]+s*(d*a[1]+Ho*b[1]), c*a[1]-s*(d*a[0]+Ho*b[0])];
+ const ub=[c*b[0]+s*(-d*b[1]+Ho*a[1]), c*b[1]-s*(-d*b[0]+Ho*a[0])];
+ const mul=v=>[v[0]*ph[0]-v[1]*ph[1],v[0]*ph[1]+v[1]*ph[0]];return[mul(ua),mul(ub)]}
+function pulse(tau,EOFF=-4000,DB=.01,k=.02,dt=.005){const a=Math.sqrt(8),u0=Math.atan(EOFF/a),u1=0,T=Math.abs(u1-u0)/(k*a);
+ let psi=[[1,0],[0,0]];const seg=(e,h)=>{psi=exp2(-Jf(e),cS(e)*DB/2,0,psi,h)};
+ seg(EOFF,Math.PI/(2*DB));for(let s=0;s<T;s+=dt)seg(a*Math.tan(u0+(u1-u0)*(s+dt/2)/T),dt);seg(0,tau);for(let s=0;s<T;s+=dt)seg(a*Math.tan(u1+(u0-u1)*(s+dt/2)/T),dt);seg(EOFF,Math.PI/(2*DB));
+ return psi[1][0]**2+psi[1][1]**2}
+const q4=document.getElementById("q4"),h4=q4.getContext("2d");
+function draw4b(live){const W=q4.width,H=q4.height;h4.clearRect(0,0,W,H);const Jon=Jf(0),T=2*Math.PI/Jon*1.05;const X=t=>24+(W-34)*t/T,Y=p=>H-22-(H-44)*p;
+ h4.strokeStyle="rgba(241,232,242,.15)";h4.strokeRect(24,22,W-34,H-44);
+ const phi0=V1.d[0][0];h4.beginPath();for(let i=0;i<=200;i++){const t=T*i/200;const p=Math.cos((phi0+(Jon-Jf(-4000))*t)/2)**2;i?h4.lineTo(X(t),Y(p)):h4.moveTo(X(t),Y(p))}h4.strokeStyle="rgba(241,232,242,.45)";h4.setLineDash([4,4]);h4.stroke();h4.setLineDash([]);
+ if(live){h4.beginPath();live.forEach(([t,p],i)=>i?h4.lineTo(X(t),Y(p)):h4.moveTo(X(t),Y(p)));h4.strokeStyle="#ff7f45";h4.lineWidth=2.2;h4.shadowColor="#ff7f45";h4.shadowBlur=8;h4.stroke();h4.shadowBlur=0;h4.lineWidth=1}
+ V1.d.forEach(([ph,p],k)=>{const t=k*(2*Math.PI/8)/Jon;h4.fillStyle="#fff";h4.beginPath();h4.arc(X(t),Y(p),4,0,7);h4.fill()});
+ h4.fillStyle="#aa9cae";h4.font="10px monospace";h4.fillText("dots: recorded 5-level runs · orange: live 2-level · dashed: cos²(φ/2), no fit",26,15);h4.fillText("hold time at ε = 0 →",26,H-6)}
+draw4b(null);
+document.getElementById("qrun").onclick=()=>{const Jon=Jf(0),T=2*Math.PI/Jon*1.05,pts=[];for(let i=0;i<48;i++){const t=T*i/47;pts.push([t,pulse(t)])}draw4b(pts);
+ let dev=0;V1.d.forEach(([ph,p],k)=>{const t=k*(2*Math.PI/8)/Jon;dev=Math.max(dev,Math.abs(pulse(t)-p))});
+ const best=pts.reduce((a,b)=>b[1]>a[1]?b:a),worst=pts.reduce((a,b)=>b[1]<a[1]?b:a);
+ document.getElementById("qo4").textContent=`live 2-level vs recorded 5-level, 9 points: max |ΔP| ${dev.toExponential(1)}
+swap: hold ${best[0].toFixed(2)} → P(T0) ${best[1].toFixed(4)}
+return: hold ${worst[0].toFixed(2)} → P(T0) ${worst[1].toFixed(4)}
+the dashed line misses by up to 0.073 (B4d DEAD); one offset of +0.146 rad closes it to 0.0019 (AMBER)`};
+document.getElementById("qo4").textContent="press run: 48 full pulses, arctan ramps from ε = −4000, ΔB = 0.01";
+// W5: two dots, electrons shifting into one dot
+const q5=document.getElementById("q5"),h5=q5.getContext("2d");let r5=.3,d5=null,t5b=0;
+q5.onpointerdown=e=>d5=e.clientX;addEventListener("pointermove",e=>{if(d5===null)return;r5+=(e.clientX-d5)*.01;d5=e.clientX});addEventListener("pointerup",()=>d5=null);
+(function d5f(){const W=q5.width,H=q5.height;h5.clearRect(0,0,W,H);const e=+document.getElementById("qe").value/100,w11=cS(e)**2,w02=1-w11;
+ [-1,1].forEach((side,i)=>{const fill=i===0?w11*.5:w11*.5+w02;const c=proj([side*1.1,0,0],r5,.3,W/2,H/2,80);const rad=.75*80*c[3];
+  const g=h5.createRadialGradient(c[0],c[1],2,c[0],c[1],rad*1.5);const lum=Math.round(255*Math.min(1,fill));g.addColorStop(0,`rgba(${lum},${lum},${lum},.95)`);g.addColorStop(1,"rgba(0,0,0,0)");h5.fillStyle=g;h5.beginPath();h5.arc(c[0],c[1],rad*1.5,0,7);h5.fill();
+  h5.strokeStyle="rgba(241,232,242,.4)";h5.beginPath();h5.arc(c[0],c[1],rad,0,7);h5.stroke()});
+ const elec=k=>{const inRight=(k===1)||Math.random()<w02;const side=k===1?1:(inRight?1:-1);const c=proj([side*1.1+.25*Math.cos(t5b*3+k*2),.25*Math.sin(t5b*4+k),0],r5,.3,W/2,H/2,80);h5.fillStyle="#d6a85a";h5.shadowColor="#d6a85a";h5.shadowBlur=10;h5.beginPath();h5.arc(c[0],c[1],5,0,7);h5.fill();h5.shadowBlur=0};
+ elec(0);elec(1);t5b+=.03;
+ document.getElementById("qo5").textContent=`ε = ${e.toFixed(1)}  ·  one-per-dot (singleton) share ${w11.toFixed(4)}  ·  both-in-one (black/white) share ${w02.toFixed(4)}
+J = ${Jf(e).toFixed(4)}  (${Jf(e)>0.5?"switch ON":"switch OFF"})
+the left dot goes dark and the right goes white as ε rises`;
+ requestAnimationFrame(d5f)})();
+document.getElementById("asc1").textContent=
+`v0+1 NUMBERING: 5 = the slots, 4 = around, 1 = the centre, 0 = what the uniform magnet reaches
+5   1x1x{[(CccC)]}x1x1 ~~> FIVE SLOTS ~~> FOUR AROUND ONE                                    AMBER read
+4   r g b + BLACK/WHITE ~~> T+ T0 T− + S(0,2), BOTH ELECTRONS IN ONE DOT                       AMBER read
+1   THE CENTRE ~~> S(1,1), THE SINGLETON                                                    LIT
+0   UNIFORM MAGNET ~~> COMMUTES WITH THE ENERGY, ANY t, ANY ε (LEAN) ~~> REACHES NOTHING NEW    LIT
+0.1 the gradient does not commute (Lean) ~~> it is the one handle on the singleton
+1   ΔB SWAPS S INTO g (0.9975) ~~> J PULSE AREA PICKS SWAP 0.986 OR RETURN 0.012               LIT
+4   RAMSEY PREDICTIONS ~~> FOUR DEAD ~~> FAST FAR, SLOW NEAR IS THE RAMP THAT WORKS             DEAD x4
+4.1 calibrate one phase offset per device (+0.146 rad here), then the law holds to 0.002
+END: FOUR AROUND ONE; THE SWITCH IS THE CROWDED DOT; ONLY UNEVENNESS REACHES THE MIDDLE`;
+</script>
+</body></html>
