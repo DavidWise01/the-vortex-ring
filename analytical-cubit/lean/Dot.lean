@@ -97,3 +97,85 @@ theorem uniform_commutes_switch (t e : Int) :
   simp [comm5, Z5, H5]
 
 end DotV1
+
+/-
+  v0+2 · 2026-12-15 · appended. Rec 3: the switch (tunnelling t + tilt e, the whole charge part) cannot touch
+  r, g, b. It reaches the singleton, and only the singleton. Basis uu, ud, du, dd, (0,2) as in DotV1.
+  Entry lemmas are by rfl (each is the definition read at one index), so simp never has to open a match.
+-/
+namespace DotV2
+open DotV1
+
+def mv5 (A : Fin 5 → Fin 5 → Int) (v : Fin 5 → Int) (i : Fin 5) : Int :=
+  A i 0 * v 0 + A i 1 * v 1 + A i 2 * v 2 + A i 3 * v 3 + A i 4 * v 4
+
+def tp5 : Fin 5 → Int := fun i => if i.val = 0 then 1 else 0
+def t05 : Fin 5 → Int := fun i => if i.val = 1 ∨ i.val = 2 then 1 else 0
+def tm5 : Fin 5 → Int := fun i => if i.val = 3 then 1 else 0
+def sg5 : Fin 5 → Int := fun i => if i.val = 1 then 1 else if i.val = 2 then -1 else 0
+
+theorem h00 (t e : Int) : H5 t e 0 0 = 0 := rfl
+theorem h01 (t e : Int) : H5 t e 0 1 = 0 := rfl
+theorem h02 (t e : Int) : H5 t e 0 2 = 0 := rfl
+theorem h03 (t e : Int) : H5 t e 0 3 = 0 := rfl
+theorem h04 (t e : Int) : H5 t e 0 4 = 0 := rfl
+theorem h10 (t e : Int) : H5 t e 1 0 = 0 := rfl
+theorem h11 (t e : Int) : H5 t e 1 1 = 0 := rfl
+theorem h12 (t e : Int) : H5 t e 1 2 = 0 := rfl
+theorem h13 (t e : Int) : H5 t e 1 3 = 0 := rfl
+theorem h14 (t e : Int) : H5 t e 1 4 = t := rfl
+theorem h20 (t e : Int) : H5 t e 2 0 = 0 := rfl
+theorem h21 (t e : Int) : H5 t e 2 1 = 0 := rfl
+theorem h22 (t e : Int) : H5 t e 2 2 = 0 := rfl
+theorem h23 (t e : Int) : H5 t e 2 3 = 0 := rfl
+theorem h24 (t e : Int) : H5 t e 2 4 = -t := rfl
+theorem h30 (t e : Int) : H5 t e 3 0 = 0 := rfl
+theorem h31 (t e : Int) : H5 t e 3 1 = 0 := rfl
+theorem h32 (t e : Int) : H5 t e 3 2 = 0 := rfl
+theorem h33 (t e : Int) : H5 t e 3 3 = 0 := rfl
+theorem h34 (t e : Int) : H5 t e 3 4 = 0 := rfl
+theorem h40 (t e : Int) : H5 t e 4 0 = 0 := rfl
+theorem h41 (t e : Int) : H5 t e 4 1 = t := rfl
+theorem h42 (t e : Int) : H5 t e 4 2 = -t := rfl
+theorem h43 (t e : Int) : H5 t e 4 3 = 0 := rfl
+theorem h44 (t e : Int) : H5 t e 4 4 = -e := rfl
+theorem tp5_0 : tp5 0 = 1 := rfl
+theorem tp5_1 : tp5 1 = 0 := rfl
+theorem tp5_2 : tp5 2 = 0 := rfl
+theorem tp5_3 : tp5 3 = 0 := rfl
+theorem tp5_4 : tp5 4 = 0 := rfl
+theorem t05_0 : t05 0 = 0 := rfl
+theorem t05_1 : t05 1 = 1 := rfl
+theorem t05_2 : t05 2 = 1 := rfl
+theorem t05_3 : t05 3 = 0 := rfl
+theorem t05_4 : t05 4 = 0 := rfl
+theorem tm5_0 : tm5 0 = 0 := rfl
+theorem tm5_1 : tm5 1 = 0 := rfl
+theorem tm5_2 : tm5 2 = 0 := rfl
+theorem tm5_3 : tm5 3 = 1 := rfl
+theorem tm5_4 : tm5 4 = 0 := rfl
+theorem sg5_0 : sg5 0 = 0 := rfl
+theorem sg5_1 : sg5 1 = 1 := rfl
+theorem sg5_2 : sg5 2 = -1 := rfl
+theorem sg5_3 : sg5 3 = 0 := rfl
+theorem sg5_4 : sg5 4 = 0 := rfl
+
+/-- L7: for EVERY integer tunnelling t and tilt e, the switch sends r = T+ to zero -/
+theorem switch_kills_r (t e : Int) : mv5 (H5 t e) tp5 0 = 0 ∧ mv5 (H5 t e) tp5 1 = 0 ∧ mv5 (H5 t e) tp5 2 = 0 ∧ mv5 (H5 t e) tp5 3 = 0 ∧ mv5 (H5 t e) tp5 4 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [mv5, h00, h01, h02, h03, h04, h10, h11, h12, h13, h14, h20, h21, h22, h23, h24, h30, h31, h32, h33, h34, h40, h41, h42, h43, h44, tp5_0, tp5_1, tp5_2, tp5_3, tp5_4] <;> omega
+/-- ... and g = T0: the +t and −t tunnelling amplitudes cancel (the fermion sign) -/
+theorem switch_kills_g (t e : Int) : mv5 (H5 t e) t05 0 = 0 ∧ mv5 (H5 t e) t05 1 = 0 ∧ mv5 (H5 t e) t05 2 = 0 ∧ mv5 (H5 t e) t05 3 = 0 ∧ mv5 (H5 t e) t05 4 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [mv5, h00, h01, h02, h03, h04, h10, h11, h12, h13, h14, h20, h21, h22, h23, h24, h30, h31, h32, h33, h34, h40, h41, h42, h43, h44, t05_0, t05_1, t05_2, t05_3, t05_4] <;> omega
+/-- ... and b = T− -/
+theorem switch_kills_b (t e : Int) : mv5 (H5 t e) tm5 0 = 0 ∧ mv5 (H5 t e) tm5 1 = 0 ∧ mv5 (H5 t e) tm5 2 = 0 ∧ mv5 (H5 t e) tm5 3 = 0 ∧ mv5 (H5 t e) tm5 4 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [mv5, h00, h01, h02, h03, h04, h10, h11, h12, h13, h14, h20, h21, h22, h23, h24, h30, h31, h32, h33, h34, h40, h41, h42, h43, h44, tm5_0, tm5_1, tm5_2, tm5_3, tm5_4] <;> omega
+/-- L8: the switch sends the singleton to 2t·(0,2): the same +t and −t now ADD -/
+theorem switch_reaches_singleton (t e : Int) : mv5 (H5 t e) sg5 0 = 0 ∧ mv5 (H5 t e) sg5 1 = 0 ∧ mv5 (H5 t e) sg5 2 = 0 ∧ mv5 (H5 t e) sg5 3 = 0 ∧ mv5 (H5 t e) sg5 4 = 2 * t := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> simp only [mv5, h00, h01, h02, h03, h04, h10, h11, h12, h13, h14, h20, h21, h22, h23, h24, h30, h31, h32, h33, h34, h40, h41, h42, h43, h44, sg5_0, sg5_1, sg5_2, sg5_3, sg5_4] <;> omega
+
+/-- same-sign tunnelling, kept only for the known-bad -/
+def Hsame (i j : Fin 5) : Int :=
+  match i.val, j.val with
+  | 1, 4 => 1 | 4, 1 => 1 | 2, 4 => 1 | 4, 2 => 1 | _, _ => 0
+
+end DotV2

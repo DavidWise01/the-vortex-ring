@@ -305,4 +305,117 @@ document.getElementById("asc1").textContent=
 4.1 calibrate one phase offset per device (+0.146 rad here), then the law holds to 0.002
 END: FOUR AROUND ONE; THE SWITCH IS THE CROWDED DOT; ONLY UNEVENNESS REACHES THE MIDDLE`;
 </script>
+
+<!-- ===================== v0+2 · 2026-12-15 · appended (v0, v0+1 above untouched) ===================== -->
+<header><h1>v0+2 · the <b>tilt shakes</b>, the offset explained</h1>
+<div class="sub">gate PASS · simulator 9 LIT · 1 DEAD · Lean 3 LIT · controls caught 2 (t = 0 known-bad, Classical.choice)</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+2</h2>
+<p>Last time the loner's turn came out a tiny bit early, and we just nudged it by hand. Now we know why. The switch was never <b>fully off</b>. A tiny hum (0.0005) kept going during the two long half-turns, and a tiny hum over a long time adds up to a real nudge. We predicted the nudge from that alone, with <b>no hand-nudging</b>, and it lands on the real runs.</p>
+<p>Then we <b>shook the tilt</b>, the way real dots get shaken. A shaky tilt makes the hum a bit louder or softer each time, so the loner's turn smears.</p>
+<p>The surprise: almost all the smear comes from the <b>gentle slopes</b> into and out of the switch, not from the part that does the work. Gentle slopes stop electrons falling into the wrong box, but they linger where the hum is most shaky. Go gentler and you leak less but smear more; go steeper and you smear less but leak more. That's a real <b>trade</b>, and we measured both sides.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+2</h3><div class="k">why the offset, where the smear comes from</div>
+<canvas id="z1" width="420" height="240"></canvas>
+<table>
+<tr><td>offset</td><td>hum not fully off: J_off × half-swap time = 0.157 raw; through the rotation geometry → <b>+0.129</b> predicted vs <b>+0.146</b> fitted <span class="st LIT">LIT</span></td></tr>
+<tr><td>no-fit match</td><td>formula vs recorded five-level rows: <b>8.9e-3</b> <span class="st LIT">LIT</span></td></tr>
+<tr><td>smear budget</td><td>ramps 10.09 · swap hold 1.11 (ratio 9.1) <span class="st LIT">LIT</span></td></tr>
+<tr><td>trade</td><td>sensitivity × κ = 0.2018 exactly; leak 2e-4 → 4.8e-3 as κ grows <span class="st LIT">LIT</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+2</b><div>call-scorer runs 2 · gate runs 2 (both caught something) · Lean compiles 4 (2 syntax, 1 match-reduction, 1 clean) · ≈ 16 tool calls this turn</div>
+<div>wasted: one Lean attempt that relied on simp opening a v0+1 match</div><div>next: a pulse shape that is gentle only where leakage needs it, then steep, ≈ 1 sim function + 2 calls</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: the Gaussian smear law under-reads by up to 0.031 (N3 DEAD). <i>Recorded.</i></div>
+<div>W1 notes: +0.129 vs +0.146 is inside the call but 12% short; the remainder is not explained yet.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+2</h3><div class="k">calls before runs · scored after</div><table id="calls2"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DotV2</b><div>switch_kills_r · switch_kills_g · switch_kills_b (every integer t, e)</div><div>switch_reaches_singleton: result 2t·(0,2)</div><div>KnownBad3: switch_kills_singleton ✗ · same_sign_kills_g ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"shake the tilt"</b> → <b>quasi-static charge noise on the detuning</b>: a tilt error that is random from run to run but steady within one pulse. Averaging over it is <b>inhomogeneous dephasing</b> (the T2* kind).</div>
+<div><b>"swap-or-return contrast"</b> → <b>fringe visibility</b>: max − min of the averaged P.</div>
+<div><b>"the offset"</b> → a <b>residual exchange phase</b> from J_off during the gradient pulses, not a ramp effect.</div>
+<div>Why g survives the switch: the tunnelling from ud and from du carries <b>opposite signs</b> (electrons are fermions), so for T0 the two cancel and for the singlet they add. Lean proves both.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · smear vs shake</h3><div class="k">visibility against tilt noise σ · dots = measured, line = Gaussian law · drag</div>
+<canvas id="z3" width="420" height="300"></canvas><div class="out" id="zo3"></div></div>
+<div class="w w4"><h3>W4 · 2D · shake it yourself</h3><div class="k">averaged swap-or-return curve, live, 16-point noise average</div>
+<canvas id="z4" width="420" height="250"></canvas>
+<label>tilt noise σ <input type="range" id="zs" min="0" max="300" value="50"></label>
+<label>ramp gentleness κ <input type="range" id="zk" min="10" max="150" value="20"></label>
+<div class="out" id="zo4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the smear on the sphere</h3><div class="k">each dot = one shake's final state on the S/T0 sphere · drag</div>
+<canvas id="z5" width="420" height="300"></canvas><div class="out" id="zo5"></div>
+<div class="orn">ORNAMENT: the glow · noise that changes within a pulse is NOT modelled</div></div>
+</div>
+<pre class="ascii" id="asc2"></pre>
+<script>
+"use strict";
+const V2={"N3": [[0.02, 0.9720040530951242, 0.9752194153369648], [0.05, 0.8587224569929566, 0.8548494139696872], [0.1, 0.5631435847388009, 0.5340211691117203], [0.2, 0.1120592477619553, 0.0813268390650818]], "N6": [[0.02, 10.090348841856898, 0.20180697683713797, 0.00019638571410710907], [0.05, 4.036139536742759, 0.20180697683713797, 0.001246625988529155], [0.1, 2.0180697683713795, 0.20180697683713797, 0.0048433150751318165]], "S": 10.090348841856898, "D2": 0.12875000000000003, "D1": 0.008922865471727826, "N5": [0.9151922801114393, 0.9185618284165662]};
+const C2=[["D1","offset formula, no fit","LIT","8.9e-3"],["D2","implied offset in [.10,.20]","LIT","+0.129"],["D3","KB: drop J_off, miss again","LIT","0.058"],["N1","ramp sensitivity 10.1","LIT","10.09"],["N2","ramps ≫ hold","LIT","9.1×"],["N3","Gaussian smear law to 0.02","DEAD","0.031"],["N4","contrast at σ .1 = .55","LIT","0.563"],["N5","five-level agrees","LIT",".915/.919"],["N6","S∝1/κ, leak rises","LIT","0.2018"],["N7","KB: no tunnel, no smear","LIT","exact"],["L7","switch kills r g b","LIT","Lean"],["L8","reaches singleton: 2t","LIT","Lean"],["L9","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls2").innerHTML=C2.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const EOFF2=-4000,DB2=.01,a8=Math.sqrt(8);
+const Jp=e=>.5+e/(4*Math.sqrt(e*e/4+2));
+function rampInt(f,delta,k){const u0=Math.atan(EOFF2/a8),T=Math.abs(u0)/(k*a8),n=1500;let s=0;for(let i=0;i<=n;i++){const x=T*i/n,e=a8*Math.tan(u0*(1-x/T))+delta;const w=(i===0||i===n)?.5:1;s+=w*f(e)}return s*T/n}
+function Ffin(tau,delta,k){const joff=Jf(EOFF2+delta),c=cS(EOFF2+delta);let psi=[[1,0],[0,0]];
+ psi=exp2(-joff,c*DB2/2,0,psi,Math.PI/(2*DB2));const Phi=2*rampInt(Jf,delta,k)+Jf(delta)*tau;
+ const ph=[Math.cos(Phi),Math.sin(Phi)];psi=[[psi[0][0]*ph[0]-psi[0][1]*ph[1],psi[0][0]*ph[1]+psi[0][1]*ph[0]],psi[1]];
+ psi=exp2(-joff,c*DB2/2,0,psi,Math.PI/(2*DB2));return psi}
+const GH=(()=>{// 16-point probabilists' Gauss-Hermite via Golub-Welsch (Jacobi eigen of tridiagonal)
+ const n=16,A=[...Array(n)].map(()=>new Float64Array(n));for(let i=0;i<n-1;i++){A[i][i+1]=A[i+1][i]=Math.sqrt(i+1)}
+ const V=[...Array(n)].map((_,i)=>{const r=new Float64Array(n);r[i]=1;return r});
+ for(let sw=0;sw<60;sw++)for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-15)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}
+ return[...Array(n).keys()].map(i=>[A[i][i],V[0][i]**2])})();
+const PT0=psi=>psi[1][0]**2+psi[1][1]**2;
+// W1: smear budget bars in 3D
+(function(){const c=document.getElementById("z1"),g=c.getContext("2d"),W=c.width,H=c.height;const bars=[["ramp in",V2.S/2,"#d6a85a"],["swap hold",1.111,"#ff7f45"],["ramp out",V2.S/2,"#d6a85a"]];
+ bars.forEach(([l,v,col],i)=>{const x=60+i*120,h=v*30,w=70,d=22;g.fillStyle=col;g.fillRect(x,H-30-h,w,h);g.fillStyle=col+"99";g.beginPath();g.moveTo(x,H-30-h);g.lineTo(x+d,H-30-h-d*.6);g.lineTo(x+w+d,H-30-h-d*.6);g.lineTo(x+w,H-30-h);g.fill();g.fillStyle=col+"66";g.beginPath();g.moveTo(x+w,H-30-h);g.lineTo(x+w+d,H-30-h-d*.6);g.lineTo(x+w+d,H-30-d*.6);g.lineTo(x+w,H-30);g.fill();
+  g.fillStyle="#f1e8f2";g.font="11px monospace";g.textAlign="center";g.fillText(l,x+w/2,H-14);g.fillText(v.toFixed(2),x+w/2,H-36-h)});
+ g.fillStyle="#aa9cae";g.font="10px monospace";g.textAlign="left";g.fillText("where the noise sensitivity lives (∂phase/∂tilt)",8,14)})();
+// W3: visibility vs sigma, 3D
+const z3=document.getElementById("z3"),g3b=z3.getContext("2d");let r3b=.4,dr3b=null;
+z3.onpointerdown=e=>dr3b=e.clientX;addEventListener("pointermove",e=>{if(dr3b===null)return;r3b+=(e.clientX-dr3b)*.01;dr3b=e.clientX;draw3c()});addEventListener("pointerup",()=>dr3b=null);
+function draw3c(){const W=z3.width,H=z3.height;g3b.clearRect(0,0,W,H);const S=V2.S+1.111;const Pp=(sg,v,z)=>proj([(sg/.25-.5)*2.4,(v-.5)*1.6,z],r3b,.3,W/2,H/2,110);
+ g3b.strokeStyle="rgba(221,225,230,.15)";for(let i=0;i<=5;i++){const a=Pp(i*.05,0,0),b=Pp(i*.05,1,0);g3b.beginPath();g3b.moveTo(a[0],a[1]);g3b.lineTo(b[0],b[1]);g3b.stroke()}
+ g3b.beginPath();for(let i=0;i<=100;i++){const sg=.25*i/100,q=Pp(sg,Math.exp(-((sg*S)**2)/2),0);i?g3b.lineTo(q[0],q[1]):g3b.moveTo(q[0],q[1])}g3b.strokeStyle="#dde1e6";g3b.lineWidth=2;g3b.stroke();g3b.lineWidth=1;
+ V2.N3.forEach(([sg,v])=>{const q=Pp(sg,v,0);g3b.fillStyle="#ff7f45";g3b.shadowColor="#ff7f45";g3b.shadowBlur=10;g3b.beginPath();g3b.arc(q[0],q[1],5,0,7);g3b.fill();g3b.shadowBlur=0});
+ g3b.fillStyle="#aa9cae";g3b.font="10px monospace";g3b.fillText("σ: 0 → 0.25 (in units of t) · up: visibility",8,H-8)}
+draw3c();document.getElementById("zo3").textContent="σ     measured   Gaussian law\n"+V2.N3.map(r=>`${r[0].toFixed(2)}   ${r[1].toFixed(4)}     ${r[2].toFixed(4)}`).join("\n")+"\nthe law under-reads at large σ (N3 DEAD): J bends with tilt, and a Gaussian phase spread ignores the bend";
+// W4: live averaged curve
+const z4=document.getElementById("z4"),g4b=z4.getContext("2d");
+function draw4c(){const sg=+document.getElementById("zs").value/1000,k=+document.getElementById("zk").value/1000,W=z4.width,H=z4.height;g4b.clearRect(0,0,W,H);
+ const Jon=Jf(0),T=2*Math.PI/Jon,N=41,pts=[];const Rd=GH.map(([x])=>[x,2*rampInt(Jf,sg*x,k)]);
+ for(let i=0;i<N;i++){const tau=T*i/(N-1);let p=0;GH.forEach(([x,w])=>{p+=w*PT0(Ffin(tau,sg*x,k))});pts.push([tau,p])}
+ const X=t=>24+(W-34)*t/T,Y=p=>H-22-(H-44)*p;g4b.strokeStyle="rgba(241,232,242,.15)";g4b.strokeRect(24,22,W-34,H-44);
+ g4b.beginPath();pts.forEach(([t,p],i)=>i?g4b.lineTo(X(t),Y(p)):g4b.moveTo(X(t),Y(p)));g4b.strokeStyle="#ff7f45";g4b.lineWidth=2.2;g4b.shadowColor="#ff7f45";g4b.shadowBlur=8;g4b.stroke();g4b.shadowBlur=0;g4b.lineWidth=1;
+ const vis=Math.max(...pts.map(p=>p[1]))-Math.min(...pts.map(p=>p[1]));const Sk=2*rampInt(Jp,0,k);
+ const L=V2.N6;let leak=k<=L[0][0]?L[0][3]:k>=L[2][0]?L[2][3]:(k<=L[1][0]?L[0][3]+(L[1][3]-L[0][3])*(k-L[0][0])/(L[1][0]-L[0][0]):L[1][3]+(L[2][3]-L[1][3])*(k-L[1][0])/(L[2][0]-L[1][0]));
+ g4b.fillStyle="#aa9cae";g4b.font="10px monospace";g4b.fillText("averaged P(T0) against hold time, one full turn",26,15);
+ document.getElementById("zo4").textContent=`σ ${sg.toFixed(3)}  κ ${k.toFixed(3)}\nvisibility ${vis.toFixed(4)}   ramp sensitivity ${Sk.toFixed(3)} (= 0.2018/κ)\nleak (read off the recorded five-level runs, interpolated): ${leak.toExponential(1)}\nsteeper ramps (bigger κ): less smear, more leak`;
+ draw5c(sg,k)}
+["zs","zk"].forEach(id=>document.getElementById(id).oninput=draw4c);
+// W5: Bloch smear
+const z5=document.getElementById("z5"),g5b=z5.getContext("2d");let r5b=.6,dr5b=null,last5=[.05,.02];
+z5.onpointerdown=e=>dr5b=e.clientX;addEventListener("pointermove",e=>{if(dr5b===null)return;r5b+=(e.clientX-dr5b)*.01;dr5b=e.clientX;draw5c(...last5)});addEventListener("pointerup",()=>dr5b=null);
+function draw5c(sg,k){last5=[sg,k];const W=z5.width,H=z5.height;g5b.clearRect(0,0,W,H);const Pp=p=>proj(p,r5b,.35,W/2,H/2,105);
+ for(let j=0;j<12;j++){g5b.beginPath();for(let i=0;i<=40;i++){const u=Math.PI*j/12,v=2*Math.PI*i/40;const q=Pp([Math.cos(v)*Math.sin(u),Math.cos(u),Math.sin(v)*Math.sin(u)]);i?g5b.lineTo(q[0],q[1]):g5b.moveTo(q[0],q[1])}g5b.strokeStyle="rgba(106,149,255,.15)";g5b.stroke()}
+ const tau=2.221,n=60;let spread=0,mean=[0,0,0];const pts=[];
+ for(let i=0;i<n;i++){const z=Math.sqrt(-2*Math.log((i+.5)/n*.999+.0005))*Math.cos(2*Math.PI*i*.618);const psi=Ffin(tau,sg*z,k);const a=psi[0],b=psi[1];
+  const x=2*(a[0]*b[0]+a[1]*b[1]),y=2*(a[0]*b[1]-a[1]*b[0]),zz=a[0]**2+a[1]**2-b[0]**2-b[1]**2;pts.push([x,zz,y]);mean=[mean[0]+x/n,mean[1]+zz/n,mean[2]+y/n]}
+ pts.forEach(p=>{const q=Pp(p);g5b.fillStyle="#ffd99a";g5b.shadowColor="#ffd99a";g5b.shadowBlur=6;g5b.beginPath();g5b.arc(q[0],q[1],2.5*q[3],0,7);g5b.fill();g5b.shadowBlur=0});
+ [[0,1,0,"S"],[0,-1,0,"T0"]].forEach(([x,y,z,l])=>{const q=Pp([x,y,z]);g5b.fillStyle="#f1e8f2";g5b.font="11px monospace";g5b.fillText(l,q[0]+6,q[1])});
+ const m=Math.hypot(...mean);document.getElementById("zo5").textContent=`swap hold 2.221, σ ${sg.toFixed(3)}: 60 shakes\nlength of the average arrow ${m.toFixed(4)} (1 = no smear)\nthe dots fan out along the equator-to-pole arc the hum controls`}
+draw4c();
+document.getElementById("asc2").textContent=
+`v0+2 NUMBERING: the line number is the size of the thing it names (rounded)
+0.15  THE OFFSET ~~> HUM NOT FULLY OFF DURING THE HALF-TURNS ~~> PREDICTED +0.129, FITTED +0.146      LIT
+0.15.1 the last 0.017 is unexplained; try second order in J_off/ΔB next
+10    RAMP NOISE SENSITIVITY ~~> 10.09 = (π/2 − 1)/(κ√8·t) ~~> 9x THE HOLD THAT DOES THE WORK        LIT
+10.1  make the ramp gentle only near the anticrossing, steep elsewhere (rec 1)
+0.56  CONTRAST AT TILT NOISE 0.1 ~~> 0.563                                                    LIT
+0.03  GAUSSIAN SMEAR LAW ~~> UNDER-READS BY 0.031                                             DEAD
+0.2   SENSITIVITY × κ = 0.2018 EXACTLY ~~> LEAK RISES 2e-4 → 4.8e-3 ~~> A REAL TRADE           LIT
+0     THE SWITCH ON r g b ~~> ZERO FOR EVERY TUNNEL AND TILT (LEAN) ~~> ON THE SINGLETON 2t      LIT
+2     CONTROLS THAT CAUGHT ME ~~> t = 0 KNOWN-BAD, Classical.choice FROM omega                   [C]
+END: THE OFFSET WAS THE HUM THAT NEVER QUITE STOPS; THE SMEAR LIVES ON THE GENTLE SLOPES`;
+</script>
 </body></html>

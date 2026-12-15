@@ -30,3 +30,13 @@ T14 Lean     ~~> uniform field commutes with exchange AND with tunnelling+detuni
 T15 my rec 2 ~~> exchange can't swap S ~~> DEAD, caught by reading the algebra [P]
 SCOREBOARD v0+1: caught by a control 2 · caught by a person 1 · retracted LIT none
 The board cannot see: real dots' charge noise on ε, which would jitter J itself. Not modelled.
+
+---- v0+2 · 2026-12-15 · appended ----
+T16 offset  ~~> hum never fully off in the half-swaps ~~> formula, no fit, 8.9e-3 to the runs; implies +0.129 (fit +0.146) ~~> LIT
+T17 smear   ~~> ramps carry 10.09 of noise sensitivity, swap hold 1.11 ~~> LIT; Gaussian law under-reads 0.031 ~~> DEAD
+T18 trade   ~~> sensitivity·κ = 0.2018 exactly; leak 2e-4 → 4.8e-3 ~~> LIT
+T19 Lean    ~~> the switch sends r g b to zero for every t, e; the singleton to 2t·(0,2) ~~> LIT
+T20 control ~~> t = 0 known-bad carried the t > 0 formula [C]; omega on a 5-way ∧ pulled Classical.choice [C]
+SCOREBOARD v0+2: caught by a control 2 · caught by a person 0 · retracted LIT none
+The board cannot see: noise that changes WITHIN one pulse (only run-to-run noise is modelled), nor the 0.017 rad of
+offset the formula leaves unexplained.
