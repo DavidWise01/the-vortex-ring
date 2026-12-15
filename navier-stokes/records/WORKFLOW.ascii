@@ -571,3 +571,19 @@ SCOREBOARD v0+29  caught by a control: 0 (gate 33's known-bad is planted)   caug
 WHAT THIS BOARD CANNOT SEE: the toy converges in energy and, at t = 0.5, in peak toward the record. Past about t = 0.6 its
 peak error is still far from that rate at any grid a browser can run. Anything it says about the late sheet is a
 picture, not a measurement.
+
+== v0+30 (2026-12-15) · THE RECORD INSIDE THE LAB · A FOURTH GRID · L IS SYMMETRIC ==
+TRACK 263 · lab overlay             at each recorded frame time: toy peak, record peak, ratio, |z−½|; gold 3D ring + slice mark LIT
+TRACK 264 · overlay timing          first build sampled up to 8 steps late (ratio 1.013 at 0.3); now interpolated (1.00)  [person] caught
+TRACK 265 · N = 384 uniform         E(0.82) 0.9676; peak 226.5; 2064 s on one core (N1, N4)                                    LIT
+TRACK 266 · order of accuracy       energy loss orders 0.54 → 0.71 → 0.98 per doubling: first order reached (N2)                LIT
+TRACK 267 · free Richardson         last three grids: order 0.38, E∞ 1.073 — the order is still changing (N3)                   DEAD
+TRACK 268 · known-order Richardson  p = 1 from 192/384: E∞ 0.9989 vs exact 1                                       [nobody asked] LIT
+TRACK 269 · peak vs record, uniform t = 0.5 errors 178/156/123/71: first order only at the finest pair; t = 0.7 not yet           noted
+TRACK 270 · Lean Symmetric          corner i+1's west face IS corner i's east face ⇒ L symmetric, any spacing (L1)                LIT
+TRACK 271 · known-bad 20            the v0+24 point form 1/h² ∓ 1/(2rh) is NOT symmetric (1/2 vs 5/8): v0+24's energy was never  LIT
+                                    going to pair; part of why the corner layout and conservative L were needed
+SCOREBOARD v0+30  caught by a control: 0   caught by a person: 1 (overlay timing)
+                  calls: N1 N2 N4 O1 L1 LIT · O2 LIT after fix · N3 DEAD
+WHAT THIS BOARD CANNOT SEE: first order in energy at the finest pair is one data point. Two more successive orders would be needed
+before calling the range asymptotic, and N = 768 costs about sixteen times what 384 did.

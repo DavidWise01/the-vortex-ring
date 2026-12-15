@@ -234,3 +234,8 @@ Appended; nothing above changed.
 - Grid study of the lab's best scheme (flux + RK3) at N 48/96/192: energy converges (order rising 0.54 → 0.71), peak at 0.82 not
   converged. Live vs recorded: matches at t = 0.3 (0.14%), 42% low at 0.5, 70% low at 0.7. Stream-function solve fixed (ω tuned to N).
   Gate 33; Lean Smoothing + KnownBad19 (gate 2t). records/calls-v0p29.md.
+
+## v0+30 (2026-12-15), appended
+- lab.html: the recorded run now sits inside the live lab (toy-vs-record table, gold ring in 3D, mark on the slice) for the default can.
+  Fourth grid N = 384 uniform: energy loss orders 0.54 → 0.71 → 0.98; a free three-grid Richardson still fails (order 0.38), a known-order
+  one from 192/384 gives 0.9989. Lean Symmetric + KnownBad20 (gate 2u). records/calls-v0p30.md.

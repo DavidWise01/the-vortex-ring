@@ -1259,3 +1259,31 @@ theorem smoothing_never_adds (n : Nat) (L : Nat → Nat → Int) (hs : ∀ k l, 
   rw [smoothing_identity n L hs ψ ρ hρ]; have := S_sq_nonneg ρ n; omega
 
 end Smoothing
+
+/-! ## v0+30 · Symmetric — the hypothesis Smoothing.V1 needed: the solver's L is symmetric in the area/r weighting.
+Corner positions x i (integers here: any spacing, scaled). The solver writes the r-part of L in conservative form
+r ∂r(ψ_r / r). Its east coefficient at corner i is r_i / (r_{i+½}·h⁺·h̄_i) and its west coefficient at corner j is
+r_j / (r_{j−½}·h⁻·h̄_j), with r_{i+½} = (x i + x (i+1))/2. The weight is w_i = h̄_i·k/r_i. Symmetry means east(i)·w(i) = west(i+1)·w(i+1).
+Both sides cancel to 2k / ((x i + x (i+1))·h). They are equal because corner i+1's WEST midpoint and spacing ARE corner i's EAST ones (Y1),
+and the rest is reordering a product (Y2). The two coefficients are fractions, so we compare numerator × other denominator.
+Known-bad 20: the point form the v0+24 solver used, 1/h² ∓ 1/(2rh), fails it: on unit spacing at r = 1, 2 it gives 1/2 against 5/8. -/
+namespace Symmetric
+
+def eastMid (x : Nat → Int) (i : Nat) : Int := x i + x (i + 1)
+def westMid (x : Nat → Int) (j : Nat) : Int := x (j - 1) + x j
+def eastH (x : Nat → Int) (i : Nat) : Int := x (i + 1) - x i
+def westH (x : Nat → Int) (j : Nat) : Int := x j - x (j - 1)
+
+/-- Y1: the faces are shared — corner i+1 looks west through exactly the face corner i looks east through -/
+theorem shared_face (x : Nat → Int) (i : Nat) : westMid x (i + 1) = eastMid x i ∧ westH x (i + 1) = eastH x i := by
+  simp [westMid, eastMid, westH, eastH]
+
+/-- Y2: so east(i)·w(i) = west(i+1)·w(i+1), cross-multiplied.
+    east·w = (2·r_i·h̄_i·k) / (eastMid·eastH·h̄_i·r_i); west·w = (2·r_{i+1}·h̄_{i+1}·k) / (westMid·westH·h̄_{i+1}·r_{i+1}). -/
+theorem symmetric_r (x r hb : Nat → Int) (k : Int) (i : Nat) :
+    (2 * r i * hb i * k) * (westMid x (i + 1) * westH x (i + 1) * hb (i + 1) * r (i + 1))
+      = (2 * r (i + 1) * hb (i + 1) * k) * (eastMid x i * eastH x i * hb i * r i) := by
+  rw [(shared_face x i).1, (shared_face x i).2]
+  ac_rfl
+
+end Symmetric
