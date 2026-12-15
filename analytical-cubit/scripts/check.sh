@@ -19,6 +19,8 @@ kbo4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1); kb4=$(grep -c ': error' <<<"$kb
 echo "2d known-bad v0+3 (transverse field keeps g, gradient spares the singleton): errors=$kb4 by-decide=$kd4 (must be 2 and 2)"; [ "$kb4" = 2 ] && [ "$kd4" = 2 ] || fail=1   # v0+3
 kbo5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1); kb5=$(grep -c ': error' <<<"$kbo5"); kd5=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo5")
 echo "2e known-bad v0+4 (S_z commutes with a transverse field, with spin-flip tunnelling): errors=$kb5 by-decide=$kd5 (must be 2 and 2)"; [ "$kb5" = 2 ] && [ "$kd5" = 2 ] || fail=1   # v0+4
+kbo6=$(LEAN_PATH=$PWD lean KnownBad6.lean 2>&1); kb6=$(grep -c ': error' <<<"$kbo6"); kd6=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo6")
+echo "2f known-bad v0+5 (spin-flip tunnel keeps the room, the room is empty): errors=$kb6 by-decide=$kd6 (must be 2 and 2)"; [ "$kb6" = 2 ] && [ "$kd6" = 2 ] || fail=1   # v0+5
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -47,4 +49,5 @@ echo "4d simulator calls v0+3 (ramp shape, the last 0.017):"; sim3=$(python3 ../
 echo "4e simulator calls v0+3 (zero-speed landing in a whole pulse, five-level):"; sim3c=$(python3 ../tests/run_calls_v3c.py); rc3c=$?; sed 's/^/   /' <<<"$sim3c"; [ $rc3c = 0 ] || fail=1   # v0+3
 echo "4f simulator calls v0+4 (noise during the pulse, rise time):"; sim4=$(python3 ../tests/run_calls_v4.py); rc4=$?; sed 's/^/   /' <<<"$sim4"; [ $rc4 = 0 ] || fail=1   # v0+4
 echo "4g five-level 1/f spot check v0+4:"; sim4b=$(python3 ../tests/run_calls_v4b.py 24); rc4b=$?; sed 's/^/   /' <<<"$sim4b"; [ $rc4b = 0 ] || fail=1   # v0+4
+echo "4h simulator calls v0+5 (spin-orbit, longer landing):"; sim5=$(python3 ../tests/run_calls_v5.py); rc5=$?; sed 's/^/   /' <<<"$sim5"; [ $rc5 = 0 ] || fail=1   # v0+5
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

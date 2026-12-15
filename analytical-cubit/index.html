@@ -600,4 +600,81 @@ document.getElementById("asc4").textContent=
 0    [S_z, H] ~~> ZERO, EVERY t e d b (LEAN) ~~> SPIN–ORBIT AND SIDEWAYS FIELDS BREAK IT        LIT
 END: THE SHAKE THAT MOVES MOSTLY STILL LOOKS FROZEN; ONE STAMP CAME BACK; THE ROOM'S LOCK IS S_z`;
 </script>
+
+<!-- ===================== v0+5 · 2026-12-15 · appended (v0 to v0+4 above untouched) ===================== -->
+<header><h1>v0+5 · the <b>spin-flipping hop</b>, and a landing that wins everywhere</h1>
+<div class="sub">gate PASS · 9 LIT · 1 DEAD (my square-law range) · Lean: closure derived from commutation, any matrix</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+5</h2>
+<p>Real chips have a sneaky effect called <b>spin–orbit</b>: when an electron hops between the boxes, it can <b>flip its spin</b>. That opens a crack in the room where the loner and g live, so some of g can leak out to r and b.</p>
+<p>With no big magnet, the crack is tiny and grows with the <b>square</b> of the effect: double the effect, four times the leak. I said that would hold all the way up to a strong effect. It held until the effect got strong, then bent. My call was too greedy, so it's DEAD.</p>
+<p>With a magnet, there's a <b>trap door</b>: at one tilt the loner's energy crosses b's, and if you slide past slowly you fall through. The old slow ramp falls through <b>15.6 times more</b> than the soft landing, which skates past quickly. A textbook formula (Landau–Zener) predicted both, close enough.</p>
+<p>And stretching the soft landing from 4 to <b>6</b> units makes it beat the old ramp on spill <b>and</b> smear at once. The slow-noise and trap-door wins were measured at 4 units; checking them at 6 is next. 6 is the new default.</p>
+<p>The proof: if something doesn't change the spin count, it can't let anyone out of the room. That's now proved for <b>any</b> such thing, in one go, instead of row by row.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+5</h3><div class="k">the new default, and what it beats</div>
+<table>
+<tr><td>soft landing T = 6</td><td>single-pass leak 4.6e-5 (old 1.0e-4) <span class="st LIT">LIT</span></td></tr>
+<tr><td>same-job smear</td><td>3.94 vs 11.02 <span class="st LIT">LIT</span></td></tr>
+<tr><td>slow source τ 0.05</td><td>2.7e-5 vs 9.8e-5 <span class="st LIT">LIT</span></td></tr>
+<tr><td>S–T− trap door</td><td>old ramp 2.3e-3, soft 1.5e-4 (×15.6) <span class="st LIT">LIT</span></td></tr>
+<tr><td>square law</td><td>holds to t_so 0.03, bends at 0.1 <span class="st DEAD">DEAD as called</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+5</b><div>scorer runs 1 · gate 1 (2.3 min) · Lean compiles 4 (2 syntax, 1 proof route, 1 clean) · ≈ 16 tool calls this turn</div><div>wasted: one corollary route that unfolded too far</div><div>next: hyperfine (nuclear) field noise at the S–T− crossing, ≈ 1 sim change + 2 calls</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: the square law was called over a range it can't cover. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+5</h3><div class="k">calls before runs · scored after</div><table id="calls5"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DotV5</b><div>closure_of_comm: ANY integer A that commutes with S_z keeps S_z = 0 states at S_z = 0</div><div>block_closed_from_sz: v0+3's proof, now a corollary</div><div>KnownBad6: so_keeps_room ✗ · room_is_empty ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"trap door"</b> → the <b>S–T− anticrossing</b>, opened here by spin–orbit (in real dots also by <b>hyperfine</b> fields).</div>
+<div><b>"slide past quickly / slowly"</b> → <b>diabatic / adiabatic passage</b>; the transfer is the <b>Landau–Zener</b> probability 1 − exp(−2πg²/v).</div>
+<div><b>"can't let anyone out"</b> → a <b>symmetry</b> (here S_z conservation) gives a <b>selection rule</b>: an operator that commutes with S_z cannot connect different S_z sectors.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · leak vs spin–orbit</h3><div class="k">no magnet · old ramp gold, soft landing green · dashed: slope 2 · drag</div>
+<canvas id="v3" width="420" height="300"></canvas><div class="out" id="vo3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the trap door</h3><div class="k">Landau–Zener live: crossing speed vs spin–orbit · dots = five-level runs</div>
+<canvas id="v4" width="420" height="250"></canvas><label>spin–orbit t_so <input type="range" id="vs" min="1" max="50" value="10"></label><div class="out" id="vo4"></div></div>
+<div class="w w5"><h3>W5 · 3D · landing length</h3><div class="k">single-pass leak (red) and same-job smear (bars) vs landing time T · old ramp as the line · drag</div>
+<canvas id="v5" width="420" height="300"></canvas><div class="out" id="vo5"></div>
+<div class="orn">ORNAMENT: the glow · hyperfine fields NOT modelled</div></div>
+</div>
+<pre class="ascii" id="asc5"></pre>
+<script>
+"use strict";
+const V5={"S1": {"so": [0.003, 0.01, 0.03, 0.1], "leak": {"A": [4.987324381475588e-07, 5.584493346393132e-06, 5.381297854936619e-05, 0.0012443259914966826], "C": [2.111640064610927e-07, 2.332715363558089e-06, 1.9939112495395127e-05, 0.00011141413851145404]}, "slope": {"A": 2.2156242892355116, "C": 1.802402482393646}}, "S2": [0.0023143389417287982, 0.00014873035722055996, 0.9835055541688263, 0.9827131516330088], "S3": {"A": 0.0031004224213875275, "C": 0.00031569764540040346}, "T": {"A": [0.00010249242092917453, 11.0188337779498], "C": [[4, 0.00018939895253623104, 4.05627918901931], [6, 4.587007417503549e-05, 3.941353485197237], [8, 1.4375859619756777e-05, 6.047869250454347], [12, 2.8484043327863656e-06, 8.039459311889383], [16, 8.944891429373359e-07, 10.031049373324421], [24, 1.7729493716052316e-07, 14.014229496194492]]}, "T3": [2.657678374674595e-05, 9.826505826667571e-05]};
+const C5=[["S1","t_so² over 0.003–0.1","DEAD","2.22/1.80"],["S2","old ramp leaks more at the crossing","LIT","×15.6"],["S3","Landau–Zener within ×3","LIT","×1.3/×2.1"],["S4","KB no spin–orbit, no leak","LIT","8e-37"],["T1","landing beats old leak by T 6–12","LIT","T = 6"],["T2","same-job smear < 0.7×","LIT","0.36×"],["T3","slow source τ .05 too","LIT","2.7e-5"],["L15","closure from commutation","LIT","Lean"],["L16","block_closed as corollary","LIT","Lean"],["L17","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls5").innerHTML=C5.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const v3=document.getElementById("v3"),w3=v3.getContext("2d");let rv3=.5,dv3=null;
+v3.onpointerdown=e=>dv3=e.clientX;addEventListener("pointermove",e=>{if(dv3===null)return;rv3+=(e.clientX-dv3)*.01;dv3=e.clientX;drawV3()});addEventListener("pointerup",()=>dv3=null);
+function drawV3(){const W=v3.width,H=v3.height;w3.clearRect(0,0,W,H);const so=V5.S1.so,X=s=>(Math.log10(s)+2.5)/1.5*2.4-1.2,Y=l=>(Math.log10(l)+6.8)/4*1.8-.9;
+ [["A","#d6a85a",-.3],["C","#7ee2a8",.3]].forEach(([k,col,z])=>{const L=V5.S1.leak[k];w3.beginPath();so.forEach((s,i)=>{const q=proj([X(s),Y(L[i]),z],rv3,.35,W/2,H/2,100);i?w3.lineTo(q[0],q[1]):w3.moveTo(q[0],q[1])});w3.strokeStyle=col;w3.lineWidth=2.2;w3.shadowColor=col;w3.shadowBlur=8;w3.stroke();w3.shadowBlur=0;
+  so.forEach((s,i)=>{const q=proj([X(s),Y(L[i]),z],rv3,.35,W/2,H/2,100);w3.fillStyle=col;w3.beginPath();w3.arc(q[0],q[1],4,0,7);w3.fill()});
+  w3.setLineDash([4,4]);w3.strokeStyle="rgba(241,232,242,.4)";w3.beginPath();[so[0],so[3]].forEach((s,i)=>{const l=L[0]*(s/so[0])**2,q=proj([X(s),Y(l),z],rv3,.35,W/2,H/2,100);i?w3.lineTo(q[0],q[1]):w3.moveTo(q[0],q[1])});w3.stroke();w3.setLineDash([])});
+ w3.fillStyle="#aa9cae";w3.font="10px monospace";w3.fillText("x: t_so 0.003 → 0.1 (log) · y: leak (log)",8,H-8)}
+drawV3();document.getElementById("vo3").textContent="slopes: old "+V5.S1.slope.A.toFixed(2)+", soft "+V5.S1.slope.C.toFixed(2)+" over the whole range (call 2.0 ± 0.2: DEAD)\nthe last point (0.1) is where both bend off the dashed square law";
+const v4=document.getElementById("v4"),w4=v4.getContext("2d");
+function drawV4(){const so=+document.getElementById("vs").value/1000,W=v4.width,H=v4.height;w4.clearRect(0,0,W,H);const g=so*.333,X=v=>30+(W-40)*(Math.log10(v)+2)/2.5,Y=p=>H-24-(H-44)*(Math.log10(p)+6)/6;
+ w4.strokeStyle="rgba(241,232,242,.15)";w4.strokeRect(30,20,W-40,H-44);w4.beginPath();for(let i=0;i<=200;i++){const v=10**(-2+2.5*i/200),p=2*(1-Math.exp(-2*Math.PI*g*g/v));const q=[X(v),Y(Math.max(p,1e-6))];i?w4.lineTo(...q):w4.moveTo(...q)}w4.strokeStyle="#ff7f45";w4.lineWidth=2.2;w4.shadowColor="#ff7f45";w4.shadowBlur=8;w4.stroke();w4.shadowBlur=0;w4.lineWidth=1;
+ const sp={A:.0447,C:.441};[["A","#d6a85a",V5.S2[0]],["C","#7ee2a8",V5.S2[1]]].forEach(([k,col,L])=>{if(Math.abs(so-.01)<1e-9){w4.fillStyle=col;w4.beginPath();w4.arc(X(sp[k]),Y(L),6,0,7);w4.fill()}w4.strokeStyle=col;w4.setLineDash([3,3]);w4.beginPath();w4.moveTo(X(sp[k]),20);w4.lineTo(X(sp[k]),H-24);w4.stroke();w4.setLineDash([]);w4.fillStyle=col;w4.font="10px monospace";w4.fillText(k==="A"?"old ramp":"soft",X(sp[k])+3,32)});
+ w4.fillStyle="#aa9cae";w4.font="10px monospace";w4.fillText("x: crossing speed (log) · y: leak, two passages (log)",32,14);
+ const pA=2*(1-Math.exp(-2*Math.PI*g*g/sp.A)),pC=2*(1-Math.exp(-2*Math.PI*g*g/sp.C));document.getElementById("vo4").textContent=`t_so ${so.toFixed(3)}: gap g = ${g.toExponential(2)} (S(0,2) weight 0.333)\nLandau–Zener: old ramp ${pA.toExponential(2)}, soft landing ${pC.toExponential(2)}\nfive-level at t_so 0.010: old ${V5.S2[0].toExponential(2)}, soft ${V5.S2[1].toExponential(2)} (dots appear at 0.010)`}
+document.getElementById("vs").oninput=drawV4;drawV4();
+const v5=document.getElementById("v5"),w5=v5.getContext("2d");let rv5=.5,dv5=null;
+v5.onpointerdown=e=>dv5=e.clientX;addEventListener("pointermove",e=>{if(dv5===null)return;rv5+=(e.clientX-dv5)*.01;dv5=e.clientX;drawV5()});addEventListener("pointerup",()=>dv5=null);
+function drawV5(){const W=v5.width,H=v5.height;w5.clearRect(0,0,W,H);const rows=V5.T.C,[LA,SA]=V5.T.A;const Y=l=>(Math.log10(l)+7.5)/4.5*1.6-.8;
+ rows.forEach((r,i)=>{const x=(i-2.5)*.42,b=proj([x,-.8,0],rv5,.35,W/2,H/2+20,110),t=proj([x,-.8+r[2]/12,0],rv5,.35,W/2,H/2+20,110);w5.strokeStyle=r[1]<LA?"#7ee2a8":"#d6a85a";w5.lineWidth=14*b[3];w5.beginPath();w5.moveTo(b[0],b[1]);w5.lineTo(t[0],t[1]);w5.stroke();
+  const p=proj([x,Y(r[1]),.4],rv5,.35,W/2,H/2+20,110);w5.fillStyle="#ff6a5c";w5.shadowColor="#ff6a5c";w5.shadowBlur=12;w5.beginPath();w5.arc(p[0],p[1],5,0,7);w5.fill();w5.shadowBlur=0;
+  w5.fillStyle="#aa9cae";w5.font="10px monospace";w5.textAlign="center";w5.fillText("T "+r[0],b[0],b[1]+14)});w5.textAlign="left";
+ const a1=proj([-1.4,Y(LA),.4],rv5,.35,W/2,H/2+20,110),a2=proj([1.4,Y(LA),.4],rv5,.35,W/2,H/2+20,110);w5.strokeStyle="#d6a85a";w5.lineWidth=1.5;w5.setLineDash([5,4]);w5.beginPath();w5.moveTo(a1[0],a1[1]);w5.lineTo(a2[0],a2[1]);w5.stroke();w5.setLineDash([]);
+ w5.fillStyle="#aa9cae";w5.fillText("dashed gold: old ramp's leak · green bar: landing beats it",8,14)}
+drawV5();document.getElementById("vo5").textContent="T    leak      same-job smear\n"+V5.T.C.map(r=>`${String(r[0]).padEnd(4)} ${r[1].toExponential(1)}   ${r[2].toFixed(2)}`).join("\n")+`\nold ${V5.T.A[0].toExponential(1)}   ${V5.T.A[1].toFixed(2)}\nT 6 is the sweet spot: both numbers beat the old ramp. Longer T keeps cutting leak but smear climbs past 8 at T 12.`;
+document.getElementById("asc5").textContent=
+`v0+5 NUMBERING: the line number is the landing time or the ratio it reports
+6     SOFT LANDING, 6 UNITS ~~> LEAK 4.6e-5 < OLD 1.0e-4 ~~> SMEAR 3.94 < 11.02 ~~> NEW DEFAULT    LIT
+15.6  TRAP DOOR (S–T− CROSSING, Bz 0.5) ~~> OLD RAMP FALLS THROUGH 15.6x MORE                    LIT
+15.6.1 hyperfine fields open the same door; add them next
+2     SPIN–ORBIT, NO MAGNET ~~> LEAK GROWS AS THE SQUARE ~~> ONLY UP TO 0.03                      DEAD as called
+2.1   state the range with the law: t_so ≤ 0.03
+1     ONE PROOF FOR ANY MATRIX ~~> COMMUTES WITH S_z ⇒ CAN'T LEAVE THE ROOM (LEAN)              LIT
+0     ROW-BY-ROW WORK LEFT ~~> v0+3's PROOF IS NOW A COROLLARY                                  LIT
+END: A SYMMETRY IS A LOCK; SPIN–ORBIT PICKS IT; THE FAST SOFT LANDING SKATES PAST THE TRAP DOOR`;
+</script>
 </body></html>

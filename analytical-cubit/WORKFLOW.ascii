@@ -61,3 +61,11 @@ T30 Lean     ~~> total S_z commutes with the full swap Hamiltonian, every t e d 
 T31 control  ~~> M5 known-bad silent [C]; F1–F3 voided on re-examination [P]
 SCOREBOARD v0+4: caught by a control 1 · caught by a person 2 (the round-trip metric; F1–F3) · retracted LIT 1 (v0+3 R3, leak half)
 The board cannot see: spin–orbit coupling (now named in Lean as the thing that breaks the room), or noise in ΔB itself.
+
+---- v0+5 · 2026-12-15 · appended ----
+T32 spin-orbit ~~> Bz 0: t_so² up to 0.03, bends at 0.1 (S1 DEAD as called); Bz 0.5: old ramp leaks 15.6x more
+                   at the S–T− crossing, Landau–Zener within x2 ~~> LIT
+T33 landing    ~~> T = 6: single-pass leak 4.6e-5 < old ramp 1.0e-4, same-job smear 3.94 vs 11.02 ~~> LIT; new default
+T34 Lean       ~~> closure derived from commutation for ANY integer matrix; block_closed re-derived as a corollary ~~> LIT
+SCOREBOARD v0+5: caught by a control 0 · caught by a person 0 · retracted LIT none
+The board cannot see: hyperfine (nuclear) fields, which also open the S–T− crossing, and are not in the model.

@@ -57,3 +57,22 @@ def ramp_adiabatic(e0, e1, t, kappa):
     u0, u1 = np.arctan(e0 / a), np.arctan(e1 / a)
     T = abs(u1 - u0) / (kappa * a)
     return (lambda s: a * np.tan(u0 + (u1 - u0) * np.clip(s, 0, T) / T)), T
+
+
+# ---- v0+5 · 2026-12-15 · appended: spin-orbit (spin-flip tunnelling) and a uniform field ----
+def H5so(eps, t, dB, Bz, so):
+    """H5 plus spin-flip tunnelling so: S(0,2) <-> r (T+) and S(0,2) <-> b (T-). Uniform field Bz on r and b."""
+    H = H5(eps, t, dB, Bz)
+    H[R, BW] = H[BW, R] = so
+    H[B, BW] = H[BW, B] = so
+    return H
+
+
+def run_H(Hf, segments, psi, dt):
+    """like run(), but with a Hamiltonian factory Hf(eps, t, dB)"""
+    for f, T, t, dB in segments:
+        n = 1 if getattr(f, "const", False) else max(1, int(round(T / dt)))
+        h = T / n
+        for k in range(n):
+            psi = step(Hf(f((k + 0.5) * h), t, dB), psi, h)
+    return psi

@@ -297,3 +297,45 @@ def Hso (i j : Fin 5) : Int :=
   | 0, 4 => 1 | 4, 0 => 1 | _, _ => 0
 
 end DotV4
+
+/-
+  v0+5 · 2026-12-15 · appended. Rec 3: the room's closure, derived from commutation alone.
+  For ANY integer matrix A whose commutator with S_z vanishes on the entries that matter, and ANY v with S_z·v = 0,
+  S_z·(A·v) = 0. Then v0+3's block_closed falls out of sz_commutes with no row-by-row work.
+-/
+namespace DotV5
+open DotV1 DotV2 DotV3 DotV4
+
+set_option linter.unusedSimpArgs false in
+/-- L15: closure from commutation, for any integer A -/
+theorem closure_of_comm (A : Fin 5 → Fin 5 → Int) (v : Fin 5 → Int) (c01 : commZ A 0 1 = 0) (c02 : commZ A 0 2 = 0) (c03 : commZ A 0 3 = 0) (c04 : commZ A 0 4 = 0) (c30 : commZ A 3 0 = 0) (c31 : commZ A 3 1 = 0) (c32 : commZ A 3 2 = 0) (c34 : commZ A 3 4 = 0)
+    (hv0 : mv5 Z5 v 0 = 0) (hv3 : mv5 Z5 v 3 = 0) :
+    mv5 Z5 (mv5 A v) 0 = 0 ∧ mv5 Z5 (mv5 A v) 1 = 0 ∧ mv5 Z5 (mv5 A v) 2 = 0 ∧
+    mv5 Z5 (mv5 A v) 3 = 0 ∧ mv5 Z5 (mv5 A v) 4 = 0 := by
+  have a01 : A 0 1 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c01; omega
+  have a02 : A 0 2 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c02; omega
+  have a03 : A 0 3 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c03; omega
+  have a04 : A 0 4 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c04; omega
+  have a30 : A 3 0 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c30; omega
+  have a31 : A 3 1 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c31; omega
+  have a32 : A 3 2 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c32; omega
+  have a34 : A 3 4 = 0 := by simp only [commZ, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at c34; omega
+  have v0 : v 0 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at hv0; omega
+  have v3 : v 3 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] at hv3; omega
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;>
+    simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44, a01, a02, a03, a04, a30, a31, a32, a34, v0, v3, Int.mul_zero, Int.zero_mul, Int.add_zero, Int.zero_add]
+
+set_option linter.unusedSimpArgs false in
+/-- L16: v0+3's block_closed, now a corollary of sz_commutes + closure_of_comm -/
+theorem block_closed_from_sz (t e d b : Int) (v : Fin 5 → Int) (h0 : v 0 = 0) (h3 : v 3 = 0) :
+    mv5 (Hall t e d b) v 0 = 0 ∧ mv5 (Hall t e d b) v 3 = 0 := by
+  have hv0 : mv5 Z5 v 0 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44, h0, h3]; omega
+  have hv3 : mv5 Z5 v 3 = 0 := by simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44, h0, h3]; omega
+  have k := closure_of_comm (Hall t e d b) v (sz_commutes t e d b).2.1 (sz_commutes t e d b).2.2.1 (sz_commutes t e d b).2.2.2.1 (sz_commutes t e d b).2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 (sz_commutes t e d b).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1 hv0 hv3
+  have z0 : ∀ w : Fin 5 → Int, mv5 Z5 w 0 = 2 * w 0 := by intro w; simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44]; omega
+  have z3 : ∀ w : Fin 5 → Int, mv5 Z5 w 3 = -2 * w 3 := by intro w; simp only [mv5, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44]; omega
+  have k0 := k.1; have k3 := k.2.2.2.1
+  rw [z0] at k0; rw [z3] at k3
+  exact ⟨by omega, by omega⟩
+
+end DotV5
