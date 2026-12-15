@@ -739,3 +739,21 @@ SCOREBOARD v0+39  caught by a control: 2 (both paper flags)   caught by a person
 RETRACTED: every flux-form energy figure as a pure "loss" (v0+24..v0+38) — each held part of a gain made by the carrying.
 WHAT THIS BOARD CANNOT SEE: whether the Γ side has the same kind of hidden term on stretched grids at long times (the budget
 leftover with arakawa+ is −2e-5 over the whole run: small, negative, not yet split between Γ and η).
+
+== v0+40 (2026-12-15) · BOTH SIDES' BOOKS · CONVERGENCE, HONESTLY · ARAKAWA'S SKEW IN LEAN ==
+TRACK 351 · split books             E_s, E_r, exchange X = −Σψ·D; rates trapezoid-integrated                                       —
+TRACK 352 · one-ended sums          ±8e-4 per side at N = 48 (the exchange is ~0.12–0.18) ~~> trapezoid ±1e-5      [control] LIT
+TRACK 353 · per-side leftovers      N = 96 to 0.82: u −1.3e-5/+8.5e-6, g −9.3e-6/+8.5e-6, f −7.5e-6/+7.2e-6 (S2: uniform swirl over)  DEAD
+TRACK 354 · time error, not physics halved step: 2.6e-7 → 7.2e-8 (×3.5), gate 43 ×4.4 / ×3.9                                       LIT
+TRACK 355 · v0+39's −2e-5           the one-ended sum; trapezoid totals −4.4e-6 / −7e-7 / −3.5e-7 (S3)             [nobody asked] DEAD
+TRACK 356 · flux form, split        the whole +1.74e-3 sits on the ROLLING side; swirl −7.5e-6 (S4)                                LIT
+TRACK 357 · convergence, honest     E(0.82) 48/96/192: u .849/.905/.947, g .855/.902/.944, f .850/.899/.941; ratio 1.1–1.3 (C1–C3)  DEAD
+TRACK 358 · peaks                   rise on every grid to 192 (C4); 0 step-ups in all nine runs (C5)                                LIT
+TRACK 359 · gate 43                 per-side leftovers < 1e-5 at capped step, ≥ 3× shrink, flux known-bad on rolling               LIT
+TRACK 360 · Lean ArakawaSkew        Σψ·J = 0 and Ση·J = 0 for the coded Jacobian (5×5 grid, any values) (J1); the area cancels on
+                                    any tensor grid (J2); KnownBad30: J⁺⁺ alone is NOT ψ-skew (−18), mismatched weights don't cancel LIT
+SCOREBOARD v0+40  caught by a control: 1 (the mirrored ±8e-4 — opposite signs, same size — pointed at the time sum)
+                  caught by a person: 0   calls: 6 LIT · 5 DEAD
+RETRACTED: v0+39 "whole-run leftover −2e-5" as a property of the scheme — it was mostly the time sum.
+WHAT THIS BOARD CANNOT SEE: what N the late-time energy converges at. 192 is not enough on any grid (orders 0.2–0.4 at t = 0.82);
+N = 384 with the honest scheme has not been run, and the general-N Arakawa skew is proved only on the 5×5 grid.

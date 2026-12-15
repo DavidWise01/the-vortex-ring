@@ -1674,3 +1674,38 @@ theorem weighted_equal_check :
     2 * ((3*1 + (-1)*2 + (-1)*0) * (2 - 0)) + 2 * (((-1)*1 + 3*2 + (-1)*0) * (0 - 1)) + 2 * (((-1)*1 + (-1)*2 + 3*0) * (1 - 2)) = (0:Int) := by
   decide
 end FluxForms
+
+/-! ## v0+40 · ArakawaSkew — why the v0+39 budget closes, on the solver's own Jacobian.
+The η carrying in arakawa+ is M_t·(corner area) = −J/12 with J the 3-form Arakawa sum in INDEX form. J1: Σψ·J = 0 and Σ η·J = 0
+for any values (a 5×5 corner grid, ψ = η = 0 on the wall ring — the smallest grid with a full interior 3×3). J2: the corner area
+cancels between the division in M_t and the weight in the energy Σψ·M·area, so the rolling energy is untouched by the carrying on
+ANY tensor grid, stretched or not. (The general-N statement is the same telescoping; it is not proved here.) -/
+namespace ArakawaSkew
+/-! The solver's Arakawa Jacobian ×12 (index form, J⁺⁺ + J⁺ˣ + Jˣ⁺ exactly as coded) at each interior corner of a 5×5 corner
+grid (N = 4) with ψ = η = 0 on the wall ring. Interior values p_ij (ψ), e_ij (η), i, j ∈ 1..3. -/
+def J11 (p12 p21 p22 e12 e21 e22 : Int) : Int := (((p21 - 0) * (e12 - 0) - (p12 - 0) * (e21 - 0)) + (p21 * (e22 - 0) - 0 * (0 - 0) - p12 * (e22 - 0) + 0 * (0 - 0)) + (e12 * (p22 - 0) - 0 * (0 - 0) - e21 * (p22 - 0) + 0 * (0 - 0)))
+def J12 (p11 p13 p21 p22 p23 e11 e13 e21 e22 e23 : Int) : Int := (((p22 - 0) * (e13 - e11) - (p13 - p11) * (e22 - 0)) + (p22 * (e23 - e21) - 0 * (0 - 0) - p13 * (e23 - 0) + p11 * (e21 - 0)) + (e13 * (p23 - 0) - e11 * (p21 - 0) - e22 * (p23 - p21) + 0 * (0 - 0)))
+def J13 (p12 p22 p23 e12 e22 e23 : Int) : Int := (((p23 - 0) * (0 - e12) - (0 - p12) * (e23 - 0)) + (p23 * (0 - e22) - 0 * (0 - 0) - 0 * (0 - 0) + p12 * (e22 - 0)) + (0 * (0 - 0) - e12 * (p22 - 0) - e23 * (0 - p22) + 0 * (0 - 0)))
+def J21 (p11 p12 p22 p31 p32 e11 e12 e22 e31 e32 : Int) : Int := (((p31 - p11) * (e22 - 0) - (p22 - 0) * (e31 - e11)) + (p31 * (e32 - 0) - p11 * (e12 - 0) - p22 * (e32 - e12) + 0 * (0 - 0)) + (e22 * (p32 - p12) - 0 * (0 - 0) - e31 * (p32 - 0) + e11 * (p12 - 0)))
+def J22 (p11 p12 p13 p21 p23 p31 p32 p33 e11 e12 e13 e21 e23 e31 e32 e33 : Int) : Int := (((p32 - p12) * (e23 - e21) - (p23 - p21) * (e32 - e12)) + (p32 * (e33 - e31) - p12 * (e13 - e11) - p23 * (e33 - e13) + p21 * (e31 - e11)) + (e23 * (p33 - p13) - e21 * (p31 - p11) - e32 * (p33 - p31) + e12 * (p13 - p11)))
+def J23 (p12 p13 p22 p32 p33 e12 e13 e22 e32 e33 : Int) : Int := (((p33 - p13) * (0 - e22) - (0 - p22) * (e33 - e13)) + (p33 * (0 - e32) - p13 * (0 - e12) - 0 * (0 - 0) + p22 * (e32 - e12)) + (0 * (0 - 0) - e22 * (p32 - p12) - e33 * (0 - p32) + e13 * (0 - p12)))
+def J31 (p21 p22 p32 e21 e22 e32 : Int) : Int := (((0 - p21) * (e32 - 0) - (p32 - 0) * (0 - e21)) + (0 * (0 - 0) - p21 * (e22 - 0) - p32 * (0 - e22) + 0 * (0 - 0)) + (e32 * (0 - p22) - 0 * (0 - 0) - 0 * (0 - 0) + e21 * (p22 - 0)))
+def J32 (p21 p22 p23 p31 p33 e21 e22 e23 e31 e33 : Int) : Int := (((0 - p22) * (e33 - e31) - (p33 - p31) * (0 - e22)) + (0 * (0 - 0) - p22 * (e23 - e21) - p33 * (0 - e23) + p31 * (0 - e21)) + (e33 * (0 - p23) - e31 * (0 - p21) - 0 * (0 - 0) + e22 * (p23 - p21)))
+def J33 (p22 p23 p32 e22 e23 e32 : Int) : Int := (((0 - p23) * (0 - e32) - (0 - p32) * (0 - e23)) + (0 * (0 - 0) - p23 * (0 - e22) - 0 * (0 - 0) + p32 * (0 - e22)) + (0 * (0 - 0) - e32 * (0 - p22) - 0 * (0 - 0) + e23 * (0 - p22)))
+/-- J1a: Σ ψ·J(ψ, η) = 0 for ANY interior values -/
+theorem psi_skew (p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 e22 e23 e31 e32 e33 : Int) : p11 * J11 p12 p21 p22 e12 e21 e22 + p12 * J12 p11 p13 p21 p22 p23 e11 e13 e21 e22 e23 + p13 * J13 p12 p22 p23 e12 e22 e23 + p21 * J21 p11 p12 p22 p31 p32 e11 e12 e22 e31 e32 + p22 * J22 p11 p12 p13 p21 p23 p31 p32 p33 e11 e12 e13 e21 e23 e31 e32 e33 + p23 * J23 p12 p13 p22 p32 p33 e12 e13 e22 e32 e33 + p31 * J31 p21 p22 p32 e21 e22 e32 + p32 * J32 p21 p22 p23 p31 p33 e21 e22 e23 e31 e33 + p33 * J33 p22 p23 p32 e22 e23 e32 = 0 := by
+  simp only [J11, J12, J13, J21, J22, J23, J31, J32, J33, Int.mul_add, Int.mul_sub, Int.mul_zero, Int.sub_zero, Int.zero_sub, Int.add_zero, Int.mul_neg, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- J1b: Σ η·J(ψ, η) = 0 for ANY interior values -/
+theorem eta_skew (p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 e22 e23 e31 e32 e33 : Int) : e11 * J11 p12 p21 p22 e12 e21 e22 + e12 * J12 p11 p13 p21 p22 p23 e11 e13 e21 e22 e23 + e13 * J13 p12 p22 p23 e12 e22 e23 + e21 * J21 p11 p12 p22 p31 p32 e11 e12 e22 e31 e32 + e22 * J22 p11 p12 p13 p21 p23 p31 p32 p33 e11 e12 e13 e21 e23 e31 e32 e33 + e23 * J23 p12 p13 p22 p32 p33 e12 e13 e22 e32 e33 + e31 * J31 p21 p22 p32 e21 e22 e32 + e32 * J32 p21 p22 p23 p31 p33 e21 e22 e23 e31 e33 + e33 * J33 p22 p23 p32 e22 e23 e32 = 0 := by
+  simp only [J11, J12, J13, J21, J22, J23, J31, J32, J33, Int.mul_add, Int.mul_sub, Int.mul_zero, Int.sub_zero, Int.zero_sub, Int.add_zero, Int.mul_neg, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- one corner: the solver sets (area)·Ṁ = −J/12·12, so ψ·Ṁ·(area) = −ψ·J — the area cancels whatever it is -/
+theorem cancel (a m Jv q : Int) (h : a * m = -Jv) : q * (m * a) = -(q * Jv) := by
+  rw [Int.mul_comm m a, h, Int.mul_neg]
+/-- J2: on ANY tensor grid (any corner areas a_ij), with Ṁ set by area·Ṁ = −J, the rolling energy rate Σ ψ·Ṁ·(area) is 0 -/
+theorem area_weighted_skew (p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 e22 e23 e31 e32 e33 a11 a12 a13 a21 a22 a23 a31 a32 a33 m11 m12 m13 m21 m22 m23 m31 m32 m33 : Int) (h11 : a11 * m11 = -(J11 p12 p21 p22 e12 e21 e22)) (h12 : a12 * m12 = -(J12 p11 p13 p21 p22 p23 e11 e13 e21 e22 e23)) (h13 : a13 * m13 = -(J13 p12 p22 p23 e12 e22 e23)) (h21 : a21 * m21 = -(J21 p11 p12 p22 p31 p32 e11 e12 e22 e31 e32)) (h22 : a22 * m22 = -(J22 p11 p12 p13 p21 p23 p31 p32 p33 e11 e12 e13 e21 e23 e31 e32 e33)) (h23 : a23 * m23 = -(J23 p12 p13 p22 p32 p33 e12 e13 e22 e32 e33)) (h31 : a31 * m31 = -(J31 p21 p22 p32 e21 e22 e32)) (h32 : a32 * m32 = -(J32 p21 p22 p23 p31 p33 e21 e22 e23 e31 e33)) (h33 : a33 * m33 = -(J33 p22 p23 p32 e22 e23 e32)) : p11 * (m11 * a11) + p12 * (m12 * a12) + p13 * (m13 * a13) + p21 * (m21 * a21) + p22 * (m22 * a22) + p23 * (m23 * a23) + p31 * (m31 * a31) + p32 * (m32 * a32) + p33 * (m33 * a33) = 0 := by
+  rw [cancel _ _ _ _ h11, cancel _ _ _ _ h12, cancel _ _ _ _ h13, cancel _ _ _ _ h21, cancel _ _ _ _ h22, cancel _ _ _ _ h23, cancel _ _ _ _ h31, cancel _ _ _ _ h32, cancel _ _ _ _ h33]
+  have := psi_skew p11 p12 p13 p21 p22 p23 p31 p32 p33 e11 e12 e13 e21 e22 e23 e31 e32 e33
+  omega
+end ArakawaSkew

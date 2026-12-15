@@ -289,3 +289,9 @@ Appended; nothing above changed.
   budget closes to ~1e-6 (flux form: +2.1e-4), 0 step-ups on all three grids with no extra damping, peaks 19–21% sharper on stretched
   grids (gate 42). Flux-form energy figures v0+24..v0+38 included a hidden gain (+1.6e-3 over a focused run). Lean FluxForms +
   KnownBad29 (gate 2ad). records/calls-v0p39.md (6 LIT, 3 DEAD).
+
+## v0+40 (2026-12-15), appended
+- Energy books per side (swirl / rolling, exchange between them): both close to time-integration error with Arakawa + limited
+  correction; the flux form's gain sits entirely on the rolling side (gate 43). v0+39's −2e-5 was a one-ended time sum.
+  Convergence redone with the honest scheme (N = 48, 96, 192, three grids): E(0.82) not yet asymptotic at 192 (orders 0.2–0.4),
+  0 step-ups throughout. Lean ArakawaSkew + KnownBad30 (gate 2ae). records/calls-v0p40.md (6 LIT, 5 DEAD).
