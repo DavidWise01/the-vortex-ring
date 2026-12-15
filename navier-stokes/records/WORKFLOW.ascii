@@ -587,3 +587,14 @@ SCOREBOARD v0+30  caught by a control: 0   caught by a person: 1 (overlay timing
                   calls: N1 N2 N4 O1 L1 LIT · O2 LIT after fix · N3 DEAD
 WHAT THIS BOARD CANNOT SEE: first order in energy at the finest pair is one data point. Two more successive orders would be needed
 before calling the range asymptotic, and N = 768 costs about sixteen times what 384 did.
+
+== v0+31 (2026-12-15) · THE GAP OVER TIME, IN THE LAB · FOCUSED N = 384 · THE WHOLE L IS SYMMETRIC ==
+TRACK 272 · ratio curve in the lab  toy/record vs t, solid gold live; faint gold references from the N = 192 and 384 studies (G1) LIT
+TRACK 273 · focused N = 384         6845 s, one core; energy 0.9684 at 0.82 (F1)                                                    LIT
+TRACK 274 · energy order, focused   0.52 → 0.72 → 0.90: LOWER than uniform's 0.98 at the same pair (F2)                              DEAD
+TRACK 275 · peak vs record          focused 384: 94% at t = 0.5, 73% at 0.7, 56% at 0.82 (F3, F4); uniform 384: 70% / 40% / 27%      LIT
+TRACK 276 · peak error rate, t = 0.5 ÷3.58 at the finest focused pair: the peak is now converging faster than first order      [nobody asked] LIT
+TRACK 277 · Lean SymmetricZ         north(j)·w = south(j+1)·w; with Y2, every off-diagonal pair of the 5-point L is symmetric (Z1)  LIT
+SCOREBOARD v0+31  caught by a control: 0   caught by a person: 0   calls: F1 F3 F4 G1 G2 Z1 LIT · F2 DEAD
+WHAT THIS BOARD CANNOT SEE: the record itself is a computed run (gated, 768–1536) and has its own grid error at t = 0.82,
+where the finest record grid was already near its limit. "94% of the record" is code-to-code, not a fact about water.

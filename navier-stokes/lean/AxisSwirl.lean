@@ -1287,3 +1287,27 @@ theorem symmetric_r (x r hb : Nat → Int) (k : Int) (i : Nat) :
   ac_rfl
 
 end Symmetric
+
+/-! ## v0+31 · SymmetricZ — the z-part, and so the whole 5-point L.
+The z-part of the solver's L is ψ_zz with north coefficient 1/(k⁺·k̄_j) and south coefficient 1/(k⁻·k̄_j). In the weighting
+w = h̄·k̄/r (h̄ is the corner's r-width, the same along a column), north(j)·w(j) and south(j+1)·w(j+1) both cancel to
+h̄ / (k⁺·r): corner j+1's south face IS corner j's north face (Symmetric.shared_face, reused). Z1 is the cross-multiplied
+identity. Z2 packages both directions. The 5-point L has off-diagonal entries only between east–west and north–south
+neighbours, and each such pair is symmetric (Y2, Z1), so L is symmetric. That is exactly the hypothesis Smoothing.V1 used. -/
+namespace SymmetricZ
+open Symmetric
+
+/-- Z1: north(j)·w(j) = south(j+1)·w(j+1), cross-multiplied, for any z-spacing (column at radius r, r-width hb) -/
+theorem symmetric_z (z kb : Nat → Int) (hb r : Int) (j : Nat) :
+    (hb * kb j) * (westH z (j + 1) * kb (j + 1) * r) = (hb * kb (j + 1)) * (eastH z j * kb j * r) := by
+  rw [(shared_face z j).2]
+  ac_rfl
+
+/-- Z2: every off-diagonal pair of the 5-point L — east–west and north–south — is symmetric, at every corner -/
+theorem five_point_symmetric (x r hb z kb : Nat → Int) (k : Int) :
+    (∀ i, (2 * r i * hb i * k) * (westMid x (i + 1) * westH x (i + 1) * hb (i + 1) * r (i + 1))
+          = (2 * r (i + 1) * hb (i + 1) * k) * (eastMid x i * eastH x i * hb i * r i)) ∧
+    (∀ i j, (hb i * kb j) * (westH z (j + 1) * kb (j + 1) * r i) = (hb i * kb (j + 1)) * (eastH z j * kb j * r i)) :=
+  ⟨fun i => symmetric_r x r hb k i, fun i j => symmetric_z z kb (hb i) (r i) j⟩
+
+end SymmetricZ

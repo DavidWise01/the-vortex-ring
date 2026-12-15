@@ -29,6 +29,7 @@ kb17=$(LEAN_PATH=$PWD lean KnownBad17.lean 2>&1 | grep -c ': error'); echo "2r k
 kb18=$(LEAN_PATH=$PWD lean KnownBad18.lean 2>&1 | grep -c ': error'); echo "2s known-bad v0+28 (a symmetric form vanishes too, RK2 shrinks): errors=$kb18 (must be 2)"; [ "$kb18" = 2 ] || fail=1   # v0+28
 kb19=$(LEAN_PATH=$PWD lean KnownBad19.lean 2>&1 | grep -c ': error'); echo "2t known-bad v0+29 (a skew L never adds energy, a square sum is negative): errors=$kb19 (must be 2)"; [ "$kb19" = 2 ] || fail=1   # v0+29
 kb20=$(LEAN_PATH=$PWD lean KnownBad20.lean 2>&1 | grep -c ': error'); echo "2u known-bad v0+30 (the v0+24 point form is symmetric, faces are not shared): errors=$kb20 (must be 2)"; [ "$kb20" = 2 ] || fail=1   # v0+30
+kb21=$(LEAN_PATH=$PWD lean KnownBad21.lean 2>&1 | grep -c ': error'); echo "2v known-bad v0+31 (an uncentred z-coefficient is symmetric, a stretched shared face has two spacings): errors=$kb21 (must be 2)"; [ "$kb21" = 2 ] || fail=1   # v0+31
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' AxisSwirl.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 kb8=$(LEAN_PATH=$PWD lean KnownBad8.lean 2>&1 | grep -c ': error'); echo "2i known-bad v0+9 (leaky regrid keeps total, point copy keeps total): errors=$kb8 (must be 2)"; [ "$kb8" = 2 ] || fail=1   # v0+9
 cat > /tmp/ax_$$.lean <<'LEAN'

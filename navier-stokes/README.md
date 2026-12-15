@@ -239,3 +239,8 @@ Appended; nothing above changed.
 - lab.html: the recorded run now sits inside the live lab (toy-vs-record table, gold ring in 3D, mark on the slice) for the default can.
   Fourth grid N = 384 uniform: energy loss orders 0.54 → 0.71 → 0.98; a free three-grid Richardson still fails (order 0.38), a known-order
   one from 192/384 gives 0.9989. Lean Symmetric + KnownBad20 (gate 2u). records/calls-v0p30.md.
+
+## v0+31 (2026-12-15), appended
+- lab.html: toy/record ratio drawn against t in the history panel with N = 192 and N = 384 reference curves. Focused N = 384 grid:
+  peak reaches 94% of the record at t = 0.5 and 73% at 0.7; energy order 0.90 (lower than uniform). Lean SymmetricZ + KnownBad21 (gate 2v).
+  records/calls-v0p31.md (6 LIT, 1 DEAD).
