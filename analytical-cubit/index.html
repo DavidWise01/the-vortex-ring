@@ -509,4 +509,95 @@ document.getElementById("asc3").textContent=
 0     SIDEWAYS MAGNET ~~> BREAKS THE ROOM FOR g, NEVER FOR THE SINGLETON (LEAN)                     LIT
 END: NOT HOW FAST YOU GO, HOW YOU STOP; THE ROOM STAYS SHUT TO EVERYTHING BUT A SIDEWAYS FIELD`;
 </script>
+
+<!-- ===================== v0+4 · 2026-12-15 · appended (v0 to v0+3 above untouched) ===================== -->
+<header><h1>v0+4 · <b>the shake moves</b>, and one stamp comes back</h1>
+<div class="sub">gate PASS · 11 LIT · 2 DEAD · 3 VOID · 1 RETRACTED (v0+3's leak × 0.1) · Lean: S_z commutes, every setting</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+4</h2>
+<p><b>First, a take-back.</b> Last time I said the soft landing spilled ten times fewer electrons. That was wrong. I measured the spill by sliding down <b>and back up</b>, and some spilled electrons hopped back in on the way up, which hid them. Measured on one slide, the soft landing spills a <b>little more</b> than the old ramp (2 in 10,000 vs 1 in 10,000). Both are tiny, and I'm taking that stamp back.</p>
+<p>What still holds: the soft landing <b>smears much less</b> when the tilt shakes.</p>
+<p><b>Now the shake can change during the slide</b>, like real noise: lots of slow wobble, a little fast jitter (that mix is called 1/f). Slow wobble acts like the old frozen shake, and the soft landing still wins: <b>94%</b> contrast vs <b>65%</b>. Very fast jitter mostly cancels itself out: both ramps stay above 99%.</p>
+<p><b>A slow voltage source</b> blurs every ramp. For the same job the soft landing still smears less at every speed we tried. But at one source speed, where the blur matches the ramp's own pace, it spills 1 in 100. That's a speed to avoid.</p>
+<p>And a proof: the "spin count" never changes under anything the swap uses. That's the one-line reason the room stays shut. A sideways magnet changes it, and so does a <b>spin-flipping hop</b> (spin–orbit), which real chips have.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+4</h3><div class="k">what holds, what died, what came back</div>
+<div class="board" style="border:2px solid #ff6a5c;padding:8px;border-radius:4px;margin-bottom:8px"><b style="color:#ff6a5c">RETRACTED · v0+3 R3 (leak half)</b><div>"soft landing: leak × 0.1" was a round-trip interference artefact. On a single pass: C 2.0e-4 vs A 1.0e-4. The smear half stands; whole-pulse R5 and R6 stand.</div></div>
+<table>
+<tr><td>1/f noise</td><td>C 0.940 · A 0.645 (phase model) <span class="st LIT">LIT</span></td></tr>
+<tr><td>five-level 1/f</td><td>contrast 0.896 ± 0.014 vs 0.908 <span class="st LIT">LIT</span></td></tr>
+<tr><td>fast noise</td><td>A 0.9964 · C 0.9982 <span class="st LIT">LIT</span></td></tr>
+<tr><td>same job, slow source</td><td>smear C 4.06 vs A 11.02; C below A up to τ_rc 3 <span class="st LIT">LIT</span></td></tr>
+<tr><td>single-pass leak</td><td>C never beats A; C spikes to 1.1e-2 at τ_rc 0.3 <span class="st DEAD">DEAD</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+4</b><div>scorer runs 2 + 1 spot check · gate 1 (2 min) · Lean compile 1, clean · ≈ 18 tool calls this turn</div><div>wasted: the first rise-time pass (F1–F3, void)</div><div>next: spin–orbit (Hso) in the five-level model, ≈ 1 sim change + 2 calls</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: the soft landing's single-pass leak is worse, and v0+3 said otherwise. <i>Recorded; LIT retracted.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+4</h3><div class="k">calls before runs · scored after</div><table id="calls4"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DotV4</b><div>sz_commutes: [S_z, H] = 0, all 25 entries, every integer t, e, d, b</div><div>KnownBad5: sz_commutes_transverse ✗ · sz_commutes_spin_orbit ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"noise that changes during the pulse"</b> → <b>time-correlated (coloured) noise</b>; here <b>1/f charge noise</b>, built as a sum of <b>Ornstein–Uhlenbeck</b> processes.</div>
+<div><b>"fast jitter cancels"</b> → <b>motional narrowing</b>.</div>
+<div><b>"how a pulse hears noise"</b> → its <b>filter function</b>: the Fourier transform of the sensitivity g(s) = J′(ε(s)). Predicted to 0.006.</div>
+<div><b>"the spill"</b> → <b>leakage</b>, which must be measured <b>single-pass</b> or as full-pulse error, never as a round trip.</div>
+<div><b>"spin-flipping hop"</b> → <b>spin–orbit coupling</b>: it breaks S_z conservation, so it can open the room.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · how each ramp hears noise</h3><div class="k">sensitivity g(s) = J′(ε(s)) along the pulse · A gold, C green · drag</div>
+<canvas id="x3" width="420" height="300"></canvas><div class="out" id="xo3"></div></div>
+<div class="w w4"><h3>W4 · 2D · shake it, three ways</h3><div class="k">live Monte Carlo of the phase model · 400 paths each</div>
+<canvas id="x4" width="420" height="230"></canvas>
+<button data-m="QS">frozen</button><button data-m="1f">1/f</button><button data-m="FAST">fast</button>
+<label>noise rms σ <input type="range" id="xs" min="10" max="300" value="100"></label>
+<div class="out" id="xo4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the slow source</h3><div class="k">same-job smear (tall) and single-pass leak (glow) vs source rise time · drag</div>
+<canvas id="x5" width="420" height="300"></canvas><div class="out" id="xo5"></div>
+<div class="orn">ORNAMENT: the glow · spin–orbit NOT yet in the model</div></div>
+</div>
+<pre class="ascii" id="asc4"></pre>
+<script>
+"use strict";
+const V4={"MC": {"A_QS": 0.5387227795056828, "A_1f": 0.6449074290147881, "A_FAST": 0.9964074677710885, "C_QS": 0.922189388785888, "C_1f": 0.9402813363558125, "C_FAST": 0.9982388126392859}, "FF": {"A_1f": 0.6508936520747363, "A_FAST": 0.996232127613169, "C_1f": 0.9391468091007438, "C_FAST": 0.9981832632053994}, "rise": [[0.01, 1.8562957389892558, 11.01848837543036, 0.00010177254408353424, 3.8879975720597235, 4.056432459654445, 0.00019901033429895918], [0.1, 1.8608292294679982, 11.019896875501075, 9.305586382754087e-05, 3.95147588588656, 4.072077513722801, 0.0006960656062018523], [0.3, 1.9016567273164053, 11.032558232937506, 5.873698088578342e-05, 4.562098857349961, 4.102796191188383, 0.011361170074290255], [1.0, 2.4588207026060287, 11.16845322694831, 1.1116257924948968e-05, 9.244119498468425, 4.007960724107105, 0.00015602813006991478], [3.0, 4.154945757559968, 9.255852636214165, 9.494018155983135e-07, 23.805673466213996, 3.652535398475887, 0.0005248807189087474]], "M6": {"c": 0.8961396003461359, "se": 0.014315668148720423, "p": 0.9082177427860793}};
+const C4=[["M1","frozen reproduces 5-level","LIT",".539/.922"],["M2","1/f: C beats A ≥ .15","LIT","+0.295"],["M3","fast: both ≥ .99","LIT",".996/.998"],["M4","filter function = MC","LIT","0.006"],["M5","KB per-step σ .1","DEAD","silent"],["M5b","KB per-step σ 5","LIT",".71→.85"],["M6","5-level 1/f spot check","LIT","0.896"],["F1–3","first rise-time pass","VOID","metric"],["F4","C's single-pass leak lower","DEAD","2e-4 vs 1e-4"],["F5","same job: C smears less","LIT","4.06/11.02"],["F6","KB slow source eats C","LIT","0.63%"],["L13","S_z commutes, all t e d b","LIT","Lean"],["L14","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls4").innerHTML=C4.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]==="VOID"?"AMB":c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const U0c=Math.atan(-4000/Math.sqrt(8)),A8c=Math.sqrt(8),JONc=Jf(0);
+function pathC(des,dt){const T=des==="A"?Math.abs(U0c)/(.02*A8c):4,hold=(des==="A"?4:7)*(2*Math.PI/8)/JONc;const u=des==="A"?x=>U0c*(1-x):x=>U0c*(1-Math.sin(Math.PI*x/2));
+ const n=Math.round(T/dt),h=T/n,up=[];for(let k=0;k<n;k++)up.push(A8c*Math.tan(u((k+.5)/n)));const nh=Math.round(hold/h);return[up.concat(Array(nh).fill(0),up.slice().reverse()),h]}
+// W3
+const x3=document.getElementById("x3"),qq3=x3.getContext("2d");let rq3=.5,dq3=null;
+x3.onpointerdown=e=>dq3=e.clientX;addEventListener("pointermove",e=>{if(dq3===null)return;rq3+=(e.clientX-dq3)*.01;dq3=e.clientX;draw3e()});addEventListener("pointerup",()=>dq3=null);
+function draw3e(){const W=x3.width,H=x3.height;qq3.clearRect(0,0,W,H);[["A","#d6a85a",-.35],["C","#7ee2a8",.35]].forEach(([des,col,z])=>{const[p,h]=pathC(des,.05);
+ qq3.beginPath();p.forEach((e,i)=>{const q=proj([(i*h/60-.5)*2.6,Jp(e)*1.6-.4,z],rq3,.35,W/2,H/2+10,110);i?qq3.lineTo(q[0],q[1]):qq3.moveTo(q[0],q[1])});qq3.strokeStyle=col;qq3.lineWidth=2;qq3.shadowColor=col;qq3.shadowBlur=8;qq3.stroke();qq3.shadowBlur=0;
+ let S=0;p.forEach(e=>S+=Jp(e)*h);qq3.fillStyle=col;qq3.font="11px monospace";qq3.fillText(`${des}: ∫g = ${S.toFixed(2)}`,8,z<0?16:30)});
+ qq3.fillStyle="#aa9cae";qq3.font="10px monospace";qq3.fillText("time → (0 to 60) · height: g = how hard the phase hears the tilt",8,H-8)}
+draw3e();document.getElementById("xo3").textContent="Frozen noise hears the AREA under g (C ≈ 4.1, A ≈ 11.2, holds included).\nFast noise hears ∫g² (hand estimate: C ≈ 1.3, A ≈ 3.7): a smaller gap, but C still wins.\n1/f sits between, mostly frozen over a pulse this short.";
+// W4
+const x4=document.getElementById("x4"),qq4=x4.getContext("2d");let mode="1f";
+function gauss(){return Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(2*Math.PI*Math.random())}
+function vis(des,model,sig,N=400){const[p,h]=pathC(des,.05),n=p.length;let re=0,im=0;const rates=model==="1f"?[...Array(15).keys()].map(k=>10**(-6+7*k/14)):[10],ss=model==="1f"?sig/Math.sqrt(15):sig;
+ const J0=p.map(e=>Jf(e));for(let m=0;m<N;m++){let ph=0;if(model==="QS"){const dl=sig*gauss();for(let k=0;k<n;k++)ph+=(Jf(p[k]+dl)-J0[k])*h}
+  else{const x=rates.map(()=>ss*gauss()),a=rates.map(r=>Math.exp(-r*h)),b=a.map(v=>ss*Math.sqrt(1-v*v));for(let k=0;k<n;k++){let dl=0;for(let j=0;j<x.length;j++)dl+=x[j];ph+=(Jf(p[k]+dl)-J0[k])*h;for(let j=0;j<x.length;j++)x[j]=a[j]*x[j]+b[j]*gauss()}}
+  re+=Math.cos(ph);im+=Math.sin(ph)}return Math.hypot(re,im)/N}
+function draw4e(){const sig=+document.getElementById("xs").value/1000,W=x4.width,H=x4.height;const va=vis("A",mode,sig),vc=vis("C",mode,sig);qq4.clearRect(0,0,W,H);
+ [[va,"#d6a85a","A arctan"],[vc,"#7ee2a8","C soft landing"]].forEach(([v,col,l],i)=>{const x=50+i*190,h=(H-60)*v;qq4.fillStyle=col;qq4.shadowColor=col;qq4.shadowBlur=12;qq4.fillRect(x,H-30-h,120,h);qq4.shadowBlur=0;qq4.fillStyle="#f1e8f2";qq4.font="12px monospace";qq4.textAlign="center";qq4.fillText(l,x+60,H-12);qq4.fillText(v.toFixed(3),x+60,H-36-h)});qq4.textAlign="left";
+ document.getElementById("xo4").textContent=`${mode==="QS"?"frozen":mode} noise, rms ${sig.toFixed(3)}: visibility A ${va.toFixed(3)}, C ${vc.toFixed(3)}\nrecorded at σ 0.1 (2000 paths): A ${V4.MC["A_"+mode].toFixed(3)}, C ${V4.MC["C_"+mode].toFixed(3)}\nfive-level 1/f spot check (C): contrast ${V4.M6.c.toFixed(3)} ± ${V4.M6.se.toFixed(3)} vs ${V4.M6.p.toFixed(3)}`}
+document.querySelectorAll("button[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw4e()});document.getElementById("xs").oninput=draw4e;draw4e();
+// W5
+const x5=document.getElementById("x5"),qq5=x5.getContext("2d");let rq5=.5,dq5=null;
+x5.onpointerdown=e=>dq5=e.clientX;addEventListener("pointermove",e=>{if(dq5===null)return;rq5+=(e.clientX-dq5)*.01;dq5=e.clientX;draw5e()});addEventListener("pointerup",()=>dq5=null);
+function draw5e(){const W=x5.width,H=x5.height;qq5.clearRect(0,0,W,H);
+ V4.rise.forEach((r,i)=>{[[r[2],r[3],"#d6a85a",-.35],[r[5],r[6],"#7ee2a8",.35]].forEach(([S,L,col,z])=>{const x=(i-2)*.55,b=proj([x,-.6,z],rq5,.35,W/2,H/2+20,110),t=proj([x,-.6+S/8,z],rq5,.35,W/2,H/2+20,110);
+  qq5.strokeStyle=col;qq5.lineWidth=12*b[3];qq5.beginPath();qq5.moveTo(b[0],b[1]);qq5.lineTo(t[0],t[1]);qq5.stroke();const g=Math.max(0,(Math.log10(L)+7)/5);qq5.fillStyle=`rgba(255,106,92,${g})`;qq5.shadowColor="#ff6a5c";qq5.shadowBlur=20*g;qq5.beginPath();qq5.arc(t[0],t[1]-6,5+10*g,0,7);qq5.fill();qq5.shadowBlur=0});
+  const lb=proj([(i-2)*.55,-.75,0],rq5,.35,W/2,H/2+20,110);qq5.fillStyle="#aa9cae";qq5.font="10px monospace";qq5.textAlign="center";qq5.fillText("τ "+r[0],lb[0],lb[1]+12)});qq5.textAlign="left";
+ qq5.fillStyle="#aa9cae";qq5.fillText("gold A · green C · bar = smear · red glow = leak (log)",8,14)}
+draw5e();document.getElementById("xo5").textContent="τ_rc   smear A / C     leak A / C\n"+V4.rise.map(r=>`${String(r[0]).padEnd(5)}  ${r[2].toFixed(2)} / ${r[5].toFixed(2)}    ${r[3].toExponential(1)} / ${r[6].toExponential(1)}`).join("\n")+"\nC smears less everywhere; on leak it never wins, and τ 0.3 is a speed to avoid.";
+document.getElementById("asc4").textContent=
+`v0+4 NUMBERING: the line number is the visibility or leak it reports, as a percent
+94   1/f NOISE, SOFT LANDING ~~> 0.940 (OLD RAMP 0.645) ~~> FIVE-LEVEL CHECK 0.896 ± 0.014       LIT
+99   FAST NOISE ~~> BOTH ABOVE 0.996: IT CANCELS ITSELF                                      LIT
+0.02 SINGLE-PASS LEAK, SOFT LANDING ~~> 2e-4 vs 1e-4: WORSE, NOT BETTER                      DEAD
+0.02.1 v0+3's "leak x 0.1" was a round-trip artefact ~~> LIT RETRACTED
+1    SLOW SOURCE AT τ 0.3 ~~> SOFT LANDING LEAKS 1e-2                                          LIT (a speed to avoid)
+1.1  lengthen the landing or round the source corner below τ 0.1
+37   SAME-JOB SMEAR, C ÷ A ~~> 4.06 / 11.02, HOLDS TO τ 3                                      LIT
+0    [S_z, H] ~~> ZERO, EVERY t e d b (LEAN) ~~> SPIN–ORBIT AND SIDEWAYS FIELDS BREAK IT        LIT
+END: THE SHAKE THAT MOVES MOSTLY STILL LOOKS FROZEN; ONE STAMP CAME BACK; THE ROOM'S LOCK IS S_z`;
+</script>
 </body></html>

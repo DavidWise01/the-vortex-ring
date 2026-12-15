@@ -17,6 +17,8 @@ kbo3=$(LEAN_PATH=$PWD lean KnownBad3.lean 2>&1); kb3=$(grep -c ': error' <<<"$kb
 echo "2c known-bad v0+2 (switch kills the singleton, same-sign tunnel spares T0): errors=$kb3 by-decide=$kd3 (must be 2 and 2)"; [ "$kb3" = 2 ] && [ "$kd3" = 2 ] || fail=1   # v0+2
 kbo4=$(LEAN_PATH=$PWD lean KnownBad4.lean 2>&1); kb4=$(grep -c ': error' <<<"$kbo4"); kd4=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo4")
 echo "2d known-bad v0+3 (transverse field keeps g, gradient spares the singleton): errors=$kb4 by-decide=$kd4 (must be 2 and 2)"; [ "$kb4" = 2 ] && [ "$kd4" = 2 ] || fail=1   # v0+3
+kbo5=$(LEAN_PATH=$PWD lean KnownBad5.lean 2>&1); kb5=$(grep -c ': error' <<<"$kbo5"); kd5=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo5")
+echo "2e known-bad v0+4 (S_z commutes with a transverse field, with spin-flip tunnelling): errors=$kb5 by-decide=$kd5 (must be 2 and 2)"; [ "$kb5" = 2 ] && [ "$kd5" = 2 ] || fail=1   # v0+4
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -43,4 +45,6 @@ echo "4b simulator calls v0+1 (five levels, the pulse):"; sim1=$(python3 ../test
 echo "4c simulator calls v0+2 (offset derived, tilt noise):"; sim2=$(python3 ../tests/run_calls_v2.py); rc2=$?; sed 's/^/   /' <<<"$sim2"; [ $rc2 = 0 ] || fail=1   # v0+2
 echo "4d simulator calls v0+3 (ramp shape, the last 0.017):"; sim3=$(python3 ../tests/run_calls_v3.py); rc3=$?; sed 's/^/   /' <<<"$sim3"; [ $rc3 = 0 ] || fail=1   # v0+3
 echo "4e simulator calls v0+3 (zero-speed landing in a whole pulse, five-level):"; sim3c=$(python3 ../tests/run_calls_v3c.py); rc3c=$?; sed 's/^/   /' <<<"$sim3c"; [ $rc3c = 0 ] || fail=1   # v0+3
+echo "4f simulator calls v0+4 (noise during the pulse, rise time):"; sim4=$(python3 ../tests/run_calls_v4.py); rc4=$?; sed 's/^/   /' <<<"$sim4"; [ $rc4 = 0 ] || fail=1   # v0+4
+echo "4g five-level 1/f spot check v0+4:"; sim4b=$(python3 ../tests/run_calls_v4b.py 24); rc4b=$?; sed 's/^/   /' <<<"$sim4b"; [ $rc4b = 0 ] || fail=1   # v0+4
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

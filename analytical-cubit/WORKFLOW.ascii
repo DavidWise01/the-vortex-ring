@@ -51,3 +51,13 @@ T25 control  ~~> 2-level shortcut drifted 3.7e-2 on the fast ramp; R6 redone in 
 SCOREBOARD v0+3: caught by a control 1 · caught by a person 0 · retracted LIT none
 The board cannot see: whether the landing ramp's advantage survives noise that changes within a pulse, or a
 finite rise time in the real voltage source.
+
+---- v0+4 · 2026-12-15 · appended ----
+T26 1/f      ~~> noise varying in-pulse: C 0.940 vs A 0.645 (phase model); five-level 0.896 ± 0.014 vs 0.908 ~~> LIT
+T27 fast     ~~> motional narrowing: both ≥ 0.996; filter function = Monte Carlo to 0.006 ~~> LIT
+T28 rise     ~~> same job: C smear 4.06 vs A 11.02, holds to τ_rc 3 ~~> LIT; single-pass leak C 2e-4 vs A 1e-4 ~~> DEAD
+T29 retract  ~~> v0+3 R3 leak × 0.1 was a round-trip interference artefact ~~> RETRACTED LIT [P]
+T30 Lean     ~~> total S_z commutes with the full swap Hamiltonian, every t e d b; spin–orbit and transverse do not ~~> LIT
+T31 control  ~~> M5 known-bad silent [C]; F1–F3 voided on re-examination [P]
+SCOREBOARD v0+4: caught by a control 1 · caught by a person 2 (the round-trip metric; F1–F3) · retracted LIT 1 (v0+3 R3, leak half)
+The board cannot see: spin–orbit coupling (now named in Lean as the thing that breaks the room), or noise in ΔB itself.

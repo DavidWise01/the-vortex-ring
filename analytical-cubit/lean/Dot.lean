@@ -223,3 +223,77 @@ def Hx (i j : Fin 5) : Int :=
 theorem transverse_spares_singlet : ∀ i, mv5 Hx sg5 i = 0 := by decide
 
 end DotV3
+
+/-
+  v0+4 · 2026-12-15 · appended. Rec 3: total S_z commutes with the whole swap Hamiltonian, for every integer
+  tunnelling t, tilt e, gradient d and uniform field b. That is the one-line reason the room of v0+3 stays closed.
+-/
+namespace DotV4
+open DotV1 DotV2 DotV3
+
+/-- [Z5, A] entry (i, j), written out over the five basis states -/
+def commZ (A : Fin 5 → Fin 5 → Int) (i j : Fin 5) : Int :=
+  (Z5 i 0 * A 0 j + Z5 i 1 * A 1 j + Z5 i 2 * A 2 j + Z5 i 3 * A 3 j + Z5 i 4 * A 4 j)
+  - (A i 0 * Z5 0 j + A i 1 * Z5 1 j + A i 2 * Z5 2 j + A i 3 * Z5 3 j + A i 4 * Z5 4 j)
+
+theorem ha00 (t e d b : Int) : Hall t e d b 0 0 = b := rfl
+theorem ha01 (t e d b : Int) : Hall t e d b 0 1 = 0 := rfl
+theorem ha02 (t e d b : Int) : Hall t e d b 0 2 = 0 := rfl
+theorem ha03 (t e d b : Int) : Hall t e d b 0 3 = 0 := rfl
+theorem ha04 (t e d b : Int) : Hall t e d b 0 4 = 0 := rfl
+theorem ha10 (t e d b : Int) : Hall t e d b 1 0 = 0 := rfl
+theorem ha11 (t e d b : Int) : Hall t e d b 1 1 = d := rfl
+theorem ha12 (t e d b : Int) : Hall t e d b 1 2 = 0 := rfl
+theorem ha13 (t e d b : Int) : Hall t e d b 1 3 = 0 := rfl
+theorem ha14 (t e d b : Int) : Hall t e d b 1 4 = t := rfl
+theorem ha20 (t e d b : Int) : Hall t e d b 2 0 = 0 := rfl
+theorem ha21 (t e d b : Int) : Hall t e d b 2 1 = 0 := rfl
+theorem ha22 (t e d b : Int) : Hall t e d b 2 2 = -d := rfl
+theorem ha23 (t e d b : Int) : Hall t e d b 2 3 = 0 := rfl
+theorem ha24 (t e d b : Int) : Hall t e d b 2 4 = -t := rfl
+theorem ha30 (t e d b : Int) : Hall t e d b 3 0 = 0 := rfl
+theorem ha31 (t e d b : Int) : Hall t e d b 3 1 = 0 := rfl
+theorem ha32 (t e d b : Int) : Hall t e d b 3 2 = 0 := rfl
+theorem ha33 (t e d b : Int) : Hall t e d b 3 3 = -b := rfl
+theorem ha34 (t e d b : Int) : Hall t e d b 3 4 = 0 := rfl
+theorem ha40 (t e d b : Int) : Hall t e d b 4 0 = 0 := rfl
+theorem ha41 (t e d b : Int) : Hall t e d b 4 1 = t := rfl
+theorem ha42 (t e d b : Int) : Hall t e d b 4 2 = -t := rfl
+theorem ha43 (t e d b : Int) : Hall t e d b 4 3 = 0 := rfl
+theorem ha44 (t e d b : Int) : Hall t e d b 4 4 = -e := rfl
+theorem hz00 : Z5 0 0 = 2 := rfl
+theorem hz01 : Z5 0 1 = 0 := rfl
+theorem hz02 : Z5 0 2 = 0 := rfl
+theorem hz03 : Z5 0 3 = 0 := rfl
+theorem hz04 : Z5 0 4 = 0 := rfl
+theorem hz10 : Z5 1 0 = 0 := rfl
+theorem hz11 : Z5 1 1 = 0 := rfl
+theorem hz12 : Z5 1 2 = 0 := rfl
+theorem hz13 : Z5 1 3 = 0 := rfl
+theorem hz14 : Z5 1 4 = 0 := rfl
+theorem hz20 : Z5 2 0 = 0 := rfl
+theorem hz21 : Z5 2 1 = 0 := rfl
+theorem hz22 : Z5 2 2 = 0 := rfl
+theorem hz23 : Z5 2 3 = 0 := rfl
+theorem hz24 : Z5 2 4 = 0 := rfl
+theorem hz30 : Z5 3 0 = 0 := rfl
+theorem hz31 : Z5 3 1 = 0 := rfl
+theorem hz32 : Z5 3 2 = 0 := rfl
+theorem hz33 : Z5 3 3 = -2 := rfl
+theorem hz34 : Z5 3 4 = 0 := rfl
+theorem hz40 : Z5 4 0 = 0 := rfl
+theorem hz41 : Z5 4 1 = 0 := rfl
+theorem hz42 : Z5 4 2 = 0 := rfl
+theorem hz43 : Z5 4 3 = 0 := rfl
+theorem hz44 : Z5 4 4 = 0 := rfl
+
+/-- L13: every one of the 25 commutator entries vanishes, for all integers t, e, d, b -/
+theorem sz_commutes (t e d b : Int) : commZ (Hall t e d b) 0 0 = 0 ∧ commZ (Hall t e d b) 0 1 = 0 ∧ commZ (Hall t e d b) 0 2 = 0 ∧ commZ (Hall t e d b) 0 3 = 0 ∧ commZ (Hall t e d b) 0 4 = 0 ∧ commZ (Hall t e d b) 1 0 = 0 ∧ commZ (Hall t e d b) 1 1 = 0 ∧ commZ (Hall t e d b) 1 2 = 0 ∧ commZ (Hall t e d b) 1 3 = 0 ∧ commZ (Hall t e d b) 1 4 = 0 ∧ commZ (Hall t e d b) 2 0 = 0 ∧ commZ (Hall t e d b) 2 1 = 0 ∧ commZ (Hall t e d b) 2 2 = 0 ∧ commZ (Hall t e d b) 2 3 = 0 ∧ commZ (Hall t e d b) 2 4 = 0 ∧ commZ (Hall t e d b) 3 0 = 0 ∧ commZ (Hall t e d b) 3 1 = 0 ∧ commZ (Hall t e d b) 3 2 = 0 ∧ commZ (Hall t e d b) 3 3 = 0 ∧ commZ (Hall t e d b) 3 4 = 0 ∧ commZ (Hall t e d b) 4 0 = 0 ∧ commZ (Hall t e d b) 4 1 = 0 ∧ commZ (Hall t e d b) 4 2 = 0 ∧ commZ (Hall t e d b) 4 3 = 0 ∧ commZ (Hall t e d b) 4 4 = 0 := by
+  refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> simp only [commZ, ha00, ha01, ha02, ha03, ha04, ha10, ha11, ha12, ha13, ha14, ha20, ha21, ha22, ha23, ha24, ha30, ha31, ha32, ha33, ha34, ha40, ha41, ha42, ha43, ha44, hz00, hz01, hz02, hz03, hz04, hz10, hz11, hz12, hz13, hz14, hz20, hz21, hz22, hz23, hz24, hz30, hz31, hz32, hz33, hz34, hz40, hz41, hz42, hz43, hz44] <;> omega
+
+/-- spin-flip tunnelling (a spin–orbit term): uu ↔ (0,2). Kept for the known-bad and as the named threat. -/
+def Hso (i j : Fin 5) : Int :=
+  match i.val, j.val with
+  | 0, 4 => 1 | 4, 0 => 1 | _, _ => 0
+
+end DotV4
