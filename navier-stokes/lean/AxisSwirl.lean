@@ -1544,3 +1544,64 @@ theorem smooth_is_linear (d0 d1 d2 b0 b1 b2 e : Int) :
   simp only [A0, A1, A2, sq, Int.mul_zero, Int.add_zero]
   refine ⟨?_, ?_, ?_⟩ <;> ac_rfl
 end WenoZ
+
+/-! ## v0+37 · WenoBlend — connecting W1 (exact candidates) to Z1 (WENO-Z weights).
+Five cells of ANY widths w1…w5, face between the 3rd and 4th. p0 (cells 1–3) and p2 (cells 3–5) get their width-aware
+numerators here (the middle one is WidthAware). Then: candidates that are each exact, blended with ANY weights over a
+common denominator, give the face value back; with the WenoZ weights the denominators are all positive. -/
+namespace WenoBlend
+open WidthAware
+/-- six times the average of a·x² + b·x + c over a left cell [−(X+w), −X] and a right cell [Y, Y+w] (numerals as sums) -/
+def L6 (a b c X w : Int) : Int := (a+a)*(X*X + X*(X+w) + (X+w)*(X+w)) - (b+b+b)*(X+X+w) + (c+c+c+c+c+c)
+def R6 (a b c Y w : Int) : Int := (a+a)*(Y*Y + Y*(Y+w) + (Y+w)*(Y+w)) + (b+b+b)*(Y+Y+w) + (c+c+c+c+c+c)
+/-- p0: cells of widths w1, w2, w3 ending at the face; numerators k1, −k2, k3 over D0 -/
+def k1 (_w1 w2 w3 : Int) : Int := w3*((w2+w3)*(w2+w3))
+def k2 (w1 w2 w3 : Int) : Int := w3*(w1*w1 + (w1*w2+w1*w2+w1*w2) + (w1*w3+w1*w3) + (w2*w2+w2*w2+w2*w2) + (w2*w3+w2*w3+w2*w3+w2*w3) + w3*w3)
+def k3 (w1 w2 w3 : Int) : Int := (w1*w2 + (w1*w3+w1*w3) + w2*w2 + (w2*w3+w2*w3+w2*w3+w2*w3) + (w3*w3+w3*w3+w3*w3))*(w1+w2)
+def D0 (w1 w2 w3 : Int) : Int := (w1+w2)*(w2+w3)*(w1+w2+w3)
+/-- p2: cells of widths w3, w4, w5 starting one cell left of the face; numerators m1, m2, −m3 over D2 -/
+def m1 (_w3 w4 w5 : Int) : Int := w4*((w4+w5)*(w4+w5))
+def m2 (w3 w4 w5 : Int) : Int := w3*((w3*w4+w3*w4) + w3*w5 + (w4*w4+w4*w4+w4*w4) + (w4*w5+w4*w5+w4*w5) + w5*w5)
+def m3 (w3 w4 _w5 : Int) : Int := w3*w4*(w3+w4)
+def D2 (w3 w4 w5 : Int) : Int := (w3+w4)*(w4+w5)*(w3+w4+w5)
+/-- L1a: the width-aware p0 reproduces every quadratic's face value on ANY widths -/
+theorem p0_exact (a b c w1 w2 w3 : Int) :
+    k1 w1 w2 w3 * L6 a b c (w2+w3) w1 + k3 w1 w2 w3 * A60 a b c w3 = (c+c+c+c+c+c) * D0 w1 w2 w3 + k2 w1 w2 w3 * L6 a b c w3 w2 := by
+  simp only [k1, k2, k3, D0, L6, A60, Int.mul_add, Int.mul_sub, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- L1b: the width-aware p2 reproduces every quadratic's face value on ANY widths -/
+theorem p2_exact (a b c w3 w4 w5 : Int) :
+    m1 w3 w4 w5 * A60 a b c w3 + m2 w3 w4 w5 * A6p a b c w4 = (c+c+c+c+c+c) * D2 w3 w4 w5 + m3 w3 w4 w5 * R6 a b c w4 w5 := by
+  simp only [m1, m2, m3, D2, R6, A60, A6p, Int.mul_add, Int.mul_sub, Int.mul_comm, Int.mul_left_comm]
+  omega
+/-- the abstract step: candidates that are each exact (n_k = d_k·G), blended with ANY weights A_k over the common denominator,
+    give G back — weights that sum to their own total do not care what the candidates' denominators were -/
+theorem blend (A0 A1 A2 n0 n1 n2 d0 d1 d2 G : Int) (h0 : n0 = d0 * G) (h1 : n1 = d1 * G) (h2 : n2 = d2 * G) :
+    A0 * n0 * (d1 * d2) + A1 * n1 * (d0 * d2) + A2 * n2 * (d0 * d1) = (A0 + A1 + A2) * G * (d0 * d1 * d2) := by
+  subst h0 h1 h2
+  simp only [Int.mul_add, Int.mul_comm, Int.mul_left_comm]
+/-- L2: five cells of ANY positive widths w1…w5 (face between the 3rd and 4th), ANY quadratic, and the WENO-Z weights for ANY
+    smoothness values β ≥ 0, any τ, ε > 0, linear weights > 0. Writing each candidate's scaled face value as n_k (exact numerator
+    over D_k), the WENO-Z blend over the common denominator equals 6c — the face value, scaled — and every denominator in it
+    is positive, so the blend IS the face value. -/
+theorem blend_exact (a b c w1 w2 w3 w4 w5 d0 d1 d2 b0 b1 b2 e t : Int)
+    (hw1 : 0 < w1) (hw2 : 0 < w2) (hw3 : 0 < w3) (hw4 : 0 < w4) (hw5 : 0 < w5)
+    (h0 : 0 < d0) (h1 : 0 < d1) (h2 : 0 < d2) (g0 : 0 ≤ b0) (g1 : 0 ≤ b1) (g2 : 0 ≤ b2) (he : 0 < e) :
+    let q0 := k1 w1 w2 w3 * L6 a b c (w2+w3) w1 + k3 w1 w2 w3 * A60 a b c w3 - k2 w1 w2 w3 * L6 a b c w3 w2
+    let q1 := n0 w2 w3 w4 * A60 a b c w3 + np w2 w3 w4 * A6p a b c w4 - nm w2 w3 w4 * A6m a b c w2 w3
+    let q2 := m1 w3 w4 w5 * A60 a b c w3 + m2 w3 w4 w5 * A6p a b c w4 - m3 w3 w4 w5 * R6 a b c w4 w5
+    let Z0 := WenoZ.A0 d0 b0 b1 b2 e t
+    let Z1 := WenoZ.A1 d1 b0 b1 b2 e t
+    let Z2 := WenoZ.A2 d2 b0 b1 b2 e t
+    Z0 * q0 * (den w2 w3 w4 * D2 w3 w4 w5) + Z1 * q1 * (D0 w1 w2 w3 * D2 w3 w4 w5) + Z2 * q2 * (D0 w1 w2 w3 * den w2 w3 w4)
+      = (Z0 + Z1 + Z2) * (c+c+c+c+c+c) * (D0 w1 w2 w3 * den w2 w3 w4 * D2 w3 w4 w5)
+    ∧ 0 < Z0 + Z1 + Z2 ∧ 0 < D0 w1 w2 w3 ∧ 0 < den w2 w3 w4 ∧ 0 < D2 w3 w4 w5 := by
+  intro q0 q1 q2 Z0 Z1 Z2
+  have e0 : q0 = D0 w1 w2 w3 * (c+c+c+c+c+c) := by have := p0_exact a b c w1 w2 w3; rw [Int.mul_comm (D0 w1 w2 w3)]; simp only [q0]; omega
+  have e1 : q1 = den w2 w3 w4 * (c+c+c+c+c+c) := by have := exact_quadratic a b c w2 w3 w4; rw [Int.mul_comm (den w2 w3 w4)]; simp only [q1]; omega
+  have e2 : q2 = D2 w3 w4 w5 * (c+c+c+c+c+c) := by have := p2_exact a b c w3 w4 w5; rw [Int.mul_comm (D2 w3 w4 w5)]; simp only [q2]; omega
+  have hz := WenoZ.weights_ok d0 d1 d2 b0 b1 b2 e t h0 h1 h2 g0 g1 g2 he
+  refine ⟨blend Z0 Z1 Z2 q0 q1 q2 _ _ _ _ e0 e1 e2, by omega,
+    by unfold D0; exact Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega), den_pos _ _ _ hw2 hw3 hw4,
+    by unfold D2; exact Int.mul_pos (Int.mul_pos (by omega) (by omega)) (by omega)⟩
+end WenoBlend

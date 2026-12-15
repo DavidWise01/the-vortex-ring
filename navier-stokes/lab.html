@@ -45,8 +45,8 @@ canvas.mini{width:100%;display:block;border-radius:9px;border:1px solid var(--li
   <div class="grid2"><button class="btn on" data-p="can">1 · Our can</button><button class="btn" data-p="smoke">2 · Smoke ring</button><button class="btn" data-p="duel">3 · Two rings</button><button class="btn" data-p="decay">4 · Viscous</button></div>
   <div class="sec" style="margin-top:8px"><span>Grid</span><span class="mono">same cell count</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-g="foc">Focused</button><button class="btn" data-g="gentle">Gentle focus</button><button class="btn" data-g="uni">Uniform</button></div>
   <div class="sec" style="margin-top:8px"><span>Carrying the rolling</span><span class="mono">3-stage step</span></div><div class="grid2"><button class="btn on" data-c="flux">Limited flux (MC)</button><button class="btn" data-c="arakawa">Arakawa + smoothing</button></div>
-  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn on" data-r="mc">MC (2nd order)</button><button class="btn" data-r="weno5">WENO5-Z (5th)</button><button class="btn" data-r="mix">Γ WENO5 · η MC</button></div>
-  <div class="sec" style="margin-top:8px"><span>WENO weights on stretched grids</span><span class="mono">v0+36</span></div><div class="grid2"><button class="btn on" data-w="uniform">Equal-spacing</button><button class="btn" data-w="width">Width-aware</button></div>
+  <div class="sec" style="margin-top:8px"><span>Face rebuild (limited flux)</span><span class="mono">v0+33</span></div><div class="grid2" style="grid-template-columns:1fr 1fr 1fr"><button class="btn" data-r="mc">MC (2nd order)</button><button class="btn" data-r="weno5">WENO5-Z (5th)</button><button class="btn on" data-r="mix">Γ WENO5 · η MC</button></div>
+  <div class="sec" style="margin-top:8px"><span>WENO weights on stretched grids</span><span class="mono">v0+37</span></div><div class="grid2"><button class="btn" data-w="uniform">Equal-spacing</button><button class="btn on" data-w="dlin">Width weights only</button><button class="btn" data-w="width">Width-aware (exact)</button><button class="btn" data-w="full">Exact + width β</button></div>
   <div class="sec" style="margin-top:8px"><span>ψ solve</span><span class="mono">v0+35</span></div><div class="grid2"><button class="btn on" data-s="mg">Multigrid (tol 1e-6)</button><button class="btn" data-s="sor">SOR (fixed sweeps)</button></div>
   <label class="sl"><div class="h"><span>Smoothing κ (Arakawa only; ρ-form: can only remove energy)</span><b id="vK">0.00030</b></div><input id="sK" type="range" min="0" max="0.002" step="0.00005" value="0.0003"></label>
   <label class="sl"><div class="h"><span>Swirl strength A (Γ = A·r²·blob)</span><b id="vA">8.0</b></div><input id="sA" type="range" min="0" max="16" step="0.5" value="8"></label>
@@ -102,13 +102,20 @@ function solveLin(A,b){const n=b.length;A=A.map(r=>r.slice());b=b.slice();for(le
  [A[c],A[p]]=[A[p],A[c]];[b[c],b[p]]=[b[p],b[c]];for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];for(let k=c;k<n;k++)A[r][k]-=f*A[c][k];b[r]-=f*b[c]}}
  const x=new Array(n);for(let r=n-1;r>=0;r--){let t=b[r];for(let k=r+1;k<n;k++)t-=A[r][k]*x[k];x[r]=t/A[r][r]}return x}
 function faceCoef(cells){const n=cells.length,A=[],b=[];for(let m=0;m<n;m++){A.push(cells.map(([lo,hi])=>avgMoment(lo,hi,m)));b.push(m===0?1:0)}return solveLin(A,b)}  // face at 0
+function polyCoef(cells){const A=[0,1,2].map(r=>[0,1,2].map(m=>avgMoment(cells[r][0],cells[r][1],m)));   // rows: cells; a = A⁻¹ v
+ const inv=[0,1,2].map(k=>solveLin(A,[0,1,2].map(r=>r===k?1:0)));return[0,1,2].map(m=>inv.map(col=>col[m]))}   // C[m][k]: a_m = Σ_k C[m][k] v_k
+function betaMat(cells,L,Rr){const C=polyCoef(cells),D=Rr-L,q11=D*D,q12=D*(Rr*Rr-L*L),q22=4*D*(Rr**3-L**3)/3+4*D**4,B=[];   // ∫ D(p')² + D³(p'')²
+ for(let i=0;i<3;i++){B.push([]);for(let j=0;j<3;j++)B[i].push(q11*C[1][i]*C[1][j]+q12*(C[1][i]*C[2][j]+C[2][i]*C[1][j])+q22*C[2][i]*C[2][j])}return B}
 function wenoTable(e,f,dir){const nc=e.length-1,idx=dir>0?[f-3,f-2,f-1,f,f+1]:[f+2,f+1,f,f-1,f-2];if(idx.some(k=>k<0||k>=nc))return null;
  const xf=e[f],h=e[f]-e[f-1]||1,cells=idx.map(k=>[(e[k]-xf)/h,(e[k+1]-xf)/h]);
  const c0=faceCoef(cells.slice(0,3)),c1=faceCoef(cells.slice(1,4)),c2=faceCoef(cells.slice(2,5)),c5=faceCoef(cells);
- const d0=c5[0]/c0[0],d2=c5[4]/c2[2],d1=1-d0-d2;return{c0,c1,c2,d:[d0,d1,d2],c5}}
+ const d0=c5[0]/c0[0],d2=c5[4]/c2[2],d1=1-d0-d2,ctr=cells[2];   /* the central cell is the 3rd in stencil order */
+ const B=[betaMat(cells.slice(0,3),...ctr),betaMat(cells.slice(1,4),...ctr),betaMat(cells.slice(2,5),...ctr)];
+ return{c0,c1,c2,d:[d0,d1,d2],c5,B}}
 function weno5w(v1,v2,v3,v4,v5,T){if(!T)return weno5(v1,v2,v3,v4,v5);const c0=T.c0,c1=T.c1,c2=T.c2,d=T.d;
  const p0=c0[0]*v1+c0[1]*v2+c0[2]*v3,p1=c1[0]*v2+c1[1]*v3+c1[2]*v4,p2=c2[0]*v3+c2[1]*v4+c2[2]*v5;
- const b0=13/12*(v1-2*v2+v3)**2+.25*(v1-4*v2+3*v3)**2,b1=13/12*(v2-2*v3+v4)**2+.25*(v2-v4)**2,b2=13/12*(v3-2*v4+v5)**2+.25*(3*v3-4*v4+v5)**2;
+ let b0,b1,b2;if(T.useB){const q=(M,x,y,z)=>M[0][0]*x*x+M[1][1]*y*y+M[2][2]*z*z+2*(M[0][1]*x*y+M[0][2]*x*z+M[1][2]*y*z);b0=q(T.B[0],v1,v2,v3);b1=q(T.B[1],v2,v3,v4);b2=q(T.B[2],v3,v4,v5)}
+ else{b0=13/12*(v1-2*v2+v3)**2+.25*(v1-4*v2+3*v3)**2;b1=13/12*(v2-2*v3+v4)**2+.25*(v2-v4)**2;b2=13/12*(v3-2*v4+v5)**2+.25*(3*v3-4*v4+v5)**2}
  const eps=1e-12*(1+v3*v3),t5=Math.abs(b0-b2),a0=d[0]*(1+(t5/(b0+eps))**2),a1=d[1]*(1+(t5/(b1+eps))**2),a2=d[2]*(1+(t5/(b2+eps))**2);return(a0*p0+a1*p1+a2*p2)/(a0+a1+a2)}
 function makeSolver(N,preset,A,r0,focus,recon,opts){
  recon=recon||'mc';opts=opts||{};let carry=opts.carry||'flux',stepper=opts.stepper||'rk2',kappa=opts.kappa||0;
@@ -119,7 +126,7 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
  for(let i=1;i<N;i++){hc[i]=rc[i]-rc[i-1];kc[i]=zc[i]-zc[i-1]}
  let nstep=0;const wenoW=opts.wenoW||'uniform';   /* v0+36: 'uniform' (default: equal-spacing weights) or 'width' (exact for quadratics on any widths, but more energy step-ups on stretched grids) */
  const eR=Float64Array.from({length:n1+1},(_,k)=>k===0?2*rn[0]-rc[0]:k===n1?2*rn[N]-rc[N-1]:rc[k-1]),eZ=Float64Array.from({length:n1+1},(_,k)=>k===0?2*zn[0]-zc[0]:k===n1?2*zn[N]-zc[N-1]:zc[k-1]);
- const mkT=(e,dir)=>Array.from({length:e.length},(_,f)=>wenoW==='width'?wenoTable(e,f,dir):null);
+ const mkT=(e,dir)=>Array.from({length:e.length},(_,f)=>{if(wenoW==='uniform')return null;const t=wenoTable(e,f,dir);if(t){t.useB=wenoW==='full';if(wenoW==='cand')t.d=[.1,.6,.3];if(wenoW==='dlin'){t.c0=[1/3,-7/6,11/6];t.c1=[-1/6,5/6,1/3];t.c2=[1/3,5/6,-1/6]}}return t});   /* diagnostic splits: 'cand' = width candidates + equal d, 'dlin' = equal candidates + width d */   /* v0+37: 'full' = width-aware indicators too */
  const TGr=[mkT(rn,1),mkT(rn,-1)],TGz=[mkT(zn,1),mkT(zn,-1)],TEr=[mkT(eR,1),mkT(eR,-1)],TEz=[mkT(eZ,1),mkT(eZ,-1)];
  const Q=new Float64Array(NN),G=new Float64Array(NN),P=new Float64Array(NC),Pc=new Float64Array(NN),M=new Float64Array(NC),E=new Float64Array(NC),
   Fr=new Float64Array(n1*N),Fz=new Float64Array(N*n1),D=new Float64Array(NC),
@@ -282,8 +289,9 @@ function makeSolver(N,preset,A,r0,focus,recon,opts){
 
 
 
+
 let N=96,h=1/96,S=null,t=0,dt=0,E0=1,G0=1,paused=false,mode='live',preset='can';
-const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003,recon:'mc',solver:'mg',wenoW:'uniform',reconPicked:false};
+const par={A:8,nu:0,r0:0.45,sp:2,focus:true,carry:'flux',kappa:0.0003,recon:'mix',solver:'mg',wenoW:'dlin',reconPicked:false,recon0:'mix'};
 let lossView=false,lossC=null,lossTick=0,lossFrac='';   // v0+34: the energy-loss map on the slice
 let cross=[],recMark=null,recRing=null,prevT=0,prevDep=0;   // v0+30: toy peak linearly interpolated to each frame's time
 function isRecordProblem(){return preset==='can'&&Math.abs(par.A-8)<1e-9&&Math.abs(par.r0-.45)<1e-9&&par.nu===0}
@@ -358,9 +366,9 @@ document.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{par.recon=b.data
 document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{par.carry=b.dataset.c;document.querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));init()});
 $('sK').oninput=e=>{par.kappa=+e.target.value;$('vK').textContent=par.kappa.toFixed(5);if(S&&par.carry==='arakawa')S.setOpts({kappa:par.kappa})};
 function pickRecon(r){par.recon=r;document.querySelectorAll('[data-r]').forEach(x=>x.classList.toggle('on',x.dataset.r===r))}
-// v0+36: until you pick a face rebuild yourself, the grid sets it: Γ WENO5 · η MC on uniform and gentle grids (no energy
-// step-ups there with multigrid), MC on the focused grid (16 tiny step-ups there with Γ WENO5)
-document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc'?true:b.dataset.g==='gentle'?'gentle':false;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));if(!par.reconPicked)pickRecon(par.focus===true?'mc':'mix');init()});
+// v0+37: the default face rebuild is Γ WENO5 · η MC on every grid, with equal-spacing candidates and width-aware linear
+// weights ('Width weights only'): 0 energy step-ups at N = 96 on uniform, gentle and focused grids with multigrid
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{par.focus=b.dataset.g==='foc'?true:b.dataset.g==='gentle'?'gentle':false;document.querySelectorAll('[data-g]').forEach(x=>x.classList.toggle('on',x===b));if(!par.reconPicked)pickRecon('mix');init()});
 document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{par.wenoW=b.dataset.w;document.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));init()});
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{preset=b.dataset.p;document.querySelectorAll('[data-p]').forEach(x=>x.classList.toggle('on',x===b));if(preset==='decay'){par.nu=.002;$('sNu').value=.002}else if(preset!=='decay'&&par.nu===.002){par.nu=0;$('sNu').value=0}syncLabels();init()});
 const bind=(sid,key,lab,fmt,re)=>{$(sid).oninput=e=>{par[key]=+e.target.value;$(lab).textContent=fmt(par[key]);if(re)init()}};

@@ -683,3 +683,22 @@ SCOREBOARD v0+36  caught by a control: 2 (the smoke run; omega pulling Classical
 RETRACTED: v0+35's "one new step-up from Γ WENO5" (it was SOR's; TRACK 318).
 WHAT THIS BOARD CANNOT SEE: why weights that are MORE accurate make a stretched grid step energy up MORE. The leading suspect is
 the equal-spacing smoothness indicators sitting on width-aware candidates; width-aware indicators have not been built.
+
+== v0+37 (2026-12-15) · WIDTH-AWARE INDICATORS · THE STEP-UP RECOUNT · THE EXACT BLEND IN LEAN ==
+TRACK 323 · width-aware β           Jiang–Shu integrals of each candidate's real quadratic; = 13/12, 1/4 on equal cells (B1)       LIT
+TRACK 324 · β on the counts         81 → 77, 150 → 140, 120 → 116 (B2–B4)                                                         DEAD
+TRACK 325 · split test              width candidates + equal d: 145; equal candidates + width d: 0          [nobody asked]   found
+TRACK 326 · new lab default         Γ WENO5 · η MC with "width weights only": 0 step-ups uniform, gentle, focused (N = 96)      LIT
+TRACK 327 · gate 40                 β = formulas on equal cells; default focused 48 → 0 step-ups; width candidates known-bad 10  LIT
+TRACK 328 · recount (multigrid)     uniform MC 3 → 0, WENO5 4 → 0, N = 192 MC 9 → 0; gentle WENO5 91 → 98; Arakawa can/smoke
+                                    uniform/focused 0 → 0 (R1, R3, R4)                                                             LIT
+TRACK 329 · focused full WENO5      157 step-ups, more than gentle (R2): η's WENO on stretched grids is the open problem          DEAD
+TRACK 330 · a replace hit twice     the β edit landed in the equal-spacing weno5 (first match), not weno5w: the first four
+                                    "full" runs equalled "width" exactly, and weno5 itself threw ~~> caught, fixed, re-run [control] LIT
+TRACK 331 · Lean WenoBlend          p0, p2 exact for quadratics on any widths (L1); exact candidates + WENO-Z weights ⇒ the blend
+                                    is the face value, all denominators > 0 (L2); KnownBad27 refuses "one off still exact" and
+                                    "p0 exact for cubics"                                                                         LIT
+SCOREBOARD v0+37  caught by a control: 2 (identical "full"/"width" counts + a thrown error flagged the misplaced edit; omega's
+                  counterexample flagged an unflipped product)   caught by a person: 0   calls: 6 LIT · 4 DEAD
+WHAT THIS BOARD CANNOT SEE: WHY exact candidates hand energy back on stretched cells. And η: full WENO5 still steps up 96–184
+times on stretched grids with every weight choice tried, so the η side needs its own answer.

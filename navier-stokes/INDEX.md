@@ -204,3 +204,9 @@ originals; nothing is copied here except the Lean of this repo.
   because width-aware weights add energy step-ups on stretched grids. The early step-ups blamed on WENO5 in v0+35 were the SOR's:
   with multigrid there are none. Face rebuild now follows the grid (Γ WENO5 · η MC on uniform/gentle, MC on focused). Lean WenoZ
   + KnownBad26 (gate 2aa). records/calls-v0p36.md (7 LIT, 3 DEAD).
+
+## v0+37 (2026-12-15), appended
+- lab.html: default face rebuild Γ WENO5 · η MC with "Width weights only" (equal-spacing candidates, width-aware linear weights):
+  0 energy step-ups at N = 96 on all three grids (gate 40). New options: width-aware smoothness indicators ("Exact + width β").
+  Step-up recount with multigrid: 3, 4, 9 → 0; gentle WENO5 91 → 98. Lean WenoBlend + KnownBad27 (gate 2ab): exact candidates on
+  any widths + WENO-Z weights ⇒ exact blend. records/calls-v0p37.md (6 LIT, 4 DEAD).
