@@ -126,3 +126,8 @@ is absolute (~1e-16), not relative. Every CI exact-class move so far is ≤ 6.7e
 |----|------|-----------|
 | Z6 | With `exact` = rel 1e-9 **+ abs 1e-14**, the next CI runner passes the value check, blocking | CI |
 | Z7 | Still noisy: the three self-tests (date, fold +1%, undeclared P × (1+1e-6) = 1e-6 absolute ≫ 1e-14) all caught | self-tests |
+
+## Z6 · Z7 scored (CI run 49842997010, a fourth runner)
+**Z6 LIT.** CLEAN: PASS, 19 tracked records rewritten by the gate, all equal by value to their declared class, BLOCKING. Verdicts 188 identical.
+**Z7 PASS.** In CI and locally: a written date, a fold +1%, and an undeclared P × (1+1e-6) each make the check fail.
+The value check has blocked since v0+17. It failed three times before it was right; each failure is recorded above with its cause.
