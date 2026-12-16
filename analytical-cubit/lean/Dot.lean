@@ -677,3 +677,31 @@ theorem kb12_gap : cross (vadd ⟨1, 0, 0⟩ ⟨0, 0, 1⟩) (vadd ⟨0, 1, 0⟩ 
     mixed ⟨1, 0, 0⟩ ⟨0, 0, 1⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩ = ⟨-1, -1, 0⟩ := by decide
 
 end SecondOrder
+
+/-! ## v0+13 · switch off either cause and the mixed term vanishes (appended; everything above untouched) -/
+namespace MixedOff
+open FirstOrder SecondOrder
+
+/-- L45: a zero vector kills the cross term, in either slot -/
+theorem cross_zero_right (a : V3) : cross a vzero = vzero := by
+  simp only [cross, vzero, Int.mul_zero, Int.sub_zero]
+theorem cross_zero_left (a : V3) : cross vzero a = vzero := by
+  simp only [cross, vzero, Int.zero_mul, Int.sub_zero]
+
+theorem vadd_vzero (a : V3) : vadd vzero a = a := by
+  cases a; simp only [vadd, vzero, Int.zero_add]
+
+/-- L46a: hum off (h = h′ = 0): the mixed term is zero, for every push -/
+theorem mixed_hum_off (p p' : V3) : mixed p vzero p' vzero = vzero := by
+  simp only [mixed, cross_zero_right, cross_zero_left, vadd_vzero]
+
+/-- L46b: push off (p = p′ = 0): the mixed term is zero, for every hum -/
+theorem mixed_push_off (h h' : V3) : mixed vzero h vzero h' = vzero := by
+  simp only [mixed, cross_zero_right, cross_zero_left, vadd_vzero]
+
+/-- L47: with the hum off, the second-order term of push + hum is the push's own term alone -/
+theorem hum_off_only_push (p p' : V3) : cross (vadd p vzero) (vadd p' vzero) = cross p p' := by
+  rw [cross_split, cross_zero_right, cross_zero_left, cross_zero_right]
+  cases (cross p p'); simp only [vadd, vzero, Int.add_zero]
+
+end MixedOff

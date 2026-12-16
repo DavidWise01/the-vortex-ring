@@ -149,3 +149,13 @@ T72 control  ~~> known-bad R4 silent (the estimator is robust to its window); re
 [nobody asked] T73 ~~> the ripple (3e-5) is now the floor for comparing peak P values; D3's last gain sits on it
 SCOREBOARD v0+12: caught by a control 3 (G0 instrument, decide on kb12_gap, silent R4) · caught by a person 1 (G1's additive reasoning) · retracted LIT none · re-measured all folds
 The board cannot see: a direct test of the mixed term, or where the ripple comes from.
+
+---- v0+13 · 2026-12-15 · appended ----
+T74 mixed    ~~> 2×2: the shift moves the fold +0.23 with the hum off, +2.00 with it on ~~> LIT: the mixed term, tested directly (AMBER → LIT)
+T75 ripple   ~~> source: upper-singlet amplitude, aliased by the 0.25 grid ~~> LIT; plain 2×2 has none (8e-16) ~~> known-bad made noise
+T76 period   ~~> called 2π/Δ, measured exactly π/Δ ~~> DEAD x2 [P: counted the turns]; cut one turn → 2π/Δ, cut outer turns → none ~~> LIT
+T77 floor    ~~> ripple amplitude 4.0e-5 (−4000), 2.4e-5 (−16000): the noise floor for every P comparison from now on
+T78 Lean     ~~> mixed term = 0 when either cause is off; with the hum off, second order is the push's own term
+[nobody asked] T79 ~~> the fast gate stays at 44 s: the v0+13 scorer (10 s) runs in the full gate only
+SCOREBOARD v0+13: caught by a control 0 · caught by a person 1 (the factor-of-2 count) · retracted LIT none · AMBER promoted 1 (the mixed term)
+The board cannot see: whether a ramp shape could cut the upper-singlet amplitude itself, the root of the ripple.
