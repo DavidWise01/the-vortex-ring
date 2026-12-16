@@ -14,4 +14,5 @@ try:
 except Exception: b = "threadpoolctl absent"
 print(f"FINGERPRINT py: {sys.version.split()[0]} · numpy {numpy.__version__} · scipy {scipy.__version__} · numpy dispatch {' '.join(d)} · blas {b}")
 PY
+echo "FINGERPRINT pins: OPENBLAS_CORETYPE=${OPENBLAS_CORETYPE:-unset} NPY_ENABLE_CPU_FEATURES=${NPY_ENABLE_CPU_FEATURES:-unset}"
 echo "FINGERPRINT: PASS"

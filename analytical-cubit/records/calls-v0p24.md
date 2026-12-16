@@ -47,3 +47,27 @@ far their numbers moved; the margin theorem isn't applied to them. Saying so is 
 Cost: the 8× run took ≈ 55 min (v0+6b 14 min, v0+8 11 min, v0+9 7 min); it is a one-off, scripts/rescore_all.sh, not part of the gate.
 **Rec 2.** **G1 LIT** (gate 4af: 4 CPU models, 0 disagreements). **G2 PASS** (an injected disagreement fails it). G3: scored on the page.
 **Rec 3.** L91 · L92 · L93 **LIT** · L94 **PASS** (KnownBad25 2/2). Axioms: propext, Quot.sound (452 theorems).
+
+## CI scored v0+24 (run 49912866339): job B PASS, job A FAIL
+Job B (Intel 6975P-C) passed everything. **Job A drew an AMD EPYC 9V74 that reported NO AVX-512** (v0+23's 9V74 had it). There, all 221 verdicts
+were identical, but the dot5-based records (v0+1 … v0+13, and the five-level files) moved by 1e-15 … 1e-13: above the 1e-14 exact class of
+v0+22, and the bit-exact five-level regeneration (4ad) failed. **v0+22 T5 and v0+23's "bit-for-bit on every machine" held only on AVX-512
+runners.** The cause: OpenBLAS was pinned (v0+21), but numpy's own dispatch was not, and it takes AVX-512 paths (X86_V4) where it can.
+Tested before any change: with `NPY_ENABLE_CPU_FEATURES=X86_V3` here, v0+2 N5[0] matches the AMD runner exactly and v0+10 T4[2] lands
+1.1e-15 from it (it was 1.1e-13 off).
+## Third round · v0+24b (written before it runs)
+Pin numpy to X86_V3 in check.sh, the fast gate and CI; rebuild the records under it. 4ad compares by value at the exact class (abs 1e-14), not bit for bit.
+The fingerprint prints the pins; the machine list counts a run only if it ran under both pins (Haswell + X86_V3). Earlier runs move to
+"history", and this run's disagreement is kept there.
+| id | call | scored by |
+|----|------|-----------|
+| N1 | Under both pins, the local rebuild changes records only by ≤ 1e-12 and no verdict | gate + report |
+| N2 | Both CI jobs pass the gate and the value check at the 1e-14 exact class under both pins | CI |
+| N3 | If the next CI draw includes a machine without AVX-512, it agrees with the records within 1e-14 too | CI (only if drawn) |
+**Round-three scores so far.** **N1 DEAD by its threshold:** under both pins the rebuilt records moved by up to 1.62e-12 (results-v0p9 base[2]) and a
+five-level vertex by 1.06e-10 (gentle), more than the ≤ 1e-12 called; **no verdict changed** (221 identical). The five-level records were regenerated
+under the pins by tests/five_level.py and pass 4ad at the exact class.
+**Found by the fixed harvest:** the classifier missed "CLEAN: FAIL" lines (they print no file count). Fixed (its self-test now includes one), and the
+history now holds **two disagreements, both on runners without AVX-512**: this run (AMD EPYC 9V74) and **the v0+22b run 49880543711, job B, AMD EPYC
+7763, which also failed its value check. I never checked that run's result.** v0+22b's "T5 LIT on AMD" stands for the 9V45 jobs only.
+N2, N3: scored by the next CI run.

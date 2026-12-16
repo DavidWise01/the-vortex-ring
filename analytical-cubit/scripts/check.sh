@@ -7,6 +7,7 @@
 
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1   # v0+20 Rec 2: single-threaded maths everywhere
 export OPENBLAS_CORETYPE=Haswell   # v0+21 Rec 2: the AVX-512 kernel disagrees with every other kernel by ~1e-9; pin the common one
+export NPY_ENABLE_CPU_FEATURES=X86_V3   # v0+24b: numpy's AVX-512 dispatch (X86_V4) differs from AVX2-only runners by ~1e-13; pin the common level
 set -u; cd "$(dirname "$0")/../lean"; fail=0
 command -v lean >/dev/null || { echo "0 NO LEAN ON PATH: nothing can be checked"; echo "GATE: FAIL"; exit 1; }
 out=$(lean -o Dot.olean Dot.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
@@ -111,8 +112,17 @@ echo "4aa simulator calls v0+21 (operating point at a converged step; step-halvi
 echo "4ab kernel probe v0+21 (the 0.93x leaf across forced kernels):"; sim21b=$(python3 ../tests/run_calls_v21b.py); rc21b=$?; sed 's/^/   /' <<<"$sim21b"; [ $rc21b = 0 ] || fail=1   # v0+21
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
-for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if cmp -s <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1])),sort_keys=True))" /tmp/f5_$$.json) <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1])),sort_keys=True))" ../records/$rf.json); then echo "   $cs: identical to $rf"; else echo "   $cs: DIFFERS from $rf"; fail=1; fi; done; rm -f /tmp/f5_$$.json   # v0+23
-echo "4ae machine harvest classifier (v0+23):"; mh=$(python3 ../scripts/machines.py --self-test); echo "   $mh"; grep -q "PASS (caught)" <<<"$mh" || fail=1   # v0+23
+for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "
+import json,sys
+a,b=json.load(open(sys.argv[1])),json.load(open(sys.argv[2]))
+def leaves(x,p=''):
+    if isinstance(x,dict):
+        for k,v in x.items(): yield from leaves(v,p+'.'+k)
+    elif isinstance(x,list):
+        for i,v in enumerate(x): yield from leaves(v,p+'[%d]'%i)
+    else: yield p,x
+A,B=dict(leaves(a)),dict(leaves(b)); sys.exit(0 if A.keys()==B.keys() and all(abs(A[k]-B[k])<=1e-14+1e-15*max(abs(A[k]),abs(B[k])) for k in A) else 1)" /tmp/f5_$$.json ../records/$rf.json; then echo "   $cs: equal to $rf within the exact class"; else echo "   $cs: DIFFERS from $rf"; fail=1; fi; done; rm -f /tmp/f5_$$.json   # v0+23
+echo "4ae machine harvest classifier (v0+23):"; mh=$(python3 ../scripts/machines.py --self-test); echo "   $mh"; grep -q "PASS (caught)" <<<"$mh" || fail=1   # v0+23 (v0+24b: CLEAN FAIL also counts)
 echo "4af no harvested runner since the pin disagrees (v0+24):"; mc=$(python3 ../scripts/machines.py --check; python3 ../scripts/machines.py --self-test-check | tail -1); sed 's/^/   /' <<<"$mc"; grep -q "MACHINES CHECK: PASS" <<<"$mc" && grep -q "PASS (caught)" <<<"$mc" || fail=1   # v0+24
 echo "4ag re-score table classifier (v0+24):"; rt=$(python3 ../tests/rescore_table.py --self-test); echo "   $rt"; grep -q "PASS (all three classified)" <<<"$rt" || fail=1   # v0+24
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8

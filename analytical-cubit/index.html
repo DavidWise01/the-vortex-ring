@@ -2285,4 +2285,10 @@ document.getElementById("asc24").textContent=
 Σ      LEAN: RE-MAKING CATCHES A MISSING OR BROKEN RECIPE; COMPARING COPIES CAN'T                    LIT
 END: A VERDICT IS SAFE BY A MARGIN ONLY WHERE THE MARGIN IS WRITTEN DOWN`;
 </script>
+<pre class="ascii">v0+24b  CI v0+24 ~~> job B Intel PASS · job A AMD EPYC 9V74 WITHOUT AVX-512: 221 verdicts same, records moved ≤ 1e-13   FAIL [C: CI]
+        the fixed harvest finds a second: v0+22b's AMD EPYC 7763 (no AVX-512) failed too, and I never looked             [C: harvest]
+        cause: numpy's own AVX-512 dispatch (X86_V4) was never pinned; OpenBLAS was
+        fix: NPY_ENABLE_CPU_FEATURES=X86_V3 in gate + CI; records rebuilt (moves ≤ 1.6e-12, a five-level vertex 1e-10)    N1 DEAD (threshold)
+        five-level regeneration compared at the exact class, not bit for bit · machine list restarts under both pins
+END: "EVERY MACHINE" MEANT "EVERY MACHINE WITH AVX-512"</pre>
 </body></html>

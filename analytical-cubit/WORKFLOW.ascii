@@ -313,3 +313,7 @@ T176 machines  ~~> gate 4af fails on any harvested disagreement (G1 LIT, G2 PASS
 T177 Lean      ~~> Regen: missing, changed, blind; KnownBad25 2/2
 SCOREBOARD v0+24: caught by a control 0 new · caught by a person 1 (the coverage gap, 034) · retracted LIT 0
 The board cannot see: the margins of 162 verdicts whose thresholds are only in code.
+T178 CI        ~~> run 49912866339: AMD EPYC 9V74 without AVX-512 moved dot5 records ≤ 1e-13; 4ad bit-exact failed [C: CI]
+T179 harvest   ~~> "CLEAN: FAIL" lines were not classified; fixed; history shows v0+22b AMD EPYC 7763 (no AVX-512) failed unnoticed [C: harvest] [P: I never checked that run]
+T180 pin       ~~> NPY_ENABLE_CPU_FEATURES=X86_V3 everywhere; records + five-level files rebuilt; 4ad by value at 1e-14; machine list restarts under both pins ~~> N1 DEAD (1.6e-12 > 1e-12)
+SCOREBOARD v0+24 (amended): caught by a control 2 (CI job A; the fixed harvest) · caught by a person 2 (034 coverage; the unchecked v0+22b run) · retracted LIT 2 (v0+22 T5 on 7763, v0+23 "every machine")
