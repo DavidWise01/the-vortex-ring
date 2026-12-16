@@ -81,3 +81,7 @@ repeatability across machines, not discretization error. **Every number since v0
 **Rec 2. T1 DEAD:** records rebuilt single-threaded are **bit-identical** to the two-threaded ones (report: no number moved). Thread
 order isn't the cause here, as the caution said. T2 and T3: scored by CI, expected DEAD.
 **Rec 3.** L75 · L76 · L77 **LIT** · L78 **PASS** (KnownBad21 2/2 by decide). Axioms: propext, Quot.sound (428 theorems).
+**T2 DEAD, T3 DEAD** (CI run 49868168149, an Intel Xeon 6975P-C, single-threaded). Exact class still 9.2e-10 = **0.93×**, at the same leaf
+(results-v0p13 fine16[111][1]); residual class still 4.3e-10. The numbers are identical to the 4-thread run, so thread count isn't the cause on
+CI either. What's left between CI and here: the CPU model itself (6975P-C / 8573C / EPYC there, this Xeon here). The second residual line
+(1.74×) is the P4 self-test's planted fault, as designed.

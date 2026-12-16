@@ -264,3 +264,4 @@ T146 threads   ~~> OPENBLAS/OMP threads = 1 in gate and CI; records bit-identica
 T147 Lean      ~~> Grouping: split_any, assoc3, rounded_grouping; KnownBad21 2/2
 SCOREBOARD v0+20: caught by a control 2 (step refinement; the silent known-bad H8) · caught by a person 2 (reading make(); the H7 branch bug) · retracted LIT 0 · known-bad reclassified 1
 The board cannot see: how far the nper-1000 bias reaches into earlier verdicts. Until the operating point is rebuilt at a converged step, every recorded fold carries a 0.075 caveat.
+T148 CI        ~~> run 49868168149 (Xeon 6975P-C, 1 thread): exact 0.93×, residual 4.3e-10, unchanged ~~> T2 T3 DEAD; values pass, 207 verdicts [C: CI]

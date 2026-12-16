@@ -1958,4 +1958,8 @@ document.getElementById("asc20").textContent=
 Σ      LEAN: GROUPING CHANGES A ROUNDED SUM, NEVER AN EXACT ONE                                   LIT
 END: A NUMBER THAT AGREES WITH ITSELF HAS PASSED ONLY THE FIRST TEST`;
 </script>
+<pre class="ascii">v0+20b  T2 · T3 (CI, Xeon 6975P-C, one thread) ~~> exact still 0.93×, residual still 4.3e-10, same leaves as before   DEAD [C: CI]
+        threads aren't the cause, here or on CI · what's left: the CPU model itself
+        values pass, blocking · 207 verdicts identical                                                    [C: CI]
+END: THREE SUSPECTS RULED OUT: LIBRARY VERSIONS, THE ENVIRONMENT, THE THREAD COUNT</pre>
 </body></html>
