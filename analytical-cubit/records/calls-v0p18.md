@@ -68,3 +68,5 @@ Pinning numpy and scipy did not pin Python or glibc; the fingerprint shows both 
 | id | call | scored by |
 |----|------|-----------|
 | R4 | With residuals held to P's absolute precision (1e-9) and E5 declared "no digits", the next CI runner passes the value check | CI |
+**R4 LIT** (CI run 49849604514). A different machine entirely: AMD EPYC 7763, no AVX-512, OpenBLAS Haswell kernel. Gate PASS, 196 verdicts
+identical, CLEAN PASS (21 records rewritten, all inside their class, blocking). The date, fold +1% and undeclared-P self-tests all caught in CI.
