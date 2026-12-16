@@ -998,4 +998,88 @@ document.getElementById("asc9").textContent=
 10    KNOWN-BADS ON DISK; THE GUARD CAUGHT #10 MISSING FROM THE FAST LIST                     [C]
 END: BOTH FIXES CLOSE THE GAP; THE CHEAP ONE NEEDS NO MAP OF THE WOBBLE`;
 </script>
+<!-- ===================== v0+10 · 2026-12-15 · appended (v0 to v0+9 above untouched) ===================== -->
+<header><h1>v0+10 · <b>whose fold is it?</b> Mostly the hum's</h1>
+<div class="sub">full gate PASS · 9 LIT · 4 DEAD · a known-bad went silent and told the truth · fold + tune: −85% · Lean: the reflection for every vector</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+10</h2>
+<p><b>Both fixes at once.</b> I trimmed the turns first, then let the careful tuner adjust from there. Mistakes fell to <b>0.00110</b>, down <b>85%</b> from where we started and half of what either fix did alone. The tuner made one trade I didn't expect: it gave up a tiny bit of accuracy when nothing wobbles (99.91% instead of 99.95%) to get much better at fighting the wobble (99.5%).</p>
+<p><b>Why the trim was so big.</b> Last time I said the trim had to be big because the magnet's push comes from the side. To check, I built a tiny two-room model and switched things off one at a time. With the push switched off, the model <b>still</b> wanted a big trim. The test I'd set up to prove I was right stayed silent, and that silence was the answer.</p>
+<p>The real reason was mostly a different thing: a faint <b>hum</b> that never fully switches off. During each long, slow turn, the hum nudges the spin around a little. About <b>three quarters</b> of the trim is for the hum and one quarter is for the push. The two shares add up to the whole. And the side-push quarter matches my geometry formula <b>exactly</b> (6.50 and 6.50). The formula was right; I'd pointed it at the wrong thing.</p>
+<p>The proof checker now shows the dance's mirror trick works for <b>every</b> arrow, any length, any direction, not only one angle. It needed real algebra, which I did by hand: spread everything out, sort the pieces, then count.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+10</h3><div class="k">fold + averaged tune · the fold's two causes</div>
+<table>
+<tr><td>untuned</td><td>0.00734 total averaged failure</td></tr>
+<tr><td>fold · tune · both</td><td>0.00253 · 0.00219 · <b>0.00110</b> <span class="st LIT">LIT</span></td></tr>
+<tr><td>both: P0 / robust</td><td>0.99913 <span class="st DEAD">DEAD</span> / 99.5%</td></tr>
+<tr><td>fold, push only</td><td>6.50 = geometry 6.50 <span class="st LIT">LIT</span></td></tr>
+<tr><td>fold, hum only</td><td>19.13 (3/4 of it)</td></tr>
+<tr><td>shares add</td><td>25.63 vs 25.42 <span class="st LIT">LIT</span></td></tr>
+<tr><td>known-bad M5</td><td>SILENT: the finding <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>2×2 vs five-level</td><td>25.4 vs 28.75 <span class="st DEAD">DEAD</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+10</b><div>tuner 1 (103 evals × 8 runs, 8.7 min, own core, converged) · 2×2 model runs 3 (&lt; 1 s each) · scorer 1 (29 s) · four-case scans 1 · Lean tries 4 (grind refused by the axiom rule; numerals broke omega once) · full gate 1 · ≈ 30 tool calls</div><div>wasted: two launches lost to a split point and a variable clash (U0 shadowed the ramp constant)</div><div>next: put S(0,2) into the 2×2 (or project the five-level) to close the 12%; per-turn folds ≈ one 3-parameter scan</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: tombstone 016's cause line was wrong for a whole turn. Corrected by 018, not edited. <i>Recorded.</i></div>
+<div>W5 notes: the averaged tuner gave up P0 for robustness. Whether that's right depends on the real field, which we don't have.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+10</h3><div class="k">calls before runs · scored after · second round written mid-turn</div><table id="calls10"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace BB1Any</b><div>de_moivre: (c²−s², 2cs)·(c, s) = (c³−3cs², 3c²s−s³)</div><div>reflect_x / reflect_y: 2(u·w)u − |u|²w = |u|⁴(c, −s), ∀ c s ∈ ℤ</div><div>reflect_unit: c² + s² = 1 → exactly n_−φ</div><div>KnownBad11: lands on +s ✗ · reflecting n_2φ ✗</div><div>method: expand · 2x→x+x · ac_nf · omega (grind: Classical.choice, refused)</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"the hum"</b> → the <b>residual exchange J_off</b>. During the gradient turns it tilts the rotation axis (a <b>off-resonance / detuning error</b>), and over 314 units it adds ≈ 0.16 rad of z-turn per π.</div>
+<div><b>"switch things off one at a time"</b> → an <b>ablation study</b> / <b>error budget</b>. The shares adding (25.63 vs 25.42) says the two errors are nearly <b>independent at first order</b>.</div>
+<div><b>"homogeneous"</b> → both sides are <b>homogeneous polynomials of degree 5</b>, so the identity holds on all of ℤ², not only on the unit circle.</div>
+<div><b>"silent known-bad"</b> → a negative control that shares the hypothesis under test is a <b>confounded control</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the fold, by cause</h3><div class="k">2×2 P(δ=0) vs fold f · four cases stacked in depth · drag</div>
+<canvas id="q10c3" width="420" height="300"></canvas><div class="out" id="q10o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the mirror, for any arrow</h3><div class="k">drag the arrow u = (c, s): any length, any angle · w = n_3φ (de Moivre) · reflection lands on |u|⁴(c, −s)</div>
+<canvas id="q10c4" width="420" height="270"></canvas><div class="out" id="q10o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · four swaps</h3><div class="k">height: total averaged failure · glow: the lowest · robustness in the table · drag</div>
+<canvas id="q10c5" width="420" height="290"></canvas><div class="out" id="q10o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: S(0,2) in the small model, per-turn folds</div></div>
+</div>
+<pre class="ascii" id="asc10"></pre>
+<script>
+"use strict";
+const Q10S={"both": [[-5.0, 0.993469], [-4.0, 0.99386], [-3.0, 0.994238], [-2.0, 0.994603], [-1.0, 0.994955], [0.0, 0.995295], [1.0, 0.995621], [2.0, 0.995934], [3.0, 0.996234], [4.0, 0.996521], [5.0, 0.996795], [6.0, 0.997055], [7.0, 0.997303], [8.0, 0.997537], [9.0, 0.997758], [10.0, 0.997965], [11.0, 0.99816], [12.0, 0.998341], [13.0, 0.998509], [14.0, 0.998663], [15.0, 0.998805], [16.0, 0.998933], [17.0, 0.999048], [18.0, 0.99915], [19.0, 0.999239], [20.0, 0.999315], [21.0, 0.999377], [22.0, 0.999427], [23.0, 0.999464], [24.0, 0.999489], [25.0, 0.9995], [26.0, 0.999499], [27.0, 0.999486], [28.0, 0.99946], [29.0, 0.999421], [30.0, 0.99937], [31.0, 0.999307], [32.0, 0.999232], [33.0, 0.999145], [34.0, 0.999046], [35.0, 0.998936], [36.0, 0.998814], [37.0, 0.99868], [38.0, 0.998535], [39.0, 0.998378], [40.0, 0.998211], [41.0, 0.998033], [42.0, 0.997844], [43.0, 0.997644], [44.0, 0.997434], [45.0, 0.997213]], "hum": [[-5.0, 0.996111], [-4.0, 0.996415], [-3.0, 0.996706], [-2.0, 0.996984], [-1.0, 0.99725], [0.0, 0.997503], [1.0, 0.997742], [2.0, 0.997969], [3.0, 0.998183], [4.0, 0.998384], [5.0, 0.998572], [6.0, 0.998747], [7.0, 0.998909], [8.0, 0.999058], [9.0, 0.999194], [10.0, 0.999318], [11.0, 0.999428], [12.0, 0.999525], [13.0, 0.999609], [14.0, 0.999681], [15.0, 0.99974], [16.0, 0.999786], [17.0, 0.999819], [18.0, 0.999839], [19.0, 0.999847], [20.0, 0.999843], [21.0, 0.999825], [22.0, 0.999796], [23.0, 0.999754], [24.0, 0.9997], [25.0, 0.999633], [26.0, 0.999555], [27.0, 0.999465], [28.0, 0.999362], [29.0, 0.999248], [30.0, 0.999123], [31.0, 0.998986], [32.0, 0.998837], [33.0, 0.998677], [34.0, 0.998506], [35.0, 0.998323], [36.0, 0.99813], [37.0, 0.997926], [38.0, 0.997712], [39.0, 0.997487], [40.0, 0.997252], [41.0, 0.997006], [42.0, 0.996751], [43.0, 0.996485], [44.0, 0.99621], [45.0, 0.995926]], "push": [[-5.0, 0.999069], [-4.0, 0.999206], [-3.0, 0.999331], [-2.0, 0.999444], [-1.0, 0.999544], [0.0, 0.999631], [1.0, 0.999707], [2.0, 0.999769], [3.0, 0.999819], [4.0, 0.999857], [5.0, 0.999882], [6.0, 0.999895], [7.0, 0.999895], [8.0, 0.999882], [9.0, 0.999857], [10.0, 0.99982], [11.0, 0.99977], [12.0, 0.999708], [13.0, 0.999633], [14.0, 0.999546], [15.0, 0.999447], [16.0, 0.999336], [17.0, 0.999212], [18.0, 0.999077], [19.0, 0.998929], [20.0, 0.99877], [21.0, 0.998598], [22.0, 0.998415], [23.0, 0.99822], [24.0, 0.998014], [25.0, 0.997796], [26.0, 0.997567], [27.0, 0.997326], [28.0, 0.997074], [29.0, 0.996812], [30.0, 0.996538], [31.0, 0.996253], [32.0, 0.995958], [33.0, 0.995652], [34.0, 0.995336], [35.0, 0.995009], [36.0, 0.994672], [37.0, 0.994325], [38.0, 0.993969], [39.0, 0.993603], [40.0, 0.993227], [41.0, 0.992841], [42.0, 0.992447], [43.0, 0.992044], [44.0, 0.991631], [45.0, 0.99121]], "none": [[-5.0, 0.999844], [-4.0, 0.9999], [-3.0, 0.999944], [-2.0, 0.999975], [-1.0, 0.999994], [0.0, 1.0], [1.0, 0.999994], [2.0, 0.999975], [3.0, 0.999944], [4.0, 0.9999], [5.0, 0.999844], [6.0, 0.999775], [7.0, 0.999694], [8.0, 0.999601], [9.0, 0.999495], [10.0, 0.999377], [11.0, 0.999247], [12.0, 0.999104], [13.0, 0.99895], [14.0, 0.998783], [15.0, 0.998604], [16.0, 0.998414], [17.0, 0.998211], [18.0, 0.997997], [19.0, 0.997771], [20.0, 0.997533], [21.0, 0.997284], [22.0, 0.997023], [23.0, 0.996752], [24.0, 0.996469], [25.0, 0.996174], [26.0, 0.995869], [27.0, 0.995553], [28.0, 0.995227], [29.0, 0.994889], [30.0, 0.994541], [31.0, 0.994183], [32.0, 0.993815], [33.0, 0.993437], [34.0, 0.993049], [35.0, 0.992651], [36.0, 0.992243], [37.0, 0.991826], [38.0, 0.9914], [39.0, 0.990965], [40.0, 0.990521], [41.0, 0.990068], [42.0, 0.989606], [43.0, 0.989136], [44.0, 0.988658], [45.0, 0.988172]]};
+const CC10=[["T4","fold+tune < 0.0020","LIT","0.00110"],["T5","P0 ≥ .9995 & ≥ 96%","DEAD",".99913"],["T6","KB fold removed","LIT","0.00553"],["M0","2×2 = five-level","LIT","±0.001"],["M1","push mostly sideways","LIT","3/3"],["M2","x-only < 14","LIT","2.17"],["M3","geometry ±20% of 28.75","DEAD","6.50"],["M4","2×2 peak ±5%","DEAD","25.42"],["M5","KB no push misses","DEAD","silent 19.1"],["M5b","KB nothing on: f≈0","LIT","0.00"],["M6","push share = geometry","LIT","6.50/6.50"],["M7","shares add ±15%","LIT","25.63"],["M8","hum share larger","LIT","19.1"],["L32","de Moivre","LIT","Lean"],["L33","reflection ∀ c,s","LIT","Lean"],["L34","unit → n_−φ","LIT","Lean"],["L35","KB11 rejected","LIT","2/2"]];
+document.getElementById("calls10").innerHTML=CC10.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q10c3=document.getElementById("q10c3"),q10x3=q10c3.getContext("2d");let q10r3=.5,q10d3=null;
+q10c3.onpointerdown=e=>q10d3=e.clientX;addEventListener("pointermove",e=>{if(q10d3===null)return;q10r3+=(e.clientX-q10d3)*.01;q10d3=e.clientX;q10draw3()});addEventListener("pointerup",()=>q10d3=null);
+const Q10K=[["none","#7fb0ff",-.9],["push","#7ee2a8",-.3],["hum","#e8c070",.3],["both","#ff7f45",.9]];
+function q10draw3(){const W=q10c3.width,H=q10c3.height;q10x3.clearRect(0,0,W,H);const P=(f,p,z)=>proj([(f+5)/50*3-1.5,(p-.994)/.006*1.6-.7,z],q10r3,.3,W/2,H/2,95);
+ Q10K.forEach(([k,col,z])=>{q10x3.beginPath();Q10S[k].forEach(([f,p],i)=>{const q=P(f,p,z);i?q10x3.lineTo(q[0],q[1]):q10x3.moveTo(q[0],q[1])});q10x3.strokeStyle=col;q10x3.lineWidth=2.2;q10x3.shadowColor=col;q10x3.shadowBlur=8;q10x3.stroke();q10x3.shadowBlur=0;
+  const b=Q10S[k].reduce((a,r)=>r[1]>a[1]?r:a),q=P(b[0],b[1],z);q10x3.fillStyle=col;q10x3.beginPath();q10x3.arc(q[0],q[1],4,0,7);q10x3.fill();q10x3.font="10px monospace";q10x3.fillText(`${k} ${b[0]}`,q[0]+5,q[1]-5)});
+ q10x3.fillStyle="#aa9cae";q10x3.font="10px monospace";q10x3.fillText("x: fold f −5 → 45 · y: P(δ=0), 2×2 model",8,H-8)}
+q10draw3();document.getElementById("q10o3").textContent="case    peak f   P at peak\n"+Q10K.map(([k])=>{const b=Q10S[k].reduce((a,r)=>r[1]>a[1]?r:a);return `${k.padEnd(7)} ${String(b[0]).padStart(5)}    ${b[1].toFixed(6)}`}).join("\n")+"\nhum + push ≈ both: the shares add";
+const q10c4=document.getElementById("q10c4"),q10x4=q10c4.getContext("2d");let q10u=[1.2,.7],q10g=false;
+q10c4.onpointerdown=e=>{q10g=true;q10mv(e)};q10c4.onpointermove=e=>{if(q10g)q10mv(e)};addEventListener("pointerup",()=>q10g=false);
+function q10mv(e){const r=q10c4.getBoundingClientRect(),x=(e.clientX-r.left)*q10c4.width/r.width,y=(e.clientY-r.top)*q10c4.height/r.height;q10u=[(x-q10c4.width/2)/70,-(y-q10c4.height/2)/70];q10draw4()}
+function q10draw4(){const W=q10c4.width,H=q10c4.height,[c,s]=q10u,ox=W/2,oy=H/2,S=70;q10x4.clearRect(0,0,W,H);const r2=c*c+s*s;
+ const w=[c*c*c-3*c*s*s,3*c*c*s-s*s*s],dot=c*w[0]+s*w[1],R=[2*dot*c-r2*w[0],2*dot*s-r2*w[1]],tgt=[r2*r2*c,-r2*r2*s],k=Math.pow(r2,2)||1;
+ const arrow=(v,sc,col,l)=>{const b=[ox+v[0]*sc*S,oy-v[1]*sc*S];q10x4.strokeStyle=col;q10x4.lineWidth=2.5;q10x4.shadowColor=col;q10x4.shadowBlur=8;q10x4.beginPath();q10x4.moveTo(ox,oy);q10x4.lineTo(b[0],b[1]);q10x4.stroke();q10x4.shadowBlur=0;q10x4.fillStyle=col;q10x4.beginPath();q10x4.arc(b[0],b[1],4,0,7);q10x4.fill();q10x4.font="10px monospace";q10x4.fillText(l,b[0]+6,b[1]-4)};
+ q10x4.strokeStyle="rgba(200,180,200,.18)";q10x4.beginPath();q10x4.moveTo(0,oy);q10x4.lineTo(W,oy);q10x4.moveTo(ox,0);q10x4.lineTo(ox,H);q10x4.stroke();
+ arrow(q10u,1,"#7ee2a8","u = (c, s)");arrow(w,1/Math.pow(r2,1),"#e8c070","w = n_3φ (÷|u|²)");arrow(R,1/k,"#ff7f45","reflection (÷|u|⁴)");
+ const err=Math.hypot(R[0]-tgt[0],R[1]-tgt[1]);document.getElementById("q10o4").textContent=`u = (${c.toFixed(3)}, ${s.toFixed(3)})   |u|² = ${r2.toFixed(3)}\nreflection      = (${R[0].toFixed(4)}, ${R[1].toFixed(4)})\n|u|⁴·(c, −s)    = (${tgt[0].toFixed(4)}, ${tgt[1].toFixed(4)})\ndifference ${err.toExponential(1)}: Lean proves it is 0 for EVERY integer c, s`}
+q10draw4();
+const q10c5=document.getElementById("q10c5"),q10x5=q10c5.getContext("2d");let q10r5=.6,q10d5=null;
+q10c5.onpointerdown=e=>q10d5=e.clientX;addEventListener("pointermove",e=>{if(q10d5===null)return;q10r5+=(e.clientX-q10d5)*.01;q10d5=e.clientX;q10draw5()});addEventListener("pointerup",()=>q10d5=null);
+const Q10M=[["untuned",.00734,.9944,.964,"#ff7f45"],["fold",.00253,.9993,.962,"#7ee2a8"],["tune",.00219,.9995,.964,"#e8c070"],["fold+tune",.00110,.99913,.995,"#c58cff"]];
+function q10draw5(){const W=q10c5.width,H=q10c5.height;q10x5.clearRect(0,0,W,H);const P=p=>proj(p,q10r5,.35,W/2,H*.7,85);
+ Q10M.forEach(([l,f,p0,rb,col],i)=>{const x=(i-1.5)*.75,h=f/.00734*1.8,a=P([x,0,0]),b=P([x,h,0]),m=P([x,h*(1-rb)*10,0]);q10x5.strokeStyle=col;q10x5.lineWidth=16;q10x5.shadowColor=col;q10x5.shadowBlur=i===3?14:4;q10x5.beginPath();q10x5.moveTo(a[0],a[1]);q10x5.lineTo(b[0],b[1]);q10x5.stroke();q10x5.shadowBlur=0;
+  q10x5.fillStyle="#f1e8f2";q10x5.font="10px monospace";q10x5.fillText(l,b[0]-20,b[1]-8)});
+ q10x5.fillStyle="#aa9cae";q10x5.fillText("height ∝ total averaged failure",8,H-8)}
+q10draw5();document.getElementById("q10o5").textContent="swap       total     P(δ=0)   robust\n"+Q10M.map(m=>`${m[0].padEnd(10)} ${m[1].toFixed(5)}   ${m[2].toFixed(5)}  ${(m[3]*100).toFixed(1)}%`).join("\n");
+document.getElementById("asc10").textContent=
+`v0+10 NUMBERING: each line is numbered by the fold it explains (in gradient-time units)
+0      PUSH OFF, HUM OFF ~~> NO FOLD NEEDED, P = 1.000000                                 KNOWN-BAD (the right one)
+2.2    THE PUSH'S x-PART ALONE ~~> MISSES BY 12x                                          LIT
+6.5    THE PUSH, WITH THE SLANT GEOMETRY ~~> 6.50 PREDICTED, 6.50 MEASURED                 LIT
+19.1   THE HUM DURING THE LONG TURNS ~~> 3/4 OF THE FOLD                                  LIT
+19.2   KNOWN-BAD "NO PUSH, NO FOLD" WENT SILENT ~~> ITS SILENCE WAS THE ANSWER             [C]
+25.4   BOTH IN THE 2x2 ~~> SHARES ADD (25.63)                                             LIT
+28.75  THE FIVE-LEVEL FOLD ~~> THE MISSING 12% IS THE (0,2) STATE THE 2x2 LEAVES OUT       DEAD (M4, ±5%)
+28.76  FOLD + AVERAGED TUNE ~~> 0.00110 TOTAL, −85%, ROBUST 99.5%, P0 0.99913              LIT / DEAD (P0)
+∞      LEAN: THE MIRROR LANDS ON |u|⁴(c, −s) FOR EVERY INTEGER ARROW                      LIT
+END: THE FORMULA WAS RIGHT; I HAD POINTED IT AT THE WRONG CAUSE`;
+</script>
 </body></html>

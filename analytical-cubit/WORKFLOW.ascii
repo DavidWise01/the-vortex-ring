@@ -114,3 +114,15 @@ T53 guard    ~~> F0 failed live: KnownBad10 on disk, not in the fast list [C]
 [nobody asked] T54 ~~> the fold needs no field model and costs 30 s; the averaged tune needs one and costs 6 min
 SCOREBOARD v0+9: caught by a control 2 (scan edge, F0 guard) · caught by a person 1 (along-x premise, re-examined) · retracted LIT none
 The board cannot see: fold + averaged tune together, or nuclear drift during the long sequence.
+
+---- v0+10 · 2026-12-15 · appended ----
+T55 fold+tune ~~> total averaged failure 0.00110 (−85% vs untuned, half of either fix alone) ~~> LIT;
+                  P0 0.99913 < 0.9995 ~~> DEAD; robustness 99.5% (the tuner bought robustness with P0)
+T56 2x2      ~~> per-pulse error mostly sideways ~~> LIT; the geometry predicts the push's share exactly (6.50) ~~> LIT;
+                  2x2 peak 25.4 vs 28.75 ~~> DEAD
+T57 cause    ~~> known-bad M5 SILENT: no push still wants 19.1 [C]; the hum carries 3/4 of the fold; shares add ~~> LIT
+T58 correct  ~~> v0+9's "6x because sideways" was mostly the hum [P]; tombstone 018 corrects 016's cause
+T59 Lean     ~~> reflection = |u|⁴(c, −s) for EVERY integer c, s (homogeneous); unit circle gives n_−φ; grind refused (Classical) ~~> LIT
+[nobody asked] T60 ~~> a known-bad that shares the hypothesis under test cannot catch it
+SCOREBOARD v0+10: caught by a control 2 (silent known-bad M5; gate 3b would have refused grind) · caught by a person 1 (re-examined the 6x cause) · retracted LIT none · corrected cause 1 (016)
+The board cannot see: the S(0,2) share of the remaining 12% between 2×2 and five-level, or a fold that differs per turn.

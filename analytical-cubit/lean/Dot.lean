@@ -525,3 +525,43 @@ theorem x_cancels_prod (t p c : Int) (h : 4 * (p * c) = -t) : t + p * c + 2 * (p
   generalize p * c = k at h ⊢; omega
 
 end BB1Sym
+
+/-! ## v0+10 · the reflection for ANY vector (appended; everything above untouched)
+u = (c, s) and n_3φ written homogeneously as (c³ − 3cs², 3c²s − s³) (de Moivre). The reflection 2(u·w)u − |u|²w equals
+|u|⁴·(c, −s) for EVERY integer c, s: no unit condition needed, because both sides are homogeneous of degree 5. With
+c² + s² = 1 it is exactly n_−φ. Proof: expand, write 2x and 3x as sums, normalize monomials (ac_nf), close by omega.
+(grind proves it too, but pulls in Classical.choice, which the gate forbids.) -/
+namespace BB1Any
+
+private theorem two (x : Int) : 2 * x = x + x := by omega
+private theorem three (x : Int) : 3 * x = x + x + x := by omega
+
+set_option linter.unusedSimpArgs false in
+/-- L32: de Moivre: (c² − s² + i·2cs)(c + i·s) = (c³ − 3cs²) + i·(3c²s − s³), real and imaginary parts -/
+theorem de_moivre (c s : Int) :
+    (c*c - s*s)*c - (2*(c*s))*s = c*c*c - 3*c*(s*s) ∧ (c*c - s*s)*s + (2*(c*s))*c = 3*(c*c)*s - s*s*s := by
+  refine ⟨?_, ?_⟩ <;> simp only [two, three, Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul] <;> ac_nf <;> omega
+
+/-- L33x: the x-part of the reflection, for all c, s -/
+theorem reflect_x (c s : Int) :
+    2*(c*(c*c*c-3*c*(s*s))+s*(3*(c*c)*s-s*s*s))*c - (c*c+s*s)*(c*c*c-3*c*(s*s)) = (c*c+s*s)*(c*c+s*s)*c := by
+  simp only [two, three, Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul]; ac_nf; omega
+
+/-- L33y: the y-part of the reflection, for all c, s: it lands on −s -/
+theorem reflect_y (c s : Int) :
+    2*(c*(c*c*c-3*c*(s*s))+s*(3*(c*c)*s-s*s*s))*s - (c*c+s*s)*(3*(c*c)*s-s*s*s) = -((c*c+s*s)*(c*c+s*s)*s) := by
+  simp only [two, three, Int.mul_add, Int.add_mul, Int.mul_sub, Int.sub_mul]; ac_nf; omega
+
+/-- L34: on the unit circle the reflection of n_3φ across n_φ is exactly n_−φ = (c, −s) -/
+theorem reflect_unit (c s : Int) (h : c*c + s*s = 1) :
+    2*(c*(c*c*c-3*c*(s*s))+s*(3*(c*c)*s-s*s*s))*c - (c*c+s*s)*(c*c*c-3*c*(s*s)) = c ∧
+    2*(c*(c*c*c-3*c*(s*s))+s*(3*(c*c)*s-s*s*s))*s - (c*c+s*s)*(3*(c*c)*s-s*s*s) = -s := by
+  refine ⟨?_, ?_⟩
+  · rw [reflect_x, h]; omega
+  · rw [reflect_y, h]; omega
+
+/-- the reflection as a function, for the known-bad -/
+def refl (c s wx wy : Int) : Int × Int :=
+  (2*(c*wx + s*wy)*c - (c*c+s*s)*wx, 2*(c*wx + s*wy)*s - (c*c+s*s)*wy)
+
+end BB1Any
