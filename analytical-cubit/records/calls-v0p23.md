@@ -47,3 +47,6 @@ of the 30 results files carries an audited step label. Committed records stay at
 one run's two job logs came back empty and are recorded as unreadable, not as reproductions). **M3 PASS.** Weekly schedule + manual trigger
 added; fingerprint uploaded as an artifact; CI stays read-only.
 **Rec 3.** L87 · L88 · L89 (recorded numbers) **LIT** · L90 **PASS** (KnownBad24 2/2). Axioms: propext, Quot.sound (445 theorems).
+**CI run 49886283538 (this commit):** job A on **AMD EPYC 9V74**, job B on **Intel Xeon Platinum 8573C**, two different machines this time. Both:
+gate PASS, 221 verdicts identical, the committed five-level producer regenerated all three records identically (4ad), CLEAN 0 rewritten.
+Harvest re-run: **4 CPU models** have reproduced the records bit-for-bit (AMD 9V45, AMD 9V74, Intel 6975P-C, Intel 8573C), 0 disagreements.

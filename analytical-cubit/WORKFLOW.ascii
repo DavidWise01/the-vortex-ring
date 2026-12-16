@@ -301,3 +301,5 @@ T169 machines  ~~> weekly schedule + manual trigger; fingerprint artifact; scrip
 T170 Lean      ~~> Margin: survives, tie_survives, concrete (L89 corrected to the recorded numbers before it counted); KnownBad24 2/2
 SCOREBOARD v0+23: caught by a control 1 (4ad's regeneration test, now standing) · caught by a person 2 (the /tmp producers; L89 from memory) · retracted LIT 0
 The board cannot see: machines that haven't come up yet. The weekly runs will show them; the harvest has to be run to count them.
+T171 CI        ~~> run 49886283538: AMD 9V74 + Intel 8573C, both regenerate and reproduce; harvest: 4 CPU models, 0 disagreements [C: CI]
+SCOREBOARD v0+23 (final): caught by a control 1 (4ad) · caught by a person 2 (/tmp producers; L89 from memory) · retracted LIT 0 · machines reproducing 4
