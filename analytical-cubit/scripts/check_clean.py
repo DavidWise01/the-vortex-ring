@@ -5,6 +5,40 @@ import json, os, subprocess, sys
 RTOL = 1e-4   # v0+16 C3: folds come from bounded optimizers (xatol 1e-3 on values ≈ 10); 1e-9 (C1) asked for precision they never had
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
 def git(*a): return subprocess.run(["git", "-C", ROOT, *a], capture_output=True, text=True).stdout
+PREC = None
+def load_prec():
+    """records/precision.json: ordered rules {file, path (regex), class, why}; first match wins; default class 'exact'"""
+    global PREC
+    f = os.path.join(ROOT, "records", "precision.json")
+    PREC = json.load(open(f)) if os.path.exists(f) else {"classes": {"exact": {"rel": RTOL}}, "rules": []}
+    import re
+    for r in PREC["rules"]: r["_f"], r["_p"] = re.compile(r["file"]), re.compile(r["path"])
+def tol_for(fname, path):
+    for r in PREC["rules"]:
+        if r["_f"].search(fname) and r["_p"].search(path): return r["class"], PREC["classes"][r["class"]]
+    return "exact", PREC["classes"]["exact"]
+def close(fname, path, a, b):
+    cls, t = tol_for(fname, path)
+    if t.get("none"): return True
+    if abs(a) < PREC.get("zero", 0) and abs(b) < PREC.get("zero", 0): return True
+    return abs(a - b) <= t.get("abs", 0) + t.get("rel", 0) * max(abs(a), abs(b))
+def diffs(a, b, fname, path=""):
+    """every leaf that differs beyond its declared class (not just the first)"""
+    out = []
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b), key=str):
+            if k not in a or k not in b: out.append(f"{path}.{k}: key only on one side")
+            else: out += diffs(a[k], b[k], fname, f"{path}.{k}")
+    elif isinstance(a, list) and isinstance(b, list):
+        if len(a) != len(b): out.append(f"{path}: length {len(a)} vs {len(b)}")
+        else:
+            for i, (x, y) in enumerate(zip(a, b)): out += diffs(x, y, fname, f"{path}[{i}]")
+    elif isinstance(a, bool) or isinstance(b, bool) or isinstance(a, str) or isinstance(b, str) or a is None or b is None:
+        if a != b: out.append(f"{path}: {a!r} vs {b!r}")
+    elif isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        if not close(fname, path, a, b): out.append(f"{path}: {a} vs {b} [{tol_for(fname, path)[0]}]")
+    elif a != b: out.append(f"{path}: type")
+    return out
 def same(a, b, path=""):
     if isinstance(a, dict) and isinstance(b, dict):
         if set(a) != set(b): return f"{path}: keys differ ({sorted(set(a) ^ set(b))[:4]})"
@@ -31,7 +65,8 @@ def check():
         if p.endswith(".json"):
             try:
                 head = json.loads(git("show", f"HEAD:{p}")); now = json.load(open(os.path.join(ROOT, rel)))
-                r = same(head, now)
+                if PREC is None: load_prec()
+                dd = diffs(head, now, p); r = ("; ".join(dd[:6]) + (f" … (+{len(dd)-6} more)" if len(dd) > 6 else "")) if dd else None
             except Exception as e: r = f"unreadable ({e})"
             if r: bad.append(f"{p}: {r}")
         else: bad.append(f"{p}: changed (byte compare)")
@@ -43,6 +78,13 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-fold":
         d = json.loads(orig); d["powers"]["3"]["fold"] *= 1.01; json.dump(d, open(f, "w"), indent=1); rc = check()
     finally: open(f, "w").write(orig)
     print("SELF-TEST (fold +1%):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-undeclared":
+    # v0+17 V4: a number no rule names is exact; moving it by 1 part in a million must fail
+    f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()
+    try:
+        d = json.loads(orig); d["powers"]["3"]["P"] *= 1 + 1e-6; json.dump(d, open(f, "w"), indent=1); rc = check()
+    finally: open(f, "w").write(orig)
+    print("SELF-TEST (undeclared P x(1+1e-6)):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
     f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()
     try:
@@ -50,6 +92,15 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
         rc = check()
     finally: open(f, "w").write(orig)
     print("SELF-TEST:", "PASS (a date written into a record made the check fail)" if rc == 1 else "FAIL (the check missed it)"); sys.exit(0 if rc == 1 else 1)
+if len(sys.argv) > 2 and sys.argv[1] == "--against":
+    # v0+17: compare a directory of records (e.g. a gate run under another OPENBLAS_CORETYPE) with the committed ones, listing EVERY leaf
+    load_prec(); other = sys.argv[2]; n = 0; bad = 0
+    for p in sorted(os.listdir(os.path.join(ROOT, "records"))):
+        if not p.startswith("results-") or not p.endswith(".json"): continue
+        if not os.path.exists(os.path.join(other, p)): continue
+        a = json.load(open(os.path.join(ROOT, "records", p))); b = json.load(open(os.path.join(other, p))); dd = diffs(a, b, p); n += 1
+        for d in dd: print(f"   {p}{d}"); bad += 1
+    print(f"AGAINST {other}: {n} records, {bad} leaves outside their declared precision"); sys.exit(1 if bad else 0)
 if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
     # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
     import re
@@ -64,5 +115,6 @@ if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
     rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode
     print("SELF-TEST (one verdict flipped):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
 rc = check()
-if rc and "--strict" not in sys.argv: print("   (advisory, v0+16 C7: values differ below their methods' precision; verdicts are the blocking check)")
-sys.exit(rc if "--strict" in sys.argv else 0)
+# v0+17: BLOCKING again. Each number is held to its method's declared precision (records/precision.json); --advisory restores v0+16 behaviour
+if rc and "--advisory" in sys.argv: print("   (advisory run)")
+sys.exit(0 if "--advisory" in sys.argv else rc)

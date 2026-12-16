@@ -17,10 +17,11 @@ jobs:
         run: python3 -m pip install --quiet numpy scipy
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         run: bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
-      - name: records are deterministic (v0+16)
+      - name: records are deterministic (v0+16 verdicts; v0+17 values, each to its declared precision, BLOCKING)
         run: |
           python3 analytical-cubit/scripts/check_clean.py --verdicts /tmp/gate.log
           python3 analytical-cubit/scripts/check_clean.py --self-test-verdict /tmp/gate.log
           python3 analytical-cubit/scripts/check_clean.py
           python3 analytical-cubit/scripts/check_clean.py --self-test
           python3 analytical-cubit/scripts/check_clean.py --self-test-fold
+          python3 analytical-cubit/scripts/check_clean.py --self-test-undeclared

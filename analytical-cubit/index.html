@@ -1586,4 +1586,91 @@ END: A RECORD IS ONLY AS PRECISE AS THE METHOD THAT MADE IT</pre>
         C6 known-bad: one verdict flipped ~~> caught (local and CI-format logs)                          PASS
         C7 values compared, ADVISORY, until each scorer declares its precision
 END: CHECK THE ANSWER AT THE PRECISION THE QUESTION HAS</pre>
+<!-- ===================== v0+17 · 2026-12-16 · appended (v0 to v0+16c above untouched) ===================== -->
+<header><h1>v0+17 · <b>every number states its precision</b>: the value check blocks again, and the textbook ramp loses</h1>
+<div class="sub">full gate PASS · 187 verdicts · held-out kernel: 33 leaves moved, 0 outside their class · constant adiabaticity: 3 DEAD · default stays p 3 · Lean: time at the landing comes out of the rest</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+17</h2>
+<p><b>Rulers that say how good they are.</b> Last time, two computers got slightly different numbers, and I couldn't tell which differences mattered. Now every kind of number carries a label saying how exact it can be. A straight calculation is good to one part in a billion. A "find the top of the hill" number is good to a thousandth, because the hill is flat on top. A number read off a wiggly curve is good to about one percent. And a measurement of pure noise is "no digits" at all.</p>
+<p><b>A test it didn't study for.</b> I built the labels by running everything on one pretend-different computer. Then I froze the labels and ran everything on a second pretend computer the labels had never seen. It moved 33 numbers, and every one stayed inside its label. So the number check is in charge again: a number moving more than its label allows now stops the build. To make sure the check still bites, I nudged a number by one part in a million where no label lets it move, and it got caught.</p>
+<p><b>The textbook ramp lost.</b> You suggested spreading the time out by how small the gap is. That recipe, done exactly, is a famous one (keep the "adiabaticity" constant). It lost to the plain power-3 landing, because it keeps moving at full speed right at the end, where the gap is smallest. Even softened, it wobbles 24 times more than power 2. What matters is <i>how gently you touch down</i>, not how evenly you travel.</p>
+<p><b>The proof checker</b> now shows that with a fixed total time, any extra time at the landing comes out of the other slices, exactly, and it rejects "more time at the end is free".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+17</h3><div class="k">precision table frozen, then held out · schedules at ε_off −16000, T_R 9</div>
+<table>
+<tr><td>Prescott kernel (built from)</td><td>33 moved · 0 outside <span class="st LIT">LIT</span></td></tr>
+<tr><td><b>Sandybridge (held out)</b></td><td><b>33 moved · 0 outside</b> <span class="st LIT">LIT</span></td></tr>
+<tr><td>CI's numpy 2.5.5 venv</td><td>0 moved: version isn't the axis <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>verdicts, 3 environments</td><td>182 identical <span class="st LIT">LIT</span></td></tr>
+<tr><td>Δ² schedule</td><td>= old linear ramp <span class="st LIT">LIT</span></td></tr>
+<tr><td>Δ³ (constant adiabaticity)</td><td>ripple 4.3e-4 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>Δ³ · Hann</td><td>7.3e-7 · P 0.999740 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>default</td><td><b>p 3</b> (unchanged)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+17</b><div>full gates 4 (Prescott, CI-version venv, Sandybridge held out, this one) · schedule scorer 2 · Lean compile 2 · CI 1 · ≈ 45 tool calls</div><div>wasted: the second round of calls, written from the Prescott diff read at the OLD tolerance (1e-4). Its venv gate run still paid for a finding: the library version is not the axis</div><div>next: CI is the thin spot. Fits moved 0.6% there against a 1% class (×1.7 headroom)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: the fit class is declared by method (1%), but CI's spread (0.6%) is ×100 the two pretend kernels'. The held-out test was easier than the real machine. <i>Recorded, not resolved.</i></div>
+<div>W3 notes: "spend the time on purpose" was right; spending it evenly was wrong. The landing gets it (graveyard 027).</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+17</h3><div class="k">calls before runs · three rounds · one round retracted</div><table id="calls17"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace TimeBudget</b><div>landing_costs: a + Σrest = T, (a+d) + Σrest′ = T → Σrest′ + d = Σrest</div><div>total_setAt: raising slice i to v with the total fixed: Σ(set) + old = Σ + v</div><div>concrete: [3,5,1] → landing +2 → rest sums 4</div><div>KnownBad18: [5,5,1] = 9 ✗ · set without paying ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"sweep rate ∝ Δ²"</b> → that is the <b>Roland–Cerf local adiabatic schedule</b>, right when the coupling matrix element ⟨1|∂H|0⟩ is constant. Here it shrinks as 1/Δ, so <b>constant adiabaticity needs ε̇ ∝ Δ³</b>. Δ² holds the <b>mixing angle's rate</b> constant (θ̇ = u̇/2); it is exactly the old linear ramp.</div>
+<div><b>"each scorer states its precision"</b> → a <b>tolerance specification</b> per quantity: the metrology term is <b>uncertainty budget</b>. Its test across machines is a <b>held-out validation</b>.</div>
+<div><b>"another machine's last bits"</b> → <b>floating-point non-associativity</b>: SIMD kernels of different widths sum in different orders.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · six ways to spend 9 time units</h3><div class="k">log ripple (orange) and P at the vertex (teal) per schedule · drag</div>
+<canvas id="q17c3" width="420" height="300"></canvas><div class="out" id="q17o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · adiabaticity along the ramp</h3><div class="k">pick a schedule: log γ = log(|u̇|·cos u) along the ramp, computed here. Grey is p 3. Small γ = gentle</div>
+<canvas id="q17c4" width="420" height="210"></canvas><label>schedule <select id="q17s"><option>d3</option><option>d3hann</option><option>d2</option><option>d3inv</option><option>p2</option><option selected>p3</option></select></label><div class="out" id="q17o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · every moved number against its class</h3><div class="k">33 leaves the held-out kernel moved: stick from |move| up to its allowed tolerance. Lanes are classes · drag</div>
+<canvas id="q17c5" width="420" height="300"></canvas><div class="out" id="q17o5"></div>
+<div class="orn">ORNAMENT: the glow on the sticks · not yet: CI's own spread in this picture</div></div>
+</div>
+<pre class="ascii" id="asc17"></pre>
+<script>
+"use strict";
+const Q17R={"d2":[8.19,0.998446,2.07e-4],"d3":[-1.28,0.996152,4.25e-4],"d3hann":[14.71,0.999740,7.28e-7],"d3inv":[2.98,0.993254,9.21e-4],"p2":[11.24,0.999836,3.05e-8],"p3":[10.34,0.999854,7.65e-7]},Q17K=["d3inv","d3","d2","d3hann","p3","p2"];
+const Q17L=[["v0p10.M4[0]", "optimizer", -6.42, -3.0], ["v0p10.M5[0]", "optimizer", -5.35, -3.0], ["v0p10.M7[0]", "optimizer", -5.35, -3.0], ["v0p10.M7[2]", "optimizer", -6.42, -3.0], ["v0p11.P1[0]", "optimizer", -5.26, -3.0], ["v0p11.P2[0]", "optimizer", -5.78, -3.0], ["v0p11.P2[1]", "optimizer", -5.16, -3.0], ["v0p11.P2[2]", "optimizer", -5.26, -3.0], ["v0p11.P4[0]", "optimizer", -6.42, -3.0], ["v0p13.Q4[1]", "fit", -13.45, -6.74], ["v0p13.Q5.amp", "noise", -17.38, null], ["v0p13.Q5.rms", "noise", -17.53, null], ["v0p13.Q7.amp_2pi", "noise", -14.35, null], ["v0p13.Q7.amp_pi", "noise", -14.91, null], ["v0p13.Q7.rms", "noise", -13.82, null], ["v0p14.A1", "fit-slope", -4.43, -1.7], ["v0p14.ramps.12.amp", "fit", -10.91, -7.75], ["v0p14.ramps.18.amp", "fit", -10.89, -8.57], ["v0p14.ramps.3.amp", "fit", -8.34, -5.2], ["v0p14.ramps.6.amp", "fit", -10.71, -6.63], ["v0p14.ramps.9.amp", "fit", -10.4, -7.65], ["v0p15.S5.amp", "fit", -9.48, -6.6], ["v0p15.cosine.amp", "fit", -9.69, -6.73], ["v0p15.gentle.amp", "fit", -11.38, -8.91], ["v0p15.linear.amp", "fit", -9.03, -5.68], ["v0p15.soft.amp", "fit", -10.4, -7.65], ["v0p16.powers.0.5.amp", "fit", -9.24, -6.29], ["v0p16.powers.1.amp", "fit", -10.4, -7.65], ["v0p16.powers.1.5.amp", "fit", -11.38, -8.91], ["v0p16.powers.2.amp", "fit", -11.77, -9.52], ["v0p16.powers.3.amp", "fit", -10.95, -8.12], ["v0p16.powers.4.amp", "fit", -9.44, -6.55], ["v0p6.H4", "noise", -30.39, null]];
+const CC17=[["V1","Prescott: every moved leaf in a class","LIT","33/33"],["V1b","CI's lib versions move folds","DEAD","0 moved"],["V2","held out (Sandybridge)","LIT","0 outside"],["V3","verdicts identical","LIT","182"],["V4","KB date · fold +1% · undeclared 1e-6","PASS","caught"],["V5","CI, values blocking","AMB","scored by CI"],["K1","Δ² = linear ramp","LIT","exact"],["K2","Δ³ beats Δ²","DEAD","4.3e-4"],["K3","Hann < p 2 ripple","DEAD","7.3e-7"],["K4","Hann P ≥ p 3","DEAD","0.999740"],["K5","KB inverted window","PASS","9.2e-4"],["L62","landing costs the rest","LIT","Lean"],["L63","any slice, any list","LIT","Lean"],["L64","concrete","LIT","Lean"],["L65","KB18 rejected","PASS","2/2"]];
+document.getElementById("calls17").innerHTML=CC17.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q17c3=document.getElementById("q17c3"),q17x3=q17c3.getContext("2d");let q17r3=.5,q17d3=null;
+q17c3.onpointerdown=e=>q17d3=e.clientX;addEventListener("pointermove",e=>{if(q17d3===null)return;q17r3+=(e.clientX-q17d3)*.01;q17d3=e.clientX;q17draw3()});addEventListener("pointerup",()=>q17d3=null);
+function q17draw3(){const W=q17c3.width,H=q17c3.height;q17x3.clearRect(0,0,W,H);const P=p=>proj(p,q17r3,.3,W/2,H*.62,90),X=i=>i/5*3-1.5;
+ [[k=>(-Math.log10(Q17R[k][2])-3)/5*1.8,"#ff7f45",-.35,"−log ripple (up = calmer)"],[k=>(Q17R[k][1]-.993)/.007*1.8,"#4fd1c5",.35,"P (up = better)"]].forEach(([fy,col,z,l])=>{
+  Q17K.forEach((k,i)=>{const b=P([X(i),0,z]),q=P([X(i),fy(k),z]);q17x3.strokeStyle=col;q17x3.lineWidth=k==="p3"?6:4;q17x3.shadowColor=col;q17x3.shadowBlur=k==="p3"?12:0;q17x3.beginPath();q17x3.moveTo(b[0],b[1]);q17x3.lineTo(q[0],q[1]);q17x3.stroke();q17x3.shadowBlur=0;
+   q17x3.fillStyle="#f1e8f2";q17x3.font="10px monospace";if(z<0)q17x3.fillText(k,b[0]-12,b[1]+13)});const q=P([X(5),fy("p2"),z]);q17x3.fillStyle=col;q17x3.fillText(l,8,z<0?16:30)});
+ q17x3.fillStyle="#aa9cae";q17x3.font="10px monospace";q17x3.fillText("left three: Δ-shaped schedules · right: Hann, p 3, p 2",8,H-8)}
+q17draw3();document.getElementById("q17o3").textContent="schedule  fold    P(vertex)  ripple\n"+Q17K.map(k=>`${k.padEnd(8)}  ${Q17R[k][0].toFixed(2).padStart(6)}  ${Q17R[k][1].toFixed(6)}  ${Q17R[k][2].toExponential(1)}`).join("\n")+"\nfast at the landing = wobbly, whatever the middle does";
+const q17c4=document.getElementById("q17c4"),q17x4=q17c4.getContext("2d"),Q17U0=Math.atan(-16000/Math.sqrt(8));
+function q17u(k,x){const sU=Math.sin(Q17U0),G=k==="d3hann"?x-Math.sin(2*Math.PI*x)/(2*Math.PI):k==="d3inv"?x+Math.sin(2*Math.PI*x)/(2*Math.PI):x;
+ if(k==="d2")return Q17U0*(1-x);if(k==="p2"||k==="p3")return Q17U0*Math.pow(1-Math.sin(Math.PI*x/2),k==="p2"?2:3);return Math.asin(sU*(1-G))}
+function q17gam(k){const N=400,o=[];for(let i=1;i<N;i++){const x=i/N,h=1e-4,ud=(q17u(k,Math.min(1,x+h))-q17u(k,Math.max(0,x-h)))/(2*h)/9;o.push([x,Math.log10(Math.abs(ud*Math.cos(q17u(k,x)))/(2*Math.sqrt(8))+1e-30)])}return o}
+function q17draw4(){const k=document.getElementById("q17s").value,W=q17c4.width,H=q17c4.height;q17x4.clearRect(0,0,W,H);const Y=v=>H-20-(v+9)/8*(H-40),X=x=>30+x*(W-50);
+ q17x4.strokeStyle="rgba(170,156,174,.3)";[-8,-6,-4,-2].forEach(v=>{q17x4.beginPath();q17x4.moveTo(30,Y(v));q17x4.lineTo(W-20,Y(v));q17x4.stroke();q17x4.fillStyle="#aa9cae";q17x4.font="9px monospace";q17x4.fillText(v,4,Y(v)+3)});
+ [["p3","rgba(170,156,174,.7)",1.5],[k,"#ff7f45",2.4]].forEach(([kk,col,lw])=>{const g=q17gam(kk);q17x4.beginPath();g.forEach(([x,v],i)=>{const yy=Y(Math.max(-9,v));i?q17x4.lineTo(X(x),yy):q17x4.moveTo(X(x),yy)});q17x4.strokeStyle=col;q17x4.lineWidth=lw;q17x4.stroke()});
+ q17x4.fillStyle="#aa9cae";q17x4.fillText("start (ε −16000)",30,H-6);q17x4.fillText("landing (ε 0) →",W-110,H-6);
+ const g=q17gam(k),e=g[g.length-1][1],m=Math.max(...g.map(a=>a[1]));document.getElementById("q17o4").textContent=`${k}: log γ at the landing ${e.toFixed(2)} · peak ${m.toFixed(2)}\n${Q17R[k][2].toExponential(1)} ripple · P ${Q17R[k][1].toFixed(6)}\nthe flat line is constant adiabaticity (d3); p 3 dives to 0 at the landing`}
+document.getElementById("q17s").onchange=q17draw4;q17draw4();
+const q17c5=document.getElementById("q17c5"),q17x5=q17c5.getContext("2d");let q17r5=.7,q17d5=null;const Q17C=["optimizer","fit","fit-slope","noise"],Q17CC={"optimizer":"#7ee2a8","fit":"#ffb347","fit-slope":"#ff7f9f","noise":"#8fb6ff"};
+q17c5.onpointerdown=e=>q17d5=e.clientX;addEventListener("pointermove",e=>{if(q17d5===null)return;q17r5+=(e.clientX-q17d5)*.01;q17d5=e.clientX;q17draw5()});addEventListener("pointerup",()=>q17d5=null);
+function q17draw5(){const W=q17c5.width,H=q17c5.height;q17x5.clearRect(0,0,W,H);const P=p=>proj(p,q17r5,.32,W/2,H*.8,72),Yv=v=>(v+30)/28*2.6;
+ Q17C.forEach((c,j)=>{const z=(j-1.5)*.7,a=P([-1.7,0,z]),b=P([1.7,0,z]);q17x5.strokeStyle="rgba(170,156,174,.25)";q17x5.beginPath();q17x5.moveTo(a[0],a[1]);q17x5.lineTo(b[0],b[1]);q17x5.stroke();q17x5.fillStyle=Q17CC[c];q17x5.font="10px monospace";q17x5.fillText(c,b[0]+4,b[1])});
+ const cnt={};Q17L.forEach(([n,c,m,t])=>{const j=Q17C.indexOf(c),i=cnt[c]=(cnt[c]||0)+1,x=-1.6+i*.2,z=(j-1.5)*.7,lo=P([x,Yv(m),z]);
+  if(t!==null){const hi=P([x,Yv(t),z]);q17x5.strokeStyle=Q17CC[c];q17x5.globalAlpha=.55;q17x5.lineWidth=2;q17x5.beginPath();q17x5.moveTo(lo[0],lo[1]);q17x5.lineTo(hi[0],hi[1]);q17x5.stroke();q17x5.globalAlpha=1;q17x5.fillStyle="#f1e8f2";q17x5.fillRect(hi[0]-3,hi[1]-1,6,2)}
+  q17x5.fillStyle=Q17CC[c];q17x5.shadowColor=Q17CC[c];q17x5.shadowBlur=8;q17x5.beginPath();q17x5.arc(lo[0],lo[1],3,0,7);q17x5.fill();q17x5.shadowBlur=0});
+ q17x5.fillStyle="#aa9cae";q17x5.font="10px monospace";q17x5.fillText("height: log10 of the move (dot) and of the allowed tolerance (white tick)",8,H-8)}
+q17draw5();const q17hm=Q17L.filter(l=>l[3]!==null).map(l=>[l[0],l[3]-l[2]]).sort((a,b)=>a[1]-b[1]);
+document.getElementById("q17o5").textContent=`33 leaves moved beyond 1e-9 · 0 past their tick\ntightest headroom: ${q17hm[0][0]} ×${Math.pow(10,q17hm[0][1]).toFixed(0)}\nnoise lane: no tick, "no digits" (4 leaves)\nCI's fits sit at ×1.7, closer than any dot here`;
+document.getElementById("asc17").textContent=
+`v0+17 NUMBERING: each line is numbered by log10 of the precision its number may claim
+-9     STRAIGHT PROPAGATION ~~> EXACT TO 1 PART IN 1e9 · THE DEFAULT FOR ANY NUMBER NO RULE NAMES
+-9.1   KNOWN-BAD: AN UNDECLARED P MOVED BY 1e-6 ~~> CAUGHT                         PASS
+-3     OPTIMIZER FOLDS ~~> ±1e-3 ABSOLUTE · MOVED ≤ 5.5e-6 ON TWO KERNELS            LIT
+-3.1   KNOWN-BAD: A FOLD +1% ~~> CAUGHT                                              PASS
+-2     SINUSOID FITS ~~> ±1% · MOVED ≤ 5.5e-5 HERE, 0.6% ON CI                       LIT
+-2.1   CI'S HEADROOM IS ×1.7 ~~> THE THINNEST MARGIN ON THE BOARD
+∅      NOISE FLOORS ~~> NO DIGITS: A VERDICT CARRIES THEIR SMALLNESS
+0      HELD OUT: SANDYBRIDGE, TABLE FROZEN ~~> 33 MOVED, 0 OUTSIDE · VALUES BLOCK AGAIN   LIT
+Δ³     CONSTANT ADIABATICITY ~~> 4.3e-4 · HANN 7.3e-7 · LOSES TO p 2 AND p 3          DEAD ×3
+Σ      LEAN: TIME AT THE LANDING COMES OUT OF THE REST, EXACTLY                        LIT
+END: A NUMBER IS ONLY AS EXACT AS THE METHOD THAT MADE IT SAYS IT IS`;
+</script>
 </body></html>

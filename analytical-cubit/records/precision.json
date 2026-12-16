@@ -1,0 +1,21 @@
+{
+ "about": "v0+17: every recorded number's precision, declared BY METHOD. First matching rule wins; a number no rule names is 'exact'. Built from the Prescott-kernel diff only; tested on held-out kernels.",
+ "zero": 0,
+ "classes": {
+  "exact":     {"rel": 1e-9, "why": "straight propagation: expm / matrix products of a fixed sequence; only the last bits may differ"},
+  "optimizer": {"abs": 1e-3, "why": "fold or angle returned by a bounded optimizer or a quadratic vertex on a flat top; P is second-order flat there, so the argmax is known to ~1e-3, not to the last bit"},
+  "fit":       {"rel": 1e-2, "why": "amplitude, rms or period from a least-squares sinusoid fit to a 200-point micro-scan of a 1e-6..1e-3 ripple; good to ~1%"},
+  "fit-slope": {"abs": 2e-2, "why": "slope of a log-log line through four fitted amplitudes, each good to 1%: d(slope) <= 2*0.01/ln(18/6) ~ 1.8e-2"},
+  "noise":     {"none": true, "why": "no digits: a fit or rms of numerical noise (1e-11 and below); only its smallness is a claim, and a verdict carries that"}
+ },
+ "rules": [
+  {"file": "results-v0p13\\.json$", "path": "^\\.Q5\\.|^\\.Q7\\.", "class": "noise", "why": "Q5/Q7 fit the ripple left after it was removed: numerical noise"},
+  {"file": "results-v0p6\\.json$",  "path": "^\\.H4$", "class": "noise", "why": "z-only field leak, 1e-28: zero in double precision"},
+  {"file": "results-v0p14\\.json$", "path": "^\\.A1$", "class": "fit-slope", "why": "ripple-vs-T_R power law fitted through fitted amplitudes"},
+  {"file": "results-v0p13\\.json$", "path": "^\\.Q4\\[", "class": "fit", "why": "rms of a ripple scan"},
+  {"file": "results-v0p10\\.json$", "path": "^\\.M[457]\\[0\\]$|^\\.M7\\[\\d+\\]$", "class": "optimizer", "why": "folds from minimize_scalar"},
+  {"file": "results-v0p11\\.json$", "path": "^\\.P[124]\\[0\\]$|^\\.P2\\[\\d+\\]$", "class": "optimizer", "why": "folds from minimize_scalar"},
+  {"file": ".", "path": "\\.fold$", "class": "optimizer", "why": "quadratic vertex of a flat-topped P(f)"},
+  {"file": ".", "path": "\\.(amp|amp_\\w+|rms|period)$", "class": "fit", "why": "sinusoid fit to a micro-scan"}
+ ]
+}

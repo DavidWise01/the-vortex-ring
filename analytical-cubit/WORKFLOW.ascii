@@ -198,3 +198,16 @@ T103 verdict ~~> all 182 verdicts identical CI vs local; records/verdicts.txt is
 T104 CI      ~~> run 49818067754: VERDICTS PASS (182 identical), flipped verdict caught; values within 1e-4 on THIS runner (not the last one) ~~> C5 LIT
 SCOREBOARD v0+16 (final): caught by a control 3 (CI on C1, CI on C3, the self-tests) · caught by a person 2 (the "gentler always" slogan; precision vs method) · retracted LIT 1 (v0+16 row's C1, corrected in v0+16b)
 The board cannot see: each number's precision, declared by the scorer that made it. Until then, the values are advisory.
+
+---- v0+17 · 2026-12-16 · appended ----
+T105 instrument ~~> full gate under OPENBLAS_CORETYPE=Prescott in a clean copy: 182 verdicts identical; 33 leaves moved beyond 1e-9
+T106 misread    ~~> I read that diff at the OLD tolerance (1e-4), saw 6 noise leaves, and wrote a second round on it ~~> V1b DEAD [P: re-examined]
+T107 venv       ~~> CI's numpy 2.5.5 + scipy 1.18.1: 0 leaves moved. The axis is the CPU kernel, not the library version
+T108 table      ~~> records/precision.json: classes by METHOD (exact 1e-9 · optimizer abs 1e-3 · fit rel 1e-2 · fit-slope abs 2e-2 · noise none) ~~> V1 LIT
+T109 held out   ~~> Sandybridge kernel, table frozen: 33 moved, 0 outside ~~> V2 LIT · value check BLOCKING again [C]
+T110 known-bad  ~~> self-tests: a written date, a fold +1%, an undeclared P moved by 1e-6 ~~> all must fail the check
+T111 schedules  ~~> Δ² = the old linear ramp (K1 LIT); Δ³ 4.3e-4, Hann 7.3e-7, P 0.999740 ~~> K2-K4 DEAD; inverted window loud (K5) ~~> 027
+T112 Lean       ~~> TimeBudget: landing_costs, total_setAt (induction), concrete; KnownBad18 2/2 by decide
+[nobody asked] T113 ~~> CI's fit spread (0.6%) is ×100 both pretend kernels': the held-out test was easier than the real machine
+SCOREBOARD v0+17: caught by a control 1 (the held-out kernel, by passing; the self-tests at commit) · caught by a person 2 (the 1e-4 misread; Δ² vs Δ³) · retracted LIT none · retracted round 1 (the second round)
+The board cannot see: CI's own kernel. Its fit spread sits at ×1.7 headroom, and only CI scores V5.

@@ -795,3 +795,42 @@ def T (c δ : Nat) : Nat := δ / c
 theorem concrete : T 1 8 = 8 ∧ T 2 8 = 4 ∧ T 2 8 < T 1 8 := by decide
 
 end LandingOrder
+
+/-! ## v0+17 · the time budget (appended; everything above untouched)
+A ramp of fixed length T is a list of integer time slices summing to T. Giving the landing more time takes exactly that much from the rest. -/
+namespace TimeBudget
+
+def total : List Nat → Nat
+  | [] => 0
+  | x :: xs => x + total xs
+
+/-- L62: split into a landing slice and the rest: (a + d) + Σrest′ = a + Σrest forces Σrest′ + d = Σrest -/
+theorem landing_costs (a d T : Nat) (rest rest' : List Nat) (h1 : total (a :: rest) = T) (h2 : total ((a + d) :: rest') = T) :
+    total rest' + d = total rest := by
+  simp only [total] at h1 h2; omega
+
+/-- replace slice i by v -/
+def setAt : List Nat → Nat → Nat → List Nat
+  | [], _, _ => []
+  | _ :: xs, 0, v => v :: xs
+  | x :: xs, i + 1, v => x :: setAt xs i v
+
+/-- slice i (0 past the end) -/
+def getAt : List Nat → Nat → Nat
+  | [], _ => 0
+  | x :: _, 0 => x
+  | _ :: xs, i + 1 => getAt xs i
+
+/-- L63: replacing any one slice changes the total by exactly the change in that slice, for every list and index in range -/
+theorem total_setAt : ∀ (l : List Nat) (i v : Nat), i < l.length → total (setAt l i v) + getAt l i = total l + v
+  | [], _, _, h => by simp at h
+  | x :: xs, 0, v, _ => by simp only [setAt, total, getAt]; omega
+  | x :: xs, i + 1, v, h => by
+      have h' : i < xs.length := by simp only [List.length_cons] at h; omega
+      have ih := total_setAt xs i v h'
+      simp only [setAt, total, getAt]; omega
+
+/-- L64: slices [3, 5, 1] (total 9): landing +2 leaves 4 for the rest -/
+theorem concrete : total [3, 5, 1] = 9 ∧ total [5, 3, 1] = 9 ∧ total [3 + 2, 4 - 1, 1] = 9 ∧ 9 - (3 + 2) = 4 := by decide
+
+end TimeBudget

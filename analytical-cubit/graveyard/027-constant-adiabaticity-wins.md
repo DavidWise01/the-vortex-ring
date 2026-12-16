@@ -1,0 +1,6 @@
+# 027 · "Constant adiabaticity spends the time budget better than picking powers" (v0+17, K2–K4; my recommendation from v0+16)
+WHAT IT WAS: My recommendation: shape the sweep so its rate is ∝ Δ² everywhere, spending the fixed ramp time "on purpose", and it should beat the hand-picked landing powers p = 2 and p = 3.
+KILLED BY: K2–K4. Δ² is exactly the old "linear" ramp (ripple 2.1e-4). True constant adiabaticity (Δ³; Δ² was the wrong exponent, flagged before the run) is WORSE: 4.3e-4. With a Hann window, 7.3e-7: 24× worse than p = 2, with lower P than p = 3.
+CAUSE: Two things. The exponent: θ̇/Δ constant needs ε̇ ∝ Δ³, not Δ². And the bigger one: a constant-adiabaticity sweep keeps a FINITE rate at the endpoints, so it stops abruptly at ε = 0, where the gap is smallest. The window fixes the stop but spends the time evenly between the ends, while the landing powers put a high-order zero exactly at the landing. What matters here is the endpoint's ORDER OF CONTACT, not the adiabaticity in between.
+REPLACED BY: the landing powers stay (default p = 3). Next: windows with a higher-order zero at the landing only.
+WHY IT'S KEPT: A textbook-optimal schedule lost to an ad-hoc one, because the textbook condition (constant γ) says nothing about how the sweep starts and stops.
