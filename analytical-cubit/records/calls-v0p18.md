@@ -56,3 +56,15 @@ E8 **DEAD**, 3/4: p 3 over the old default (ΔP 4.8e-5 vs floor 8.4e-6), over p 
 survive. **"P turns at p 4" becomes a TIE**: ΔP 7.3e-5 against a floor of 1.7e-4. The default p 3 stands. Tombstone 029.
 **Rec 2.** R3 **PASS** locally (a cpuinfo without a model line fails). R1, R2: scored by CI.
 **Rec 3.** L66 · L67 · L68 · L69 **LIT** · L70 **PASS** (KnownBad19: 2 errors, both by decide). Axioms: propext, Quot.sound (408 theorems).
+
+## R1 · R2 scored by CI (run 49847719729)
+**R2 LIT.** The log names the runner before the gate: Intel Xeon Platinum 8573C, 4 cores, avx512f; Linux 7.0 azure, **glibc 2.43**;
+**Python 3.14.4**, numpy 2.5.5, scipy 1.18.1; OpenBLAS 0.3.34 SkylakeX kernel. (Here: glibc 2.39, Python 3.13.18.) R3 PASS in CI too.
+**R1 DEAD.** Gate PASS, 196 verdicts identical, but the value check failed on results-v0p18: (a) E5's deliberately UNROUNDED fit moved
+2.4%, which is the known-bad behaving as designed, filed under `fit` by mistake; (b) 20 envelope, rms and line values moved up to
+1.6e-10 **absolute**, held to 1e-9 of themselves. A residual of P is only as exact as P (1e-9 absolute), not 1e-9 of its own 1e-7 size.
+Pinning numpy and scipy did not pin Python or glibc; the fingerprint shows both differ.
+## Second CI round · v0+18b (written before CI runs it)
+| id | call | scored by |
+|----|------|-----------|
+| R4 | With residuals held to P's absolute precision (1e-9) and E5 declared "no digits", the next CI runner passes the value check | CI |

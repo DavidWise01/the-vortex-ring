@@ -235,3 +235,4 @@ T128 Lean      ~~> RoundAgree: agree, agree_close, split, concrete; KnownBad19 (
 [nobody asked] T129 ~~> every recorded ripple since v0+14 is ~5× small; A1 (the T_R power law) was fitted to the wrong line
 SCOREBOARD v0+18: caught by a control 1 (the spectrum) · caught by a person 1 (the discarded first run) · retracted LIT 0 · verdicts narrowed 1 (p 4)
 The board cannot see: why the loud line is 2π/Δ (not derived yet), and whether the tie rule's floor should be the worst case or the typical one.
+T130 CI        ~~> run 49847719729: fingerprint LIT (glibc 2.43, Python 3.14.4); values DEAD: residuals 1.6e-10 abs, E5 2.4% ~~> class "residual" abs 1e-9; E5 no digits; R4 to CI

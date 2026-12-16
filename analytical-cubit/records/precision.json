@@ -30,6 +30,10 @@
   "probe": {
    "rel": 0.5,
    "why": "statistics of a perturbation experiment (spreads, ratios): only their order of magnitude is claimed"
+  },
+  "residual": {
+   "abs": 1e-09,
+   "why": "v0+18b: a residual of P (envelope, rms, FFT line) inherits P's ABSOLUTE precision (exact class, 1e-9 of P \u2248 1), not a precision relative to its own small size. CI moved envelopes 1.6e-10 absolute"
   }
  },
  "rules": [
@@ -113,9 +117,21 @@
   },
   {
    "file": "results-v0p18\\.json$",
-   "path": "\\.(fit3_min|fit3_max|line_2pi_over_D|line_pi_over_D)$|^\\.E5\\.",
+   "path": "^\\.E5\\.",
+   "class": "noise",
+   "why": "v0+18b: E5 is the known-bad instrument, an UNROUNDED anchor; by design it has no reproducible digits (CI: 2.4%)"
+  },
+  {
+   "file": "results-v0p18\\.json$",
+   "path": "\\.(fit3_min|fit3_max)$",
    "class": "fit",
-   "why": "v0+18: sinusoid fits and FFT line heights (E5 is the old fit at an UNROUNDED anchor, on purpose)"
+   "why": "sinusoid fits at rounded anchors"
+  },
+  {
+   "file": "results-v0p18\\.json$",
+   "path": "\\.(envelope|envelope_shifted\\[\\d\\]|rms_amp|line_2pi_over_D|line_pi_over_D)$",
+   "class": "residual",
+   "why": "residuals of P"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"
