@@ -1164,4 +1164,91 @@ document.getElementById("asc11").textContent=
 0      LEAN: FIRST-ORDER MISTAKES ADD FOR EVERY SEQUENCE; SECOND-ORDER ONES DON'T                  LIT
 END: QUIETER IS CHEAPER THAN CLEVERER: PARK FURTHER, FOLD LESS`;
 </script>
+<!-- ===================== v0+12 · 2026-12-15 · appended (v0 to v0+11 above untouched) ===================== -->
+<header><h1>v0+12 · <b>the ruler had ripples</b>: re-measuring the fold, and a new default</h1>
+<div class="sub">full gate PASS · 11 LIT · 4 DEAD · every fold since v0+9 was ±1.3 · the gap: a mixed term (AMBER) · new default ε_off −16000 · Lean: the cross term splits exactly</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+12</h2>
+<p><b>The ruler was wobbly.</b> To find the best trim, I'd been looking for the highest point on a curve. Two models that I knew were identical gave different "highest points", and that couldn't be right. Up close, the top of the curve is almost flat and has tiny ripples, like a calm lake with little waves. My method grabbed whichever ripple was nearest, so every best-trim number for three rounds was off by up to about 1.3. Now I fit a smooth bowl to the whole top and take its middle. That doesn't wobble.</p>
+<p><b>Re-measured,</b> the best trim is <b>27.52</b>, not 28.75. My small model with the "rushing" correction gives <b>27.38</b>, within half a percent. The missing piece is found.</p>
+<p><b>Where it lives.</b> I guessed it lived in the fast voltage swings. Wrong again: when I switched off the hum during the slow turns, it disappeared. It needs both, the swing's rush and the turn's hum, like a squeak that only happens when two particular boards rub together. The proof checker shows that kind of two-part effect is exactly the piece that doesn't simply add up.</p>
+<p><b>Park further.</b> I tried four times and eight times further away. The trim keeps shrinking (12.15, then 9.43), nothing leaks, and the swap stops improving after four times. So the new resting spot is <b>−16000</b>.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+12</h3><div class="k">the estimator, the gap, the default</div>
+<table>
+<tr><td>argmax "peaks"</td><td>3-level 27.48 · five-level 28.75: ripple crests <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>quadratic vertex</td><td>3-level 27.50 · five-level 27.52 <span class="st LIT">PASS</span></td></tr>
+<tr><td>2×2 + non-adiabatic</td><td>27.38 (0.5%) <span class="st LIT">LIT</span></td></tr>
+<tr><td>turn hum off</td><td>gap gone (6.78) <span class="st DEAD">DEAD</span> (my call)</td></tr>
+<tr><td>mechanism</td><td>mixed term, ramp × turn <span class="st AMB">AMBER</span></td></tr>
+<tr><td>ε_off −16000</td><td>fold 12.15 · P 0.99972 · leak 1e-4 <span class="st LIT">LIT</span></td></tr>
+<tr><td>ε_off −32000</td><td>fold 9.43 · gain within the ripple</td></tr>
+<tr><td>new default</td><td><b>−16000</b> (rule set in advance)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+12</b><div>five-level scans 3 (turn-hum-off 34 s; −16000 and −32000 ≈ 40 s each, second lane) · 3-level fine scan 1 (113 points, ≈ 20 s) · scorer runs 4 (≈ 6 s each) · Lean compiles 3 (one wrong hand value caught by decide) · fast gate 44 s · full gate 1 · ≈ 30 tool calls</div><div>wasted: none; the argmax scans stay valid as data</div><div>next: a direct mixed-term test (non-adiabatic shift on, turn hum off, ≈ 2 s in 2×2); find the ripple's source (≈ 1 fine scan)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: three turns of folds carried ±1.3 I didn't know about. The instrument check caught it, not me. <i>Recorded (graveyard 021).</i></div>
+<div>W5 notes: the fast gate is at 44 s of its 60. The v0+12 scorer adds 6 s; next split needed soon.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+12</h3><div class="k">calls before runs · three rounds, each written before it ran</div><table id="calls12"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace SecondOrder</b><div>cross_add_left / right: bilinear, ∀ integer vectors</div><div>cross_split: cross(p+h, p'+h') = cross(p,p') + cross(h,h') + [cross(p,h') + cross(h,p')]</div><div>kb12_gap: KnownBad12's failure = the mixed part (−1, −1, 0)</div><div>KnownBad13: mixed terms vanish ✗ · cross symmetric ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"the highest point"</b> on a flat, noisy top → an <b>argmax estimator</b>, which is biased toward local fluctuations. A <b>quadratic (parabolic) peak fit</b> is the standard <b>robust vertex estimator</b>.</div>
+<div><b>"rushing correction"</b> → the second-order <b>non-adiabatic energy shift</b> −θ̇²/Δ, a <b>Born–Huang / adiabatic-elimination</b> term from the coupling to the upper singlet.</div>
+<div><b>"two boards rubbing"</b> → a <b>mixed (cross) second-order term</b>, the bilinear piece of the error. In control language, an <b>interaction between error sources</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the rippled top</h3><div class="k">exact model, 0.25-step scan (orange), fitted bowl (teal), argmax crests (pink) · drag</div>
+<canvas id="q12c3" width="420" height="300"></canvas><div class="out" id="q12o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · two estimators</h3><div class="k">sample the same curve on a coarser grid; slide its step and offset · the argmax jumps, the vertex holds</div>
+<canvas id="q12c4" width="420" height="230"></canvas><label>grid step <input type="range" id="q12s" min="0.5" max="4" step="0.25" value="2"></label><label>grid offset <input type="range" id="q12o" min="0" max="1" step="0.05" value="0"></label><div class="out" id="q12o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · park further</h3><div class="k">robust fold vs ε_off, with the push + hum/|ε| fit · drag</div>
+<canvas id="q12c5" width="420" height="290"></canvas><div class="out" id="q12o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: where the ripple comes from; a direct test of the mixed term</div></div>
+</div>
+<pre class="ascii" id="asc12"></pre>
+<script>
+"use strict";
+const Q12F=[[14.0, 0.9980908], [14.25, 0.9981826], [14.5, 0.9981893], [14.75, 0.9982072], [15.0, 0.9983066], [15.25, 0.9983337], [15.5, 0.9983241], [15.75, 0.9984052], [16.0, 0.9984524], [16.25, 0.998435], [16.5, 0.9985034], [16.75, 0.9985757], [17.0, 0.9985537], [17.25, 0.9985877], [17.5, 0.9986687], [17.75, 0.998658], [18.0, 0.998671], [18.25, 0.9987625], [18.5, 0.9987707], [18.75, 0.9987531], [19.0, 0.9988296], [19.25, 0.9988595], [19.5, 0.9988309], [19.75, 0.9988964], [20.0, 0.9989528], [20.25, 0.9989156], [20.5, 0.9989473], [20.75, 0.9990163], [21.0, 0.9989883], [21.25, 0.9989977], [21.5, 0.9990805], [21.75, 0.9990693], [22.0, 0.9990451], [22.25, 0.9991169], [22.5, 0.9991284], [22.75, 0.9990899], [23.0, 0.9991528], [23.25, 0.9991921], [23.5, 0.9991406], [23.75, 0.9991708], [24.0, 0.9992267], [24.25, 0.9991818], [24.5, 0.9991888], [24.75, 0.9992619], [25.0, 0.9992311], [25.25, 0.9992019], [25.5, 0.9992685], [25.75, 0.9992607], [26.0, 0.9992138], [26.25, 0.9992742], [26.5, 0.999295], [26.75, 0.9992307], [27.0, 0.9992602], [27.25, 0.9993015], [27.5, 0.9992403], [27.75, 0.9992464], [28.0, 0.9993084], [28.25, 0.999258], [28.5, 0.9992257], [28.75, 0.9992862], [29.0, 0.9992585], [29.25, 0.999205], [29.5, 0.9992627], [29.75, 0.999264], [30.0, 0.9991883], [30.25, 0.9992178], [30.5, 0.999243], [30.75, 0.9991666], [31.0, 0.9991729], [31.25, 0.9992224], [31.5, 0.9991529], [31.75, 0.9991193], [32.0, 0.9991726], [32.25, 0.9991245], [32.5, 0.9990666], [32.75, 0.999121], [33.0, 0.9991016], [33.25, 0.9990167], [33.5, 0.9990464], [33.75, 0.999054], [34.0, 0.9989639], [34.25, 0.9989715], [34.5, 0.9990068], [34.75, 0.998919], [35.0, 0.9988859], [35.25, 0.9989306], [35.5, 0.9988623], [35.75, 0.9988018], [36.0, 0.9988522], [36.25, 0.9988114], [36.5, 0.9987194], [36.75, 0.9987493], [37.0, 0.998738], [37.25, 0.9986359], [37.5, 0.9986457], [37.75, 0.9986652], [38.0, 0.9985603], [38.25, 0.9985294], [38.5, 0.9985639], [38.75, 0.9984756], [39.0, 0.9984149], [39.25, 0.9984599], [39.5, 0.9983972], [39.75, 0.9983006], [40.0, 0.9983304], [40.25, 0.9982988], [40.5, 0.9981871], [40.75, 0.9981994], [41.0, 0.9982013], [41.25, 0.9980812], [41.5, 0.9980539], [41.75, 0.9980763], [42.0, 0.9979689]];
+const CC12=[["G0","3-level = five-level (argmax)","DEAD","27.48/28.75"],["G0b","same, robust","LIT","27.50/27.52"],["G1","turn hum off keeps the gap","DEAD","6.78"],["G2","2×2+NA (argmax)","DEAD","27.31"],["G3","KB wrong sign","LIT","23.37"],["R0","estimator check","LIT","27.52"],["R1","2×2+NA robust ±2%","LIT","27.38/27.52"],["R2","robust gap < 3.44","LIT","2.14"],["R3","robust drop 9.5±2.5","LIT","10.11"],["R4","KB window (silent)","DEAD","26.09"],["R4b","KB axis shift","LIT","5.000"],["D1","−16000 = 12.15±1.5","LIT","12.15"],["D2","−32000 = 9.38±1.5","LIT","9.43"],["D3","gain saturates","LIT","3.7e-5"],["D4","leak ≤ 2e-4","LIT","1.1e-4"],["D5","rule picks −16000","LIT","−16000"],["L41","cross bilinear","LIT","Lean"],["L42","exact split","LIT","Lean"],["L43","KB12 gap = mixed","LIT","Lean"],["L44","KB13 rejected","LIT","2/2"]];
+document.getElementById("calls12").innerHTML=CC12.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+function q12fit(pts){const n=pts.length;let S=[0,0,0,0,0],T=[0,0,0];pts.forEach(([x,y])=>{let p=1;for(let k=0;k<5;k++){S[k]+=p;if(k<3)T[k]+=p*y;p*=x}});
+ const A=[[S[4],S[3],S[2]],[S[3],S[2],S[1]],[S[2],S[1],S[0]]],b=[T[2],T[1],T[0]];const det=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+ const D=det(A),sol=[0,1,2].map(i=>det(A.map((r,j)=>r.map((v,k)=>k===i?b[j]:v)))/D);return sol}
+function q12vertex(pts){const m=pts.reduce((a,r)=>r[1]>a[1]?r:a),w=pts.filter(r=>Math.abs(r[0]-m[0])<=10),c=q12fit(w);return{v:-c[1]/(2*c[0]),c,arg:m[0]}}
+const q12c3=document.getElementById("q12c3"),q12x3=q12c3.getContext("2d");let q12r3=.4,q12d3=null;
+q12c3.onpointerdown=e=>q12d3=e.clientX;addEventListener("pointermove",e=>{if(q12d3===null)return;q12r3+=(e.clientX-q12d3)*.01;q12d3=e.clientX;q12draw3()});addEventListener("pointerup",()=>q12d3=null);
+function q12draw3(){const W=q12c3.width,H=q12c3.height;q12x3.clearRect(0,0,W,H);const P=(f,p,z)=>proj([(f-28)/14*1.6,(p-.9988)/.0006*1.4-.6,z],q12r3,.3,W/2,H/2,110);
+ const V=q12vertex(Q12F);q12x3.beginPath();Q12F.forEach(([f,p],i)=>{const q=P(f,p,0);i?q12x3.lineTo(q[0],q[1]):q12x3.moveTo(q[0],q[1])});q12x3.strokeStyle="#ff7f45";q12x3.lineWidth=2;q12x3.shadowColor="#ff7f45";q12x3.shadowBlur=6;q12x3.stroke();
+ q12x3.beginPath();for(let f=14;f<=42;f+=.5){const p=V.c[0]*f*f+V.c[1]*f+V.c[2],q=P(f,p,.15);f===14?q12x3.moveTo(q[0],q[1]):q12x3.lineTo(q[0],q[1])}q12x3.strokeStyle="#4fd1c5";q12x3.shadowColor="#4fd1c5";q12x3.stroke();q12x3.shadowBlur=0;
+ Q12F.forEach(([f,p],i)=>{if(i>0&&i<Q12F.length-1&&p>Q12F[i-1][1]&&p>Q12F[i+1][1]&&p>.9991){const q=P(f,p,0);q12x3.fillStyle="#ff6fa8";q12x3.beginPath();q12x3.arc(q[0],q[1],3.5,0,7);q12x3.fill()}});
+ const vq=P(V.v,V.c[0]*V.v*V.v+V.c[1]*V.v+V.c[2],.15);q12x3.fillStyle="#4fd1c5";q12x3.beginPath();q12x3.arc(vq[0],vq[1],5,0,7);q12x3.fill();
+ q12x3.fillStyle="#aa9cae";q12x3.font="10px monospace";q12x3.fillText("x: fold f 14 → 42 · y: P(δ=0) near the top",8,H-8)}
+q12draw3();(()=>{const V=q12vertex(Q12F);document.getElementById("q12o3").textContent=`fine-scan argmax ${V.arg.toFixed(2)} · fitted vertex ${V.v.toFixed(2)}\nripple rms 3.0e-5: the top is flat enough that ripples pick the argmax\npink: local crests above 0.9991; any of them could be "the peak" on a coarse grid`})();
+const q12c4=document.getElementById("q12c4"),q12x4=q12c4.getContext("2d");
+function q12draw4(){const st=+document.getElementById("q12s").value,of=+document.getElementById("q12o").value*st,W=q12c4.width,H=q12c4.height;q12x4.clearRect(0,0,W,H);
+ const pts=Q12F.filter(([f])=>{const k=(f-14-of)/st;return Math.abs(k-Math.round(k))<1e-6});if(pts.length<4){document.getElementById("q12o4").textContent="too few points";return}
+ const V=q12vertex(pts),X=f=>20+(f-14)/28*(W-40),Y=p=>H-20-(p-.9978)/.0018*(H-40);
+ q12x4.strokeStyle="rgba(255,127,69,.35)";q12x4.beginPath();Q12F.forEach(([f,p],i)=>i?q12x4.lineTo(X(f),Y(p)):q12x4.moveTo(X(f),Y(p)));q12x4.stroke();
+ pts.forEach(([f,p])=>{q12x4.fillStyle="#f1e8f2";q12x4.beginPath();q12x4.arc(X(f),Y(p),3,0,7);q12x4.fill()});
+ [[V.arg,"#ff6fa8","argmax"],[V.v,"#4fd1c5","vertex"]].forEach(([f,col,l],i)=>{q12x4.strokeStyle=col;q12x4.lineWidth=2;q12x4.beginPath();q12x4.moveTo(X(f),10);q12x4.lineTo(X(f),H-20);q12x4.stroke();q12x4.fillStyle=col;q12x4.font="10px monospace";q12x4.fillText(`${l} ${f.toFixed(2)}`,X(f)+4,14+i*12)});
+ document.getElementById("q12o4").textContent=`grid step ${st} · offset ${of.toFixed(2)} · ${pts.length} points\nargmax ${V.arg.toFixed(2)} · vertex ${V.v.toFixed(2)}\nslide the offset: the argmax jumps between crests; the vertex stays near 27.5`}
+["q12s","q12o"].forEach(id=>document.getElementById(id).oninput=q12draw4);q12draw4();
+const q12c5=document.getElementById("q12c5"),q12x5=q12c5.getContext("2d");let q12r5=.5,q12d5=null;
+q12c5.onpointerdown=e=>q12d5=e.clientX;addEventListener("pointermove",e=>{if(q12d5===null)return;q12r5+=(e.clientX-q12d5)*.01;q12d5=e.clientX;q12draw5()});addEventListener("pointerup",()=>q12d5=null);
+const Q12E=[[2000,46.35,.9985],[4000,27.52,.9993],[8000,17.41,.99959],[16000,12.15,.99972],[32000,9.43,.99975]];
+function q12draw5(){const W=q12c5.width,H=q12c5.height;q12x5.clearRect(0,0,W,H);const P=p=>proj(p,q12r5,.35,W/2,H*.72,80),X=e=>(Math.log2(e/2000)-2)*.75;
+ q12x5.beginPath();for(let e=2000;e<=32000;e*=1.05){const q=P([X(e),(6.6+22.2*4000/e)/25,0]);e===2000?q12x5.moveTo(q[0],q[1]):q12x5.lineTo(q[0],q[1])}q12x5.strokeStyle="rgba(232,192,112,.6)";q12x5.setLineDash([4,4]);q12x5.stroke();q12x5.setLineDash([]);
+ Q12E.forEach(([e,f,p])=>{const a=P([X(e),0,0]),b=P([X(e),f/25,0]),col=e===16000?"#4fd1c5":"#7ee2a8";q12x5.strokeStyle=col;q12x5.lineWidth=12;q12x5.shadowColor=col;q12x5.shadowBlur=e===16000?14:3;q12x5.beginPath();q12x5.moveTo(a[0],a[1]);q12x5.lineTo(b[0],b[1]);q12x5.stroke();q12x5.shadowBlur=0;q12x5.fillStyle="#f1e8f2";q12x5.font="10px monospace";q12x5.fillText(`−${e/1000}k: ${f}`,b[0]-20,b[1]-8)});
+ q12x5.fillStyle="#aa9cae";q12x5.fillText("dashed: push 6.6 + hum 22.2·4000/|ε| · glow: new default",8,H-8)}
+q12draw5();document.getElementById("q12o5").textContent="ε_off    fold (robust)  P at peak  leak\n"+Q12E.map(([e,f,p])=>`−${String(e).padEnd(6)}  ${f.toFixed(2).padStart(5)}          ${p.toFixed(5)}    ~1e-4`).join("\n")+"\nrule set in advance → −16000";
+document.getElementById("asc12").textContent=
+`v0+12 NUMBERING: each line is numbered by the robust fold it reports
+46.35  ε_off −2000 (hum ×2) ~~> known-bad direction, re-measured
+27.52  THE FOLD, RE-MEASURED (WAS 28.75: A RIPPLE CREST)                                    LIT
+27.38  2×2 + NON-ADIABATIC SHIFT −θ̇²/Δ ~~> 0.5% OFF: THE GAP IS FOUND                        LIT
+25.38  2×2 WITHOUT IT ~~> ROBUST GAP 2.14, NOT 3.44                                          LIT
+17.41  ε_off −8000 ~~> DROP 10.11 (CALLED 9.5 ± 2.5)                                          LIT
+12.15  ε_off −16000 ~~> EXACTLY THE v0+11 FIT · LEAK 1e-4 · NEW DEFAULT                       LIT
+9.43   ε_off −32000 ~~> THE GAIN NOW SITS INSIDE THE RIPPLE                                   LIT
+6.78   TURN HUM OFF ~~> THE GAP VANISHES: IT IS A MIXED TERM (ramp × turn)                    AMBER [my call DEAD]
+0      LEAN: A SECOND-ORDER TERM'S NON-ADDITIVE PART IS EXACTLY ITS MIXED TERMS               LIT
+END: THE RULER HAD RIPPLES. MEASURE THE BOWL, NOT THE WAVE ON TOP OF IT`;
+</script>
 </body></html>

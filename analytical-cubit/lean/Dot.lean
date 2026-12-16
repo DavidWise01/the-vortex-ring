@@ -644,3 +644,36 @@ theorem shares_add : vadd (err frames push) (err frames hum) = err frames (ladd 
 def cross (u v : V3) : V3 := ⟨u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x⟩
 
 end FirstOrder
+
+/-! ## v0+12 · the second-order cross term is bilinear (appended; everything above untouched)
+cross(a + b, c) = cross(a, c) + cross(b, c), and likewise in the second slot. So for push + hum the cross term splits
+exactly as cross(p, p') + cross(h, h') + [cross(p, h') + cross(h, p')]: the part that fails to add is exactly the two
+mixed terms. -/
+namespace SecondOrder
+open FirstOrder
+
+/-- L41a: linear in the first slot, every integer vector -/
+theorem cross_add_left (a b c : V3) : cross (vadd a b) c = vadd (cross a c) (cross b c) := by
+  simp only [cross, vadd, Int.add_mul, V3.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- L41b: linear in the second slot -/
+theorem cross_add_right (a b c : V3) : cross a (vadd b c) = vadd (cross a b) (cross a c) := by
+  simp only [cross, vadd, Int.mul_add, V3.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- L42: the exact split: the non-additive part of the cross term is the two mixed terms -/
+theorem cross_split (p h p' h' : V3) :
+    cross (vadd p h) (vadd p' h') = vadd (vadd (cross p p') (cross h h')) (vadd (cross p h') (cross h p')) := by
+  rw [cross_add_left, cross_add_right, cross_add_right]
+  simp only [vadd, V3.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- the mixed part, by name -/
+def mixed (p h p' h' : V3) : V3 := vadd (cross p h') (cross h p')
+
+/-- L43: on KnownBad12's own vectors: cross(both) − [cross(p,p') + cross(h,h')] is exactly the mixed part, (−1, −1, 0) -/
+theorem kb12_gap : cross (vadd ⟨1, 0, 0⟩ ⟨0, 0, 1⟩) (vadd ⟨0, 1, 0⟩ ⟨0, 0, 1⟩) =
+    vadd (vadd (cross ⟨1, 0, 0⟩ ⟨0, 1, 0⟩) (cross ⟨0, 0, 1⟩ ⟨0, 0, 1⟩)) (mixed ⟨1, 0, 0⟩ ⟨0, 0, 1⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩) ∧
+    mixed ⟨1, 0, 0⟩ ⟨0, 0, 1⟩ ⟨0, 1, 0⟩ ⟨0, 0, 1⟩ = ⟨-1, -1, 0⟩ := by decide
+
+end SecondOrder
