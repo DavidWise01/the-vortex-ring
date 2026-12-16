@@ -290,3 +290,14 @@ SCOREBOARD v0+22: caught by a control 1 (the re-score's flips) · caught by a pe
 The board cannot see: the five-level records at a finer dt, and v0+7's step.
 T163 CI        ~~> run 49878875459: both jobs AMD EPYC 9V45, 0 rewritten at 1e-14 ~~> T5 LIT · same CPU twice ~~> T6 DEAD [C: CI]
 SCOREBOARD v0+22 (final): caught by a control 2 (re-score flips; CI at 1e-14) · caught by a person 1 (contaminated copy) · retracted LIT 0
+
+---- v0+23 · 2026-12-16 · appended ----
+T164 found     ~~> the three five-level records' producers lived only in /tmp (five_tr9.py, five_gentle.py, five_p3.py), never committed [P]
+T165 commit    ~~> tests/five_level.py (code unchanged, step from CUBIT_DT); reproduces all three records exactly; the gate checks it every run (4ad) ~~> F2 LIT
+T166 fine dt   ~~> dt 1.25e-4: folds 13.082 · 11.979 · 10.418 = three-level nper 8000 within 0.01; p 3 leak ×1.7 ~~> F1 F3 LIT
+T167 re-score  ~~> v0+14 … v0+16 with the fine five-level files: 0 of 29 flip ~~> F4 LIT; committed records stay at dt 1e-3, labelled
+T168 v0+7      ~~> exact eigen-exponentials, no stepped ramp; 30 of 30 records audited ~~> F5 PASS
+T169 machines  ~~> weekly schedule + manual trigger; fingerprint artifact; scripts/machines.py harvests locally (CI read-only): Intel 6975P-C, AMD 9V45, 0 disagree ~~> M1 M2 LIT
+T170 Lean      ~~> Margin: survives, tie_survives, concrete (L89 corrected to the recorded numbers before it counted); KnownBad24 2/2
+SCOREBOARD v0+23: caught by a control 1 (4ad's regeneration test, now standing) · caught by a person 2 (the /tmp producers; L89 from memory) · retracted LIT 0
+The board cannot see: machines that haven't come up yet. The weekly runs will show them; the harvest has to be run to count them.

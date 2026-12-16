@@ -1,0 +1,76 @@
+{
+ "about": "CI runners that reproduced the records bit-for-bit since the Haswell pin (v0+21). Harvested locally by scripts/machines.py; CI has no write access.",
+ "runs": [
+  {
+   "run": 49880543711,
+   "job": "gate (B)",
+   "commit": "3b2d115",
+   "event": "push",
+   "conclusion": "",
+   "cpu": null,
+   "clean": null,
+   "rewritten": null,
+   "reproduced": false
+  },
+  {
+   "run": 49880543711,
+   "job": "gate (A)",
+   "commit": "3b2d115",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": null,
+   "clean": null,
+   "rewritten": null,
+   "reproduced": false
+  },
+  {
+   "run": 49878875459,
+   "job": "gate (B)",
+   "commit": "07e7e55",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  },
+  {
+   "run": 49878875459,
+   "job": "gate (A)",
+   "commit": "07e7e55",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  },
+  {
+   "run": 49874977280,
+   "job": "gate",
+   "commit": "81bbf32",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  },
+  {
+   "run": 49873284427,
+   "job": "gate",
+   "commit": "78d2a71",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  }
+ ],
+ "reproduced_by": [
+  "AMD EPYC 9V45 96-Core Processor",
+  "Intel(R) Xeon(R) 6975P-C"
+ ],
+ "disagreements": []
+}

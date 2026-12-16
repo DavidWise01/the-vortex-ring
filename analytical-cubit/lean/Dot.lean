@@ -984,3 +984,22 @@ theorem stays_under (e : Nat → Nat) (h : ∀ k, e (k + 1) * 2 ≤ e k) (h0 : e
   omega
 
 end Ladder
+
+/-! ## v0+23 · Margin: a verdict decided with margin m survives any change of its inputs below m/2. -/
+namespace Margin
+
+/-- L87: a − b ≥ m, each input moves by less than k, 2k ≤ m → the sign of the comparison stands -/
+theorem survives (a b da db m k : Int) (hm : a - b ≥ m) (hk : 2 * k ≤ m)
+    (ha : -k < da ∧ da < k) (hb : -k < db ∧ db < k) : (a + da) - (b + db) > 0 := by
+  obtain ⟨h1, h2⟩ := ha; obtain ⟨h3, h4⟩ := hb; omega
+
+/-- L88: the tie rule: ΔP − floor ≥ m; ΔP and the floor each move by less than m/2 → still LIT -/
+theorem tie_survives (dP fl x y m : Int) (hm : dP - fl ≥ m) (hx : 2 * x < m ∧ -(2 * x) < m) (hy : 2 * y < m ∧ -(2 * y) < m) :
+    dP + x > fl + y := by
+  obtain ⟨h1, h2⟩ := hx; obtain ⟨h3, h4⟩ := hy; omega
+
+/-- L89 (numbers corrected from the records, v0+18 E8 and v0+21): p 3 over p 2, units 1e-7: nper 1000 ΔP 182, floor 82 → slack 100;
+nper 8000 ΔP 249, floor 45. ΔP moved +67, which exceeds slack/2 = 50, and the verdict held anyway: sufficient, not necessary -/
+theorem concrete : (182 : Int) - 82 = 100 ∧ (67 : Int) * 2 > 100 ∧ (249 : Int) > 45 := by decide
+
+end Margin

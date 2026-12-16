@@ -2125,4 +2125,84 @@ END: A VERDICT IS ROBUST WHEN IT SURVIVES THE RULER CHANGING UNDER IT`;
         T6 ~~> both jobs on the same CPU model: a matrix doesn't pick hardware                        DEAD
         Intel (v0+21) and AMD (v0+22): each bit-for-bit with the records
 END: TWO VENDORS, ONE LAST DIGIT</pre>
+<!-- ===================== v0+23 · 2026-12-16 · appended (v0 to v0+22b above untouched) ===================== -->
+<header><h1>v0+23 · <b>no label left blank</b>: the five-level records found, rerun and confirmed</h1>
+<div class="sub">full gate PASS · 221 verdicts · the five-level producer was only in /tmp, now committed and checked every run · fine-step five-level folds = three-level folds to 0.01 · 0 of 29 verdicts flip · 30 of 30 records audited · 2 CPU models have reproduced the records · Lean: margin m survives changes under m/2</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+23</h2>
+<p><b>The missing recipe.</b> Three saved results came from the bigger five-room model. When I went to redo them, I found the recipe that made them had never been saved with the project: it was sitting in a scratch folder that gets wiped. Now it's saved, and every check re-cooks those three results and makes sure they come out identical.</p>
+<p><b>Redone with small steps.</b> With steps 8 times smaller, the five-room model lands on the same best settings as the simpler model, to a hundredth. Swapping the new values into the old checks changed none of their 29 answers. And the last unlabelled result (v0+7) turned out not to use steps at all: it does the maths exactly.</p>
+<p><b>A list of computers.</b> We can't choose which test computer we get, so now the checks also run once a week on whatever machine turns up. I keep a list of every machine that has reproduced our numbers exactly: so far one Intel and one AMD, and no machine has disagreed.</p>
+<p><b>Why the answers held.</b> The proof checker shows that if an answer wins by a margin, nudging the inputs by less than half that margin can't flip it. Then it checks a real one: power 3's win over power 2 had a margin of 100 (tiny units), and the step change moved it by 67, more than half. It held anyway, which shows the rule is "enough", not "required".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+23</h3><div class="k">five-level, ε_off −16000, T_R 9 · dt 1e-3 vs 1.25e-4</div>
+<table>
+<tr><td>producer in the repo</td><td>was /tmp only <span class="st LIT">fixed</span></td></tr>
+<tr><td>reproduces the records</td><td>3/3 identical <span class="st LIT">LIT</span></td></tr>
+<tr><td>soft T_R 9 fold</td><td>13.089 → 13.082</td></tr>
+<tr><td>gentle fold</td><td>11.977 → 11.979</td></tr>
+<tr><td>p 3 fold</td><td>10.344 → <b>10.418</b></td></tr>
+<tr><td>= three-level nper 8000</td><td>within 0.01 <span class="st LIT">LIT</span></td></tr>
+<tr><td>verdicts flipped</td><td>0 of 29 <span class="st LIT">LIT</span></td></tr>
+<tr><td>labels audited</td><td>30 of 30</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+23</b><div>five-level 6 cases (3 coarse ≈ s each, 3 fine ≈ 4 min each) · re-score 1 · harvest 1 · Lean compile 2 · full gate 1 · CI 1 · ≈ 25 tool calls</div><div>wasted: one Lean compile (L89 written from memory, corrected to the records before it counted)</div><div>next: the weekly runs add machines on their own; harvest them each turn</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: a record whose producer wasn't committed passed every check for seven turns, because the checks compared files to files, never files to code. 4ad now does. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+23</h3><div class="k">calls before runs</div><table id="calls23"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Margin</b><div>survives: a − b ≥ m, |da|, |db| &lt; k, 2k ≤ m → (a+da) − (b+db) &gt; 0</div><div>tie_survives: ΔP − floor ≥ m, each moves &lt; m/2 → still LIT</div><div>concrete: p 3 vs p 2: slack 100, ΔP moved 67, held</div><div>KnownBad24: any change ✗ · 4 − 2 − 2 &gt; 0 ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"the recipe was only in /tmp"</b> → a <b>provenance gap</b>: an artifact with no committed producer is <b>unreproducible</b>; checking it against its producer is <b>regeneration testing</b>.</div>
+<div><b>"margin m survives changes under m/2"</b> → a <b>robustness certificate</b> (a <b>stability margin</b>); sufficient, not necessary.</div>
+<div><b>"a list of machines"</b> → a <b>reproducibility matrix</b> built by <b>opportunistic sampling</b> of runners.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · five-level vs three-level</h3><div class="k">for each case: five-level fold at dt 1e-3 (red), at 1.25e-4 (teal), three-level at nper 8000 (gold ring) · drag</div>
+<canvas id="q23c3" width="420" height="300"></canvas><div class="out" id="q23o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the margin certificate, live</h3><div class="k">slide the margin and the input moves: green while 2·max|move| &lt; margin (certified), amber when it held without the certificate, red when it flips</div>
+<canvas id="q23c4" width="420" height="170"></canvas><label>margin <input type="range" id="q23m" min="0" max="200" value="100"></label><label>ΔP move <input type="range" id="q23a" min="-150" max="150" value="67"></label><label>floor move <input type="range" id="q23b" min="-150" max="150" value="-37"></label><div class="out" id="q23o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the machines</h3><div class="k">every harvested CI job since the Haswell pin: one point per job, grouped by CPU · green = bit-identical · drag</div>
+<canvas id="q23c5" width="420" height="270"></canvas><div class="out" id="q23o5"></div>
+<div class="orn">ORNAMENT: the glow · grey points: jobs whose logs came back empty</div></div>
+</div>
+<pre class="ascii" id="asc23"></pre>
+<script>
+"use strict";
+const Q23={"about": "v0+23: the three five-level cases at dt 1e-3 (as committed) and 1.25e-4 (8x finer), via tests/five_level.py", "cases": {"tr9": {"dt_1e3": {"vertex": 13.088723512330734, "Pv": 0.9997283729272445, "leak": 4.8369789292237665e-05}, "dt_1_25e4": {"vertex": 13.081673596350557, "Pv": 0.9997024525733336, "leak": 2.1662059668908676e-05}, "three_level_nper8000_fold": 13.08}, "gentle": {"dt_1e3": {"vertex": 11.97680060129934, "Pv": 0.9998062348260478, "leak": 7.695690545995444e-07}, "dt_1_25e4": {"vertex": 11.978618597119441, "Pv": 0.9998068312657515, "leak": 4.0889420812607886e-07}, "three_level_nper8000_fold": 11.979}, "p3": {"dt_1e3": {"vertex": 10.344412844192721, "Pv": 0.9998540534925067, "leak": 1.1283385977472492e-05}, "dt_1_25e4": {"vertex": 10.418234289873075, "Pv": 0.9998607566850282, "leak": 6.740874620174491e-06}, "three_level_nper8000_fold": 10.418}}, "rescore": {"verdicts": 29, "flips": []}},Q23M={"about": "CI runners that reproduced the records bit-for-bit since the Haswell pin (v0+21). Harvested locally by scripts/machines.py; CI has no write access.", "runs": [{"run": 49880543711, "job": "gate (B)", "commit": "3b2d115", "event": "push", "conclusion": "", "cpu": null, "clean": null, "rewritten": null, "reproduced": false}, {"run": 49880543711, "job": "gate (A)", "commit": "3b2d115", "event": "push", "conclusion": "success", "cpu": null, "clean": null, "rewritten": null, "reproduced": false}, {"run": 49878875459, "job": "gate (B)", "commit": "07e7e55", "event": "push", "conclusion": "success", "cpu": "AMD EPYC 9V45 96-Core Processor", "clean": "PASS", "rewritten": 0, "reproduced": true}, {"run": 49878875459, "job": "gate (A)", "commit": "07e7e55", "event": "push", "conclusion": "success", "cpu": "AMD EPYC 9V45 96-Core Processor", "clean": "PASS", "rewritten": 0, "reproduced": true}, {"run": 49874977280, "job": "gate", "commit": "81bbf32", "event": "push", "conclusion": "success", "cpu": "Intel(R) Xeon(R) 6975P-C", "clean": "PASS", "rewritten": 0, "reproduced": true}, {"run": 49873284427, "job": "gate", "commit": "78d2a71", "event": "push", "conclusion": "success", "cpu": "Intel(R) Xeon(R) 6975P-C", "clean": "PASS", "rewritten": 0, "reproduced": true}], "reproduced_by": ["AMD EPYC 9V45 96-Core Processor", "Intel(R) Xeon(R) 6975P-C"], "disagreements": []};
+const CC23=[["F1","five = three, within 0.02","LIT","≤ 0.01"],["F2","script reproduces records","LIT","3/3"],["F3","p 3 leak &lt; ×2","LIT","×1.7"],["F4","no five-vs-three flip","LIT","0/29"],["F5","KB v0+7 label removed","PASS","caught"],["M1","≥ 2 CPU models","LIT","Intel, AMD"],["M2","no runner disagrees","LIT","0"],["M3","KB 1 file rewritten","PASS","caught"],["L87","survives","LIT","Lean"],["L88","tie_survives","LIT","Lean"],["L89","concrete (records)","LIT","Lean"],["L90","KB24 rejected","PASS","2/2"]];
+document.getElementById("calls23").innerHTML=CC23.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q23K=Object.keys(Q23.cases);
+const q23c3=document.getElementById("q23c3"),q23x3=q23c3.getContext("2d");let q23r3=.5,q23d3=null;
+q23c3.onpointerdown=e=>q23d3=e.clientX;addEventListener("pointermove",e=>{if(q23d3===null)return;q23r3+=(e.clientX-q23d3)*.01;q23d3=e.clientX;q23draw3()});addEventListener("pointerup",()=>q23d3=null);
+function q23draw3(){const W=q23c3.width,H=q23c3.height;q23x3.clearRect(0,0,W,H);const P=p=>proj(p,q23r3,.3,W/2,H*.55,85);
+ Q23K.forEach((k,i)=>{const C=Q23.cases[k],z=(i-1)*.9,Y=f=>(f-C.three_level_nper8000_fold)*14,a=P([-1,Y(C.dt_1e3.vertex),z]),b=P([1,Y(C.dt_1_25e4.vertex),z]),g=P([1,0,z]);
+  q23x3.strokeStyle="rgba(170,156,174,.4)";q23x3.beginPath();q23x3.moveTo(a[0],a[1]);q23x3.lineTo(b[0],b[1]);q23x3.stroke();
+  q23x3.fillStyle="#ff4466";q23x3.beginPath();q23x3.arc(a[0],a[1],6,0,7);q23x3.fill();q23x3.strokeStyle="#e8c070";q23x3.lineWidth=2;q23x3.beginPath();q23x3.arc(g[0],g[1],11,0,7);q23x3.stroke();q23x3.fillStyle="#4fd1c5";q23x3.shadowColor="#4fd1c5";q23x3.shadowBlur=12;q23x3.beginPath();q23x3.arc(b[0],b[1],6,0,7);q23x3.fill();q23x3.shadowBlur=0;
+  q23x3.fillStyle="#f1e8f2";q23x3.font="10px monospace";q23x3.fillText(k,a[0]-30,a[1]+4)});
+ q23x3.fillStyle="#aa9cae";q23x3.fillText("height: fold − three-level fold (×14) · left: dt 1e-3 · right: 1.25e-4",8,14)}
+q23draw3();document.getElementById("q23o3").textContent="case    dt 1e-3   dt 1.25e-4  3-level 8000\n"+Q23K.map(k=>{const C=Q23.cases[k];return `${k.padEnd(7)} ${C.dt_1e3.vertex.toFixed(3)}    ${C.dt_1_25e4.vertex.toFixed(3)}      ${C.three_level_nper8000_fold.toFixed(3)}`}).join("\n");
+const q23c4=document.getElementById("q23c4"),q23x4=q23c4.getContext("2d");
+function q23draw4(){const m=+document.getElementById("q23m").value,a=+document.getElementById("q23a").value,b=+document.getElementById("q23b").value,W=q23c4.width,H=q23c4.height;q23x4.clearRect(0,0,W,H);
+ const after=m+a-b,cert=2*Math.max(Math.abs(a),Math.abs(b))<m,col=after<=0?"#ff4466":(cert?"#7ee2a8":"#e8c070"),X=v=>W/2+v*(W/2-20)/350;
+ q23x4.strokeStyle="rgba(170,156,174,.4)";q23x4.beginPath();q23x4.moveTo(X(0),20);q23x4.lineTo(X(0),H-20);q23x4.stroke();
+ q23x4.fillStyle="rgba(126,226,168,.25)";q23x4.fillRect(X(0),50,X(m)-X(0),24);q23x4.fillStyle=col;q23x4.shadowColor=col;q23x4.shadowBlur=10;q23x4.fillRect(X(0),95,X(after)-X(0),24);q23x4.shadowBlur=0;
+ q23x4.fillStyle="#f1e8f2";q23x4.font="10px monospace";q23x4.fillText("slack before",X(0)+4,44);q23x4.fillText("slack after",X(0)+4,90);q23x4.fillText("0: the verdict flips",X(0)-60,H-6);
+ document.getElementById("q23o4").textContent=`slack ${m} → ${after} · moves ${a}, ${b}\n${after<=0?"FLIPPED":cert?"held, and the theorem certifies it (2·max|move| < margin)":"held, but NOT certified: luck, not the theorem"}\n(the real p 3 vs p 2: slack 100, moves +67 and −37 → held uncertified)`}
+["q23m","q23a","q23b"].forEach(i=>document.getElementById(i).oninput=q23draw4);q23draw4();
+const q23c5=document.getElementById("q23c5"),q23x5=q23c5.getContext("2d");let q23r5=.6,q23d5=null;
+q23c5.onpointerdown=e=>q23d5=e.clientX;addEventListener("pointermove",e=>{if(q23d5===null)return;q23r5+=(e.clientX-q23d5)*.01;q23d5=e.clientX;q23draw5()});addEventListener("pointerup",()=>q23d5=null);
+function q23draw5(){const W=q23c5.width,H=q23c5.height;q23x5.clearRect(0,0,W,H);const P=p=>proj(p,q23r5,.4,W/2,H*.6,75),cpus=[...new Set(Q23M.runs.map(r=>r.cpu||"unreadable"))];
+ Q23M.runs.forEach((r,i)=>{const c=cpus.indexOf(r.cpu||"unreadable"),q=P([(c-(cpus.length-1)/2)*1.4,r.reproduced?.6:0,(i-Q23M.runs.length/2)*.25]);const col=r.reproduced?"#7ee2a8":"#aa9cae";q23x5.fillStyle=col;q23x5.shadowColor=col;q23x5.shadowBlur=r.reproduced?12:0;q23x5.beginPath();q23x5.arc(q[0],q[1],6,0,7);q23x5.fill();q23x5.shadowBlur=0});
+ cpus.forEach((c,j)=>{const q=P([(j-(cpus.length-1)/2)*1.4,-.3,0]);q23x5.fillStyle="#f1e8f2";q23x5.font="9px monospace";q23x5.fillText(c.replace("Processor","").slice(0,22),q[0]-50,q[1]+20)})}
+q23draw5();document.getElementById("q23o5").textContent=Q23M.runs.map(r=>`${String(r.run)} ${r.job.padEnd(9)} ${r.commit} ${(r.cpu||"(log unreadable)").slice(0,30).padEnd(30)} ${r.reproduced?"bit-identical":""}`).join("\n")+`\nreproduced by: ${Q23M.reproduced_by.length} CPU models · disagreements ${Q23M.disagreements.length}`;
+document.getElementById("asc23").textContent=
+`v0+23 NUMBERING: each line is numbered by the record it closes (results file version)
+14     FIVE-LEVEL T_R 9 ~~> PRODUCER WAS ONLY IN /tmp → COMMITTED, REPRODUCES EXACTLY            F2 LIT
+14.1   FINE dt: 13.089 → 13.082 = THREE-LEVEL nper 8000 (13.08)                                   F1 LIT
+15     FIVE-LEVEL GENTLE ~~> 11.977 → 11.979                                                     F1 LIT
+16     FIVE-LEVEL p 3 ~~> 10.344 → 10.418 · LEAK ×1.7                                            F1 F3 LIT
+16.1   WITH THE FINE FILES, v0+14 … v0+16 RE-SCORED ~~> 0 OF 29 FLIP                              F4 LIT
+7      v0+7 ~~> EXACT EIGEN-EXPONENTIALS, NO STEP · THE LAST BLANK LABEL FILLED                   F5 PASS
+23     MACHINES: INTEL 6975P-C, AMD 9V45 REPRODUCED · 0 DISAGREE · WEEKLY RUNS ADD MORE           M1 M2 LIT
+23.1   fix: HARVEST EACH TURN; CI STAYS READ-ONLY
+Σ      LEAN: MARGIN m SURVIVES MOVES UNDER m/2 · p 3 vs p 2 HELD WITHOUT THE CERTIFICATE           LIT
+END: A RECORD WITHOUT ITS RECIPE IS A RUMOUR`;
+</script>
 </body></html>

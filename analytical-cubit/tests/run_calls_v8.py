@@ -27,7 +27,7 @@ def zpulse(H, dl):
 def xturn(theta, dl): return [(c(EOFF + dl), theta / DB, T_, None)]
 def run(segs, delta):
     full = [(f, T, t, DB + delta) for f, T, t, _ in segs]
-    return d.run(full, d.adiabatic_singlet(EOFF, T_), 0.001)
+    return d.run(full, d.adiabatic_singlet(EOFF, T_), float(os.environ.get("CUBIT_DT", "0.001")))   # v0+23: step from the environment, default unchanged
 def bb1(holds, delta=0.0, dl=0.0, phi=PHI):
     h1, h2, h3 = holds
     segs = xturn(np.pi, dl) + zpulse(h1, dl) + xturn(np.pi, dl) + zpulse(h2, dl) + xturn(2 * np.pi, dl) + zpulse(h3, dl) + xturn(np.pi, dl)

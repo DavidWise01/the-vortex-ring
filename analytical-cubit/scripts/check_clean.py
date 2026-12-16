@@ -108,7 +108,7 @@ def labels(steps=None):
     print(f"LABELS: {'PASS' if not miss else 'FAIL'} ({len(steps)} labelled" + (f"; unlabelled: {', '.join(miss)}" if miss else "") + ")"); return 1 if miss else 0
 if len(sys.argv) > 1 and sys.argv[1] == "--labels": sys.exit(labels())
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-labels":
-    st = json.load(open(os.path.join(ROOT, "records", "steps.json")))["files"]; st.pop("results-v0p18.json")
+    st = json.load(open(os.path.join(ROOT, "records", "steps.json")))["files"]; st.pop("results-v0p7.json")
     rc = labels(st); print("SELF-TEST (a label removed):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-1e12":
     # v0+22 T7: a P and a residual, each moved by 1e-12, must both fail the tightened table

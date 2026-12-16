@@ -186,6 +186,12 @@
    "path": ".",
    "class": "exact",
    "why": "counts and strings"
+  },
+  {
+   "file": "results-v0p23\\.json$",
+   "path": "\\.vertex$|_fold$",
+   "class": "optimizer",
+   "why": "v0+23: five-level folds"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

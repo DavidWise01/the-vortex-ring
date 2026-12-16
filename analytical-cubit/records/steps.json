@@ -50,10 +50,10 @@
    "status": "read from code"
   },
   "results-v0p7.json": {
-   "step": "not stated in the scorer",
+   "step": "no stepped ramp: 2x2 model propagated by exact eigen-exponentials (U = V e^{-iwt} V\u2020)",
    "nper": null,
    "scorer": "run_calls_v7.py",
-   "status": "NOT AUDITED: no step found by reading"
+   "status": "audited by reading in v0+23"
   },
   "results-v0p8.json": {
    "step": "dot5.run dt 1e-3 (five-level)",
@@ -106,8 +106,8 @@
   "results-v0p14-five9.json": {
    "step": "dot5.run dt 1e-3 (five-level)",
    "nper": 1000,
-   "scorer": "run_calls_v14.py (cached)",
-   "status": "labelled, not re-run"
+   "scorer": "tests/five_level.py (committed v0+23; was /tmp only)",
+   "status": "dt 1e-3 as committed; re-checked at dt 1.25e-4 in v0+23 (results-v0p23.json): folds within 0.01 of the 3-level nper-8000 folds, 0 of 29 verdicts flip"
   },
   "results-v0p15.json": {
    "step": "make() nper 1000",
@@ -118,8 +118,8 @@
   "results-v0p15-five-gentle.json": {
    "step": "dot5.run dt 1e-3 (five-level)",
    "nper": 1000,
-   "scorer": "run_calls_v15.py (cached)",
-   "status": "labelled, not re-run"
+   "scorer": "tests/five_level.py (committed v0+23; was /tmp only)",
+   "status": "dt 1e-3 as committed; re-checked at dt 1.25e-4 in v0+23 (results-v0p23.json): folds within 0.01 of the 3-level nper-8000 folds, 0 of 29 verdicts flip"
   },
   "results-v0p16.json": {
    "step": "make() nper 1000",
@@ -130,8 +130,8 @@
   "results-v0p16-five.json": {
    "step": "dot5.run dt 1e-3 (five-level)",
    "nper": 1000,
-   "scorer": "run_calls_v16.py (cached)",
-   "status": "labelled, not re-run"
+   "scorer": "tests/five_level.py (committed v0+23; was /tmp only)",
+   "status": "dt 1e-3 as committed; re-checked at dt 1.25e-4 in v0+23 (results-v0p23.json): folds within 0.01 of the 3-level nper-8000 folds, 0 of 29 verdicts flip"
   },
   "results-v0p17.json": {
    "step": "make() nper 1000",
@@ -173,6 +173,12 @@
    "step": "re-score summary: nper 1000 vs 8000",
    "nper": "1000 and 8000",
    "scorer": "(re-score, v0+22)",
+   "status": "this file"
+  },
+  "results-v0p23.json": {
+   "step": "dot5 dt 1e-3 and 1.25e-4",
+   "nper": "1000 and 8000",
+   "scorer": "tests/five_level.py",
    "status": "this file"
   }
  }

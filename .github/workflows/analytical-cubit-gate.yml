@@ -4,6 +4,9 @@ on:
     paths: ["analytical-cubit/**", ".github/workflows/analytical-cubit-gate.yml"]
   pull_request:
     paths: ["analytical-cubit/**"]
+  schedule:            # v0+23 Rec 2: the same commit, re-checked weekly on whatever runner comes up
+    - cron: "23 4 * * 1"
+  workflow_dispatch: {}
 jobs:
   gate:
     strategy:   # v0+22 Rec 2: two jobs per push, so each tightening meets two runners (CPU vendor can't be chosen on free runners)
@@ -28,7 +31,7 @@ jobs:
         run: python3 -m pip install --quiet numpy==2.5.5 scipy==1.18.1 threadpoolctl   # v0+18 R1: pinned
       - name: fingerprint the runner (v0+18 R2), and its known-bad (R3)
         run: |
-          bash analytical-cubit/scripts/fingerprint.sh
+          bash analytical-cubit/scripts/fingerprint.sh | tee /tmp/fingerprint.txt
           printf 'processor : 0\n' > /tmp/nocpu.txt; if CPUINFO=/tmp/nocpu.txt bash analytical-cubit/scripts/fingerprint.sh; then echo "R3 FAIL (silent)"; exit 1; else echo "R3 PASS (a missing CPU model fails)"; fi
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         run: bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
@@ -47,3 +50,9 @@ jobs:
         run: |
           python3 analytical-cubit/scripts/check_clean.py --report
           python3 analytical-cubit/scripts/check_clean.py --self-test-report
+      - name: keep the fingerprint (v0+23; harvested locally by scripts/machines.py, CI has no write access)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fingerprint-${{ matrix.job }}-${{ github.run_id }}
+          path: /tmp/fingerprint.txt
