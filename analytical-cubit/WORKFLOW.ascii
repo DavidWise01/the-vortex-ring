@@ -253,3 +253,14 @@ The board cannot see: the line heights' dependence on ε (needs the ε-dependent
 T139 CI        ~~> run 49861726149: Py 3.13.18 + glibc 2.39 matched (P1 LIT); values pass (P3 LIT); residuals still 4.3e-10, exact at 0.93× (P2 DEAD) [C: CI]
 [nobody asked] T140 ~~> the exact class has 7% headroom on CI; one more digit of drift and it fails. Suspect: BLAS thread count (4 vs 2)
 SCOREBOARD v0+19 (final): caught by a control 2 (D2; CI on P2) · caught by a person 1 (the path filter) · retracted LIT 0
+
+---- v0+20 · 2026-12-16 · appended ----
+T141 rethink   ~~> the gradient leak (g/Δ)² is 10¹³× too small: it sets when, not how much ~~> H5 PASS
+T142 read      ~~> make() steps the ramp at dt 1e-3 = 16 rad per step at −16000: a competing hypothesis, written before any run
+T143 step      ~~> nper 1000 → 4000 → 16000: line 6.46e-6 → 3.32e-6 → 3.31e-6 ~~> H6 DEAD by threshold (×1.95); nper 250 smaller → H8 reclassified, DEAD
+T144 derive    ~~> H = 2|a|² from first-order adiabatic perturbation over the ramp, no constant: converged 0.93–1.18 at 5 biases ~~> H7 H9 H10 LIT · 031
+[nobody asked] T145 ~~> the default step moves the operating fold 10.344 → 10.419 (75× its declared precision); every number since v0+8 used nper 1000
+T146 threads   ~~> OPENBLAS/OMP threads = 1 in gate and CI; records bit-identical to 2 threads ~~> T1 DEAD
+T147 Lean      ~~> Grouping: split_any, assoc3, rounded_grouping; KnownBad21 2/2
+SCOREBOARD v0+20: caught by a control 2 (step refinement; the silent known-bad H8) · caught by a person 2 (reading make(); the H7 branch bug) · retracted LIT 0 · known-bad reclassified 1
+The board cannot see: how far the nper-1000 bias reaches into earlier verdicts. Until the operating point is rebuilt at a converged step, every recorded fold carries a 0.075 caveat.

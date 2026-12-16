@@ -1,0 +1,6 @@
+# 031 · "The 2π/Δ line grows with |ε_off|" (v0+19 observation T134; v0+20 H10)
+WHAT IT WAS: In v0+19 the strongest ripple line rose from 3.3e-6 to 7.8e-6 as the parking bias went from −8000 to −32000, and I flagged it as an unexplained prefactor, the thing the next derivation had to account for.
+KILLED BY: v0+20. The ramp is stepped at 1000 steps per unit time, which is 16 to 32 radians of phase per step at those biases. With the step scaled to the gap (Δ·dt ≤ 4), the line is flat: 3.3e-6 at −8000, 3.5e-6 at −32000, 3.2e-6 at −64000. That matches the ramp's first-order adiabatic leak 2|a|² (0.93 to 1.18).
+CAUSE: The quantity was a property of the integrator, not the physics. A stepped ramp kicks the mixing angle in jumps that the phase can't average out, and the coarser the step against 1/Δ, the bigger and less predictable the kicks (nper 250 gave LESS than 1000; it isn't monotone). I explained a measured trend before checking it converged.
+REPLACED BY: converged measurements (nper ∝ |ε_off|) and the closed-form 2|a|². Also found: the default step moves the operating fold by 0.075 (10.344 → 10.419), 75× its declared precision.
+WHY IT'S KEPT: Reproducible to nine digits on every machine and still wrong by ×2. A number that agrees with itself has passed only the first test.

@@ -902,3 +902,28 @@ theorem concrete :
     (List.range 5).map (d3 (fun j => (j : Int) * j)) = [0, 0, 0, 0, 0] := by decide
 
 end ResidualShift
+
+/-! ## v0+20 · Grouping: an exact sum ignores how it's grouped; a rounded one doesn't. -/
+namespace Grouping
+
+def sumL : List Nat → Nat | [] => 0 | x :: xs => x + sumL xs
+
+theorem sumL_append : ∀ (a b : List Nat), sumL (a ++ b) = sumL a + sumL b
+  | [], b => by simp [sumL]
+  | x :: xs, b => by simp only [List.cons_append, sumL]; rw [sumL_append xs b]; omega
+
+/-- L75: split anywhere, same total -/
+theorem split_any (l : List Nat) (k : Nat) : sumL l = sumL (l.take k) + sumL (l.drop k) := by
+  rw [← sumL_append, List.take_append_drop]
+
+/-- L76: any grouping of three agrees -/
+theorem assoc3 (a b c : Nat) : (a + b) + c = a + (b + c) := by omega
+
+/-- one significant digit, floor (below 1000) -/
+def rnd (n : Nat) : Nat := if n < 10 then n else if n < 100 then n / 10 * 10 else n / 100 * 100
+def radd (a b : Nat) : Nat := rnd (a + b)
+
+/-- L77: (5 ⊕ 6) ⊕ 90 = 100, 5 ⊕ (6 ⊕ 90) = 90: grouping changes a rounded total -/
+theorem rounded_grouping : radd (radd 5 6) 90 = 100 ∧ radd 5 (radd 6 90) = 90 := by decide
+
+end Grouping

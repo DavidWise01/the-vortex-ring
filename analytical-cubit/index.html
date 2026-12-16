@@ -1878,4 +1878,84 @@ END: WHERE A NOTE SITS AND HOW LOUD IT IS ARE TWO DIFFERENT CLAIMS`;
         what's left that differs: 4 cores there, 2 here ~~> a threaded BLAS adds in a different order
         next call: OPENBLAS_NUM_THREADS=1, then measure again
 END: PINNING WHAT YOU CAN NAME DOESN'T PIN WHAT YOU CAN'T</pre>
+<!-- ===================== v0+20 · 2026-12-16 · appended (v0 to v0+19b above untouched) ===================== -->
+<header><h1>v0+20 · <b>the height, derived</b>: and the old heights were half the integrator's</h1>
+<div class="sub">full gate PASS · 207 verdicts · H = 2|a|² from the ramp, no constant fitted: 0.93–1.18 at five biases · the step at nper 1000 doubled the line and moved the fold by 0.075 · threads change nothing here · Lean: rounded sums depend on grouping</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+20</h2>
+<p><b>Where the wobble comes from.</b> It isn't the little magnet nudge during the gate. That's a trillion times too weak. It's the <i>slide</i>: when the voltage slides out to the parking spot and back, a tiny bit of the state gets left behind in a neighbouring level, once on the way out and once on the way back. Those two leftovers add or cancel depending on how long you wait in between, and that makes the wobble. I wrote down a formula for the leftover <i>before</i> running the big simulation. It matched to within 1% at the main setting, and within 20% at all five, with no knob turned.</p>
+<p><b>The surprise.</b> To check it, I made the simulation take smaller time steps. The wobble halved. The simulation's steps had been too big for how fast the state spins at those settings, so it was adding its own jitter on top. That's why the wobble seemed to grow at bigger settings last time: it was the steps, not the physics. With small enough steps it's flat, exactly as the formula says. Even the best operating point moved, by 75 times more than its declared precision.</p>
+<p><b>Threads?</b> I guessed the computers disagreed because they split the arithmetic between different numbers of workers. Not here: one worker or two gave identical numbers to the last digit.</p>
+<p><b>The proof checker</b> shows that adding a list up in any grouping gives the same total, and that with rounding it doesn't: (5 + 6) + 90 gives 100, but 5 + (6 + 90) gives 90.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+20</h3><div class="k">p 3, T_R 9 · converged step (Δ·dt ≤ 4) vs quadrature 2|a|²</div>
+<table>
+<tr><td>gradient leak (g/Δ)²</td><td>≈ 1e-21 · 10¹³× short <span class="st LIT">PASS</span></td></tr>
+<tr><td>ramp leak 2|a|², −16000</td><td>3.33e-6 vs 3.32e-6 <span class="st LIT">LIT</span></td></tr>
+<tr><td>five biases</td><td>0.93 … 1.18 <span class="st LIT">LIT</span></td></tr>
+<tr><td>line vs |ε_off| (converged)</td><td>flat <span class="st LIT">LIT</span></td></tr>
+<tr><td>nper 1000 line</td><td>×1.95 too big</td></tr>
+<tr><td>fold, nper 1000 → converged</td><td>10.344 → 10.419</td></tr>
+<tr><td>1 thread vs 2</td><td>bit-identical <span class="st DEAD">DEAD</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+20</b><div>v20 scorer runs 3 (≈ 16 s once the step-scaling was right) · Lean compile 1 · full gate 1 · CI 1 · ≈ 20 tool calls</div><div>wasted: the first run's H7 branch (tied to H6's threshold) and its nper-1000 H1/H3 measurements</div><div>next: rebuild the operating point at a converged step. Every fold, P and envelope since v0+8 used nper 1000</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: the precision table certified those numbers to ±1e-3 across machines while they were 0.075 off the converged physics. Reproducibility was checked; accuracy wasn't. <i>Recorded (031), not resolved.</i></div>
+<div>W2 notes: a known-bad (H8) stayed silent and was reclassified as a dead call, in the open.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+20</h3><div class="k">calls before runs · two rounds</div><table id="calls20"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Grouping</b><div>split_any: sum l = sum (take k l) + sum (drop k l)</div><div>assoc3: (a+b)+c = a+(b+c)</div><div>rounded_grouping: (5⊕6)⊕90 = 100, 5⊕(6⊕90) = 90</div><div>KnownBad21: associative ✗ · loses nothing ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"the coupling depends on ε through the mixing"</b> → right, and it lives in the <b>ramp</b>: the <b>adiabatic-impulse</b> (first-order adiabatic perturbation) amplitude a = ∫θ̇e^{iΦ}dt; two such amplitudes interfering is a <b>Landau–Zener–Stückelberg</b> interferometer.</div>
+<div><b>"the step was too big"</b> → <b>time-step convergence</b>; the rule of thumb is Δ·dt ≪ 1 (the <b>Nyquist</b> condition for the fastest phase). Error from the step is <b>discretization error</b>, a matter of <b>accuracy</b>, which the precision table (<b>reproducibility</b>) never measured.</div>
+<div><b>"rounded addition"</b> → <b>floating-point non-associativity</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · predicted vs measured, five biases</h3><div class="k">gold: 2|a|² from quadrature · teal: converged simulator · red: the nper 1000 values v0+19 recorded · drag</div>
+<canvas id="q20c3" width="420" height="300"></canvas><div class="out" id="q20o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the ramp's leak, live</h3><div class="k">the first-order amplitude a(x) = ∫₀ˣ θ̇ e^{iΦ}: its path in the complex plane, computed here. The end point sets the height</div>
+<canvas id="q20c4" width="420" height="230"></canvas><label>ε_off <select id="q20e"><option>-4000</option><option>-8000</option><option selected>-16000</option><option>-32000</option></select></label><label>landing power <input type="range" id="q20p" min="1" max="4" step=".5" value="3"></label><div class="out" id="q20o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the step converges</h3><div class="k">line height and fold vs ramp step (nper 250 … 16000) at −16000 · drag</div>
+<canvas id="q20c5" width="420" height="280"></canvas><div class="out" id="q20o5"></div>
+<div class="orn">ORNAMENT: the glow · the complex path in W4 is computed in your browser (2·10⁵ points)</div></div>
+</div>
+<pre class="ascii" id="asc20"></pre>
+<script>
+"use strict";
+const Q20={"steps": {"250": 6.029124246859027e-06, "1000": 6.462699307465387e-06, "4000": 3.315290396801162e-06, "16000": 3.3131047328384075e-06}, "step_fold_P": {"250": [10.411212763200759, 0.9998657856629865], "1000": [10.34441488767187, 0.999854053728503], "4000": [10.415615560841442, 0.9998598844038411], "16000": [10.418903835173637, 0.999860995964993]}, "H6": false, "H8": false, "rows": {"-4000": {"H_pred": 3.742312977081463e-06, "H_meas": 4.4232289554627675e-06, "ratio": 1.181950569754947, "half_from_mid": 46.9941547590632, "grad_leak": 1.9531230468764652e-19}, "-8000": {"H_pred": 3.488956693125401e-06, "H_meas": 3.309672370003161e-06, "ratio": 0.9486137722845629, "half_from_mid": 48.66713814673768, "grad_leak": 1.2207028198242761e-20}, "-16000": {"H_pred": 3.333809946247917e-06, "H_meas": 3.315290396801162e-06, "ratio": 0.994444929451483, "half_from_mid": 49.78494055577897, "grad_leak": 7.629394054412867e-22}, "-32000": {"H_pred": 3.505638586708051e-06, "H_meas": 3.510145863975741e-06, "ratio": 1.0012857221747786, "half_from_mid": 48.54865910232152, "grad_leak": 4.768371507525447e-23}, "-64000": {"H_pred": 3.422598364692144e-06, "H_meas": 3.169927375507774e-06, "ratio": 0.9261756822562214, "half_from_mid": 49.13365102484252, "grad_leak": 2.980232227127999e-24}}, "H9": true, "H10": true, "H7": true},Q20old={"-8000":3.34e-6,"-16000":6.46e-6,"-32000":7.83e-6};
+const CC20=[["H1","shape at 3 biases (nper 1000)","DEAD","×2.3"],["H2","absolute, −16000","LIT","1.94"],["H3","held out (nper 1000)","LIT","0.84 · 1.68"],["H4","weight mid-ramp","LIT","cancels"],["H5","KB gradient leak","PASS","10¹³×"],["H6","step changes line ×2","DEAD","×1.95"],["H7","converged ≈ 2|a|²","LIT","0.99"],["H8","coarser is bigger","DEAD","non-monotone"],["H9","converged, 5 biases","LIT","0.93–1.18"],["H10","converged line flat","LIT","0.96"],["T1","2 threads move something","DEAD","bit-identical"],["T2","CI exact &lt; 0.1×","AMB","CI"],["T3","CI residual &lt; 1e-12","AMB","CI"],["L75","split_any","LIT","Lean"],["L76","assoc3","LIT","Lean"],["L77","rounded_grouping","LIT","Lean"],["L78","KB21 rejected","PASS","2/2"]];
+document.getElementById("calls20").innerHTML=CC20.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q20K=Object.keys(Q20.rows);
+const q20c3=document.getElementById("q20c3"),q20x3=q20c3.getContext("2d");let q20r3=.55,q20d3=null;
+q20c3.onpointerdown=e=>q20d3=e.clientX;addEventListener("pointermove",e=>{if(q20d3===null)return;q20r3+=(e.clientX-q20d3)*.01;q20d3=e.clientX;q20draw3()});addEventListener("pointerup",()=>q20d3=null);
+function q20draw3(){const W=q20c3.width,H=q20c3.height;q20x3.clearRect(0,0,W,H);const P=p=>proj(p,q20r3,.3,W/2,H*.82,80),X=i=>(i-2)*.8,Y=v=>(Math.log10(v)+6)*2.4;
+ [["H_pred","#e8c070",-.35],["H_meas","#4fd1c5",0]].forEach(([k,col,z])=>{q20x3.beginPath();Q20K.forEach((b,i)=>{const q=P([X(i),Y(Q20.rows[b][k]),z]);i?q20x3.lineTo(q[0],q[1]):q20x3.moveTo(q[0],q[1])});q20x3.strokeStyle=col;q20x3.lineWidth=2.5;q20x3.shadowColor=col;q20x3.shadowBlur=8;q20x3.stroke();q20x3.shadowBlur=0;
+  Q20K.forEach((b,i)=>{const q=P([X(i),Y(Q20.rows[b][k]),z]),g=P([X(i),0,z]);q20x3.strokeStyle="rgba(170,156,174,.25)";q20x3.beginPath();q20x3.moveTo(g[0],g[1]);q20x3.lineTo(q[0],q[1]);q20x3.stroke();q20x3.fillStyle=col;q20x3.beginPath();q20x3.arc(q[0],q[1],4,0,7);q20x3.fill()})});
+ Q20K.forEach((b,i)=>{if(Q20old[b]){const q=P([X(i),Y(Q20old[b]),.35]);q20x3.fillStyle="#ff4466";q20x3.beginPath();q20x3.arc(q[0],q[1],4,0,7);q20x3.fill()}const g=P([X(i),0,0]);q20x3.fillStyle="#f1e8f2";q20x3.font="10px monospace";q20x3.fillText(b,g[0]-16,g[1]+14)});
+ q20x3.fillStyle="#aa9cae";q20x3.fillText("height: log10 line · red rises, teal and gold stay flat",8,14)}
+q20draw3();document.getElementById("q20o3").textContent="ε_off    2|a|²     converged  ratio\n"+Q20K.map(b=>{const r=Q20.rows[b];return `${b.padEnd(7)} ${r.H_pred.toExponential(2)}  ${r.H_meas.toExponential(2)}   ${r.ratio.toFixed(2)}`}).join("\n");
+const q20c4=document.getElementById("q20c4"),q20x4=q20c4.getContext("2d");
+function q20draw4(){const E=+document.getElementById("q20e").value,pw=+document.getElementById("q20p").value,W=q20c4.width,H=q20c4.height;q20x4.clearRect(0,0,W,H);
+ const N=200000,U0=Math.atan(E/Math.sqrt(8));let re=0,im=0,ph=0,pts=[],uPrev=U0;for(let i=0;i<N;i++){const x=(i+.5)/N,u=U0*Math.pow(1-Math.sin(Math.PI*x/2),pw),du=u-uPrev;uPrev=u;ph+=Math.sqrt(8)/Math.cos(u)*9/N;re+=.5*du*Math.cos(ph);im+=.5*du*Math.sin(ph);if(i%200===0)pts.push([re,im])}
+ const m=Math.max(...pts.map(p=>Math.hypot(p[0],p[1])))*1.1||1,X=v=>W/2+v/m*(W/2-20),Y=v=>H/2-v/m*(H/2-20);
+ q20x4.strokeStyle="rgba(170,156,174,.3)";q20x4.beginPath();q20x4.moveTo(0,H/2);q20x4.lineTo(W,H/2);q20x4.moveTo(W/2,0);q20x4.lineTo(W/2,H);q20x4.stroke();
+ q20x4.beginPath();pts.forEach(([a,b],i)=>i?q20x4.lineTo(X(a),Y(b)):q20x4.moveTo(X(a),Y(b)));q20x4.strokeStyle="#4fd1c5";q20x4.lineWidth=1.2;q20x4.stroke();
+ q20x4.fillStyle="#ff7f45";q20x4.shadowColor="#ff7f45";q20x4.shadowBlur=12;q20x4.beginPath();q20x4.arc(X(re),Y(im),6,0,7);q20x4.fill();q20x4.shadowBlur=0;
+ const a2=re*re+im*im;document.getElementById("q20o4").textContent=`|a| = ${Math.sqrt(a2).toExponential(2)} · predicted line 2|a|² = ${(2*a2).toExponential(2)}\nthe path spirals fast near ε_off (big Δ) and settles near ε = 0\n(${N} points here; the record uses 2·10⁶)`}
+["q20e","q20p"].forEach(i=>document.getElementById(i).oninput=q20draw4);q20draw4();
+const q20c5=document.getElementById("q20c5"),q20x5=q20c5.getContext("2d");let q20r5=.4,q20d5=null;
+q20c5.onpointerdown=e=>q20d5=e.clientX;addEventListener("pointermove",e=>{if(q20d5===null)return;q20r5+=(e.clientX-q20d5)*.01;q20d5=e.clientX;q20draw5()});addEventListener("pointerup",()=>q20d5=null);
+function q20draw5(){const W=q20c5.width,H=q20c5.height;q20x5.clearRect(0,0,W,H);const P=p=>proj(p,q20r5,.35,W/2,H*.8,85),S=Object.keys(Q20.steps),X=n=>(Math.log10(+n)-3.0)*1.4;
+ [[n=>Q20.steps[n]*4.5e5,"#ff7f45",-.3,"line ×4.5e5"],[n=>(Q20.step_fold_P[n][0]-10.3)*20,"#7ee2a8",.3,"(fold − 10.3) ×20"]].forEach(([fy,col,z,l])=>{q20x5.beginPath();S.forEach((n,i)=>{const q=P([X(n),fy(n),z]);i?q20x5.lineTo(q[0],q[1]):q20x5.moveTo(q[0],q[1])});q20x5.strokeStyle=col;q20x5.lineWidth=2.4;q20x5.shadowColor=col;q20x5.shadowBlur=8;q20x5.stroke();q20x5.shadowBlur=0;
+  S.forEach(n=>{const q=P([X(n),fy(n),z]);q20x5.fillStyle=col;q20x5.beginPath();q20x5.arc(q[0],q[1],4,0,7);q20x5.fill();if(z<0){const g=P([X(n),0,0]);q20x5.fillStyle="#f1e8f2";q20x5.font="10px monospace";q20x5.fillText(n,g[0]-12,g[1]+14)}});const e=P([X(16000),fy("16000"),z]);q20x5.fillStyle=col;q20x5.fillText(l,e[0]-60,e[1]-10)});
+ q20x5.fillStyle="#aa9cae";q20x5.fillText("x: log nper · both settle by 4000",8,14)}
+q20draw5();document.getElementById("q20o5").textContent="nper   fold     P          line\n"+Object.keys(Q20.steps).map(n=>`${n.padEnd(6)} ${Q20.step_fold_P[n][0].toFixed(3)}  ${Q20.step_fold_P[n][1].toFixed(6)}  ${Q20.steps[n].toExponential(2)}`).join("\n");
+document.getElementById("asc20").textContent=
+`v0+20 NUMBERING: each line is numbered by Δ·dt, radians of phase per ramp step, at the bias it is about
+—      THE GRADIENT LEAK (g/Δ)² ~~> 10¹³× TOO SMALL: IT SETS WHEN, NOT HOW MUCH                  H5 PASS
+4      CONVERGED: H = 2|a|², THE RAMP'S LEAK OUT AND BACK ~~> 0.93–1.18 AT FIVE BIASES           H9 LIT
+4.1    THE LINE IS FLAT IN |ε_off| ONCE CONVERGED                                               H10 LIT · 031
+16     nper 1000 AT −16000 ~~> LINE ×1.95, FOLD 10.344 (CONVERGED 10.419)                        H6 DEAD (threshold)
+16.1   fix: REBUILD EVERY OPERATING POINT AT Δ·dt ≤ 4; ACCURACY ≠ REPRODUCIBILITY
+64     nper 250 ~~> SMALLER THAN nper 1000: UNDER-RESOLUTION ISN'T MONOTONE                     H8 DEAD (was a known-bad)
+1      ONE THREAD vs TWO ~~> BIT-IDENTICAL                                                       T1 DEAD
+Σ      LEAN: GROUPING CHANGES A ROUNDED SUM, NEVER AN EXACT ONE                                   LIT
+END: A NUMBER THAT AGREES WITH ITSELF HAS PASSED ONLY THE FIRST TEST`;
+</script>
 </body></html>

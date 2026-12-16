@@ -144,6 +144,24 @@
    "path": "\\.peak_freq$|^\\.D2_slope$|^\\.A_slope$",
    "class": "fit",
    "why": "v0+19: interpolated FFT peak and log-log slopes of residuals"
+  },
+  {
+   "file": "results-v0p20\\.json$",
+   "path": "\\.(H_meas|grad_leak|H_pred)$|^\\.steps\\.",
+   "class": "residual",
+   "why": "v0+20: line heights (residuals of P) and closed-form quantities"
+  },
+  {
+   "file": "results-v0p20\\.json$",
+   "path": "\\.(ratio|half_from_mid)$",
+   "class": "fit",
+   "why": "v0+20: ratios of residual lines; the x>0.1 share is a ratio of cancelling sums"
+  },
+  {
+   "file": "results-v0p20\\.json$",
+   "path": "^\\.step_fold_P\\.\\d+\\[0\\]$",
+   "class": "optimizer",
+   "why": "folds"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"
