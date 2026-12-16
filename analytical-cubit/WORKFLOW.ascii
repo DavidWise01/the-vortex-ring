@@ -317,3 +317,6 @@ T178 CI        ~~> run 49912866339: AMD EPYC 9V74 without AVX-512 moved dot5 rec
 T179 harvest   ~~> "CLEAN: FAIL" lines were not classified; fixed; history shows v0+22b AMD EPYC 7763 (no AVX-512) failed unnoticed [C: harvest] [P: I never checked that run]
 T180 pin       ~~> NPY_ENABLE_CPU_FEATURES=X86_V3 everywhere; records + five-level files rebuilt; 4ad by value at 1e-14; machine list restarts under both pins ~~> N1 DEAD (1.6e-12 > 1e-12)
 SCOREBOARD v0+24 (amended): caught by a control 2 (CI job A; the fixed harvest) · caught by a person 2 (034 coverage; the unchecked v0+22b run) · retracted LIT 2 (v0+22 T5 on 7763, v0+23 "every machine")
+T181 CI        ~~> run 49919863781: AMD 9V45 (AVX-512) + AMD 7763 (no AVX-512), both pins, 0 rewritten at 1e-14 ~~> N2 N3 LIT [C: CI]
+SCOREBOARD v0+24 (final): caught by a control 2 · caught by a person 2 · retracted LIT 2 · machines under both pins 2 (one without AVX-512)
+The board cannot see: Intel runners without AVX-512, and the 162 verdicts whose thresholds are only in code.

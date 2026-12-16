@@ -71,3 +71,7 @@ under the pins by tests/five_level.py and pass 4ad at the exact class.
 history now holds **two disagreements, both on runners without AVX-512**: this run (AMD EPYC 9V74) and **the v0+22b run 49880543711, job B, AMD EPYC
 7763, which also failed its value check. I never checked that run's result.** v0+22b's "T5 LIT on AMD" stands for the 9V45 jobs only.
 N2, N3: scored by the next CI run.
+**N2 LIT, N3 LIT** (CI run 49919863781): job A on AMD EPYC 9V45 (AVX-512), job B on **AMD EPYC 7763 without AVX-512**, the kind of runner that
+disagreed twice. Under both pins, both pass: gate PASS, 221 verdicts identical, five-level regeneration within the exact class, CLEAN PASS with
+**0 records rewritten** at 1e-14. With numpy held to X86_V3, the AVX-512 and the AVX2-only runner agree with the records. The machine list restarts
+under both pins with these two.
