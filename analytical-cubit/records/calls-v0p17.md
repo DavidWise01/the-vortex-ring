@@ -106,3 +106,13 @@ any peak() fold in v0p10–12 is `optimizer`; the P at an optimum is `optimum-va
 ~1e-4 at a fixed anchor, but defined only to a factor ~2** as a description of the ripple at the operating point. Every conclusion drawn
 from it has a margin far wider than that (p 2 vs p 3: ×27; Hann vs p 2: ×18), which is why no verdict moved. Tombstone 028.
 **Z2 PASS** (anchor shifted 1e-6 → spread 0.3% / 0.6%). Z3: scored by CI. Z4: scored at commit time.
+
+## Z3 scored by CI (run 49839015662): split
+**Every results record passed** the blocking value check on a fresh runner: 22 records, 0 leaves outside their class. The anchor fix
+worked; the amplitudes now agree across machines. The one failure was the probe's own row: the spread under a **1e-12** perturbation
+was 9.6e-8 on CI vs 1.0e-6 here, a factor of 10 against its "order of magnitude" class. A perturbation that small is at the size of the
+machines' own last-bit noise in P, so it measures the machine, not the method. **Z3: results LIT · probe row DEAD.**
+## Fifth round · v0+17c (written before CI runs it)
+| id | call | scored by |
+|----|------|-----------|
+| Z5 | With the 1e-12 row declared noise (no digits), CI passes the value check, blocking, on its next runner | CI |

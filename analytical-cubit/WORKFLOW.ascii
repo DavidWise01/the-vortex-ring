@@ -219,3 +219,4 @@ T118 finding   ~~> inside one fold class, p 3's amplitude spans 5.4e-7..1.3e-6 (
 T119 table     ~~> + optimum-value · every peak() fold · floor_amps · |x| < 1e-10 is zero · probe class
 SCOREBOARD v0+17 (amended): caught by a control 2 (the held-out kernel, CI on V5) · caught by a person 3 (the 1e-4 misread; Δ² vs Δ³; the anchor) · retracted LIT 0 · stamps split 1 (Z1)
 The board cannot see: CI's kernel, still. Z3 is CI's to score; the amplitude's factor-2 definition stands until it is measured as an envelope.
+T120 CI        ~~> run 49839015662: all 22 results records inside their class (anchor fix holds); probe 1e-12 row ×10 ~~> Z3 split LIT/DEAD; that row → noise; Z5 to CI

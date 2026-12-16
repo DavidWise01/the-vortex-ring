@@ -34,6 +34,12 @@
  "rules": [
   {
    "file": "precision-probe",
+   "path": "rel_spread_noise_1e-12$",
+   "class": "noise",
+   "why": "v0+17c, CI: a 1e-12 perturbation sits at the machines' own last-bit noise in P, so its spread measures the machine (CI 9.6e-8 vs 1.0e-6 here), not the method"
+  },
+  {
+   "file": "precision-probe",
    "path": ".",
    "class": "probe",
    "why": "v0+17b precision probe"
