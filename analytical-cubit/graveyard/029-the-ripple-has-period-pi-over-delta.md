@@ -1,0 +1,6 @@
+# 029 · "The ripple has period π/Δ, and the sinusoid fit measures it" (v0+14 to v0+17; v0+18 E6, E7)
+WHAT IT WAS: From v0+14 on, the ripple was defined as the upper-singlet detour with period π/Δ, and measured by a sinusoid fit at that period on a 6-period micro-scan. Every recorded "amp" since then (p 3: 7.65e-7, later 9.5e-7) came from it, and so did the tie rule's floor.
+KILLED BY: v0+18. An envelope over the fold's whole ±1e-3 class came out 2.7 to 6.6 times every fit. A spectrum of the residual puts its strongest line at period 2π/Δ (0.98 of the expected frequency), 4 to 15 times the π/Δ line.
+CAUSE: The fit was seeded at period π/Δ and a local optimizer never leaves the line it starts on. It measured the second harmonic faithfully and called it "the ripple". Nothing checked the residual the fit left behind.
+REPLACED BY: the envelope (max |residual| over the fold's class) and rms·√2 beside it, both stable to 5% where the class centre sits. Re-scored on the envelope floor, 3 of 4 tie-rule verdicts stand; "P turns at p 4" is now a TIE.
+WHY IT'S KEPT: A fit always returns a number for the frequency you give it. Without a look at the spectrum, a precise instrument measured the wrong thing for four versions, and made every ripple ~5× too small.

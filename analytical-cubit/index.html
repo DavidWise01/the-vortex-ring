@@ -1700,4 +1700,89 @@ END: SMALL NUMBERS INHERIT THE NOISE OF THE BIG ONES THEY CAME FROM</pre>
         Z7 date · fold +1% · undeclared 1e-6 ~~> all caught, in CI too                              PASS
         the road: V5 DEAD → Z3 split → Z5 DEAD → Z6 LIT · three failures, three causes, all on the record
 END: THE VALUE CHECK BLOCKS, AND EVERY NUMBER SAYS HOW EXACT IT IS</pre>
+<!-- ===================== v0+18 · 2026-12-16 · appended (v0 to v0+17e above untouched) ===================== -->
+<header><h1>v0+18 · <b>the ripple, measured whole</b>: the old fit was reading the wrong note</h1>
+<div class="sub">full gate PASS · 196 verdicts · envelope stable to 5% · the strongest line is at 2π/Δ, not π/Δ · every ripple ~5× bigger · "P turns at p 4" is now a TIE · default stays p 3 · Lean: rounding agrees unless a boundary falls between</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+18</h2>
+<p><b>Measure the whole wave, not one window.</b> Last time we learned that the wobble measured in a little window changed depending on where the window sat. So now we look at the whole stretch where the "top of the hill" could be, and write down the biggest wobble anywhere in it. That number barely moves (under 5%) when you slide the stretch around. It means the same thing every time.</p>
+<p><b>And it found a surprise.</b> The new number came out about five times bigger than the old one. So I took the wobble apart into its notes, like splitting a chord. The loudest note was an octave <i>lower</i> than the one the old method listened for. The old method was told "listen for this note", so it heard only that note, the quiet one, and never noticed the loud one. For four versions every ripple was written down about 5 times too small.</p>
+<p><b>What it changes.</b> Almost nothing we decided. Power 3 still beats power 2, the old default and the Hann ramp, even with the bigger wobble as the "too close to call" margin. One old claim, that power 4 is worse than power 3, is now too close to call.</p>
+<p><b>Which machine?</b> Every check now starts by writing down exactly which computer ran it: its chip, its maths libraries, its versions, which are now pinned. If it can't read the chip's name, it stops. <b>The proof checker</b> shows that rounding makes two machines agree unless a rounding line falls between their numbers, and rejects "rounding always makes them agree" with 19 and 20.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+18</h3><div class="k">envelope = max |residual| over the fold's ±1e-3 class · ε_off −16000, T_R 9</div>
+<table>
+<tr><td>p 2</td><td>env 1.6e-7 · old fit ≤ 3.8e-8</td></tr>
+<tr><td>p 1.5</td><td>3.3e-7 · ≤ 1.2e-7</td></tr>
+<tr><td>Hann (Δ³)</td><td>4.7e-6 · ≤ 8.7e-7</td></tr>
+<tr><td><b>p 3</b></td><td><b>8.0e-6</b> · ≤ 1.2e-6</td></tr>
+<tr><td>p 4</td><td>1.7e-4 · ≤ 2.9e-5</td></tr>
+<tr><td>envelope stable (±5e-4)</td><td>3.8% · 4.9% <span class="st LIT">LIT</span></td></tr>
+<tr><td>strongest line</td><td>2π/Δ (0.98) <span class="st LIT">period</span></td></tr>
+<tr><td>"p 4 turned"</td><td>now a TIE <span class="st DEAD">DEAD</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+18</b><div>envelope scorer runs 3 (≈ 7 s each) · one spectrum run · Lean compile 1 · full gate 1 · CI 1 · ≈ 25 tool calls</div><div>wasted: the first scorer run used rms·√2 instead of the real sinusoid fit, so it was discarded unscored. It paid for the spectrum that found the wrong note</div><div>next: re-derive the ripple's two lines from the model (why 2π/Δ), and redo the T_R power law (A1) on envelopes</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: the envelope is a worst case; the tie rule was written for a typical amplitude. rms·√2 is ~25% smaller. Either is defensible, but the floor choice must be written before the next comparison. <i>Recorded, not resolved.</i></div>
+<div>W2 notes: E4 and E6 died on their thresholds (×3, ×5), not their directions. The thresholds were guesses.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+18</h3><div class="k">calls before runs · two rounds · first run discarded</div><table id="calls18"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace RoundAgree</b><div>agree: x ≤ y &lt; (x/q + 1)·q → y/q = x/q</div><div>agree_close: x mod q + (y − x) &lt; q → same bucket</div><div>split: (x/q + 1)·q ≤ y → x/q &lt; y/q</div><div>concrete: 13 ~ 18 · 19 ≁ 20</div><div>KnownBad19: always agree ✗ · 9 ~ 10 ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"envelope over the fold's class"</b> → a <b>worst-case bound over the uncertainty set</b>, the robust-design reading. The typical value beside it (rms·√2) is the <b>RMS amplitude</b>.</div>
+<div><b>"the old fit reading the wrong note"</b> → <b>harmonic misidentification</b>: a nonlinear least-squares fit seeded at one frequency converges to that local minimum. The guard is a <b>periodogram</b> (FFT of the residual) before fitting.</div>
+<div><b>"which machine ran it"</b> → build <b>provenance</b>: an <b>environment fingerprint</b> plus <b>pinned dependencies</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · old fit vs envelope</h3><div class="k">per schedule: the old fit's range (amber) under its envelope (red) · log scale · drag</div>
+<canvas id="q18c3" width="420" height="300"></canvas><div class="out" id="q18o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the tie rule, live</h3><div class="k">pick two schedules and the floor: ΔP against A_a + A_b, computed here</div>
+<canvas id="q18c4" width="420" height="170"></canvas>
+<label>A <select id="q18a"><option>p3</option><option>p2</option><option>p1.5</option><option>p4</option><option>d3hann</option></select></label>
+<label>B <select id="q18b"><option>p4</option><option>p2</option><option>p1.5</option><option>p3</option><option>d3hann</option></select></label>
+<label>floor <select id="q18f"><option value="1">envelope</option><option value="3">old fit (max)</option></select></label><div class="out" id="q18o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · two machines, one rounding</h3><div class="k">a helix of buckets of width q = 10; drag x and the gap y − x; green = same bucket, red = a boundary between · drag to turn</div>
+<canvas id="q18c5" width="420" height="260"></canvas><label>x <input type="range" id="q18x" min="0" max="49" value="19"></label><label>gap <input type="range" id="q18g" min="0" max="12" value="1"></label><div class="out" id="q18o5"></div>
+<div class="orn">ORNAMENT: the helix and its glow · the buckets are ℕ / 10, as in the proof</div></div>
+</div>
+<pre class="ascii" id="asc18"></pre>
+<script>
+"use strict";
+const Q18D={"p1.5": [0.999806, 3.2941237282368974e-07, 1.1055553143374694e-07, 1.2283558901648656e-07, 1.9298189685387183e-07, 1.062360095722141e-07], "p2": [0.999836, 1.563228038126141e-07, 2.747960705539776e-08, 3.8022223887339106e-08, 1.1406631281991556e-07, 2.7338978282868182e-08], "p3": [0.999854, 8.041832704863694e-06, 6.475676184704144e-07, 1.2122926968840868e-06, 6.928015098618053e-06, 4.4598663114124157e-07], "p4": [0.999782, 0.00016572004240533733, 1.1739568141301881e-05, 2.848571014462576e-05, 0.00013090132225402655, 1.327695974584635e-05], "d3hann": [0.99974, 4.707609148835168e-06, 6.042349186211278e-07, 8.714844046163284e-07, 3.517735948651522e-06, 5.790574297305278e-07]},Q18K=["p2","p1.5","d3hann","p3","p4"];
+const CC18=[["E1","envelope stable ±5e-4","LIT","3.8 · 4.9%"],["E2","fit ≤ envelope","LIT","0.15–0.37"],["E3","ordering holds","LIT","p2 &lt; … &lt; p4"],["E4","envelope ≤ 3× fit","DEAD","×6.6"],["E5","KB one unrounded fit","PASS","90% off"],["E6","strongest line 2π/Δ, ≥5×","DEAD","period ✓, p2 ×4.1"],["E7","fit &lt; env/3 (p 3)","LIT","1.2e-6"],["E8","tie verdicts survive","DEAD","3/4"],["R1","CI pinned passes","AMB","CI"],["R2","fingerprint in CI log","AMB","CI"],["R3","KB no CPU model","PASS","fails"],["L66","agree (no boundary)","LIT","Lean"],["L67","agree_close","LIT","Lean"],["L68","split","LIT","Lean"],["L69","concrete","LIT","Lean"],["L70","KB19 rejected","PASS","2/2"]];
+document.getElementById("calls18").innerHTML=CC18.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q18c3=document.getElementById("q18c3"),q18x3=q18c3.getContext("2d");let q18r3=.55,q18d3=null;
+q18c3.onpointerdown=e=>q18d3=e.clientX;addEventListener("pointermove",e=>{if(q18d3===null)return;q18r3+=(e.clientX-q18d3)*.01;q18d3=e.clientX;q18draw3()});addEventListener("pointerup",()=>q18d3=null);
+function q18draw3(){const W=q18c3.width,H=q18c3.height;q18x3.clearRect(0,0,W,H);const P=p=>proj(p,q18r3,.3,W/2,H*.82,80),Y=v=>(Math.log10(v)+8.2)*.62;
+ Q18K.forEach((k,i)=>{const x=(i-2)*.75,d=Q18D[k],b=P([x,0,0]),lo=P([x,Y(d[2]),0]),hi=P([x,Y(d[3]),0]),en=P([x,Y(d[1]),0]);
+  q18x3.strokeStyle="rgba(170,156,174,.3)";q18x3.lineWidth=1;q18x3.beginPath();q18x3.moveTo(b[0],b[1]);q18x3.lineTo(en[0],en[1]);q18x3.stroke();
+  q18x3.strokeStyle="#ffb347";q18x3.lineWidth=7;q18x3.beginPath();q18x3.moveTo(lo[0],lo[1]);q18x3.lineTo(hi[0],hi[1]+.1);q18x3.stroke();
+  q18x3.fillStyle="#ff4466";q18x3.shadowColor="#ff4466";q18x3.shadowBlur=12;q18x3.beginPath();q18x3.arc(en[0],en[1],6,0,7);q18x3.fill();q18x3.shadowBlur=0;
+  q18x3.fillStyle="#f1e8f2";q18x3.font="10px monospace";q18x3.fillText(k,b[0]-12,b[1]+14);q18x3.fillText("×"+(d[1]/d[3]).toFixed(1),en[0]+8,en[1]-4)});
+ q18x3.fillStyle="#aa9cae";q18x3.fillText("height: log10 ripple · amber: old fit over 11 anchors · red: envelope",8,14)}
+q18draw3();document.getElementById("q18o3").textContent="sched   envelope  old fit range       lines 2π/Δ : π/Δ\n"+Q18K.map(k=>{const d=Q18D[k];return `${k.padEnd(7)} ${d[1].toExponential(1)}   ${d[2].toExponential(1)}..${d[3].toExponential(1)}   ${(d[4]/d[5]).toFixed(1)} : 1`}).join("\n");
+const q18c4=document.getElementById("q18c4"),q18x4=q18c4.getContext("2d");
+function q18draw4(){const a=document.getElementById("q18a").value,b=document.getElementById("q18b").value,fi=+document.getElementById("q18f").value,W=q18c4.width,H=q18c4.height;q18x4.clearRect(0,0,W,H);
+ const dP=Q18D[a][0]-Q18D[b][0],fl=Q18D[a][fi]+Q18D[b][fi],m=Math.max(Math.abs(dP),fl)*1.15,X=v=>W/2+v/m*(W/2-20);
+ q18x4.fillStyle="rgba(232,192,112,.25)";q18x4.fillRect(X(-fl),40,X(fl)-X(-fl),60);q18x4.strokeStyle="#e8c070";q18x4.strokeRect(X(-fl),40,X(fl)-X(-fl),60);
+ const v=Math.abs(dP)>fl?(dP>0?"A wins (LIT)":"B wins (LIT)"):"TIE";q18x4.fillStyle=v==="TIE"?"#e8c070":"#7ee2a8";q18x4.shadowColor=q18x4.fillStyle;q18x4.shadowBlur=10;q18x4.beginPath();q18x4.arc(X(dP),70,8,0,7);q18x4.fill();q18x4.shadowBlur=0;
+ q18x4.fillStyle="#f1e8f2";q18x4.font="11px monospace";q18x4.fillText("floor band ±(A_a + A_b)",X(-fl)+4,34);q18x4.fillText("ΔP = P_A − P_B",X(dP)-40,120);q18x4.fillText(v,W/2-30,150);
+ document.getElementById("q18o4").textContent=`P ${a} ${Q18D[a][0].toFixed(6)} · ${b} ${Q18D[b][0].toFixed(6)}\nΔP ${dP.toExponential(2)} vs floor ${fl.toExponential(2)} → ${v}`}
+["q18a","q18b","q18f"].forEach(i=>document.getElementById(i).onchange=q18draw4);q18draw4();
+const q18c5=document.getElementById("q18c5"),q18x5=q18c5.getContext("2d");let q18r5=.3,q18d5=null;
+q18c5.onpointerdown=e=>q18d5=e.clientX;addEventListener("pointermove",e=>{if(q18d5===null)return;q18r5+=(e.clientX-q18d5)*.01;q18d5=e.clientX;q18draw5()});addEventListener("pointerup",()=>q18d5=null);
+function q18draw5(){const W=q18c5.width,H=q18c5.height,x=+document.getElementById("q18x").value,y=x+ +document.getElementById("q18g").value;q18x5.clearRect(0,0,W,H);
+ const H3=n=>{const a=n/10*2*Math.PI;return proj([Math.cos(a)*1.3,n/60*2.4-1.1,Math.sin(a)*1.3],q18r5,.35,W/2,H*.55,70)};
+ for(let n=0;n<62;n++){const p=H3(n),q=H3(n+1);q18x5.strokeStyle=`hsla(${(Math.floor(n/10)*67)%360},70%,65%,.55)`;q18x5.lineWidth=3;q18x5.beginPath();q18x5.moveTo(p[0],p[1]);q18x5.lineTo(q[0],q[1]);q18x5.stroke();if(n%10===0){q18x5.fillStyle="#f1e8f2";q18x5.fillRect(p[0]-1,p[1]-6,2,12);q18x5.font="9px monospace";q18x5.fillText(n,p[0]+3,p[1]-6)}}
+ const same=Math.floor(x/10)===Math.floor(y/10),col=same?"#7ee2a8":"#ff4466";[[x,"x"],[y,"y"]].forEach(([n,l])=>{const p=H3(n);q18x5.fillStyle=col;q18x5.shadowColor=col;q18x5.shadowBlur=14;q18x5.beginPath();q18x5.arc(p[0],p[1],6,0,7);q18x5.fill();q18x5.shadowBlur=0;q18x5.fillStyle="#f1e8f2";q18x5.fillText(l,p[0]+8,p[1]+4)});
+ document.getElementById("q18o5").textContent=`x ${x} → bucket ${Math.floor(x/10)} · y ${y} → bucket ${Math.floor(y/10)}\n${same?"SAME: no multiple of 10 in (x, y]  (agree)":"SPLIT: a boundary at "+(Math.floor(x/10)+1)*10+" falls between  (split)"}\nx mod 10 + gap = ${x%10+(y-x)} ${x%10+(y-x)<10?"< 10 → agree_close applies":"≥ 10"}`}
+["q18x","q18g"].forEach(i=>document.getElementById(i).oninput=q18draw5);q18draw5();
+document.getElementById("asc18").textContent=
+`v0+18 NUMBERING: each line is numbered by how many times bigger the envelope is than the old fit said (×)
+×1     THE ENVELOPE: MAX |RESIDUAL| OVER THE FOLD'S ±1e-3 · MOVES ≤ 5% WITH ITS CENTRE          E1 LIT
+×2.7   p 1.5 · ×4.1 p 2 · ×5.4 HANN · ×5.8 p 4 · ×6.6 p 3 ~~> NOT ≤ ×3                           E4 DEAD
+×6.6   WHY: THE LOUDEST LINE IS 2π/Δ; THE OLD FIT LISTENED AT π/Δ, THE SECOND HARMONIC          E6 period ✓ · 029
+×6.6.1 fix: A PERIODOGRAM OF THE RESIDUAL BEFORE ANY FIT
+×0.43  "p 4 TURNED": ΔP 7.3e-5 AGAINST AN ENVELOPE FLOOR 1.7e-4 ~~> TIE                         E8 DEAD 3/4
+×∞     KNOWN-BAD: ONE UNROUNDED FIT CALLED THE AMPLITUDE ~~> 90% UNDER                          E5 PASS
+—      PINNED numpy 2.5.5 · scipy 1.18.1 · RUNNER FINGERPRINTED BEFORE THE GATE · NO MODEL → FAIL   R3 PASS · R1 R2 → CI
+⌊x/q⌋  LEAN: ROUNDING AGREES UNLESS A BOUNDARY FALLS BETWEEN · 19 ≁ 20                          LIT
+END: A FIT HEARS ONLY THE NOTE YOU TELL IT TO LISTEN FOR`;
+</script>
 </body></html>

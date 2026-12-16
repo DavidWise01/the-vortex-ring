@@ -110,6 +110,12 @@
    "path": "\\.(amp|amp_\\w+|rms|period)$",
    "class": "fit",
    "why": "sinusoid fit to a micro-scan"
+  },
+  {
+   "file": "results-v0p18\\.json$",
+   "path": "\\.(fit3_min|fit3_max|line_2pi_over_D|line_pi_over_D)$|^\\.E5\\.",
+   "class": "fit",
+   "why": "v0+18: sinusoid fits and FFT line heights (E5 is the old fit at an UNROUNDED anchor, on purpose)"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

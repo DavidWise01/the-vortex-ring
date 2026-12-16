@@ -14,7 +14,11 @@ jobs:
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
       - name: install numpy and scipy
-        run: python3 -m pip install --quiet numpy scipy
+        run: python3 -m pip install --quiet numpy==2.5.5 scipy==1.18.1 threadpoolctl   # v0+18 R1: pinned
+      - name: fingerprint the runner (v0+18 R2), and its known-bad (R3)
+        run: |
+          bash analytical-cubit/scripts/fingerprint.sh
+          printf 'processor : 0\n' > /tmp/nocpu.txt; if CPUINFO=/tmp/nocpu.txt bash analytical-cubit/scripts/fingerprint.sh; then echo "R3 FAIL (silent)"; exit 1; else echo "R3 PASS (a missing CPU model fails)"; fi
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         run: bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
       - name: records are deterministic (v0+16 verdicts; v0+17 values, each to its declared precision, BLOCKING)

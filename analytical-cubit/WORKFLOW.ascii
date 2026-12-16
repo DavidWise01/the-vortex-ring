@@ -224,3 +224,14 @@ T121 CI        ~~> run 49840285720: C_scan[7][2] moved 3.5e-19 abs (1.1e-9 rel) 
 T122 CI        ~~> run 49842997010: CLEAN PASS (19 rewritten, all inside their class), blocking; self-tests caught in CI ~~> Z6 LIT, Z7 PASS
 SCOREBOARD v0+17 (final): caught by a control 4 (held-out kernel; CI on V5, Z3, Z5) · caught by a person 3 (1e-4 misread; Δ² vs Δ³; the anchor) · retracted LIT 0
 The board cannot see: the ripple as an envelope. Its amplitude is reproducible now, but still defined only to a factor ~2.
+
+---- v0+18 · 2026-12-16 · appended ----
+T123 envelope  ~~> max |residual| over round(fold,3) ± 1e-3, 2000 points: moves ≤ 4.9% with its centre ~~> E1 LIT
+T124 discard   ~~> first run scored rms·√2 as "the fit"; not the instrument the calls named ~~> discarded unscored [P: re-examined]
+T125 spectrum  ~~> strongest line at 0.98 × 1/(2π/Δ); the π/Δ line is 4–15× weaker ~~> the v0+14 fit measured the 2nd harmonic ~~> 029
+T126 tie rule  ~~> envelope floor: p 3 still beats p 2, p 1.5, Hann; "p 4 turned" → TIE ~~> E8 DEAD 3/4; default stays p 3
+T127 CI        ~~> numpy 2.5.5 / scipy 1.18.1 pinned; scripts/fingerprint.sh before the gate; no CPU model → FAIL ~~> R3 PASS
+T128 Lean      ~~> RoundAgree: agree, agree_close, split, concrete; KnownBad19 (19 ≁ 20; 9 ~ 10) 2/2 by decide
+[nobody asked] T129 ~~> every recorded ripple since v0+14 is ~5× small; A1 (the T_R power law) was fitted to the wrong line
+SCOREBOARD v0+18: caught by a control 1 (the spectrum) · caught by a person 1 (the discarded first run) · retracted LIT 0 · verdicts narrowed 1 (p 4)
+The board cannot see: why the loud line is 2π/Δ (not derived yet), and whether the tie rule's floor should be the worst case or the typical one.

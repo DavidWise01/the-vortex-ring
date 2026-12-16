@@ -834,3 +834,34 @@ theorem total_setAt : ∀ (l : List Nat) (i v : Nat), i < l.length → total (se
 theorem concrete : total [3, 5, 1] = 9 ∧ total [5, 3, 1] = 9 ∧ total [3 + 2, 4 - 1, 1] = 9 ∧ 9 - (3 + 2) = 4 := by decide
 
 end TimeBudget
+
+/-! ## v0+18 · RoundAgree: rounding to a declared precision makes two machines agree, except across a boundary.
+Rounding to precision q is the bucket x / q (ℕ, floor). Two machines' inputs x ≤ y. -/
+namespace RoundAgree
+
+/-- L66: no multiple of q in (x, y] (y < (x / q + 1) · q) → the same bucket -/
+theorem agree (q x y : Nat) (hxy : x ≤ y) (hy : y < (x / q + 1) * q) : y / q = x / q := by
+  have hq : 0 < q := by
+    rcases Nat.eq_zero_or_pos q with h | h
+    · subst h; simp at hy
+    · exact h
+  have h1 : x / q * q ≤ y := Nat.le_trans (Nat.div_mul_le_self x q) hxy
+  have h2 : x / q ≤ y / q := (Nat.le_div_iff_mul_le hq).2 h1
+  have h3 : y / q < x / q + 1 := (Nat.div_lt_iff_lt_mul hq).2 hy
+  omega
+
+/-- L67: close inputs agree when the gap fits before the next boundary: x mod q + (y − x) < q -/
+theorem agree_close (q x y : Nat) (hxy : x ≤ y) (h : x % q + (y - x) < q) : y / q = x / q := by
+  apply agree q x y hxy
+  have := Nat.div_add_mod x q
+  have e : (x / q + 1) * q = q * (x / q) + q := by rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm]
+  omega
+
+/-- L68: a boundary between them splits them: (x / q + 1) · q ≤ y → x / q < y / q -/
+theorem split (q x y : Nat) (hq : 0 < q) (hb : (x / q + 1) * q ≤ y) : x / q < y / q :=
+  Nat.lt_of_lt_of_le (Nat.lt_succ_self _) ((Nat.le_div_iff_mul_le hq).2 hb)
+
+/-- L69: q 10: 13 and 18 agree; 19 and 20 differ by 1 and disagree -/
+theorem concrete : 13 / 10 = 18 / 10 ∧ 19 / 10 ≠ 20 / 10 ∧ 20 - 19 < 10 := by decide
+
+end RoundAgree
