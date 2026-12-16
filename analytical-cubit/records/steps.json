@@ -1,0 +1,179 @@
+{
+ "about": "v0+22: the ramp step each results file was computed at, read from its scorer's code. nper = steps per unit time. Converged for the fold: nper \u2265 8000 (v0+21 C11).",
+ "files": {
+  "results-v0.json": {
+   "step": "no ramp (single-level dot model)",
+   "nper": null,
+   "scorer": "run_calls.py",
+   "status": "read from code: no stepped ramp"
+  },
+  "results-v0p1.json": {
+   "step": "grid n=20001 / dt 2e-3",
+   "nper": 500,
+   "scorer": "run_calls_v2.py, v3",
+   "status": "read from code"
+  },
+  "results-v0p2.json": {
+   "step": "grid n=20001",
+   "nper": null,
+   "scorer": "run_calls_v2.py",
+   "status": "read from code: a grid, not a ramp step"
+  },
+  "results-v0p3.json": {
+   "step": "dt 2e-3",
+   "nper": 500,
+   "scorer": "run_calls_v3.py",
+   "status": "read from code"
+  },
+  "results-v0p3b.json": {
+   "step": "dt 5e-4",
+   "nper": 2000,
+   "scorer": "run_calls_v3b.py",
+   "status": "read from code"
+  },
+  "results-v0p4.json": {
+   "step": "dt 1e-2 and 5e-2",
+   "nper": 100,
+   "scorer": "run_calls_v4.py",
+   "status": "read from code"
+  },
+  "results-v0p5.json": {
+   "step": "dt 2e-3",
+   "nper": 500,
+   "scorer": "run_calls_v5.py",
+   "status": "read from code"
+  },
+  "results-v0p6.json": {
+   "step": "dt 1e-2",
+   "nper": 100,
+   "scorer": "run_calls_v6.py",
+   "status": "read from code"
+  },
+  "results-v0p7.json": {
+   "step": "not stated in the scorer",
+   "nper": null,
+   "scorer": "run_calls_v7.py",
+   "status": "NOT AUDITED: no step found by reading"
+  },
+  "results-v0p8.json": {
+   "step": "dot5.run dt 1e-3 (five-level)",
+   "nper": 1000,
+   "scorer": "run_calls_v8.py / v9",
+   "status": "read from code"
+  },
+  "results-v0p9.json": {
+   "step": "dot5.run dt 1e-3 (five-level)",
+   "nper": 1000,
+   "scorer": "run_calls_v9.py",
+   "status": "read from code"
+  },
+  "results-v0p10.json": {
+   "step": "seg_ramp n=3000 per ramp, T_R 6",
+   "nper": 500,
+   "scorer": "run_calls_v10.py",
+   "status": "read from code"
+  },
+  "results-v0p11.json": {
+   "step": "segr n=3000 per ramp, T_R 6",
+   "nper": 500,
+   "scorer": "run_calls_v11.py",
+   "status": "read from code"
+  },
+  "results-v0p12.json": {
+   "step": "seg3/segr n=6000 per ramp, T_R 6",
+   "nper": 1000,
+   "scorer": "run_calls_v12.py",
+   "status": "read from code"
+  },
+  "results-v0p12-fine.json": {
+   "step": "seg3 n=6000 per ramp, T_R 6",
+   "nper": 1000,
+   "scorer": "run_calls_v12.py",
+   "status": "read from code"
+  },
+  "results-v0p13.json": {
+   "step": "seg3 n=6000 per ramp, T_R 6",
+   "nper": 1000,
+   "scorer": "run_calls_v13.py",
+   "status": "read from code"
+  },
+  "results-v0p14.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v14.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p14-five9.json": {
+   "step": "dot5.run dt 1e-3 (five-level)",
+   "nper": 1000,
+   "scorer": "run_calls_v14.py (cached)",
+   "status": "labelled, not re-run"
+  },
+  "results-v0p15.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v15.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p15-five-gentle.json": {
+   "step": "dot5.run dt 1e-3 (five-level)",
+   "nper": 1000,
+   "scorer": "run_calls_v15.py (cached)",
+   "status": "labelled, not re-run"
+  },
+  "results-v0p16.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v16.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p16-five.json": {
+   "step": "dot5.run dt 1e-3 (five-level)",
+   "nper": 1000,
+   "scorer": "run_calls_v16.py (cached)",
+   "status": "labelled, not re-run"
+  },
+  "results-v0p17.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v17.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p18.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v18.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p19.json": {
+   "step": "make() nper 1000",
+   "nper": 1000,
+   "scorer": "run_calls_v19.py",
+   "status": "re-scored at 8000 in v0+22"
+  },
+  "results-v0p20.json": {
+   "step": "make_n, scaled: nper 250 \u2026 16000 (\u0394\u00b7dt \u2264 4 for the converged rows)",
+   "nper": "scaled",
+   "scorer": "run_calls_v20.py",
+   "status": "step recorded per row"
+  },
+  "results-v0p21.json": {
+   "step": "make_n nper 8000 (accuracy check: 8000 \u2192 16000 moves the p 3 fold 6.7e-4)",
+   "nper": 8000,
+   "scorer": "run_calls_v21.py",
+   "status": "converged by C11"
+  },
+  "results-v0p21b.json": {
+   "step": "make() nper 1000, T_R 6 (kernel probe: differences between kernels, not physics)",
+   "nper": 1000,
+   "scorer": "run_calls_v21b.py",
+   "status": "read from code"
+  },
+  "results-v0p22.json": {
+   "step": "re-score summary: nper 1000 vs 8000",
+   "nper": "1000 and 8000",
+   "scorer": "(re-score, v0+22)",
+   "status": "this file"
+  }
+ }
+}

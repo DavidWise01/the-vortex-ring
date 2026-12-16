@@ -1,0 +1,22 @@
+{
+ "verdicts": 47,
+ "flips": [
+  {
+   "scorer": "v0+15",
+   "tag": "S0",
+   "at1000": "PASS",
+   "at8000": "FAIL",
+   "msg1000": "instrument: soft landing reproduces v0+14 (P 0.999728, fold 13.09)",
+   "msg8000": "instrument: soft landing reproduces v0+14 (P 0.999702, fold 13.08)"
+  },
+  {
+   "scorer": "v0+16",
+   "tag": "W0",
+   "at1000": "PASS",
+   "at8000": "FAIL",
+   "msg1000": "instrument: p = 1 and 1.5 reproduce v0+14/v0+15",
+   "msg8000": "instrument: p = 1 and 1.5 reproduce v0+14/v0+15"
+  }
+ ],
+ "notes": "two clean copies, one per step; every scorer v0+14..v0+19 re-run at CUBIT_NPER 1000 and 8000; records left as committed"
+}

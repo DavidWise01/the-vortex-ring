@@ -957,3 +957,30 @@ theorem halve (y j : Nat) (h : (y * y * j) % 2 = 0) : bound (2 * y) j = 4 * boun
 theorem concrete : bound 4 6 = 48 ∧ bound 2 6 = 12 := by decide
 
 end StepError
+
+/-! ## v0+22 · Ladder: the fold's moves under step halving shrink at least 2× each time. Units of 1e-5 (1e-3 = 100). -/
+namespace Ladder
+
+/-- L83: the measured moves 6200, 1000, 220, 67 each at most half the one before -/
+theorem measured : 2 * 1000 ≤ 6200 ∧ 2 * 220 ≤ 1000 ∧ 2 * 67 ≤ 220 := by decide
+
+/-- L84: halving each time → e(k)·2^k ≤ e(0) -/
+theorem decay (e : Nat → Nat) (h : ∀ k, e (k + 1) * 2 ≤ e k) : ∀ k, e k * 2 ^ k ≤ e 0
+  | 0 => by simp
+  | k + 1 => by
+    have ih := decay e h k
+    have hk := h k
+    rw [Nat.pow_succ, ← Nat.mul_assoc]
+    calc e (k + 1) * 2 ^ k * 2 = e (k + 1) * 2 * 2 ^ k := by rw [Nat.mul_right_comm]
+      _ ≤ e k * 2 ^ k := Nat.mul_le_mul_right _ hk
+      _ ≤ e 0 := ih
+
+/-- L85: from nper 8000 on (e 0 = 67 < 100), every later move stays below 1e-3 -/
+theorem stays_under (e : Nat → Nat) (h : ∀ k, e (k + 1) * 2 ≤ e k) (h0 : e 0 = 67) : ∀ k, e k < 100 := by
+  intro k
+  have d := decay e h k
+  have p : 1 ≤ 2 ^ k := Nat.one_le_two_pow
+  have : e k ≤ e k * 2 ^ k := Nat.le_mul_of_pos_right _ p
+  omega
+
+end Ladder

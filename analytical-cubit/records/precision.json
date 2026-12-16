@@ -3,9 +3,9 @@
  "zero": 1e-10,
  "classes": {
   "exact": {
-   "rel": 1e-09,
    "abs": 1e-14,
-   "why": "straight propagation of O(1) probabilities: last bits differ by ~1e-16 ABSOLUTE after many operations, so a small value (3e-10) can't be held to 1e-9 of itself; floor 1e-14 (CI's largest absolute exact-class move: 6.7e-16)"
+   "rel": 1e-15,
+   "why": "v0+22: CI reproduces the records bit-for-bit with the Haswell kernel pinned (v0+21 S6/S7); last-bit noise only"
   },
   "optimizer": {
    "abs": 0.001,
@@ -32,8 +32,8 @@
    "why": "statistics of a perturbation experiment (spreads, ratios): only their order of magnitude is claimed"
   },
   "residual": {
-   "abs": 1e-09,
-   "why": "v0+18b: a residual of P (envelope, rms, FFT line) inherits P's ABSOLUTE precision (exact class, 1e-9 of P \u2248 1), not a precision relative to its own small size. CI moved envelopes 1.6e-10 absolute"
+   "abs": 1e-14,
+   "why": "v0+22: residuals of P, bit-identical across runners since v0+21"
   }
  },
  "rules": [
@@ -180,6 +180,12 @@
    "path": "^\\.spread\\.",
    "class": "noise",
    "why": "v0+21: differences between kernels ARE the last bits; only their size class is claimed (by the S verdicts)"
+  },
+  {
+   "file": "results-v0p22\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "counts and strings"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

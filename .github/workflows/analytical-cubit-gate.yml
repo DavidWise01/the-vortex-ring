@@ -6,6 +6,10 @@ on:
     paths: ["analytical-cubit/**"]
 jobs:
   gate:
+    strategy:   # v0+22 Rec 2: two jobs per push, so each tightening meets two runners (CPU vendor can't be chosen on free runners)
+      fail-fast: false
+      matrix:
+        job: [A, B]
     runs-on: ubuntu-24.04   # v0+19: pinned image (glibc 2.39)
     env:
       OPENBLAS_NUM_THREADS: "1"   # v0+20 Rec 2
@@ -36,6 +40,9 @@ jobs:
           python3 analytical-cubit/scripts/check_clean.py --self-test
           python3 analytical-cubit/scripts/check_clean.py --self-test-fold
           python3 analytical-cubit/scripts/check_clean.py --self-test-undeclared
+          python3 analytical-cubit/scripts/check_clean.py --self-test-1e12
+          python3 analytical-cubit/scripts/check_clean.py --labels
+          python3 analytical-cubit/scripts/check_clean.py --self-test-labels
       - name: how tight could each class be (v0+19, advisory report)
         run: |
           python3 analytical-cubit/scripts/check_clean.py --report

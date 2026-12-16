@@ -101,13 +101,33 @@ def report(path_filter=None):
     for cls, (q, d, where) in sorted(best.items()): print(f"REPORT {cls:14s} largest move {d:.2e} = {q:.2e} × its tolerance  ({where})")
     if not best: print("REPORT: no number moved")
     return best
+def labels(steps=None):
+    """v0+22: every results file must carry a step label in records/steps.json"""
+    steps = steps if steps is not None else json.load(open(os.path.join(ROOT, "records", "steps.json")))["files"]
+    miss = [p for p in sorted(os.listdir(os.path.join(ROOT, "records"))) if p.startswith("results-") and p.endswith(".json") and p not in steps]
+    print(f"LABELS: {'PASS' if not miss else 'FAIL'} ({len(steps)} labelled" + (f"; unlabelled: {', '.join(miss)}" if miss else "") + ")"); return 1 if miss else 0
+if len(sys.argv) > 1 and sys.argv[1] == "--labels": sys.exit(labels())
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-labels":
+    st = json.load(open(os.path.join(ROOT, "records", "steps.json")))["files"]; st.pop("results-v0p18.json")
+    rc = labels(st); print("SELF-TEST (a label removed):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-1e12":
+    # v0+22 T7: a P and a residual, each moved by 1e-12, must both fail the tightened table
+    out = []
+    for fn, path in (("results-v0p16.json", ("powers", "3", "P")), ("results-v0p18.json", ("rows", "p3", "envelope"))):
+        f = os.path.join(ROOT, "records", fn); orig = open(f).read()
+        try:
+            d = json.loads(orig); x = d
+            for k in path[:-1]: x = x[k]
+            x[path[-1]] += 1e-12; json.dump(d, open(f, "w"), indent=1); out.append(check())
+        finally: open(f, "w").write(orig)
+    good = out == [1, 1]; print("SELF-TEST (P and residual moved 1e-12):", "PASS (both caught)" if good else f"FAIL {out}"); sys.exit(0 if good else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--report":
     report(); sys.exit(0)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-report":
     # v0+19 P4: a residual moved by 2× its class tolerance must show up as > 1 × tolerance in the report
     f = os.path.join(ROOT, "records", "results-v0p18.json"); orig = open(f).read()
     try:
-        d = json.loads(orig); d["rows"]["p3"]["envelope"] += 2e-9; json.dump(d, open(f, "w"), indent=1); b = report()
+        d = json.loads(orig); d["rows"]["p3"]["envelope"] += 2e-14; json.dump(d, open(f, "w"), indent=1); b = report()
     finally: open(f, "w").write(orig)
     good = b.get("residual", (0,))[0] > 1.5; print("SELF-TEST (residual moved 2× tolerance):", "PASS (reported)" if good else "FAIL (missed)"); sys.exit(0 if good else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-undeclared":

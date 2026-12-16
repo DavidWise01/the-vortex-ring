@@ -278,3 +278,13 @@ SCOREBOARD v0+21: caught by a control 2 (the accuracy check at 4000; the 3-kerne
 The board cannot see: the older records (v0+8 … v0+20) at the converged step; they still carry the nper-1000 bias.
 T156 CI        ~~> run 49873284427 (Xeon 6975P-C, Haswell pinned): 0 records rewritten, bit-for-bit ~~> S6 S7 LIT [C: CI]
 SCOREBOARD v0+21 (final): caught by a control 3 (accuracy check at 4000; 3-kernel probe; CI bit-identity) · caught by a person 1 (SkylakeX on AMD) · retracted LIT 0
+
+---- v0+22 · 2026-12-16 · appended ----
+T157 labels    ~~> records/steps.json: all 29 results files with the step read from their scorer's code (v0+7: NOT AUDITED); unlabelled → FAIL ~~> K5 PASS
+T158 re-score  ~~> v0+14 … v0+19 at CUBIT_NPER 1000 vs 8000; first pass shared one copy and contaminated itself (discarded) [P]
+T159 re-score  ~~> two clean copies: 47 verdicts, 2 flips, both "reproduce the nper-1000 record" checks; 0 physics flips ~~> K1 K2 K3 LIT
+T160 law       ~~> T_R law: envelope −4.01 → −3.86 (holds); old fit −4.12 → −3.30 (it rode the step-sensitive π/Δ line) ~~> K4 split · 033
+T161 tighten   ~~> exact abs 1e-14 + rel 1e-15, residual abs 1e-14; gate unchanged; 1e-12 nudges caught ~~> T4 LIT, T7 PASS; CI as a 2-job matrix
+T162 Lean      ~~> Ladder: measured, decay (e·2^k ≤ e₀), stays_under (< 1e-3 from nper 8000); KnownBad23 2/2
+SCOREBOARD v0+22: caught by a control 1 (the re-score's flips) · caught by a person 1 (the contaminated shared copy) · retracted LIT 0 · law retracted 1 (033)
+The board cannot see: the five-level records at a finer dt, and v0+7's step.
