@@ -45,3 +45,7 @@ sinusoid-fit law moves −4.12 → −3.30 (0.82, DEAD). The fit was on the seco
 **Rec 2.** **T4 LIT** (gate PASS at exact abs 1e-14 + rel 1e-15 and residual abs 1e-14; report: no number moved). **T7 PASS** (scored after
 commit, on a clean tree). T5, T6: CI.
 **Rec 3.** L83 · L84 · L85 **LIT** · L86 **PASS** (KnownBad23 2/2). Axioms: propext, Quot.sound (440 theorems).
+**T5 LIT** (CI run 49878875459, both matrix jobs): verdicts 221 identical, CLEAN PASS with **0 records rewritten** at exact/residual 1e-14, on
+**AMD EPYC 9V45** runners, a different vendor from v0+21's Intel 6975P-C, bit-for-bit with the Haswell kernel pinned. The 1e-12 and label
+self-tests caught their planted faults in CI too. **T6 DEAD:** both jobs landed on the same CPU model; a two-job matrix doesn't guarantee two machines.
+Across the last two pushes, though, Intel and AMD have each reproduced the records bit-for-bit.
