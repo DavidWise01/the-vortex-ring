@@ -51,3 +51,12 @@ it shrink. The period is derived; the heights are not. **D3 PASS** (π/Δ misses
 **Rec 2.** Margin written in tests/floor.py before any comparison: `MARGIN = "envelope"`. P4 **PASS** locally (a residual moved 2× its
 tolerance is reported at 2.00×). P1–P3: scored by CI. Also fixed: the workflow's own path filter named a file that doesn't exist.
 **Rec 3.** L71 · L72 · L73 **LIT** · L74 **PASS** (KnownBad20: 2 errors, both by decide). Axioms: propext, Quot.sound (419 theorems).
+
+## P1–P3 scored by CI (run 49861726149)
+**P1 LIT.** The fingerprint shows Python 3.13.18 and glibc 2.39, the same as here, plus numpy 2.5.5, scipy 1.18.1 and OpenBLAS SkylakeX.
+**P3 LIT.** Gate PASS, 201 verdicts identical, CLEAN PASS (20 records rewritten, blocking); P4 PASS in CI too.
+**P2 DEAD.** With interpreter, libc, packages and BLAS kernel all matched, the residual class still moved **4.3e-10** (0.43× its
+tolerance), more than before. The exact class came within **0.93×** of its limit (results-v0p13 fine16[111][1], 9.2e-10). So the cause
+isn't the environment I pinned. The one difference left in the fingerprint is the core count (4 there, 2 here): a threaded BLAS splits
+its sums by thread count, so it adds in a different order. That's the next thing to pin (OPENBLAS_NUM_THREADS=1), as a call.
+The residual class can't be tightened yet, and the exact class has a thin margin. Both stay as declared.

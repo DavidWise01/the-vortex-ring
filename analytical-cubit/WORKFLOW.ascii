@@ -250,3 +250,6 @@ T137 margin    ~~> tests/floor.py: MARGIN = "envelope", written before any compa
 T138 Lean      ~~> ResidualShift: resid_shift, resid_error (±2e), third differences; KnownBad20 2/2
 SCOREBOARD v0+19: caught by a control 1 (D2's measurement) · caught by a person 1 (the workflow path filter) · retracted LIT 0
 The board cannot see: the line heights' dependence on ε (needs the ε-dependent coupling), and P1–P3 until CI runs.
+T139 CI        ~~> run 49861726149: Py 3.13.18 + glibc 2.39 matched (P1 LIT); values pass (P3 LIT); residuals still 4.3e-10, exact at 0.93× (P2 DEAD) [C: CI]
+[nobody asked] T140 ~~> the exact class has 7% headroom on CI; one more digit of drift and it fails. Suspect: BLAS thread count (4 vs 2)
+SCOREBOARD v0+19 (final): caught by a control 2 (D2; CI on P2) · caught by a person 1 (the path filter) · retracted LIT 0
