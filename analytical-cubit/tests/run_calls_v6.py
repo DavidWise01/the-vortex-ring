@@ -94,5 +94,8 @@ lA, lC = r1["A"][1], r1["C6"][1]
 res["H3_lit"] = scored("H3", 1.4e-4 / 3 <= lA <= 1.4e-4 * 3 and 2.2e-5 / 3 <= lC <= 2.2e-5 * 3 and lA / lC >= 3, f"sigma 0.001 leak to r, b: A {lA:.2e}, C6 {lC:.2e}, ratio {lA/lC:.1f}")
 zl = max(hf_runs(des, 0.003, N=4, zonly=True, seed=17)[1] for des in ("A", "C6"))
 res["H4"] = zl; say("H4", zl < 1e-12, f"KNOWN-BAD z-only nuclear fields: leak {zl:.1e} (the trap door needs a transverse part)")
-json.dump(res, open(os.path.join(os.path.dirname(__file__), "..", "records", "results-v0p6.json"), "w"), indent=1, default=float)
+_rp = os.path.join(os.path.dirname(__file__), "..", "records", "results-v0p6.json")
+_old = json.load(open(_rp)) if os.path.exists(_rp) else {}
+_old.update(res)          # v0+7: merge, never replace (the gate had wiped the 200-draw record twice)
+json.dump(_old, open(_rp, "w"), indent=1, default=float)
 print("ALL CALLS v0+6 (instrument):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

@@ -755,4 +755,86 @@ document.getElementById("asc6").textContent=
 24    NUCLEAR DRAWS ~~> TOO FEW FOR A SKEWED MEAN ~~> 200 LAND ON THE FORMULA                       [C]
 END: THE DEFAULT PASSED ITS RE-TEST; THE NUCLEI FIND THE ONE PLACE NO RAMP CAN REACH`;
 </script>
+
+<!-- ===================== v0+7 · 2026-12-15 · appended (v0 to v0+6 above untouched) ===================== -->
+<header><h1>v0+7 · <b>not an echo</b>: a composite pulse</h1>
+<div class="sub">gate PASS · 9 LIT · 1 DEAD · my rec 1 as worded could not work, flagged before the run · Lean: the echo's algebra and its limit</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+7</h2>
+<p>Last time I said: to cancel the atoms' wobble, turn the swap halfway, then turn it back the other way. <b>That doesn't work</b>, and I worked out why before running it. The wobble makes the swap turn a little too fast or too slow. If you turn back the other way, you undo the swap too. You end up exactly where you started, with no swap at all. The test showed it: zero swap.</p>
+<p>An echo only works when the mistake is <b>sideways</b> to the move you're flipping, like a wind that pushes you off course. It can't fix a mistake <b>along</b> the move, like an engine running a bit fast. The proof checker agrees: it shows the echo cancels the sideways kind and leaves the along kind.</p>
+<p>For an engine running a bit fast, the trick is a <b>dance</b>: do the swap, then a few extra turns pointed in <b>different directions</b>. If the engine runs fast, each turn overshoots in a way that cancels the others. This dance (called <b>BB1</b>) wins back <b>98%</b> of what the atoms took. It takes 5 times longer, and if the wobble gets big, it only wins back part of it.</p>
+<p>And the 6-unit default, re-timed carefully: <b>99.97%</b> swap, <b>0.00%</b> left behind.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+7</h3><div class="k">why the echo fails, what works, what it costs</div>
+<table>
+<tr><td>flip midway</td><td>P(swap) 3.7e-33: kills the swap <span class="st LIT">KNOWN-BAD</span></td></tr>
+<tr><td>BB1, σ_hf 0.1·ΔB</td><td>loss 8.5e-4 vs 0.047: 98.2% back <span class="st LIT">LIT</span></td></tr>
+<tr><td>BB1 + the hum</td><td>0.0041 (92% back) <span class="st LIT">LIT</span></td></tr>
+<tr><td>BB1, σ_hf 0.3·ΔB</td><td>0.110 vs 0.294 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>cost</td><td>5× the rotation time</td></tr>
+<tr><td>T = 6 hold, scanned</td><td>swap 0.9997 · return 0.0000 <span class="st LIT">LIT</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+7</b><div>scorer run 1 (7 s) · gate 1 (4.2 min) · Lean compiles 2 (1 warning fix) · ≈ 16 tool calls this turn</div><div>wasted: nothing re-derived; one record had to be restored from git</div><div>next: BB1 in the five-level model with real exchange ramps, ≈ 1 sim function + 2 calls</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: rec 1 was the wrong tool. Flagged in the calls before any run. <i>Recorded.</i></div>
+<div>W5 notes: the gate grew to 4.2 minutes. Worth splitting into a fast gate and a full gate.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+7</h3><div class="k">calls before runs · scored after</div><table id="calls7"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Echo</b><div>flip_swaps: X·F·X = diag(q, p)</div><div>echo_scalar: X·F·X·F = (p·q)·I, every integer p, q</div><div>KnownBad8: echo_cancels_collinear ✗ · echo_cancels_drift ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"echo"</b> (Hahn / spin echo) cancels a <b>static detuning</b>: an error that <b>anticommutes</b> with the flip.</div>
+<div><b>"the engine runs fast"</b> → an <b>amplitude (pulse-area) error</b>, collinear with the control. Fixed by <b>composite pulses</b>: <b>BB1</b> (Wimperis), with <b>CORPSE</b> and <b>SCROFULOUS</b> as relatives.</div>
+<div><b>"pointed in different directions"</b> → rotations about axes in the xy-plane at phases φ = arccos(−θ/4π) and 3φ, made here by framing gradient turns with <b>exchange z-rotations</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · loss vs nuclear strength</h3><div class="k">plain swap (orange) vs BB1 (green), exact quadrature · drag</div>
+<canvas id="q7t3" width="420" height="300"></canvas><div class="out" id="to3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the dance on the sphere</h3><div class="k">the S/T0 sphere: plain swap vs BB1 for one wobble value · live, exact 2×2</div>
+<canvas id="q7t4" width="420" height="270"></canvas><label>wobble ε = δ/ΔB <input type="range" id="te" min="-40" max="40" value="15"></label><div class="out" id="to4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the hold, scanned</h3><div class="k">T = 6 pulse, five-level: P(T0) against the hold, near the swap and near the return · drag</div>
+<canvas id="q7t5" width="420" height="290"></canvas><div class="out" id="to5"></div>
+<div class="orn">ORNAMENT: the glow · BB1 with real exchange ramps NOT yet run</div></div>
+</div>
+<pre class="ascii" id="asc7"></pre>
+<script>
+"use strict";
+const V7={"curve": [[0.0, 4.440892098500626e-16, 1.5543122344752192e-15], [0.02, 0.001970029638929449, 7.112634659023342e-08], [0.04, 0.007833668565368268, 4.377287777135308e-06], [0.06, 0.01745338738047697, 4.694452431475149e-05], [0.08, 0.03060593935652789, 0.0002442798124705492], [0.1, 0.04699097210553882, 0.0008511117469733875], [0.12, 0.06624242501692379, 0.0022891326392453504], [0.14, 0.08794210877489417, 0.0051191246106800925], [0.16, 0.11163476438554276, 0.009942843414884495], [0.18, 0.1368438468160822, 0.017259625955377667], [0.2, 0.16308727438428372, 0.027335211050846686], [0.22, 0.18989242748166302, 0.04013541672777099], [0.24, 0.21680976368980254, 0.05534110040334128], [0.26, 0.24342453267982922, 0.07242411738172572], [0.28, 0.2693662133471495, 0.09074807857205447], [0.3, 0.29431544632468787, 0.10966236748058478], [0.32, 0.31800838624414274, 0.12857183345678946], [0.34, 0.34023853969926576, 0.14697783726580416], [0.36, 0.36085627829674416, 0.16449457589557714], [0.38, 0.37976631514434445, 0.18084788171498634], [0.4, 0.3969235037880092, 0.19586375433423164], [0.42, 0.4123273596493575, 0.2094526372518264], [0.44, 0.4260157164364351, 0.22159413237451275], [0.46, 0.43805791676131367, 0.23232502905394126], [0.48, 0.448547901716567, 0.24172864862304166], [0.5, 0.4575975137644436, 0.2499158733724911]], "E": {"E0": [0.04699097210553882, 0.04699097210553854], "E2": 0.0008511117469733875, "E3": [0.29431544632468787, 0.10966236748058478], "E5": [0.004124813090721213, 0.049395460618810616]}, "P1": {"sw": [[0.9897928923996013, 0.7394323409309441], [1.0592129383083257, 0.7812747876012975], [1.1286329842170502, 0.8204074835378057], [1.1980530301257748, 0.8564535612181677], [1.2674730760344992, 0.8890658539962222], [1.3368931219432236, 0.91793024027364], [1.4063131678519483, 0.9427686703707852], [1.4757332137606727, 0.9633418468822282], [1.545153259669397, 0.9794515326040022], [1.6145733055781215, 0.9909424636793633], [1.683993351486846, 0.9977038493828932], [1.7534133973955706, 0.9996704439284071], [1.822833443304295, 0.9968231797917361], [1.8922534892130194, 0.9891893562590928], [1.961673535121744, 0.9768423811964819], [2.0310935810304684, 0.9599010683463512], [2.100513626939193, 0.9385284967562039]], "rt": [[3.2112343614787844, 0.26019627311762805], [3.280654407387509, 0.21835214116084084], [3.350074453296233, 0.17921957899527927], [3.4194944992049576, 0.1431754657274292], [3.4889145451136825, 0.1105669113247808], [3.558334591022407, 0.08170791444098516], [3.6277546369311313, 0.05687634007004954], [3.6971746828398557, 0.03631124607265442], [3.76659472874858, 0.020210584223723557], [3.8360147746573046, 0.008729297793702498], [3.905434820566029, 0.0019778338317223885], [3.9748548664747534, 2.108430583304369e-05], [4.044274912383478, 0.0028777661126335027], [4.113694958292203, 0.010520245736505248], [4.183115004200927, 0.022874810058201862], [4.2525350501096515, 0.03982238052489065], [4.321955096018376, 0.06119966363987742]], "bs": [1.7534133973955706, 0.9996704439284071], "br": [3.9748548664747534, 2.108430583304369e-05], "h": 1.545153259669397}};
+const CC7=[["E0","plain loss = exact","LIT","0.0470"],["E1","KB flip midway kills swap","LIT","3.7e-33"],["E2","BB1 recovers ≥ 95%","LIT","98.2%"],["E3","BB1 at 0.3·ΔB ≤ 0.06","DEAD","0.110"],["E4","cost ×5","LIT","×5"],["E5","with the hum, in [.003,.05]","LIT","0.0041"],["P1","scanned hold ≥.98/≤.02","LIT",".9997/.0000"],["L21","echo leaves a scalar","LIT","Lean"],["L22","flip swaps the error","LIT","Lean"],["L23","known-bad rejected","LIT","2/2"]];
+document.getElementById("calls7").innerHTML=CC7.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+// W3
+const q7t3=document.getElementById("q7t3"),q7m3=q7t3.getContext("2d");let rt3=.5,dt3=null;
+q7t3.onpointerdown=e=>dt3=e.clientX;addEventListener("pointermove",e=>{if(dt3===null)return;rt3+=(e.clientX-dt3)*.01;dt3=e.clientX;drawT3()});addEventListener("pointerup",()=>dt3=null);
+function drawT3(){const W=q7t3.width,H=q7t3.height;q7m3.clearRect(0,0,W,H);const P=(f,l,z)=>proj([(f/.5-.5)*2.4,l*3-.8,z],rt3,.35,W/2,H/2,110);
+ [[1,"#ff7f45",-.3],[2,"#7ee2a8",.3]].forEach(([k,col,z])=>{q7m3.beginPath();V7.curve.forEach((r,i)=>{const q=P(r[0],r[k],z);i?q7m3.lineTo(q[0],q[1]):q7m3.moveTo(q[0],q[1])});q7m3.strokeStyle=col;q7m3.lineWidth=2.2;q7m3.shadowColor=col;q7m3.shadowBlur=8;q7m3.stroke();q7m3.shadowBlur=0});
+ q7m3.fillStyle="#aa9cae";q7m3.font="10px monospace";q7m3.fillText("x: σ_hf/ΔB 0 → 0.5 · y: swap loss",8,H-8)}
+drawT3();document.getElementById("to3").textContent="σ/ΔB   plain    BB1\n"+V7.curve.filter((r,i)=>i%5===0).map(r=>`${r[0].toFixed(2)}   ${r[1].toFixed(4)}   ${r[2].toFixed(4)}`).join("\n")+"\nBB1 is flat near 0 (error cancels to high order) and climbs once the wobble is big";
+// W4: Bloch sphere, plain vs BB1 trajectory for one epsilon
+function mulC(A,B){const r=[[[0,0],[0,0]],[[0,0],[0,0]]];for(let i=0;i<2;i++)for(let j=0;j<2;j++)for(let k=0;k<2;k++){const a=A[i][k],b=B[k][j];r[i][j][0]+=a[0]*b[0]-a[1]*b[1];r[i][j][1]+=a[0]*b[1]+a[1]*b[0]}return r}
+function Rax(phi,th){const c=Math.cos(th/2),s=Math.sin(th/2);return[[[c,0],[-s*Math.sin(phi),-s*Math.cos(phi)]],[[s*Math.sin(phi),-s*Math.cos(phi)],[c,0]]]}
+function bloch(U){const a=U[0][0],b=U[1][0];return[2*(a[0]*b[0]+a[1]*b[1]),a[0]**2+a[1]**2-b[0]**2-b[1]**2,2*(a[0]*b[1]-a[1]*b[0])]}
+const q7t4=document.getElementById("q7t4"),q7m4=q7t4.getContext("2d");let rt4=.6;
+function drawT4(){const eps=+document.getElementById("te").value/100,W=q7t4.width,H=q7t4.height;q7m4.clearRect(0,0,W,H);const Pp=p=>proj(p,rt4,.35,W/2,H/2,95);
+ for(let j=0;j<10;j++){q7m4.beginPath();for(let i=0;i<=40;i++){const u=Math.PI*j/10,v=2*Math.PI*i/40;const q=Pp([Math.cos(v)*Math.sin(u),Math.cos(u),Math.sin(v)*Math.sin(u)]);i?q7m4.lineTo(q[0],q[1]):q7m4.moveTo(q[0],q[1])}q7m4.strokeStyle="rgba(255,127,69,.15)";q7m4.stroke()}
+ const ph=Math.acos(-1/4),f=1+eps;const segs=[[0,Math.PI],[ph,Math.PI],[3*ph,2*Math.PI],[ph,Math.PI]];
+ const trace=(n,col)=>{let U=[[[1,0],[0,0]],[[0,0],[1,0]]];const pts=[bloch(U)];segs.slice(0,n).forEach(([p,th])=>{for(let k=1;k<=30;k++){const Us=Rax(p,th*f/30);U=mulC(Us,U);pts.push(bloch(U))}});
+  q7m4.beginPath();pts.forEach((p,i)=>{const q=Pp(p);i?q7m4.lineTo(q[0],q[1]):q7m4.moveTo(q[0],q[1])});q7m4.strokeStyle=col;q7m4.lineWidth=2;q7m4.shadowColor=col;q7m4.shadowBlur=8;q7m4.stroke();q7m4.shadowBlur=0;const e=Pp(pts[pts.length-1]);q7m4.fillStyle=col;q7m4.beginPath();q7m4.arc(e[0],e[1],5,0,7);q7m4.fill();return pts[pts.length-1]};
+ const pP=trace(1,"#ff7f45"),pB=trace(4,"#7ee2a8");[[0,1,0,"S"],[0,-1,0,"T0"]].forEach(([x,y,z,l])=>{const q=Pp([x,y,z]);q7m4.fillStyle="#f1e8f2";q7m4.font="11px monospace";q7m4.fillText(l,q[0]+6,q[1])});
+ document.getElementById("to4").textContent=`ε = ${eps.toFixed(2)} (every turn runs ${(100*eps).toFixed(0)}% fast)\nplain: ends at height ${pP[1].toFixed(4)} → P(T0) ${((1-pP[1])/2).toFixed(5)}\nBB1:   ends at height ${pB[1].toFixed(4)} → P(T0) ${((1-pB[1])/2).toFixed(5)}\n(the swap target is the bottom pole, T0)`}
+document.getElementById("te").oninput=drawT4;drawT4();
+// W5: hold scan
+const q7t5=document.getElementById("q7t5"),q7m5=q7t5.getContext("2d");let rt5=.4,dt5=null;
+q7t5.onpointerdown=e=>dt5=e.clientX;addEventListener("pointermove",e=>{if(dt5===null)return;rt5+=(e.clientX-dt5)*.01;dt5=e.clientX;drawT5()});addEventListener("pointerup",()=>dt5=null);
+function drawT5(){const W=q7t5.width,H=q7t5.height;q7m5.clearRect(0,0,W,H);
+ [[V7.P1.sw,"#7ee2a8",-.3],[V7.P1.rt,"#ff7f45",.3]].forEach(([rows,col,z])=>{const h0=rows[0][0],h1=rows[rows.length-1][0];q7m5.beginPath();rows.forEach((r,i)=>{const q=proj([((r[0]-h0)/(h1-h0)-.5)*2.4,r[1]*1.6-.8,z],rt5,.35,W/2,H/2,105);i?q7m5.lineTo(q[0],q[1]):q7m5.moveTo(q[0],q[1])});q7m5.strokeStyle=col;q7m5.lineWidth=2.2;q7m5.shadowColor=col;q7m5.shadowBlur=8;q7m5.stroke();q7m5.shadowBlur=0});
+ q7m5.fillStyle="#aa9cae";q7m5.font="10px monospace";q7m5.fillText("green: around the swap hold · orange: around the return hold",8,14)}
+drawT5();document.getElementById("to5").textContent=`computed hold ${V7.P1.h.toFixed(3)} → 0.9795 (v0+6)\nscanned best swap ${V7.P1.bs[1].toFixed(4)} at hold ${V7.P1.bs[0].toFixed(3)}\nscanned best return ${V7.P1.br[1].toFixed(4)} at hold ${V7.P1.br[0].toFixed(3)}\nscan step (2π/J_on)/64 = ${((2*Math.PI/Math.SQRT2)/64).toFixed(3)}`;
+document.getElementById("asc7").textContent=
+`v0+7 NUMBERING: each line is numbered by the percent of the nuclear loss it gets back (or leaves)
+0     FLIP THE SWAP MIDWAY (MY REC 1) ~~> UNDOES THE SWAP ITSELF: P = 3.7e-33                      KNOWN-BAD
+0.1   an echo fixes errors SIDEWAYS to the flip; this one lies ALONG it (Lean: collinear survives)
+98    BB1 COMPOSITE PULSE ~~> 0.047 → 0.00085 ~~> COSTS 5x THE ROTATION TIME                        LIT
+92    BB1 WITH THE HUM LEFT ON ~~> 0.0041                                                        LIT
+63    BB1 AT A BIG WOBBLE (0.3·ΔB) ~~> 0.294 → 0.110                                              DEAD (called ≤ 0.06)
+63.1  for big wobble: a longer composite (higher-order BB/CORPSE) or measure-and-correct the field
+99.97 THE 6-UNIT DEFAULT, HOLD SCANNED ~~> SWAP 0.9997, RETURN 0.0000                               LIT
+1     THE GATE OVERWROTE A RECORD AGAIN ~~> SCORER NOW MERGES                                     [C]
+END: NOT AN ECHO; A DANCE. WHAT THE ATOMS TAKE ALONG THE TURN, TURNS IN OTHER DIRECTIONS GIVE BACK`;
+</script>
 </body></html>

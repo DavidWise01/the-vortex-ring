@@ -381,3 +381,54 @@ theorem swap_never_reaches_rb (t e d b : Int) (v : Fin 5 → Int) (h0 : v 0 = 0)
 def bw5 : Fin 5 → Int := fun i => if i.val = 4 then 1 else 0
 
 end DotV6
+
+/-
+  v0+7 · 2026-12-15 · appended. Rec 3: the echo's algebra, in a 2×2 integer model.
+  X is the flip; F = diag(p, q) is a static error that is the same in both halves (a detuning: diagonal in the
+  basis where the flip swaps the two states). The echo X·F·X·F leaves only a scalar, (p·q)·I: a global phase.
+  And the limit, which is why rec 1 needed a composite pulse instead: an error that COMMUTES with the flip
+  (collinear with it, like the nuclear wobble on the gradient) is NOT cancelled (see KnownBad8).
+-/
+namespace Echo
+
+abbrev M2 := Fin 2 → Fin 2 → Int
+
+def mul (A B : M2) : M2 := fun i j => A i 0 * B 0 j + A i 1 * B 1 j
+def X : M2 := fun i j => if i = j then 0 else 1
+def F (p q : Int) : M2 := fun i j => if i = j then (if i.val = 0 then p else q) else 0
+def scal (k : Int) : M2 := fun i j => if i = j then k else 0
+
+theorem x00 : X 0 0 = 0 := rfl
+theorem x01 : X 0 1 = 1 := rfl
+theorem x10 : X 1 0 = 1 := rfl
+theorem x11 : X 1 1 = 0 := rfl
+theorem f00 (p q : Int) : F p q 0 0 = p := rfl
+theorem f01 (p q : Int) : F p q 0 1 = 0 := rfl
+theorem f10 (p q : Int) : F p q 1 0 = 0 := rfl
+theorem f11 (p q : Int) : F p q 1 1 = q := rfl
+theorem s00 (k : Int) : scal k 0 0 = k := rfl
+theorem s01 (k : Int) : scal k 0 1 = 0 := rfl
+theorem s10 (k : Int) : scal k 1 0 = 0 := rfl
+theorem s11 (k : Int) : scal k 1 1 = k := rfl
+
+/-- L22: the flip and the error trade places: X·F·X = diag(q, p), for every integer p, q -/
+theorem flip_swaps (p q : Int) :
+    mul (mul X (F p q)) X 0 0 = q ∧ mul (mul X (F p q)) X 0 1 = 0 ∧
+    mul (mul X (F p q)) X 1 0 = 0 ∧ mul (mul X (F p q)) X 1 1 = p := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp only [mul, x00, x01, x10, x11, f00, f01, f10, f11] <;> omega
+
+set_option linter.unusedSimpArgs false in
+/-- L21: the echo X·F·X·F is the scalar p·q, for every integer p, q: the static error is gone up to a global factor -/
+theorem echo_scalar (p q : Int) :
+    mul (mul (mul X (F p q)) X) (F p q) 0 0 = scal (p * q) 0 0 ∧
+    mul (mul (mul X (F p q)) X) (F p q) 0 1 = scal (p * q) 0 1 ∧
+    mul (mul (mul X (F p q)) X) (F p q) 1 0 = scal (p * q) 1 0 ∧
+    mul (mul (mul X (F p q)) X) (F p q) 1 1 = scal (p * q) 1 1 := by
+  refine ⟨?_, ?_, ?_, ?_⟩ <;>
+    simp only [mul, x00, x01, x10, x11, f00, f01, f10, f11, s00, s01, s10, s11,
+      Int.zero_mul, Int.mul_zero, Int.zero_add, Int.add_zero, Int.one_mul, Int.mul_one, Int.mul_comm]
+
+/-- an error that commutes with the flip (collinear with it), for the known-bad -/
+def G (a b : Int) : M2 := fun i j => if i = j then a else b
+
+end Echo

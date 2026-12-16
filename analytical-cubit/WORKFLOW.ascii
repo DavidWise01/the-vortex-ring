@@ -79,3 +79,14 @@ T37 Lean      ~~> any number of steps of a commuting Hamiltonian keeps S_z = 0 (
 T38 control   ~~> gate's 60-draw run overwrote the 200-draw record; keyed by N now [C]
 SCOREBOARD v0+6: caught by a control 2 · caught by a person 0 · retracted LIT none
 The board cannot see: nuclear fields that drift DURING a pulse, and any echo that could cancel the gradient jitter.
+
+---- v0+7 · 2026-12-15 · appended ----
+T39 echo?    ~~> flip the gradient midway: kills the swap (P 3.7e-33); the nuclear error is collinear [P]
+T40 BB1      ~~> composite pulse: 98.2% of the nuclear loss recovered at 0.1·ΔB; 92% with the hum on ~~> LIT;
+                 at 0.3·ΔB leaves 0.11 ~~> DEAD; costs 5x the rotation time
+T41 hold     ~~> fine scan of the T = 6 pulse: swap 0.9997, return 0.0000 ~~> LIT
+T42 Lean     ~~> echo algebra: X·F·X·F = (p·q)·I; collinear and drifting errors are NOT cancelled ~~> LIT
+T43 control  ~~> gate wiped the v0+6 200-draw record a second time; scorer now merges [C]
+SCOREBOARD v0+7: caught by a control 1 · caught by a person 1 · retracted LIT none
+The board cannot see: BB1 in the five-level model with real exchange pulses (here exchange is ideal and instant),
+and nuclear drift during the now 5x longer rotation.
