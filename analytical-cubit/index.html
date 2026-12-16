@@ -1673,4 +1673,19 @@ document.getElementById("asc17").textContent=
 Σ      LEAN: TIME AT THE LANDING COMES OUT OF THE REST, EXACTLY                        LIT
 END: A NUMBER IS ONLY AS EXACT AS THE METHOD THAT MADE IT SAYS IT IS`;
 </script>
+<!-- ===================== v0+17b · 2026-12-16 · appended correction (the v0+17 row above is left as committed) ===================== -->
+<section class="eli"><h2>CORRECTION · v0+17b · CI scored the value check DEAD, and the rethink found a number known only to a factor of 2</h2>
+<p>The v0+17 row above marks V5 "scored by CI". <b>CI scored it DEAD.</b> All 187 verdicts matched again. But ten records failed the value check: fitted wobble sizes moved past their 1% label (one by 2.4%), some "find the top" numbers had no label at all, and a few numbers that are really zero (1e-15, 1e-33) were held to a billionth. The two stand-in computers had never shown any of this.</p>
+<p><b>The rethink.</b> I couldn't fake CI's machine here: switching on its kind of chip code changed nothing. So I measured the method itself instead. The wobble is measured in a little window that starts at the top of the hill. That top is only known to a thousandth, but the window was placed using all sixteen digits. Moving the window by a millionth changed the wobble by 0.6%. <b>That's the bug: a number was passed on with more digits than it has.</b> Now the window starts at the top rounded to a thousandth, so every machine puts it in the same place.</p>
+<p><b>And a deeper finding.</b> When I moved the window anywhere within that thousandth, the power-3 wobble came out anywhere from 5.4e-7 to 1.3e-6. That's a factor of 2.4. So "the wobble size" was never known to 1%. It's known to about a factor of 2, even though any one window gives the same answer on every machine. Like you're five: you can measure a wave very exactly with a ruler, but which wave you measure depends on when you look, and they aren't all the same height. Luckily, every conclusion we drew from wobble sizes had a gap of 18 times or more, so <b>not one verdict changed</b>.</p>
+</section>
+<pre class="ascii">v0+17b  V5 (CI, values blocking) ~~> 10 records over: fits 2.4%, unnamed folds, double-precision zeros   DEAD [C: CI]
+        stand-in kernels (Zen, Haswell, no AVX-512) ~~> can't reproduce CI here
+        probe: window moved 1e-6 ~~> amplitude 0.6%: THE FOLD'S LAST BITS STEERED THE FIT    Z2 PASS (noise)
+        fix: anchor at the fold rounded to 1e-3 ~~> amplitudes moved up to 33%                Z1a DEAD
+        ~~> 187 verdicts identical                                                             Z1b LIT
+        definitional spread inside one fold class: p 2 ×1.3 · p 3 ×2.4 ~~> tombstone 028
+        table: + optimum-value (abs 1e-7) · every peak() fold · floor_amps · |x| &lt; 1e-10 is zero
+        Z3: the next CI run scores it
+END: REPRODUCIBLE IS NOT THE SAME AS KNOWN</pre>
 </body></html>

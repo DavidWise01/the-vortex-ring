@@ -87,5 +87,6 @@ echo "4s simulator calls v0+14 (ramp length vs the ripple, the floor rule; five-
 echo "4t simulator calls v0+15 (ramp shape; five-level gentle check on record):"; sim15=$(python3 ../tests/run_calls_v15.py); rc15=$?; sed 's/^/   /' <<<"$sim15"; [ $rc15 = 0 ] || fail=1   # v0+15
 echo "4u simulator calls v0+16 (landing power; five-level p 3 on record):"; sim16=$(python3 ../tests/run_calls_v16.py); rc16=$?; sed 's/^/   /' <<<"$sim16"; [ $rc16 = 0 ] || fail=1   # v0+16
 echo "4v simulator calls v0+17 (sweep-rate schedules vs landing powers):"; sim17=$(python3 ../tests/run_calls_v17.py); rc17=$?; sed 's/^/   /' <<<"$sim17"; [ $rc17 = 0 ] || fail=1   # v0+17
+echo "4w precision probe v0+17b (the fit's precision, measured by perturbation):"; pr=$(python3 ../tests/precision_probe.py); rcp=$?; sed 's/^/   /' <<<"$pr"; [ $rcp = 0 ] || fail=1   # v0+17b
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

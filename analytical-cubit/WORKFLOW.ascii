@@ -211,3 +211,11 @@ T112 Lean       ~~> TimeBudget: landing_costs, total_setAt (induction), concrete
 [nobody asked] T113 ~~> CI's fit spread (0.6%) is ×100 both pretend kernels': the held-out test was easier than the real machine
 SCOREBOARD v0+17: caught by a control 1 (the held-out kernel, by passing; the self-tests at commit) · caught by a person 2 (the 1e-4 misread; Δ² vs Δ³) · retracted LIT none · retracted round 1 (the second round)
 The board cannot see: CI's own kernel. Its fit spread sits at ×1.7 headroom, and only CI scores V5.
+T114 CI        ~~> run 49834028339: verdicts 187 identical; VALUES FAIL in 10 records (fits 2.4%, unnamed folds, 1e-15 zeros) ~~> V5 DEAD [C: CI]
+T115 rethink   ~~> Zen / Haswell kernels, numpy without AVX-512: no reproduction. Measure the method instead [P: re-examined]
+T116 probe     ~~> scan anchored at the fold's last bits: 1e-6 shift → 0.6% amplitude ~~> Z2 PASS (the noise-maker)
+T117 fix       ~~> anchor at round(fold, 3); amplitudes moved up to 33%; 187 verdicts identical ~~> Z1 split: DEAD / LIT
+T118 finding   ~~> inside one fold class, p 3's amplitude spans 5.4e-7..1.3e-6 (×2.4): reproducible ≠ known ~~> 028
+T119 table     ~~> + optimum-value · every peak() fold · floor_amps · |x| < 1e-10 is zero · probe class
+SCOREBOARD v0+17 (amended): caught by a control 2 (the held-out kernel, CI on V5) · caught by a person 3 (the 1e-4 misread; Δ² vs Δ³; the anchor) · retracted LIT 0 · stamps split 1 (Z1)
+The board cannot see: CI's kernel, still. Z3 is CI's to score; the amplitude's factor-2 definition stands until it is measured as an envelope.

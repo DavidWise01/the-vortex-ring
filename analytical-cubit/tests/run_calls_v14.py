@@ -37,6 +37,7 @@ def vertex(P, lo=-4, hi=40):
     a = np.array([[f, P(f)] for f in np.arange(lo, hi + .01, 2.0)]); f0 = a[np.argmax(a[:, 1]), 0]; w = a[np.abs(a[:, 0] - f0) <= 10]
     c = np.polyfit(w[:, 0], w[:, 1], 2); v = -c[1] / (2 * c[0]); return float(v), float(np.polyval(c, v))
 def amp(P, f0, eoff):
+    f0 = round(float(f0), 3)   # v0+17b: anchor the scan at the fold's DECLARED precision (1e-3), not its last bits (CI moved amps 2.4% via the window)
     per = np.pi / np.sqrt(eoff ** 2 + 8); fs = f0 + np.linspace(0, 6 * per, 200); ps = np.array([P(f) for f in fs])
     r = ps - np.polyval(np.polyfit(fs, ps, 2), fs)
     try: (A, Pp, ph), _ = curve_fit(lambda x, A, Pp, ph: A * np.sin(2 * np.pi * (x - f0) / Pp + ph), fs, r, p0=[r.std() * 1.4, per, 0], maxfev=20000)

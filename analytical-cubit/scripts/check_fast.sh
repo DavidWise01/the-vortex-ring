@@ -42,7 +42,7 @@ open Lean in
 LEAN
 ax=$(LEAN_PATH=$PWD lean /tmp/axf_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
 echo "F3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
-for s in run_calls.py run_calls_v5.py run_calls_v7.py run_calls_v11.py run_calls_v12.py run_calls_v14.py run_calls_v15.py run_calls_v16.py run_calls_v17.py; do r=$(python3 ../tests/$s 2>&1); rc=$?; echo "F4 $s: $(tail -1 <<<"$r")"; [ $rc = 0 ] || fail=1; done
+for s in run_calls.py run_calls_v5.py run_calls_v7.py run_calls_v11.py run_calls_v12.py run_calls_v14.py run_calls_v15.py run_calls_v16.py run_calls_v17.py precision_probe.py; do r=$(python3 ../tests/$s 2>&1); rc=$?; echo "F4 $s: $(tail -1 <<<"$r")"; [ $rc = 0 ] || fail=1; done
 rm -f /tmp/axf_$$.lean Dot.olean Dot.ilean
 el=$(( $(date +%s) - t0 ))
 if [ "$idle" = 1 ]; then

@@ -75,3 +75,34 @@ against 1% (only ×1.7 headroom). **CI is where the fit tolerance is thinnest.**
 (Hann 7.3e-7 vs p 2's 3.0e-8). K4 **DEAD** (P 0.999740 < 0.999854). K5 **PASS** (inverted 9.2e-4). Default stays p = 3; no five-level round.
 Tombstone 027.
 **Rec 3.** L62 **LIT** · L63 **LIT** · L64 **LIT** · L65 **PASS** (KnownBad18: 2 errors, both by decide). Axioms: propext, Quot.sound.
+
+## V5 scored by CI: DEAD (run 49834028339)
+Verdicts: 187 identical (PASS). Values: **10 records failed**, in three ways the two stand-in kernels never showed:
+(1) fitted amplitudes moved past 1% (powers.3.amp 2.4%, linear.amp 1.07%, ramps.18.amp 1.2%);
+(2) optimizer outputs that no rule named (M5b[0], M6[0], none[0], G0[0], plus G0[1], the P at an optimum, moved 5.6e-9);
+(3) "exact" numbers that are zero in double precision (A4 1.8e-15, E1 3.7e-33, curve[0][2], B6b[1] 4.7e-12).
+The held-out test was easier than the real machine (W5's dissent in the v0+17 row, now confirmed).
+Rethink: forcing CORETYPE=Zen or Haswell, or switching off numpy's AVX-512 dispatch, does NOT reproduce CI (amp moves ≤ 5e-8). CI differs
+somewhere else (libm, MINPACK build), which can't be emulated here. So measure the method instead of hunting the machine
+(tests/precision_probe.py): with the 200 scan values perturbed by 1e-10, the amplitude spreads 2.6e-4 (p 2) / 1.3e-5 (p 3). But shifting the
+SCAN WINDOW by 1e-6, which is well inside the fold's own 1e-3 class, spreads it **0.3% / 0.6%**. The fit inherits the fold's imprecision
+through where its window starts. **Root cause: a number was passed downstream at more precision than it has.**
+
+## Fourth round · v0+17b (written before the fix ran)
+Fix: anchor each amplitude scan at the fold **rounded to its declared precision** (1e-3), not at its last bits. Declare the missing classes:
+any peak() fold in v0p10–12 is `optimizer`; the P at an optimum is `optimum-value` (abs 1e-7: δP ≈ ½|P''|δf² with δf ≤ 1e-3); floor_amps are
+`fit`; any pair both below 1e-10 in magnitude is double-precision zero ("no digits").
+| id | call | scored by |
+|----|------|-----------|
+| Z1 | Re-anchoring changes amplitudes by < 3% and changes **no verdict** (187 identical) | full gate |
+| Z2 | KNOWN-BAD (instrument): un-rounded anchor shifted 1e-6 moves the p 3 amplitude by > 0.1% | probe (measured 0.6%) |
+| Z3 | CI (a fresh runner) passes the value check, blocking, with the amended table | CI |
+| Z4 | Still noisy: date, fold +1%, undeclared P × (1+1e-6) all caught | self-tests |
+
+## Fourth-round scores (appended)
+**Z1 split.** No verdict changed (187 identical): **LIT**. Amplitudes changed by < 3%: **DEAD**. They moved up to 33% (powers.4), 19%
+(powers.3: 7.65e-7 → 9.48e-7), 14% (powers.2), and A1 from −3.86 to −4.12. The probe says why: anchors anywhere inside the fold's own
+±5e-4 give p 3 amplitudes from 5.4e-7 to 1.3e-6 (×2.4) and p 2 from 2.9e-8 to 3.9e-8 (×1.3). The "ripple amplitude" is **reproducible to
+~1e-4 at a fixed anchor, but defined only to a factor ~2** as a description of the ripple at the operating point. Every conclusion drawn
+from it has a margin far wider than that (p 2 vs p 3: ×27; Hann vs p 2: ×18), which is why no verdict moved. Tombstone 028.
+**Z2 PASS** (anchor shifted 1e-6 → spread 0.3% / 0.6%). Z3: scored by CI. Z4: scored at commit time.
