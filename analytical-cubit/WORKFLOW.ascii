@@ -103,3 +103,14 @@ T48 Lean     ~~> BB1 cancels at first order, exactly, in ℤ[√15]; 90° and 12
 [nobody asked] T49 ~~> the calibration's failure is invisible to any check that looks at δ = 0 alone
 SCOREBOARD v0+8: caught by a control 2 (B4, B4b by the averaged scorer) · caught by a person 1 (B6 premise) · retracted LIT none
 The board cannot see: a δ-averaged calibration, nuclear drift during the 5x longer sequence, or the S–T− crossing in BB1.
+
+---- v0+9 · 2026-12-15 · appended ----
+T50 avg tune ~~> 8-node objective, 60 evals: total averaged failure 0.00734 → 0.00219, P0 0.9995, robustness kept (96.43%) ~~> LIT;
+                 moves 0.6–0.8 rad, not small ~~> DEAD
+T51 fold     ~~> scan edge at 14 [C: fixed-range scan]; wide peak f 28.75: P0 0.9993, 0.00253 ~~> LIT;
+                 "extra turn is along x" ~~> DEAD (6x more trim than the angle) [P]
+T52 Lean     ~~> BB1 cancels for EVERY θ when 4π cos φ = −θ; y cancels unconditionally ~~> LIT
+T53 guard    ~~> F0 failed live: KnownBad10 on disk, not in the fast list [C]
+[nobody asked] T54 ~~> the fold needs no field model and costs 30 s; the averaged tune needs one and costs 6 min
+SCOREBOARD v0+9: caught by a control 2 (scan edge, F0 guard) · caught by a person 1 (along-x premise, re-examined) · retracted LIT none
+The board cannot see: fold + averaged tune together, or nuclear drift during the long sequence.

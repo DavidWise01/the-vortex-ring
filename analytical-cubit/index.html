@@ -920,4 +920,82 @@ document.getElementById("asc8").textContent=
 36    SECONDS FOR THE FAST GATE (WAS 250)                                                       LIT
 END: THE UNTUNED DANCE IS THE ANSWER; THE TUNER HIT ITS TARGET AND MISSED THE POINT`;
 </script>
+<!-- ===================== v0+9 · 2026-12-15 · appended (v0 to v0+8 above untouched) ===================== -->
+<header><h1>v0+9 · <b>two ways to close the gap</b>: tune on the average, or fold the turn</h1>
+<div class="sub">full gate PASS · 6 LIT · 4 DEAD · the fix worked, my reason for it didn't · Lean: BB1 cancels for every θ</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+9</h2>
+<p>Last time the dance was great at fighting the wobble, but it missed the target by a little, even with no wobble at all: 99.44% instead of 99.9%. I tried two fixes.</p>
+<p><b>Fix one: tune it on the average.</b> Last time I tuned it for "no wobble" only, and it got worse everywhere else. This time the tuner had to score it across lots of wobbles at once, so it couldn't cheat. It reached <b>99.95%</b> with no wobble and stayed just as good at fighting the wobble. Total mistakes went down by <b>70%</b>. It took the tuner six minutes.</p>
+<p><b>Fix two: trim the turns.</b> The background magnet keeps pushing during the dance's other moves, so I cut the plain turns shorter to make room. My guess for how much was wrong by <b>six times</b>. I thought the extra push pointed the same way as the turns, but mostly it points sideways, so trimming along the turn only reaches it at a slant. Measuring found the right trim anyway: <b>99.93%</b>, and mistakes down by <b>66%</b>. That fix took 30 seconds and doesn't need to know anything about the wobble.</p>
+<p>The proof checker now shows the dance cancels its first mistake for <b>every</b> turn size θ, not just one, as long as the angle follows the rule cos φ = −θ/4π. The sideways part cancels with no rule at all.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+9</h3><div class="k">closing the 0.0056 shortfall at zero field</div>
+<table>
+<tr><td>untuned BB1</td><td>P0 0.9944 · total fail 0.00734</td></tr>
+<tr><td>averaged tune</td><td>P0 0.9995 · 0.00219 · robust 96.43% <span class="st LIT">LIT</span></td></tr>
+<tr><td>its moves</td><td>0.6–0.8 rad, not small <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>fold, scan 0..14</td><td>still rising at the edge <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>fold, wide</td><td>f 28.75 · P0 0.9993 · 0.00253 <span class="st LIT">LIT</span></td></tr>
+<tr><td>"f ≈ 5"</td><td>6× short: the push is sideways <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>wrong-way fold</td><td>P0 0.9793: made noise <span class="st LIT">PASS</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+9</b><div>tuner 1 (60 evals × 8 runs, 6.3 min, on its own core) · fold scans 2 (27 + 32 s) · scorer 1 (46 s) · run-cost timing 1 · Lean compiles 2 · full gate 1 · ≈ 26 tool calls</div><div>wasted: the narrow fold scan (its edge was the finding, so not really)</div><div>next: fold + averaged tune together ≈ 6 min; drift during the sequence needs a time-varying field ≈ one new sim function</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: by cost, the fold wins: 30 s and no field model, for 0.0003 more failure. <i>Recorded, not resolved.</i></div>
+<div>W2 notes: the averaged tune hit its 60-eval cap; it may not be done.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+9</h3><div class="k">calls before runs · scored after</div><table id="calls9"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace BB1Sym</b><div>coeffs: x = θ + 4·(π cos φ), y = 0 (computed from the turn list)</div><div>x_cancels: ∀ θ, 4·(π cos φ) = −θ → x error = 0</div><div>y_cancels: ∀ θ, φ: y error = 0</div><div>x_cancels_prod: the same with π·c as a real product</div><div>KnownBad10: 2π cos φ = −θ ✗ · 2π turn along +φ ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"fold the extra turn"</b> → the exchange pulse's gradient term in the <b>interaction picture</b>: under strong J it is <b>rotated away</b> (it averages, the same mechanism as <b>dynamical decoupling</b>). What survives is mostly a <b>transverse (tilt) error</b>, not a collinear over-rotation.</div>
+<div><b>"tune on the average"</b> → <b>robust optimal control</b>, here an <b>ensemble</b> objective computed by <b>Gauss–Hermite quadrature</b>.</div>
+<div><b>"formal symbols"</b> → θ, π cos φ, π sin φ as <b>indeterminates</b>; the error is a <b>linear form</b> over ℤ, and the BB1 condition is a <b>linear relation</b> among them.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the fold scan</h3><div class="k">P(swap, δ=0) against the fold f · the narrow scan's edge (14) marked · drag</div>
+<canvas id="q9c3" width="420" height="300"></canvas><div class="out" id="q9o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · cancels for every θ</h3><div class="k">head-to-tail θ·x̂, π·n_φ, 2π·n_−φ, π·n_φ with φ = arccos(−θ/4π) · slide θ · exact</div>
+<canvas id="q9c4" width="420" height="270"></canvas><label>θ / π <input type="range" id="q9th" min="0.05" max="4" step="any" value="1"></label><div class="out" id="q9o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · three swaps</h3><div class="k">height: total averaged failure · depth: P at zero field · glow: cost · drag</div>
+<canvas id="q9c5" width="420" height="290"></canvas><div class="out" id="q9o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: fold + tune together, drift during the sequence</div></div>
+</div>
+<pre class="ascii" id="asc9"></pre>
+<script>
+"use strict";
+const Q9F=[[0.0, 0.99438], [2.0, 0.995098], [4.0, 0.995719], [6.0, 0.996303], [8.0, 0.996834], [10.0, 0.997304], [12.0, 0.997757], [14.0, 0.998091], [16.0, 0.998452], [18.0, 0.998671], [20.0, 0.998953], [22.0, 0.999045], [24.0, 0.999227], [26.0, 0.999214], [28.0, 0.999308], [30.0, 0.999188], [32.0, 0.999173], [34.0, 0.998964], [36.0, 0.998852], [38.0, 0.99856], [40.0, 0.99833], [42.0, 0.997969], [44.0, 0.997637], [46.0, 0.997216], [48.0, 0.996765], [50.0, 0.99629], [52.0, 0.99574], [54.0, 0.995222], [56.0, 0.994563], [58.0, 0.994002], [60.0, 0.993255]];
+const CC9=[["T1","avg tune beats 96.4%, P0≥.994","LIT","96.43%/.9995"],["T2","moves < 0.3 rad","DEAD","0.79"],["T3","KB: objective sees B4","LIT","0.134"],["F1","fold P0 ≥ .999 (0..14)","DEAD",".9981"],["F2","best f in [2,12]","DEAD","edge"],["F1b","wide peak ≥ .999","LIT",".9993"],["F2b","f ≈ 5 within ×4","DEAD","28.75"],["F3","fold keeps ≥ 96%","LIT","96.2%"],["F4","KB wrong-way fold","LIT",".9793"],["L28","coefficients","LIT","Lean"],["L29","x cancels ∀θ","LIT","Lean"],["L30","y cancels ∀","LIT","Lean"],["L31","KB10 rejected","LIT","2/2"]];
+document.getElementById("calls9").innerHTML=CC9.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q9c3=document.getElementById("q9c3"),q9x3=q9c3.getContext("2d");let q9r3=.4,q9d3=null;
+q9c3.onpointerdown=e=>q9d3=e.clientX;addEventListener("pointermove",e=>{if(q9d3===null)return;q9r3+=(e.clientX-q9d3)*.01;q9d3=e.clientX;q9draw3()});addEventListener("pointerup",()=>q9d3=null);
+function q9draw3(){const W=q9c3.width,H=q9c3.height;q9x3.clearRect(0,0,W,H);const P=(f,p,z)=>proj([f/60*3-1.5,(p-.993)/.0065*1.6-.6,z],q9r3,.3,W/2,H/2,100);
+ q9x3.beginPath();Q9F.forEach(([f,p],i)=>{const q=P(f,p,0);i?q9x3.lineTo(q[0],q[1]):q9x3.moveTo(q[0],q[1])});q9x3.strokeStyle="#7ee2a8";q9x3.lineWidth=2.4;q9x3.shadowColor="#7ee2a8";q9x3.shadowBlur=9;q9x3.stroke();q9x3.shadowBlur=0;
+ Q9F.forEach(([f,p])=>{const a=P(f,.993,0),b=P(f,p,0);q9x3.strokeStyle="rgba(126,226,168,.18)";q9x3.lineWidth=1;q9x3.beginPath();q9x3.moveTo(a[0],a[1]);q9x3.lineTo(b[0],b[1]);q9x3.stroke()});
+ [[14,"#ff4466","narrow scan edge"],[28.75,"#e8c070","peak 28.75"],[5,"#aa9cae","my guess 5"]].forEach(([f,col,l])=>{const a=P(f,.993,0),b=P(f,.9995,0);q9x3.strokeStyle=col;q9x3.setLineDash([4,4]);q9x3.beginPath();q9x3.moveTo(a[0],a[1]);q9x3.lineTo(b[0],b[1]);q9x3.stroke();q9x3.setLineDash([]);q9x3.fillStyle=col;q9x3.font="10px monospace";q9x3.fillText(l,b[0]+3,b[1])});
+ q9x3.fillStyle="#aa9cae";q9x3.font="10px monospace";q9x3.fillText("x: fold f 0 → 60 · y: P(swap) at δ = 0",8,H-8)}
+q9draw3();document.getElementById("q9o3").textContent="f     P(δ=0)\n"+Q9F.filter((r,i)=>i%3===0).map(r=>`${String(r[0]).padStart(2)}    ${r[1].toFixed(5)}`).join("\n")+"\nthe first scan stopped at 14, still climbing: the edge was the finding";
+const q9c4=document.getElementById("q9c4"),q9x4=q9c4.getContext("2d");
+function q9draw4(){const th=+document.getElementById("q9th").value,ph=Math.acos(-th/4),W=q9c4.width,H=q9c4.height;q9x4.clearRect(0,0,W,H);
+ const v=[[th,0,"θ·x̂","#e8c070"],[Math.cos(ph),Math.sin(ph),"π·n_φ","#7ee2a8"],[2*Math.cos(ph),-2*Math.sin(ph),"2π·n_−φ","#ff7f45"],[Math.cos(ph),Math.sin(ph),"π·n_φ","#7ee2a8"]];
+ let x=0,y=0;const S=40,ox=W/2-th*S/2,oy=H/2;
+ v.forEach(([dx,dy,l,c])=>{const a=[ox+x*S,oy-y*S];x+=dx;y+=dy;const b=[ox+x*S,oy-y*S];q9x4.strokeStyle=c;q9x4.lineWidth=2.5;q9x4.shadowColor=c;q9x4.shadowBlur=8;q9x4.beginPath();q9x4.moveTo(a[0],a[1]);q9x4.lineTo(b[0],b[1]);q9x4.stroke();q9x4.shadowBlur=0;q9x4.fillStyle=c;q9x4.beginPath();q9x4.arc(b[0],b[1],3.5,0,7);q9x4.fill();q9x4.font="10px monospace";q9x4.fillText(l,(a[0]+b[0])/2+4,(a[1]+b[1])/2-4)});
+ const r=Math.hypot(x,y);document.getElementById("q9o4").textContent=`θ = ${th.toFixed(3)}π   φ = ${(ph*180/Math.PI).toFixed(2)}°   cos φ = −θ/4π = ${Math.cos(ph).toFixed(4)}\nerror / π = (${x.toFixed(6)}, ${y.toFixed(6)})   |error| = ${r.toExponential(1)}\nLean: x_cancels holds for EVERY θ under 4π cos φ = −θ; y_cancels needs no condition`}
+document.getElementById("q9th").oninput=q9draw4;q9draw4();
+const q9c5=document.getElementById("q9c5"),q9x5=q9c5.getContext("2d");let q9r5=.7,q9d5=null;
+q9c5.onpointerdown=e=>q9d5=e.clientX;addEventListener("pointermove",e=>{if(q9d5===null)return;q9r5+=(e.clientX-q9d5)*.01;q9d5=e.clientX;q9draw5()});addEventListener("pointerup",()=>q9d5=null);
+const Q9M=[["untuned",.00734,.99438,0,"#ff7f45"],["fold",.00253,.99930,30,"#7ee2a8"],["avg tune",.00219,.99952,378,"#e8c070"]];
+function q9draw5(){const W=q9c5.width,H=q9c5.height;q9x5.clearRect(0,0,W,H);const P=p=>proj(p,q9r5,.35,W/2,H*.68,90);
+ Q9M.forEach(([l,f,p0,cost,col],i)=>{const x=(i-1)*1.1,z=(.9995-p0)/.0056*1.2-.3,h=f/.00734*1.7;const a=P([x,0,z]),b=P([x,h,z]);q9x5.strokeStyle=col;q9x5.lineWidth=18;q9x5.shadowColor=col;q9x5.shadowBlur=4+cost/12;q9x5.beginPath();q9x5.moveTo(a[0],a[1]);q9x5.lineTo(b[0],b[1]);q9x5.stroke();q9x5.shadowBlur=0;q9x5.fillStyle="#f1e8f2";q9x5.font="10px monospace";q9x5.fillText(l,b[0]-18,b[1]-8)});
+ q9x5.fillStyle="#aa9cae";q9x5.fillText("glow ∝ seconds of compute to find it",8,H-8)}
+q9draw5();document.getElementById("q9o5").textContent="method     total fail   P(δ=0)   cost\n"+Q9M.map(m=>`${m[0].padEnd(10)} ${m[1].toFixed(5)}      ${m[2].toFixed(4)}   ${m[3]} s`).join("\n")+"\nfold: no field model needed · avg tune: needs the field statistics";
+document.getElementById("asc9").textContent=
+`v0+9 NUMBERING: each line is numbered by its total failure averaged over the field, in units of 1e-4
+73    UNTUNED BB1 ~~> P0 0.9944: THE GAP WE CAME TO CLOSE
+25    FOLD THE PUSH INTO THE TURNS ~~> f 28.75 · P0 0.9993 · 30 s · NO FIELD MODEL               LIT
+25.1  MY GUESS f ≈ 5 ~~> 6x SHORT: THE PUSH IS SIDEWAYS, THE TRIM REACHES IT AT A SLANT      DEAD [P]
+25.2  FIRST SCAN 0..14 ENDED STILL CLIMBING ~~> THE EDGE WAS THE FINDING                     DEAD [C]
+22    TUNE ON THE AVERAGE ~~> P0 0.9995 · ROBUSTNESS KEPT 96.43% · 6.3 min                    LIT
+22.1  "IT WILL MOVE < 0.3 rad" ~~> MOVED 0.8: THE OBJECTIVE GUARDS, NOT THE STEP SIZE          DEAD
+1344  B4'S ONE-POINT HOLDS, SEEN BY THE AVERAGED OBJECTIVE ~~> WORSE THAN PLAIN                 KNOWN-BAD
+0     LEAN: FIRST-ORDER ERROR FOR EVERY θ UNDER 4π cos φ = −θ                                  LIT
+10    KNOWN-BADS ON DISK; THE GUARD CAUGHT #10 MISSING FROM THE FAST LIST                     [C]
+END: BOTH FIXES CLOSE THE GAP; THE CHEAP ONE NEEDS NO MAP OF THE WOBBLE`;
+</script>
 </body></html>

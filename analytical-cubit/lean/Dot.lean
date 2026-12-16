@@ -485,3 +485,43 @@ theorem reflect_is_minus_phi : rx 15 cB sB = sc 256 cB ∧ ry 15 cB sB = sc 256 
 theorem first_order_zero : errx 15 cB sB = ⟨0, 0⟩ ∧ erry 15 cB sB = ⟨0, 0⟩ := by decide
 
 end BB1
+
+/-! ## v0+9 · BB1 cancellation for EVERY θ, symbolically (appended; everything above untouched)
+Formal symbols: θ, and the products π·cos φ and π·sin φ kept as atoms. A first-order error is a linear form in them,
+stored as integer coefficients. Toggling-frame turns: θ along x̂, then π, 2π, π along n_φ, n_−φ, n_φ. -/
+namespace BB1Sym
+
+/-- a linear form a·θ + b·(π cos φ) + d·(π sin φ), as integer coefficients -/
+structure F where
+  th : Int
+  pc : Int
+  ps : Int
+deriving DecidableEq, Repr
+
+def addF (u v : F) : F := ⟨u.th + v.th, u.pc + v.pc, u.ps + v.ps⟩
+/-- a turn of k·π about n_{σφ} (σ = ±1) adds k·(π cos φ) to x and σ·k·(π sin φ) to y -/
+def turnX (k : Int) : F := ⟨0, k, 0⟩
+def turnY (k σ : Int) : F := ⟨0, 0, σ * k⟩
+/-- BB1's toggling-frame error, x part and y part -/
+def ex : F := addF ⟨1, 0, 0⟩ (addF (turnX 1) (addF (turnX 2) (turnX 1)))
+def ey : F := addF (turnY 1 1) (addF (turnY 2 (-1)) (turnY 1 1))
+
+/-- L28: computed coefficients: x error = θ + 4·(π cos φ), y error = 0 -/
+theorem coeffs : ex = ⟨1, 4, 0⟩ ∧ ey = ⟨0, 0, 0⟩ := by decide
+
+/-- evaluate a form at values θ, π cos φ, π sin φ (any integers, standing for the formal symbols) -/
+def ev (u : F) (t pc ps : Int) : Int := u.th * t + u.pc * pc + u.ps * ps
+
+/-- L29: for EVERY θ and every value of π cos φ with 4·(π cos φ) = −θ (φ = arccos(−θ/4π)), the x error is 0 -/
+theorem x_cancels (t pc ps : Int) (h : 4 * pc = -t) : ev ex t pc ps = 0 := by
+  simp only [ev, ex, addF, turnX]; omega
+
+/-- L30: for EVERY value of π sin φ the y error is 0, with no condition at all -/
+theorem y_cancels (t pc ps : Int) : ev ey t pc ps = 0 := by
+  simp only [ev, ey, addF, turnY]; omega
+
+/-- the same, for the actual products π·c: θ + p·c + 2·(p·c) + p·c = 0 whenever 4·(p·c) = −θ -/
+theorem x_cancels_prod (t p c : Int) (h : 4 * (p * c) = -t) : t + p * c + 2 * (p * c) + p * c = 0 := by
+  generalize p * c = k at h ⊢; omega
+
+end BB1Sym

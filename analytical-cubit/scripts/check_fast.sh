@@ -7,7 +7,7 @@
 #  F4 the scorers that each finish under 15 s (timed v0+8): v0 0.2 s, v0+5 8.4 s, v0+7 10.8 s
 # Usage: check_fast.sh [--coverage-only]
 set -u; cd "$(dirname "$0")/../lean"; fail=0
-KB_LIST="KnownBad1 KnownBad2 KnownBad3 KnownBad4 KnownBad5 KnownBad6 KnownBad7 KnownBad8 KnownBad9"
+KB_LIST="KnownBad1 KnownBad2 KnownBad3 KnownBad4 KnownBad5 KnownBad6 KnownBad7 KnownBad8 KnownBad9 KnownBad10"
 miss=0; for f in KnownBad*.lean; do n=${f%.lean}; grep -qw "$n" <<<"$KB_LIST" || { echo "F0 MISSING from fast gate: $n"; miss=$((miss+1)); }; done
 echo "F0 coverage: $(ls KnownBad*.lean | wc -l) known-bads on disk, $miss missing from the list (must be 0)"; [ $miss = 0 ] || fail=1
 if [ "${1:-}" = "--coverage-only" ]; then [ $fail = 0 ] && echo "FAST COVERAGE: PASS" || { echo "FAST COVERAGE: FAIL"; exit 1; }; exit 0; fi
