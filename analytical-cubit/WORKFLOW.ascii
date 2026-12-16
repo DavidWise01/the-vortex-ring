@@ -181,3 +181,13 @@ T92 Lean     ~~> the tie rule: symmetric, monotone, and its contrapositive; D3 T
 [nobody asked] T93 ~~> back-to-back gates read "not measured" for ≈ 85 s: the 1-minute load is sticky
 SCOREBOARD v0+15: caught by a control 1 (B2's first silence) · caught by a person 1 (the far-end premise) · retracted LIT none
 The board cannot see: whether an even gentler landing keeps winning, or where the push cost of a slow landing turns it around.
+
+---- v0+16 · 2026-12-16 · appended ----
+T94 powers   ~~> p 0.5/1/1.5/2/3/4: ripple least at p 2 (3e-8), P best at p 3 (0.999854); fold shrinks ~~> my three calls DEAD [P]
+T95 default  ~~> five-level p 3: fold 10.344, P 0.999854, leak 1.1e-5 ~~> by the written rule (P): NEW DEFAULT p = 3
+T96 trade    ~~> p 3 vs p 1.5: P +4.8e-5 for 6× the ripple and 15× the leak, all under bounds. Recorded, not hidden
+T97 records  ~~> wall-clock out of results-v0p14 (now tests/.timing/, git-ignored); check_clean.sh + self-test; CI runs it after the gate
+T98 Lean     ~~> landing order: half as steep → twice the squared time; gentler → strictly longer (ℕ, no reals)
+[nobody asked] T99 ~~> the fixed ramp time is a budget: time saved at one end is spent at the other
+SCOREBOARD v0+16: caught by a control 0 so far (C1 is CI's) · caught by a person 1 (the "gentler always" slogan) · retracted LIT none
+The board cannot see: a ramp shaped by the local gap itself (constant adiabaticity), which would spend the time budget on purpose.

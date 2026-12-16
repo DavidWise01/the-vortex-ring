@@ -772,3 +772,26 @@ theorem not_tie_narrow (d a a' b : Int) (ha : a ≤ a') (h : ¬ tie d a' b) : ¬
 theorem recorded : verdict 37 24 22 = .TIE ∧ verdict 290 40 31 = .LIT := by decide
 
 end TieRule
+
+/-! ## v0+16 · landing order (appended; everything above untouched)
+Near the landing, g ≈ c·(1 − x)², and the time spent with g < δ satisfies c·t² = δ. Working with the squared time T = t² keeps it in ℕ:
+c·T = δ. A landing half as steep (c instead of 2c) spends twice the squared time. -/
+namespace LandingOrder
+
+/-- L58: soft landing (c) vs a landing twice as steep (2c): T_s = 2·T_c -/
+theorem half_steep_twice_time (c Ts Tc δ : Nat) (hc : 0 < c) (hs : c * Ts = δ) (hcos : (2 * c) * Tc = δ) : Ts = 2 * Tc := by
+  have h : c * Ts = c * (2 * Tc) := by rw [hs, ← hcos, Nat.mul_assoc, Nat.mul_left_comm]
+  exact Nat.eq_of_mul_eq_mul_left hc h
+
+/-- L59: monotone: a gentler landing (smaller c) spends strictly longer, given the same δ -/
+theorem gentler_longer (c₁ c₂ T₁ T₂ : Nat) (hlt : c₁ < c₂) (hT : 0 < T₂) (h : c₁ * T₁ = c₂ * T₂) : T₂ < T₁ := by
+  apply Nat.lt_of_not_le; intro hle
+  have h1 : c₁ * T₁ ≤ c₁ * T₂ := Nat.mul_le_mul_left c₁ hle
+  have h2 : c₁ * T₂ < c₂ * T₂ := Nat.mul_lt_mul_of_pos_right hlt hT
+  omega
+
+/-- L60: concrete: δ = 8, c = 1 vs 2: T = 8 vs 4 -/
+def T (c δ : Nat) : Nat := δ / c
+theorem concrete : T 1 8 = 8 ∧ T 2 8 = 4 ∧ T 2 8 < T 1 8 := by decide
+
+end LandingOrder

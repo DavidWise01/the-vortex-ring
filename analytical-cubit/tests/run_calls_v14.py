@@ -46,9 +46,9 @@ ok = True; res = {}
 def say(tag, good, msg):
     global ok; ok &= bool(good); print(f"{tag} {'PASS' if good else 'FAIL'}  {msg}")
 def scored(tag, lit, msg): print(f"{tag} SCORED {'LIT' if lit else 'DEAD'}  {msg}"); return bool(lit)
-E = -16000.0; rows = {}
+E = -16000.0; rows = {}; _timing = {}
 for tr in (3, 6, 9, 12, 18):
-    P, bs = make(E, tr); v, pv = vertex(P); t1 = time.time(); a = amp(P, v, E); rows[tr] = dict(fold=v, P=pv, amp=a, build_s=bs, seq_len=float(5 * np.pi / DB + 6 * tr))
+    P, bs = make(E, tr); v, pv = vertex(P); t1 = time.time(); a = amp(P, v, E); rows[tr] = dict(fold=v, P=pv, amp=a, seq_len=float(5 * np.pi / DB + 6 * tr)); _timing[tr] = bs   # v0+16: wall-clock out of the record
     print(f"   T_R {tr:>2}: fold {v:6.2f}  P(vertex) {pv:.6f}  ripple amplitude {a:.2e}  ramp build {bs:.1f} s  sequence {5*np.pi/DB+6*tr:.0f} units")
 res["ramps"] = rows
 trs = np.array([6, 9, 12, 18]); amps = np.array([rows[t]["amp"] for t in trs]); slope = float(np.polyfit(np.log(trs), np.log(amps), 1)[0]); res["A1"] = slope
@@ -76,4 +76,5 @@ if os.path.exists(f9p):
     res["A7_lit"] = scored("A7", f9["leak"] <= 2e-4, f"leak at the T_R 9 vertex {f9['leak']:.1e}")
     if res["A5_lit"] and res["A6_lit"] and res["A7_lit"]: res["default"] = dict(eps_off=-16000, T_R=9); print("   DEFAULT → ε_off −16000, T_R 9")
 json.dump(res, open(os.path.join(_here, "..", "records", "results-v0p14.json"), "w"), indent=1, default=float)
+os.makedirs(os.path.join(_here, ".timing"), exist_ok=True); json.dump(_timing, open(os.path.join(_here, ".timing", "v0p14-build-s.json"), "w"))   # git-ignored
 print("ALL CALLS v0+14 (instrument):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

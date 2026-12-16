@@ -17,3 +17,5 @@ jobs:
         run: python3 -m pip install --quiet numpy scipy
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         run: bash analytical-cubit/scripts/check.sh
+      - name: records are deterministic (v0+16)
+        run: python3 analytical-cubit/scripts/check_clean.py && python3 analytical-cubit/scripts/check_clean.py --self-test

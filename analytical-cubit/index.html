@@ -1488,4 +1488,82 @@ document.getElementById("asc15").textContent=
 85     SECONDS FOR THE LOAD TO CALM DOWN AFTER A RUN                               [nobody asked]
 END: THE RIPPLE LIVES WHERE THE GAP IS SMALL. LAND GENTLY THERE`;
 </script>
+<!-- ===================== v0+16 · 2026-12-16 · appended (v0 to v0+15 above untouched) ===================== -->
+<header><h1>v0+16 · <b>the time budget</b>: gentler stops paying, two optima, and records that stay put</h1>
+<div class="sub">full gate PASS · 7 LIT · 3 DEAD · least ripple at p 2, best swap at p 3 · new default p 3 (by the written rule) · Lean: half as steep → twice the time</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+16</h2>
+<p><b>Gentler isn't always better.</b> Last time, landing the voltage swing more gently helped a lot, so I tried gentler and gentler: powers 2, 3 and 4. The wobble kept shrinking up to 2, then grew back, by 900 times at 4. The swing always takes the same total time. If it spends more of that time easing in at the end, it has to rush through the middle, and the middle is where the wobble comes from then.</p>
+<p><b>Two "bests".</b> The smallest wobble is at power 2. The best swap is at power 3 (99.985%). Before running anything I wrote down that the swap decides, so power 3 is the new default. I checked it in the full five-room model first. The price is written down too: power 3 wobbles 6 times more and leaks 15 times more than the old default, though both are still tiny.</p>
+<p><b>Records that stay put.</b> Every time the checks ran, they rewrote some saved results with tiny meaningless changes, like how many seconds something took. Now times go into a separate scrap file, and a new check makes sure a re-run changes nothing that matters. It even tests itself, by scribbling a date into a record and making sure it gets caught.</p>
+<p><b>The proof checker</b> now shows that a landing half as steep spends exactly twice the (squared) time near the ground, and that any gentler landing spends strictly longer.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+16</h3><div class="k">landing power p at ε_off −16000, T_R 9</div>
+<table>
+<tr><td>p 0.5 (known-bad)</td><td>ripple 5.2e-5 <span class="st LIT">PASS</span></td></tr>
+<tr><td>p 1 · 1.5 (old)</td><td>2.3e-6 · 1.2e-7</td></tr>
+<tr><td><b>p 2</b></td><td><b>ripple 3.0e-8 (least)</b> · P 0.999836</td></tr>
+<tr><td><b>p 3</b></td><td>7.7e-7 · <b>P 0.999854 (best)</b></td></tr>
+<tr><td>p 4</td><td>2.8e-5 · P 0.999782: turned</td></tr>
+<tr><td>"ripple keeps falling"</td><td>min at p 2 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>five-level p 3</td><td>fold 10.344 · leak 1.1e-5 <span class="st LIT">LIT</span></td></tr>
+<tr><td>default</td><td><b>p 3</b> (rule: P decides)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+16</b><div>3-level power scorer runs 2 (≈ 2.5 s) · five-level p 3 check 1 (24 s) · Lean compile 1 · full gate 1 · CI 1 (now also the clean check) · ≈ 25 tool calls</div><div>wasted: the first clean check (byte compare) was replaced before it ran: it would have failed on another machine's float noise</div><div>next: a ramp shaped by the local gap (constant adiabaticity), which spends the time budget on purpose</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: each lesson ("the far end doesn't matter", "the landing does") was true at its size and wrong as a slogan. The time budget ties them together. <i>Recorded (graveyard 026).</i></div>
+<div>W5 notes: p 2 vs p 3 is a real choice: least ripple or best swap. The rule chose the swap; the ripple-first answer would be p 2.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+16</h3><div class="k">calls before runs · two rounds</div><table id="calls16"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace LandingOrder</b><div>half_steep_twice_time: c·T_s = δ, 2c·T_c = δ → T_s = 2·T_c</div><div>gentler_longer: c₁ &lt; c₂ → T₂ &lt; T₁</div><div>concrete: δ 8, c 1 vs 2 → 8 vs 4</div><div>KnownBad17: cosine longer ✗ · steepness-free ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"the time budget"</b> → at fixed duration, adiabatic error is shared along the path. The optimum spreads the sweep rate in proportion to the local gap: <b>constant-adiabaticity</b> (local adiabatic) scheduling, as in <b>Roland–Cerf</b> adiabatic search.</div>
+<div><b>"two bests"</b> → a <b>Pareto front</b> between two objectives (ripple, fidelity). The tie rule picks a point on it by a <b>pre-registered</b> criterion.</div>
+<div><b>"records that stay put"</b> → <b>reproducible builds</b> / <b>idempotent</b> runs; comparing by value with a tolerance is a <b>semantic diff</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the power sweep</h3><div class="k">log ripple (orange) and P at the vertex (teal) vs landing power p · drag</div>
+<canvas id="q16c3" width="420" height="300"></canvas><div class="out" id="q16o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · where the time goes</h3><div class="k">slide p: the fraction of the 9-unit ramp spent in each gap band (|ε| &lt; 4, 4–100, &gt; 100), computed here</div>
+<canvas id="q16c4" width="420" height="200"></canvas><label>landing power p <input type="range" id="q16p" min="0.5" max="4" step="0.05" value="3"></label><div class="out" id="q16o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the Pareto front</h3><div class="k">each p as a point: ripple (x, log) vs P (height) · the front runs p 2 → p 3 · drag</div>
+<canvas id="q16c5" width="420" height="290"></canvas><div class="out" id="q16o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: a ramp shaped by the local gap</div></div>
+</div>
+<pre class="ascii" id="asc16"></pre>
+<script>
+"use strict";
+const Q16R={"0.5": [19.5, 0.996701, 5.1757301988604275e-05], "1": [13.09, 0.999728, 2.2599054422110114e-06], "1.5": [11.98, 0.999806, 1.219556321658287e-07], "2": [11.24, 0.999836, 3.0470230912336965e-08], "3": [10.34, 0.999854, 7.652501505219576e-07], "4": [10.95, 0.999782, 2.8433353625293057e-05]},Q16K=["0.5","1","1.5","2","3","4"];
+const CC16=[["W1","ripple keeps falling","DEAD","min p 2"],["W2","P turns by p 3","DEAD","best p 3"],["W3","fold grows","DEAD","shrinks"],["W4","KB p 0.5 louder","LIT","5.2e-5"],["X1","five-level fold","LIT","10.344"],["X2","P beats default by rule","LIT","+4.8e-5"],["X3","leak ≤ 2e-4","LIT","1.1e-5"],["C1","gate leaves the tree clean","LIT","CI"],["C2","KB date caught","LIT","self-test"],["L58","half steep → 2× time","LIT","Lean"],["L59","gentler → longer","LIT","Lean"],["L60","concrete","LIT","Lean"],["L61","KB17 rejected","LIT","2/2"]];
+document.getElementById("calls16").innerHTML=CC16.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q16c3=document.getElementById("q16c3"),q16x3=q16c3.getContext("2d");let q16r3=.5,q16d3=null;
+q16c3.onpointerdown=e=>q16d3=e.clientX;addEventListener("pointermove",e=>{if(q16d3===null)return;q16r3+=(e.clientX-q16d3)*.01;q16d3=e.clientX;q16draw3()});addEventListener("pointerup",()=>q16d3=null);
+function q16draw3(){const W=q16c3.width,H=q16c3.height;q16x3.clearRect(0,0,W,H);const P=p=>proj(p,q16r3,.3,W/2,H*.55,95),X=p=>(p-.5)/3.5*3-1.5;
+ [[k=>(Math.log10(Q16R[k][2])+8.5)/5*1.6-.6,"#ff7f45",-.3,"log ripple"],[k=>(Q16R[k][1]-.9966)/.0033*1.6-.6,"#4fd1c5",.3,"P at vertex"]].forEach(([fy,col,z,l])=>{q16x3.beginPath();Q16K.forEach((k,i)=>{const q=P([X(+k),fy(k),z]);i?q16x3.lineTo(q[0],q[1]):q16x3.moveTo(q[0],q[1])});q16x3.strokeStyle=col;q16x3.lineWidth=2.4;q16x3.shadowColor=col;q16x3.shadowBlur=8;q16x3.stroke();q16x3.shadowBlur=0;
+  Q16K.forEach(k=>{const q=P([X(+k),fy(k),z]);q16x3.fillStyle=(k==="2"&&col==="#ff7f45")||(k==="3"&&col==="#4fd1c5")?"#f1e8f2":col;q16x3.beginPath();q16x3.arc(q[0],q[1],(k==="2"&&col==="#ff7f45")||(k==="3"&&col==="#4fd1c5")?6:3.5,0,7);q16x3.fill();q16x3.font="10px monospace";q16x3.fillText(k,q[0]+5,q[1]-5)});const q=P([X(4),fy("4"),z]);q16x3.fillStyle=col;q16x3.fillText(l,q[0]-40,q[1]+16)});
+ q16x3.fillStyle="#aa9cae";q16x3.font="10px monospace";q16x3.fillText("x: p 0.5 → 4 · white: least ripple (p 2), best P (p 3)",8,H-8)}
+q16draw3();document.getElementById("q16o3").textContent="p     fold    P(vertex)  ripple\n"+Q16K.map(k=>`${k.padEnd(4)}  ${Q16R[k][0].toFixed(2).padStart(5)}   ${Q16R[k][1].toFixed(6)}  ${Q16R[k][2].toExponential(1)}`).join("\n");
+const q16c4=document.getElementById("q16c4"),q16x4=q16c4.getContext("2d"),Q16U0=Math.atan(-16000/Math.sqrt(8));
+function q16bands(p){let a=0,b=0,c=0;const N=20000;for(let i=0;i<N;i++){const x=(i+.5)/N,e=Math.abs(Math.sqrt(8)*Math.tan(Q16U0*Math.pow(1-Math.sin(Math.PI*x/2),p)));if(e<4)a++;else if(e<100)b++;else c++}return[a/N,b/N,c/N]}
+function q16draw4(){const p=+document.getElementById("q16p").value,W=q16c4.width,H=q16c4.height;q16x4.clearRect(0,0,W,H);
+ const rows=[[1,"soft p 1"],[1.5,"p 1.5"],[p,`yours p ${p.toFixed(2)}`]];rows.forEach(([pp,l],j)=>{const b=q16bands(pp);let x0=20;[["#ff4466",b[0]],["#e8c070",b[1]],["#4fd1c5",b[2]]].forEach(([col,f])=>{q16x4.fillStyle=col;q16x4.fillRect(x0,24+j*52,f*(W-40),34);x0+=f*(W-40)});q16x4.fillStyle="#f1e8f2";q16x4.font="10px monospace";q16x4.fillText(l,22,20+j*52)});
+ const b=q16bands(p);document.getElementById("q16o4").textContent=`p ${p.toFixed(2)}: |ε|<4 ${(b[0]*100).toFixed(1)}% · 4–100 ${(b[1]*100).toFixed(1)}% · >100 ${(b[2]*100).toFixed(1)}%\nred: the small-gap zone (gentle helps here)\ngold: the middle (too gentle a landing rushes it → ripple returns at p 3, 4)`}
+document.getElementById("q16p").oninput=q16draw4;q16draw4();
+const q16c5=document.getElementById("q16c5"),q16x5=q16c5.getContext("2d");let q16r5=.6,q16d5=null;
+q16c5.onpointerdown=e=>q16d5=e.clientX;addEventListener("pointermove",e=>{if(q16d5===null)return;q16r5+=(e.clientX-q16d5)*.01;q16d5=e.clientX;q16draw5()});addEventListener("pointerup",()=>q16d5=null);
+function q16draw5(){const W=q16c5.width,H=q16c5.height;q16x5.clearRect(0,0,W,H);const P=p=>proj(p,q16r5,.35,W/2,H*.7,80);
+ const pts=Q16K.map(k=>[k,(Math.log10(Q16R[k][2])+6)*.9,(Q16R[k][1]-.9966)/.0033*2]);q16x5.beginPath();pts.forEach(([k,x,h],i)=>{const q=P([x,h,0]);i?q16x5.lineTo(q[0],q[1]):q16x5.moveTo(q[0],q[1])});q16x5.strokeStyle="rgba(170,156,174,.4)";q16x5.lineWidth=1.5;q16x5.stroke();
+ pts.forEach(([k,x,h])=>{const q=P([x,h,0]),g=P([x,0,0]),col=k==="3"?"#4fd1c5":k==="2"?"#ff7f45":"#7ee2a8";q16x5.strokeStyle="rgba(170,156,174,.25)";q16x5.beginPath();q16x5.moveTo(g[0],g[1]);q16x5.lineTo(q[0],q[1]);q16x5.stroke();q16x5.fillStyle=col;q16x5.shadowColor=col;q16x5.shadowBlur=k==="3"||k==="2"?14:0;q16x5.beginPath();q16x5.arc(q[0],q[1],k==="3"||k==="2"?7:4,0,7);q16x5.fill();q16x5.shadowBlur=0;q16x5.fillStyle="#f1e8f2";q16x5.font="10px monospace";q16x5.fillText(`p ${k}`,q[0]+8,q[1]-6)});
+ q16x5.fillStyle="#aa9cae";q16x5.fillText("x: log ripple (left is better) · height: P (up is better)",8,H-8)}
+q16draw5();document.getElementById("q16o5").textContent="p 2: least ripple (3e-8), P 0.999836\np 3: best P (0.999854), ripple 7.7e-7\nneither dominates: a Pareto front. The rule written beforehand chose P → p 3";
+document.getElementById("asc16").textContent=
+`v0+16 NUMBERING: each line is numbered by the landing power p
+0.5    TOO STEEP A LANDING ~~> RIPPLE 5.2e-5                                     KNOWN-BAD (noise)
+1      THE OLD SOFT LANDING ~~> RIPPLE 2.3e-6 · P 0.999728
+1.5    LAST TURN'S DEFAULT ~~> RIPPLE 1.2e-7 · P 0.999806
+2      LEAST RIPPLE ~~> 3.0e-8 · P 0.999836                                      LIT
+2.1    "THE RIPPLE KEEPS FALLING" ~~> IT TURNS AT 2                               DEAD [P]
+3      BEST P ~~> 0.999854 · FIVE-LEVEL CONFIRMED · NEW DEFAULT BY THE WRITTEN RULE   LIT
+3.1    the price: 6× the ripple, 15× the leak of p 1.5 (both under bounds)
+4      TOO GENTLE ~~> THE MIDDLE IS RUSHED: RIPPLE 2.8e-5, P FALLS
+16     RECORDS STAY PUT: JSON BY VALUE TO 1e-9 · A WRITTEN DATE IS CAUGHT          [C]
+∞      LEAN: HALF AS STEEP → TWICE THE SQUARED TIME; GENTLER → LONGER             LIT
+END: THE RAMP'S TIME IS A BUDGET: WHAT YOU SAVE AT ONE END YOU SPEND AT THE OTHER`;
+</script>
 </body></html>

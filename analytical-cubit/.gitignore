@@ -1,0 +1,3 @@
+tests/.timing/
+tests/__pycache__/
+sim/__pycache__/
