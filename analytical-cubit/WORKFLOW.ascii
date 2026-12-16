@@ -170,3 +170,14 @@ T84 Lean     ~~> phase shift = −k·Δ·f for every list (induction); the detou
 SCOREBOARD v0+14: caught by a control 1 (the rule turned D3 into a tie) · caught by a person 1 (the T⁻² law) · retracted LIT 1 → TIE (v0+12 D3)
 The board cannot see: whether a landing shape beats length (e.g. a smoother far end), or the full gate re-run at the new default.
 T86 timing   ~~> fast gate 90 s while the five-level scan still ran in the second lane; 37 s alone. The 60 s budget only prints [P: re-timed]
+
+---- v0+15 · 2026-12-16 · appended ----
+T87 budget   ~~> fast gate: idle check (load < 0.5, no other runs) → real 60 s budget; else "not measured" ~~> B1 LIT, B3 noise
+T88 budget   ~~> known-bad B2 silent on its 1st try (load 0.68 left by B1) [C]; after 85 s idle: FAIL as it must ~~> noise
+T89 shape    ~~> cosine (smooth both ends): ripple 8× WORSE ~~> my rec DEAD [P]; the far end is harmless (Δ ≈ 16000)
+T90 landing  ~~> the landing's steepness sets the ripple: soft at T_R 6.36 ≈ cosine at 9 (1.34) ~~> LIT
+T91 gentle   ~~> g = (1 − sin(πx/2))^1.5: ripple 1.2e-7, P 0.999806, leak 7.7e-7 (five-level) ~~> NEW DEFAULT
+T92 Lean     ~~> the tie rule: symmetric, monotone, and its contrapositive; D3 TIE and H2 LIT by decide
+[nobody asked] T93 ~~> back-to-back gates read "not measured" for ≈ 85 s: the 1-minute load is sticky
+SCOREBOARD v0+15: caught by a control 1 (B2's first silence) · caught by a person 1 (the far-end premise) · retracted LIT none
+The board cannot see: whether an even gentler landing keeps winning, or where the push cost of a slow landing turns it around.

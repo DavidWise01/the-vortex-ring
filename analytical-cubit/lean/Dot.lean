@@ -742,3 +742,33 @@ def rate (cuts : List Int) : Int := ((span.zip cuts).filter (·.1)).foldr (fun p
 theorem rates : rate [0, 1, 1, 0] = 2 ∧ rate [0, 1, 0, 0] = 1 ∧ rate [1, 0, 0, 1] = 0 := by decide
 
 end DetourPhase
+
+/-! ## v0+15 · the tie rule is symmetric and monotone (appended; everything above untouched)
+tie d a b : |d| ≤ a + b, written without abs as d ≤ a + b ∧ −d ≤ a + b. Integers stand for P differences and ripple amplitudes in a
+common unit (1e-5 here). -/
+namespace TieRule
+
+def tie (d a b : Int) : Prop := d ≤ a + b ∧ -d ≤ a + b
+instance (d a b : Int) : Decidable (tie d a b) := by unfold tie; exact inferInstance
+
+/-- the verdict for a call that the second result is greater -/
+inductive Verdict | TIE | LIT | DEAD
+deriving DecidableEq, Repr
+def verdict (d a b : Int) : Verdict := if tie d a b then .TIE else if 0 < d then .LIT else .DEAD
+
+/-- L53: symmetric: swapping the two results (d → −d, ripples swapped) keeps a TIE a TIE -/
+theorem tie_swap (d a b : Int) : tie d a b ↔ tie (-d) b a := by
+  unfold tie; constructor <;> intro ⟨h1, h2⟩ <;> refine ⟨?_, ?_⟩ <;> omega
+
+/-- L54: monotone: widening a ripple keeps a TIE a TIE -/
+theorem tie_widen (d a a' b : Int) (ha : a ≤ a') (h : tie d a b) : tie d a' b := by
+  unfold tie at *; obtain ⟨h1, h2⟩ := h; refine ⟨?_, ?_⟩ <;> omega
+
+/-- L55: contrapositive: a non-tie under the wider ripple was a non-tie under the narrower one -/
+theorem not_tie_narrow (d a a' b : Int) (ha : a ≤ a') (h : ¬ tie d a' b) : ¬ tie d a b :=
+  fun ht => h (tie_widen d a a' b ha ht)
+
+/-- L56: the two recorded cases, in units of 1e-5 (rounded): v0+12 D3 is a TIE, v0+11 H2 is LIT -/
+theorem recorded : verdict 37 24 22 = .TIE ∧ verdict 290 40 31 = .LIT := by decide
+
+end TieRule

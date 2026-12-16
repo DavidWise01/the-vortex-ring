@@ -1408,4 +1408,84 @@ document.getElementById("asc14").textContent=
 ∞      LEAN: SHORTEN k SPANNED TURNS BY f → PHASE −k·Δ·f, EVERY SEQUENCE          LIT
 END: SLOW THE SWING, BUT NOT SO SLOW THAT THE PUSH CATCHES UP`;
 </script>
+<!-- ===================== v0+15 · 2026-12-16 · appended (v0 to v0+14 above untouched) ===================== -->
+<header><h1>v0+15 · <b>land gently</b>: the wrong end, the right end, and a budget that can fail</h1>
+<div class="sub">full gate PASS · 11 LIT · 3 DEAD · new default: gentle landing (ripple 1.2e-7, P 0.999806, leak 7.7e-7) · the fast gate's budget now fails when it should · Lean: the tie rule is symmetric and monotone</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+15</h2>
+<p><b>The wrong end.</b> Last time I said the voltage swing has a little bump at the start, and smoothing it out might help. I smoothed both ends, and it got <b>8 times worse</b>. The bump at the start doesn't matter, because it happens where the electron pair is far from anything that could knock it. To smooth the start, my new swing had to arrive at the end twice as fast, and the end is the delicate part.</p>
+<p><b>The right end.</b> So I tried the opposite: a swing that arrives at the end <b>even more gently</b>, like a plane easing onto the runway instead of bumping down. The ripple shrank <b>18 times</b>, the swap got better (99.981%), and almost nothing leaked into the wrong room. I checked it in the full five-room model before switching. It's the new default.</p>
+<p><b>A budget that can say no.</b> The quick checks are supposed to finish in under a minute. Before, the timer only printed. Now it fails when they're slow, but only if the computer was resting when they started. If something else is running, it says "not measured" instead of blaming the checks. The computer takes about a minute and a half to calm down after a run, so two runs in a row can't time the second one.</p>
+<p><b>The proof checker</b> now shows the tie rule is fair: swapping which result comes first gives the same answer, and a bigger wobble can only turn a win into a tie, never a tie into a win.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+15</h3><div class="k">ramp shape at ε_off −16000, T_R 9 · the budget</div>
+<table>
+<tr><td>soft landing (old)</td><td>ripple 2.3e-6 · P 0.999728</td></tr>
+<tr><td>cosine (smooth both ends)</td><td>1.9e-5 · P 0.999546 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>linear (known-bad)</td><td>2.1e-4: noise <span class="st LIT">PASS</span></td></tr>
+<tr><td>soft at T_R 6.36</td><td>2.5e-5 ≈ cosine (1.34) <span class="st LIT">LIT</span></td></tr>
+<tr><td><b>gentle landing</b></td><td><b>1.2e-7 · P 0.999806</b> <span class="st LIT">LIT</span></td></tr>
+<tr><td>five-level gentle</td><td>fold 11.977 · leak 7.7e-7 <span class="st LIT">LIT</span></td></tr>
+<tr><td>budget idle / 1 s / burner</td><td>PASS / FAIL / not measured <span class="st LIT">LIT</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+15</b><div>3-level shape scorer runs 3 (≈ 2 s each) · five-level gentle check 1 (24 s) · Lean compile 1 · fast gate runs 4 (B1–B3, B2 twice) + an 85 s wait for idle · full gate 1 · ≈ 25 tool calls</div><div>wasted: one five-level launch (a split point); B2's first run (not idle, silent)</div><div>next: an even gentler landing (power 2, 3) until the push cost turns it around (≈ 2 s each in 3-level)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: my recommendation pointed at the wrong end of the ramp. The ripple lives where the gap is small. <i>Recorded (graveyard 025).</i></div>
+<div>W5 notes: the 1-minute load average is sticky (≈ 85 s to calm down), so back-to-back gate runs can't time each other.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+15</h3><div class="k">calls before runs · three rounds</div><table id="calls15"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace TieRule</b><div>tie d a b := d ≤ a+b ∧ −d ≤ a+b</div><div>tie_swap: tie d a b ↔ tie (−d) b a</div><div>tie_widen / not_tie_narrow: monotone in the ripple</div><div>recorded: D3 TIE, H2 LIT (decide)</div><div>KnownBad16: widening unties ✗ · swap unties ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"arrive at the end gently"</b> → a slower <b>sweep rate near the anticrossing</b>. Non-adiabatic transitions are set by the sweep rate where the <b>gap is smallest</b> (Landau–Zener), not where it's large. Shaping the sweep to slow there is <b>local adiabatic</b> (or <b>constant-adiabaticity</b>) passage.</div>
+<div><b>"(1 − x)³ approach"</b> → a higher-order <b>contact</b> at the endpoint: more vanishing derivatives where it lands.</div>
+<div><b>"computer resting"</b> → a <b>quiescent</b> host. The 1-minute load is an <b>exponentially weighted moving average</b> (time constant 60 s), hence the stickiness.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · four shapes</h3><div class="k">log ripple (orange) and P at the vertex (teal) per landing shape · drag</div>
+<canvas id="q15c3" width="420" height="300"></canvas><div class="out" id="q15o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · how gently does it land?</h3><div class="k">g(x) = (1 − sin(πx/2))^p, ε = √8·tan(U0·g) · slide p · time spent with |ε| &lt; 4t (the small-gap zone), computed here</div>
+<canvas id="q15c4" width="420" height="220"></canvas><label>landing power p <input type="range" id="q15p" min="0.5" max="3" step="0.05" value="1.5"></label><div class="out" id="q15o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the ramps, side by side</h3><div class="k">log₁₀|ε| over the ramp for cosine, soft, gentle · depth by shape · drag</div>
+<canvas id="q15c5" width="420" height="290"></canvas><div class="out" id="q15o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: powers 2 and 3; where the push cost turns the gentle landing around</div></div>
+</div>
+<pre class="ascii" id="asc15"></pre>
+<script>
+"use strict";
+const Q15R={"soft": [13.09, 0.999728, 2.2599054422110114e-06], "cosine": [15.68, 0.999546, 1.864644008440812e-05], "linear": [8.19, 0.998446, 0.0002072018705436978], "gentle": [11.98, 0.999806, 1.219556321658287e-07]};
+const CC15=[["B1","idle → BUDGET PASS","LIT","44 s"],["B2","KB budget 1 s → FAIL","LIT","rc 1 (2nd try)"],["B3","KB burner → not measured","LIT","load .96"],["S1","cosine ripple < ½","DEAD","8.25×"],["S2","cosine P no worse","DEAD",".999546"],["S3","cosine fold ±2","DEAD","15.68"],["S4","KB linear louder","LIT","2.1e-4"],["S5","landing-speed test","LIT","1.34"],["S6","gentle ripple lower","LIT","1.2e-7"],["S7","gentle P by rule","LIT",".999806"],["G1","five-level fold","LIT","11.977"],["G2","five-level P by rule","LIT","LIT"],["G3","leak ≤ 2e-4","LIT","7.7e-7"],["L53","tie symmetric","LIT","Lean"],["L54","tie monotone","LIT","Lean"],["L55","contrapositive","LIT","Lean"],["L56","D3/H2 by decide","LIT","Lean"],["L57","KB16 rejected","LIT","2/2"]];
+document.getElementById("calls15").innerHTML=CC15.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q15K=[["linear","#ff4466"],["cosine","#ff7f45"],["soft","#e8c070"],["gentle","#4fd1c5"]];
+const q15c3=document.getElementById("q15c3"),q15x3=q15c3.getContext("2d");let q15r3=.5,q15d3=null;
+q15c3.onpointerdown=e=>q15d3=e.clientX;addEventListener("pointermove",e=>{if(q15d3===null)return;q15r3+=(e.clientX-q15d3)*.01;q15d3=e.clientX;q15draw3()});addEventListener("pointerup",()=>q15d3=null);
+function q15draw3(){const W=q15c3.width,H=q15c3.height;q15x3.clearRect(0,0,W,H);const P=p=>proj(p,q15r3,.35,W/2,H*.72,80);
+ Q15K.forEach(([k,col],i)=>{const r=Q15R[k],x=(i-1.5)*.9,hr=(Math.log10(r[2])+8)/5*1.8,hp=Math.max(.05,(r[1]-.998)/.002*1.8);
+  [[hr,-.25,col,1],[hp,.25,"#4fd1c5",.5]].forEach(([h,z,c,a])=>{const A=P([x,0,z]),B=P([x,h,z]);q15x3.globalAlpha=a;q15x3.strokeStyle=c;q15x3.lineWidth=13;q15x3.shadowColor=c;q15x3.shadowBlur=k==="gentle"?14:2;q15x3.beginPath();q15x3.moveTo(A[0],A[1]);q15x3.lineTo(B[0],B[1]);q15x3.stroke();q15x3.shadowBlur=0;q15x3.globalAlpha=1});
+  const t=P([x,hr,-.25]);q15x3.fillStyle="#f1e8f2";q15x3.font="10px monospace";q15x3.fillText(k,t[0]-16,t[1]-8)});
+ q15x3.fillStyle="#aa9cae";q15x3.fillText("front: log ripple (higher = worse) · back (teal): P at the vertex",8,H-8)}
+q15draw3();document.getElementById("q15o3").textContent="shape    fold    P(vertex)  ripple\n"+Q15K.map(([k])=>`${k.padEnd(8)} ${Q15R[k][0].toFixed(2).padStart(5)}   ${Q15R[k][1].toFixed(6)}  ${Q15R[k][2].toExponential(1)}`).join("\n")+"\nthe gentle landing wins on all three";
+const q15c4=document.getElementById("q15c4"),q15x4=q15c4.getContext("2d");const Q15U0=Math.atan(-16000/Math.sqrt(8));
+function q15eps(x,p,kind){const g=kind==="cos"?(1+Math.cos(Math.PI*x))/2:Math.pow(1-Math.sin(Math.PI*x/2),p);return Math.sqrt(8)*Math.tan(Q15U0*g)}
+function q15zone(p,kind){let n=0;const N=20000;for(let i=0;i<N;i++){if(Math.abs(q15eps((i+.5)/N,p,kind))<4)n++}return n/N*9}
+function q15draw4(){const p=+document.getElementById("q15p").value,W=q15c4.width,H=q15c4.height;q15x4.clearRect(0,0,W,H);
+ const X=x=>20+x*(W-40),Y=e=>H-20-(Math.log10(Math.abs(e)+1)/4.3)*(H-40);
+ [["cos",1,"#ff7f45"],["soft",1,"#e8c070"],["p",p,"#4fd1c5"]].forEach(([k,pp,col])=>{q15x4.beginPath();for(let i=0;i<=300;i++){const x=i/300,e=q15eps(x,pp,k==="cos"?"cos":"p");i?q15x4.lineTo(X(x),Y(e)):q15x4.moveTo(X(x),Y(e))}q15x4.strokeStyle=col;q15x4.lineWidth=k==="p"?2.6:1.4;q15x4.stroke()});
+ q15x4.fillStyle="rgba(255,68,102,.12)";q15x4.fillRect(X(0),Y(4),W-40,H-20-Y(4));q15x4.fillStyle="#ff4466";q15x4.font="10px monospace";q15x4.fillText("small-gap zone |ε| < 4t",X(.02),Y(4)-4);
+ const zc=q15zone(1,"cos"),zs=q15zone(1,"p"),zp=q15zone(p,"p");document.getElementById("q15o4").textContent=`time in the small-gap zone (T_R 9):\n  cosine ${zc.toFixed(3)} · soft (p=1) ${zs.toFixed(3)} · yours (p=${p.toFixed(2)}) ${zp.toFixed(3)}\nmore time there → slower sweep where Δ is small → less excitation\nmeasured: p=1.5 cuts the ripple 18× vs p=1; p=2, 3 not yet run`}
+document.getElementById("q15p").oninput=q15draw4;q15draw4();
+const q15c5=document.getElementById("q15c5"),q15x5=q15c5.getContext("2d");let q15r5=.6,q15d5=null;
+q15c5.onpointerdown=e=>q15d5=e.clientX;addEventListener("pointermove",e=>{if(q15d5===null)return;q15r5+=(e.clientX-q15d5)*.01;q15d5=e.clientX;q15draw5()});addEventListener("pointerup",()=>q15d5=null);
+function q15draw5(){const W=q15c5.width,H=q15c5.height;q15x5.clearRect(0,0,W,H);const P=p=>proj(p,q15r5,.35,W/2,H*.7,85);
+ [["cos",1,"#ff7f45",-.7,"cosine"],["p",1,"#e8c070",0,"soft"],["p",1.5,"#4fd1c5",.7,"gentle"]].forEach(([k,pp,col,z,l])=>{q15x5.beginPath();for(let i=0;i<=200;i++){const x=i/200,e=q15eps(x,pp,k),h=Math.log10(Math.abs(e)+1)/4.3*1.8,q=P([x*3-1.5,h,z]);i?q15x5.lineTo(q[0],q[1]):q15x5.moveTo(q[0],q[1])}q15x5.strokeStyle=col;q15x5.lineWidth=2.4;q15x5.shadowColor=col;q15x5.shadowBlur=l==="gentle"?12:4;q15x5.stroke();q15x5.shadowBlur=0;const t=P([1.5,0,z]);q15x5.fillStyle=col;q15x5.font="10px monospace";q15x5.fillText(l,t[0]+6,t[1])});
+ q15x5.fillStyle="#aa9cae";q15x5.fillText("x: the ramp (ε_off → 0) · height: log₁₀|ε|",8,H-8)}
+q15draw5();document.getElementById("q15o5").textContent="all three start at ε_off −16000 and end at 0 in the same 9 units\nthe gentle one lingers longest near ε ≈ 0, where the gap is smallest\nthe far end (left) barely matters: Δ ≈ 16000 there";
+document.getElementById("asc15").textContent=
+`v0+15 NUMBERING: each line is numbered by the landing power p in g = (1 − sin(πx/2))^p (cosine and linear set apart)
+0      LINEAR RAMP (KINKS BOTH ENDS) ~~> RIPPLE 2.1e-4                            KNOWN-BAD (noise)
+0.5    COSINE (SMOOTH BOTH ENDS) ~~> RIPPLE 1.9e-5: 8× WORSE                       DEAD ×3 [P]
+0.6    the far end is harmless (Δ ≈ 16000); the cosine lands 2× steeper
+1      SOFT LANDING (OLD DEFAULT) ~~> RIPPLE 2.3e-6 · P 0.999728
+1.1    soft at T_R 6.36 ≈ cosine at 9 (1.34): the landing speed sets the ripple    LIT
+1.5    GENTLE LANDING ~~> RIPPLE 1.2e-7 · P 0.999806 · LEAK 7.7e-7 (FIVE-LEVEL)   LIT · NEW DEFAULT
+2      not yet run: how far does gentler go before the push turns it around?
+60     SECONDS, THE BUDGET: IDLE → PASS/FAIL · BUSY → NOT MEASURED                 LIT
+85     SECONDS FOR THE LOAD TO CALM DOWN AFTER A RUN                               [nobody asked]
+END: THE RIPPLE LIVES WHERE THE GAP IS SMALL. LAND GENTLY THERE`;
+</script>
 </body></html>
