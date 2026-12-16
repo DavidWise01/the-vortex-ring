@@ -1575,4 +1575,15 @@ END: THE RAMP'S TIME IS A BUDGET: WHAT YOU SAVE AT ONE END YOU SPEND AT THE OTHE
         C3 (to 1e-4, the optimizers' own precision; no period from noise) ~~> scored by the next CI run
         C4 known-bads at 1e-4: a written date, a fold +1% ~~> both caught locally            PASS
 END: A RECORD IS ONLY AS PRECISE AS THE METHOD THAT MADE IT</pre>
+<!-- ===================== v0+16c · 2026-12-16 · appended (v0+16 and v0+16b above left as committed) ===================== -->
+<section class="eli"><h2>CORRECTION · v0+16c · what must stay put is the verdicts</h2>
+<p><b>C3 died in CI too.</b> At 1e-4 the records still moved. Near-zero folds are only defined to the optimizer's 0.001, the fitted ripple sizes wobble by about half a percent, and noise-floor numbers have no meaningful digits at all. One tolerance can't fit numbers of such different precision.</p>
+<p><b>What matters didn't move.</b> CI's machine and mine agree on <b>all 182 verdicts</b>, every LIT, DEAD, PASS and FAIL from v0 to v0+16. So the blocking check is now the verdict list, byte for byte (records/verdicts.txt). A flipped verdict is caught, which I tested by flipping one. The number-by-number comparison still runs and reports, but doesn't block, until each scorer states its own numbers' precision. Like you're five: two kids measured the same table with different rulers and got slightly different centimetres, but both agreed it fits through the door. The door is what we check.</p>
+</section>
+<pre class="ascii">v0+16c  C3 (one tolerance, 1e-4) ~~> CI: near-zero folds, fit amplitudes, noise floors still move   DEAD [C: CI]
+        182 VERDICTS, CI vs LOCAL ~~> IDENTICAL
+        C5 the verdict list, byte for byte, BLOCKING ~~> scored by the next CI run
+        C6 known-bad: one verdict flipped ~~> caught (local and CI-format logs)                          PASS
+        C7 values compared, ADVISORY, until each scorer declares its precision
+END: CHECK THE ANSWER AT THE PRECISION THE QUESTION HAS</pre>
 </body></html>

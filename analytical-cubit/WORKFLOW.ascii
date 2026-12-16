@@ -193,3 +193,5 @@ SCOREBOARD v0+16: caught by a control 0 so far (C1 is CI's) · caught by a perso
 The board cannot see: a ramp shaped by the local gap itself (constant adiabaticity), which would spend the time budget on purpose.
 T100 clean   ~~> C1 DEAD in CI: folds moved ~1e-7 across machines (optimizers stop anywhere within xatol 1e-3), and a noise-fit period [C: CI]
 T101 fix     ~~> tolerance 1e-4 (the optimizers' precision); no period recorded without signal; C4 self-tests (date, fold +1%) caught
+T102 clean   ~~> C3 DEAD in CI at 1e-4: near-zero folds (abs 1e-3), fit amplitudes (~0.5%), noise floors [C: CI]
+T103 verdict ~~> all 182 verdicts identical CI vs local; records/verdicts.txt is now the blocking check; values advisory (C7) [P: re-examined]

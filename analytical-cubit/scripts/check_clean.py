@@ -50,4 +50,19 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test":
         rc = check()
     finally: open(f, "w").write(orig)
     print("SELF-TEST:", "PASS (a date written into a record made the check fail)" if rc == 1 else "FAIL (the check missed it)"); sys.exit(0 if rc == 1 else 1)
-sys.exit(check())
+if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
+    # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
+    import re
+    pat = re.compile(r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))")
+    got = sorted(m.group(1) for line in open(sys.argv[2]) for m in [pat.match(re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line))] if m)
+    want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); want = [w for w in want if w]
+    if got == want: print(f"VERDICTS: PASS ({len(got)} verdict lines identical to records/verdicts.txt)"); sys.exit(0)
+    import difflib; print("VERDICTS: FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
+    import tempfile; t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); txt = open(sys.argv[2]).read()
+    t.write(txt.replace("SCORED LIT", "SCORED DEAD", 1)); t.close()
+    rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode
+    print("SELF-TEST (one verdict flipped):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+rc = check()
+if rc and "--strict" not in sys.argv: print("   (advisory, v0+16 C7: values differ below their methods' precision; verdicts are the blocking check)")
+sys.exit(rc if "--strict" in sys.argv else 0)

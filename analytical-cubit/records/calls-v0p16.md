@@ -75,3 +75,15 @@ precision the method never had. Q5's "period" is a sinusoid fitted to a residual
 |----|------|-----------|
 | C3 | Tolerance 1e-4 relative (the optimizers' own precision), and Q5 records no period when the residual is < 1e-12: the next CI run's clean check PASSES | CI |
 | C4 | KNOWN-BAD: still caught at 1e-4: the self-test's written date (a new key), and a fold moved by 1% | must make noise |
+
+## C3 scored, and a third round (written before its run)
+| id | score | measured (CI run 49816534040) |
+|----|-------|----------|
+| C3 | DEAD | at 1e-4 relative, 6 records still differ: near-zero folds (7e-6 vs 3.3e-6, defined only to xatol 1e-3 ABSOLUTE), fitted ripple amplitudes (0.2–0.6%), noise-floor rms (6e-11). One tolerance cannot fit quantities of different precision |
+Re-examined: what must not change between machines is the VERDICTS. CI's 182 verdict lines (LIT / DEAD / PASS / FAIL, every call
+across v0 to v0+16) are IDENTICAL to the local gate's. Only digits below each method's own precision differ.
+| id | call | scored by |
+|----|------|-----------|
+| C5 | records/verdicts.txt (the gate's 182 verdict lines, sorted) is reproduced byte for byte by CI's fresh gate: BLOCKING | CI |
+| C6 | KNOWN-BAD: one verdict flipped in a gate log (a LIT made DEAD) must fail the verdict check | must make noise |
+| C7 | The JSON value comparison stays, reported but NOT blocking, until each scorer declares its numbers' precision (next turn) | CI log |
