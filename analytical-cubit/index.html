@@ -1082,4 +1082,86 @@ document.getElementById("asc10").textContent=
 ∞      LEAN: THE MIRROR LANDS ON |u|⁴(c, −s) FOR EVERY INTEGER ARROW                      LIT
 END: THE FORMULA WAS RIGHT; I HAD POINTED IT AT THE WRONG CAUSE`;
 </script>
+<!-- ===================== v0+11 · 2026-12-15 · appended (v0 to v0+10 above untouched) ===================== -->
+<header><h1>v0+11 · <b>quiet the hum</b>: the fold shrinks, and the gap was the hum's too</h1>
+<div class="sub">full gate PASS · 9 LIT · 2 DEAD · halving the hum took 11.08 off the fold · the 12% was not where I said · Lean: first-order errors add, second-order don't</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+11</h2>
+<p><b>Turning the hum down.</b> The hum is a faint leftover pull that never fully switches off. It gets weaker the further we park the voltage, so I parked it twice as far. The hum halved, and the trim we needed shrank from <b>28.75 to 17.67</b>. I'd guessed it would shrink by about 9.5; it shrank by 11. The swap also got a little better (99.96%), and nothing leaked. Parking twice as close did the opposite and the trim nearly doubled, which is the check that the test is really measuring the hum.</p>
+<p><b>The missing piece.</b> My small two-room model always came out a bit short of the big five-room model (25.4 against 28.75). I said the missing bit was the fifth room, where both electrons share one dot. I added that room's effect in, and almost nothing changed. My explanation was wrong, again. So this time I measured first: the missing bit gets smaller exactly when the hum gets smaller. It's part of the <b>hum's</b> share, from something the small model leaves out. I don't know what yet, so it gets an AMBER stamp.</p>
+<p><b>The proof checker</b> now shows that small mistakes from different causes simply add up, for any sequence of any length. That's why "hum + push = both" works. It also shows that the next, smaller layer of mistakes does <b>not</b> add, which is why the sum is close but not exact (25.52 against 25.31).</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+11</h3><div class="k">projection, the hum at its source, the gap</div>
+<table>
+<tr><td>projected 2×2 peak</td><td>25.31 (plain 25.42) <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>projected shares</td><td>19.13 + 6.39 = 25.52 vs 25.31 <span class="st LIT">LIT</span></td></tr>
+<tr><td>ε_off −8000 (hum ½)</td><td>fold 17.67, drop 11.08 <span class="st LIT">LIT</span></td></tr>
+<tr><td>its peak P / leak</td><td>0.99959 / 1.1e-4 <span class="st LIT">LIT</span></td></tr>
+<tr><td>ε_off −2000 (hum ×2)</td><td>fold 46.77: noise <span class="st LIT">PASS</span></td></tr>
+<tr><td>the gap</td><td>≈ 6800·J_off: the hum's <span class="st AMB">AMBER</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+11</b><div>five-level fold scans 3 (≈ 40 s each, two lanes) · projected-2×2 scorer 1 (1.5 s) · 2×2 cross-check at 3 ε_off 1 · Lean compiles 3 (simp-at-h pulled Classical; replaced) · fast gate 1 (31 s) · full gate 1 · ≈ 25 tool calls</div><div>wasted: none of the runs; the projection was a cheap DEAD</div><div>next: localize the gap: five-level with the hum off ONLY in the gradient turns (≈ 40 s); ε_off −16000 (≈ 40 s)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: second wrong mechanism in two turns. Measure the scaling before telling the story. <i>Recorded (graveyard 020).</i></div>
+<div>W5 notes: parking further is a free win: smaller fold, better swap, same leak. Worth taking further.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+11</h3><div class="k">calls before runs · scored after</div><table id="calls11"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace FirstOrder</b><div>mv_add: R·(a + b) = R·a + R·b, every integer 3×3 R</div><div>err_add: Σ R_k(u_k + v_k) = Σ R_k u_k + Σ R_k v_k, every length (induction)</div><div>shares_add: concrete push + hum = both (decide)</div><div>KnownBad12: second order adds ✗ · first order ignores order ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"project onto the lower two states"</b> → an <b>adiabatic (Born–Oppenheimer-like) projection</b> / <b>Schrieffer–Wolff</b> to lowest order. What it leaves out are the <b>non-adiabatic (geometric) couplings</b> from the basis rotating with ε, one candidate for the gap.</div>
+<div><b>"park the voltage further"</b> → a deeper <b>detuning</b> at the idle point. The residual exchange falls as <b>2t²/|ε|</b>, a <b>second-order (superexchange) tail</b>.</div>
+<div><b>"mistakes add"</b> → first-order <b>Magnus / Dyson</b> terms are <b>linear</b> in the perturbation. The cross terms appear at <b>second order</b>, the <b>commutator</b> of the two errors.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the fold at three hum strengths</h3><div class="k">five-level P(δ=0) vs fold f · depth: ε_off −2000, −4000, −8000 · drag</div>
+<canvas id="q11c3" width="420" height="300"></canvas><div class="out" id="q11o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · do the mistakes add?</h3><div class="k">first order: err(push) + err(hum) vs err(both) · second order: a cross term · slide the two strengths</div>
+<canvas id="q11c4" width="420" height="250"></canvas><label>push <input type="range" id="q11p" min="0" max="2" step="0.01" value="1"></label><label>hum <input type="range" id="q11h" min="0" max="2" step="0.01" value="1"></label><div class="out" id="q11o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the fold, by share</h3><div class="k">stacked: push (teal) · hum in the 2×2 (gold) · the gap (red, AMBER) · against J_off · drag</div>
+<canvas id="q11c5" width="420" height="290"></canvas><div class="out" id="q11o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: what the gap is; ε_off past −8000</div></div>
+</div>
+<pre class="ascii" id="asc11"></pre>
+<script>
+"use strict";
+const Q11S={"-2000": [[0.0, 0.983277], [2.0, 0.984522], [4.0, 0.985794], [6.0, 0.987033], [8.0, 0.988136], [10.0, 0.989154], [12.0, 0.990173], [14.0, 0.991186], [16.0, 0.992087], [18.0, 0.992855], [20.0, 0.993621], [22.0, 0.9944], [24.0, 0.995077], [26.0, 0.995621], [28.0, 0.996122], [30.0, 0.996658], [32.0, 0.997128], [34.0, 0.997438], [36.0, 0.997693], [38.0, 0.997986], [40.0, 0.998243], [42.0, 0.998352], [44.0, 0.998363], [46.0, 0.998421], [48.0, 0.998483], [50.0, 0.998396], [52.0, 0.998197], [54.0, 0.998031], [56.0, 0.997903], [58.0, 0.997658], [60.0, 0.997265], [62.0, 0.996898], [64.0, 0.996601], [66.0, 0.996213], [68.0, 0.995669], [70.0, 0.995122]], "-4000": [[0.0, 0.99438], [2.0, 0.995098], [4.0, 0.995719], [6.0, 0.996303], [8.0, 0.996834], [10.0, 0.997304], [12.0, 0.997757], [14.0, 0.998091], [16.0, 0.998452], [18.0, 0.998671], [20.0, 0.998953], [22.0, 0.999045], [24.0, 0.999227], [26.0, 0.999214], [28.0, 0.999308], [30.0, 0.999188], [32.0, 0.999173], [34.0, 0.998964], [36.0, 0.998852], [38.0, 0.99856], [40.0, 0.99833], [42.0, 0.997969], [44.0, 0.997637], [46.0, 0.997216], [48.0, 0.996765], [50.0, 0.99629], [52.0, 0.99574], [54.0, 0.995222], [56.0, 0.994563], [58.0, 0.994002], [60.0, 0.993255], [62.0, 0.99266], [64.0, 0.991826], [66.0, 0.99119], [68.0, 0.990292], [70.0, 0.989624]], "-8000": [[0.0, 0.99767], [2.0, 0.99808], [4.0, 0.998443], [6.0, 0.998756], [8.0, 0.999022], [10.0, 0.999235], [12.0, 0.999402], [14.0, 0.999514], [16.0, 0.999579], [18.0, 0.999588], [20.0, 0.999549], [22.0, 0.999454], [24.0, 0.999311], [26.0, 0.999115], [28.0, 0.99887], [30.0, 0.998575], [32.0, 0.998235], [34.0, 0.997848], [36.0, 0.997418], [38.0, 0.996946], [40.0, 0.996435], [42.0, 0.995886], [44.0, 0.995301], [46.0, 0.994681], [48.0, 0.994028], [50.0, 0.993343], [52.0, 0.992627], [54.0, 0.99188], [56.0, 0.991103], [58.0, 0.990297], [60.0, 0.989462], [62.0, 0.988598], [64.0, 0.987708], [66.0, 0.986789], [68.0, 0.985848], [70.0, 0.98488]]};
+const CC11=[["P0","projected matches closer","DEAD","9.9e-4"],["P1","projected peak ±5%","DEAD","25.31"],["P2","shares add ±5%","LIT","25.52/25.31"],["P3","push shrinks, hum flat","LIT","6.39/19.13"],["P4","KB α=1 misses","LIT","3.34"],["H0","−4000 path = 28.75","LIT","28.752"],["H1","−8000 drop 9.5±2.5","LIT","11.08"],["H2","peak P ≥ .9993","LIT",".99959"],["H3","leak ≤ 1e-3","LIT","1.1e-4"],["H4","KB −2000 rises","LIT","46.77"],["L37","mv additive","LIT","Lean"],["L38","err additive ∀ length","LIT","Lean"],["L39","concrete shares add","LIT","Lean"],["L40","KB12 rejected","LIT","2/2"]];
+document.getElementById("calls11").innerHTML=CC11.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q11c3=document.getElementById("q11c3"),q11x3=q11c3.getContext("2d");let q11r3=.5,q11d3=null;
+q11c3.onpointerdown=e=>q11d3=e.clientX;addEventListener("pointermove",e=>{if(q11d3===null)return;q11r3+=(e.clientX-q11d3)*.01;q11d3=e.clientX;q11draw3()});addEventListener("pointerup",()=>q11d3=null);
+const Q11K=[["-8000","#7fb0ff",-.7,"J_off ½"],["-4000","#7ee2a8",0,"J_off"],["-2000","#ff7f45",.7,"J_off ×2"]];
+function q11draw3(){const W=q11c3.width,H=q11c3.height;q11x3.clearRect(0,0,W,H);const P=(f,p,z)=>proj([f/70*3-1.5,(Math.max(p,.99)-.99)/.01*1.6-.8,z],q11r3,.3,W/2,H/2,95);
+ Q11K.forEach(([k,col,z,l])=>{q11x3.beginPath();Q11S[k].forEach(([f,p],i)=>{const q=P(f,p,z);i?q11x3.lineTo(q[0],q[1]):q11x3.moveTo(q[0],q[1])});q11x3.strokeStyle=col;q11x3.lineWidth=2.2;q11x3.shadowColor=col;q11x3.shadowBlur=8;q11x3.stroke();q11x3.shadowBlur=0;
+  const b=Q11S[k].reduce((a,r)=>r[1]>a[1]?r:a),q=P(b[0],b[1],z);q11x3.fillStyle=col;q11x3.beginPath();q11x3.arc(q[0],q[1],4,0,7);q11x3.fill();q11x3.font="10px monospace";q11x3.fillText(`${k}: ${l}`,q[0]+5,q[1]-6)});
+ q11x3.fillStyle="#aa9cae";q11x3.font="10px monospace";q11x3.fillText("x: fold f 0 → 70 · y: P(δ=0), clipped at 0.99",8,H-8)}
+q11draw3();document.getElementById("q11o3").textContent="ε_off   J_off     peak f   P at peak\n−8000   0.00025   17.67    0.99959\n−4000   0.00050   28.75    0.99930\n−2000   0.00100   46.77    0.99850\nhalve the hum: −11.08 · double it: +18.02 (a little sublinear)";
+const q11c4=document.getElementById("q11c4"),q11x4=q11c4.getContext("2d");
+const Q11F=[[1,0,0,0,1,0,0,0,1],[0,-1,0,1,0,0,0,0,1],[-1,0,0,0,-1,0,0,0,1],[0,1,0,-1,0,0,0,0,1]],Q11PU=[[0,0,0],[2,3,0],[0,0,0],[1,4,0]],Q11HU=[[0,0,5],[0,0,0],[0,0,5],[0,0,0]];
+const q11mv=(m,v)=>[m[0]*v[0]+m[1]*v[1]+m[2]*v[2],m[3]*v[0]+m[4]*v[1]+m[5]*v[2],m[6]*v[0]+m[7]*v[1]+m[8]*v[2]];
+const q11err=vs=>vs.reduce((a,v,k)=>{const r=q11mv(Q11F[k],v);return[a[0]+r[0],a[1]+r[1],a[2]+r[2]]},[0,0,0]);
+const q11cr=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+function q11draw4(){const a=+document.getElementById("q11p").value,b=+document.getElementById("q11h").value,W=q11c4.width,H=q11c4.height;q11x4.clearRect(0,0,W,H);
+ const pu=Q11PU.map(v=>v.map(x=>x*a)),hu=Q11HU.map(v=>v.map(x=>x*b)),bo=pu.map((v,k)=>v.map((x,i)=>x+hu[k][i]));
+ const ep=q11err(pu),eh=q11err(hu),eb=q11err(bo),ox=W/2-40,oy=H/2+30,S=14,pr=v=>[ox+(v[0]-v[2]*.5)*S,oy-(v[1]+v[2]*.6)*S];
+ const ar=(f,t,col,l)=>{const A=pr(f),B=pr(t);q11x4.strokeStyle=col;q11x4.lineWidth=2.5;q11x4.shadowColor=col;q11x4.shadowBlur=8;q11x4.beginPath();q11x4.moveTo(A[0],A[1]);q11x4.lineTo(B[0],B[1]);q11x4.stroke();q11x4.shadowBlur=0;q11x4.fillStyle=col;q11x4.font="10px monospace";q11x4.fillText(l,B[0]+5,B[1])};
+ ar([0,0,0],ep,"#7ee2a8","err(push)");ar(ep,[ep[0]+eh[0],ep[1]+eh[1],ep[2]+eh[2]],"#e8c070","+ err(hum)");ar([0,0,0],eb,"rgba(255,127,69,.7)","err(both)");
+ const s2b=q11cr(q11mv(Q11F[1],bo[1]),q11mv(Q11F[2],bo[2]).map((x,i)=>x+q11mv(Q11F[0],bo[0])[i])),s2s=q11cr(q11mv(Q11F[1],pu[1]),q11mv(Q11F[0],pu[0])).map((x,i)=>x+q11cr(q11mv(Q11F[1],hu[1]),q11mv(Q11F[0],hu[0]).map((y,j)=>y+q11mv(Q11F[2],hu[2])[j]))[i]);
+ document.getElementById("q11o4").textContent=`first order:  err(push)+err(hum) = (${(ep[0]+eh[0]).toFixed(2)}, ${(ep[1]+eh[1]).toFixed(2)}, ${(ep[2]+eh[2]).toFixed(2)})\n              err(both)          = (${eb.map(x=>x.toFixed(2)).join(", ")})   ADD (Lean err_add)\nsecond order: a cross term of both vs the sum of the separate ones differ by ${Math.hypot(...s2b.map((x,i)=>x-s2s[i])).toFixed(2)} (integer stand-ins, not physical units)\n              (cross terms between push and hum: why 25.52 ≠ 25.31)`}
+["q11p","q11h"].forEach(id=>document.getElementById(id).oninput=q11draw4);q11draw4();
+const q11c5=document.getElementById("q11c5"),q11x5=q11c5.getContext("2d");let q11r5=.6,q11d5=null;
+q11c5.onpointerdown=e=>q11d5=e.clientX;addEventListener("pointermove",e=>{if(q11d5===null)return;q11r5+=(e.clientX-q11d5)*.01;q11d5=e.clientX;q11draw5()});addEventListener("pointerup",()=>q11d5=null);
+const Q11B=[["−8000",.00025,6.39,9.65,1.69],["−4000",.0005,6.39,19.13,3.44],["−2000",.001,6.39,36.88,4.27]];
+function q11draw5(){const W=q11c5.width,H=q11c5.height;q11x5.clearRect(0,0,W,H);const P=p=>proj(p,q11r5,.35,W/2,H*.78,80);
+ Q11B.forEach(([l,j,pu,hu,gp],i)=>{const x=(i-1)*1.1;let y=0;[[pu,"#4fd1c5"],[hu,"#e8c070"],[gp,"#ff4466"]].forEach(([v,col])=>{const a=P([x,y,0]),b=P([x,y+v/30,0]);q11x5.strokeStyle=col;q11x5.lineWidth=20;q11x5.shadowColor=col;q11x5.shadowBlur=col==="#ff4466"?12:3;q11x5.beginPath();q11x5.moveTo(a[0],a[1]);q11x5.lineTo(b[0],b[1]);q11x5.stroke();q11x5.shadowBlur=0;y+=v/30});
+  const t=P([x,y,0]);q11x5.fillStyle="#f1e8f2";q11x5.font="10px monospace";q11x5.fillText(`${l}: ${(pu+hu+gp).toFixed(1)}`,t[0]-26,t[1]-8)});
+ q11x5.fillStyle="#aa9cae";q11x5.fillText("bar height ∝ fold · red: the gap, ≈ 6800·J_off (AMBER)",8,H-8)}
+q11draw5();document.getElementById("q11o5").textContent="ε_off   push   hum(2×2)  gap    sum (five-level: 17.67 · 28.75 · 46.77)\n"+Q11B.map(b=>`${b[0]}  ${b[2].toFixed(2)}   ${b[3].toFixed(2)}     ${b[4].toFixed(2)}   ${(b[2]+b[3]+b[4]).toFixed(2)}`).join("\n")+"\nthe push is flat; the hum and the gap both follow J_off";
+document.getElementById("asc11").textContent=
+`v0+11 NUMBERING: each line is numbered by the residual exchange J_off it runs at, in units of 1e-5
+25     ε_off −8000: HUM HALVED ~~> FOLD 17.67 (−11.08), P 0.99959, LEAK 1e-4                    LIT
+25.1   the drop = the 2×2 hum halving (9.48) + the gap halving (1.75)
+50     ε_off −4000: THE OLD POINT ~~> 28.75, REPRODUCED EXACTLY ON THE NEW CODE PATH            PASS
+50.1   PROJECT ONTO TWO STATES ~~> PEAK MOVED 25.42 → 25.31, THE WRONG WAY                        DEAD x2
+50.2   THE PUSH ACTS ON THE RAMPS, WHERE THE (0,2) SHARE IS ~0 ~~> PUSH 6.50 → 6.39               LIT
+50.3   THE GAP SCALES WITH J_off (≈ 6800·J_off) ~~> IT IS THE HUM'S, NOT (0,2)'S                   AMBER [P]
+100    ε_off −2000: HUM DOUBLED ~~> FOLD 46.77                                                    KNOWN-BAD (noise)
+0      LEAN: FIRST-ORDER MISTAKES ADD FOR EVERY SEQUENCE; SECOND-ORDER ONES DON'T                  LIT
+END: QUIETER IS CHEAPER THAN CLEVERER: PARK FURTHER, FOLD LESS`;
+</script>
 </body></html>

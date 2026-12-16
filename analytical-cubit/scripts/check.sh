@@ -31,6 +31,8 @@ kbo10=$(LEAN_PATH=$PWD lean KnownBad10.lean 2>&1); kb10=$(grep -c ': error' <<<"
 echo "2j known-bad v0+9 (half relation cancels, wrong-sign 2π turn cancels y): errors=$kb10 by-decide=$kd10 (must be 2 and 2)"; [ "$kb10" = 2 ] && [ "$kd10" = 2 ] || fail=1   # v0+9
 kbo11=$(LEAN_PATH=$PWD lean KnownBad11.lean 2>&1); kb11=$(grep -c ': error' <<<"$kbo11"); kd11=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo11")
 echo "2k known-bad v0+10 (reflection lands on +s, reflecting n_2φ also gives n_−φ): errors=$kb11 by-decide=$kd11 (must be 2 and 2)"; [ "$kb11" = 2 ] && [ "$kd11" = 2 ] || fail=1   # v0+10
+kbo12=$(LEAN_PATH=$PWD lean KnownBad12.lean 2>&1); kb12=$(grep -c ': error' <<<"$kbo12"); kd12=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo12")
+echo "2l known-bad v0+11 (second order adds, first order ignores step order): errors=$kb12 by-decide=$kd12 (must be 2 and 2)"; [ "$kb12" = 2 ] && [ "$kd12" = 2 ] || fail=1   # v0+11
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -66,5 +68,6 @@ echo "4k simulator calls v0+7 (composite pulse, hold scan):"; sim7=$(python3 ../
 echo "4l simulator calls v0+8 (BB1 in the five-level model, recorded holds):"; sim8=$(python3 ../tests/run_calls_v8.py); rc8=$?; sed 's/^/   /' <<<"$sim8"; [ $rc8 = 0 ] || fail=1   # v0+8
 echo "4n simulator calls v0+9 (averaged tune, fold; recorded holds and fold):"; sim9=$(python3 ../tests/run_calls_v9.py); rc9=$?; sed 's/^/   /' <<<"$sim9"; [ $rc9 = 0 ] || fail=1   # v0+9
 echo "4o simulator calls v0+10 (fold + tune, the sideways push in 2x2):"; sim10=$(python3 ../tests/run_calls_v10.py); rc10=$?; sed 's/^/   /' <<<"$sim10"; [ $rc10 = 0 ] || fail=1   # v0+10
+echo "4p simulator calls v0+11 (projection, the hum at its source; scans on record):"; sim11=$(python3 ../tests/run_calls_v11.py); rc11=$?; sed 's/^/   /' <<<"$sim11"; [ $rc11 = 0 ] || fail=1   # v0+11
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

@@ -565,3 +565,82 @@ def refl (c s wx wy : Int) : Int × Int :=
   (2*(c*wx + s*wy)*c - (c*c+s*s)*wx, 2*(c*wx + s*wy)*s - (c*c+s*s)*wy)
 
 end BB1Any
+
+/-! ## v0+11 · first-order errors add (appended; everything above untouched)
+Toggling-frame first-order error of a sequence: err = Σ_k R_k·v_k, with R_k the integer 3×3 frame of step k and v_k
+that step's perturbation vector. It is linear in the v_k, so the push's error plus the hum's error equals the error of
+both together, for every sequence length and every frame list. Second order (cross products of steps) is NOT additive. -/
+namespace FirstOrder
+
+structure V3 where
+  x : Int
+  y : Int
+  z : Int
+deriving DecidableEq, Repr
+
+structure M3 where
+  a : Int
+  b : Int
+  c : Int
+  d : Int
+  e : Int
+  f : Int
+  g : Int
+  h : Int
+  i : Int
+deriving DecidableEq, Repr
+
+def vadd (u v : V3) : V3 := ⟨u.x + v.x, u.y + v.y, u.z + v.z⟩
+def vzero : V3 := ⟨0, 0, 0⟩
+def mv (m : M3) (v : V3) : V3 :=
+  ⟨m.a * v.x + m.b * v.y + m.c * v.z, m.d * v.x + m.e * v.y + m.f * v.z, m.g * v.x + m.h * v.y + m.i * v.z⟩
+
+/-- first-order error: Σ_k R_k·v_k over paired frames and perturbations -/
+def err : List M3 → List V3 → V3
+  | m :: ms, v :: vs => vadd (mv m v) (err ms vs)
+  | _, _ => vzero
+
+/-- step-wise sum of two perturbation lists (push + hum, step by step) -/
+def ladd : List V3 → List V3 → List V3
+  | u :: us, v :: vs => vadd u v :: ladd us vs
+  | _, _ => []
+
+/-- L37: each frame acts linearly: R·(a + b) = R·a + R·b, every integer matrix and vector -/
+theorem mv_add (m : M3) (u v : V3) : mv m (vadd u v) = vadd (mv m u) (mv m v) := by
+  simp only [mv, vadd, Int.mul_add, V3.mk.injEq]
+  refine ⟨?_, ?_, ?_⟩ <;> omega
+
+theorem vadd_zero (u : V3) : vadd u vzero = u := by
+  cases u; simp only [vadd, vzero, Int.add_zero]
+
+theorem vadd_swap (a b c d : V3) : vadd (vadd a b) (vadd c d) = vadd (vadd a c) (vadd b d) := by
+  simp only [vadd, V3.mk.injEq]; refine ⟨?_, ?_, ?_⟩ <;> omega
+
+/-- L38: the whole first-order error is additive, for every frame list and every pair of equal-length perturbation lists -/
+theorem err_add : ∀ (ms : List M3) (us vs : List V3), us.length = vs.length →
+    err ms (ladd us vs) = vadd (err ms us) (err ms vs)
+  | [], _, _, _ => by simp only [err, vadd, vzero, Int.add_zero]
+  | _ :: _, [], [], _ => by simp only [ladd, err, vadd, vzero, Int.add_zero]
+  | _ :: _, [], _ :: _, h => (Nat.succ_ne_zero _ h.symm).elim
+  | _ :: _, _ :: _, [], h => (Nat.succ_ne_zero _ h).elim
+  | m :: ms, u :: us, v :: vs, h => by
+      have h' : us.length = vs.length := Nat.succ.inj h
+      simp only [ladd, err, mv_add, err_add ms us vs h', vadd_swap]
+
+/-- frames of a BB1-like sequence: identity, a quarter turn about z, a half turn, a quarter turn back -/
+def I3 : M3 := ⟨1, 0, 0, 0, 1, 0, 0, 0, 1⟩
+def Qz : M3 := ⟨0, -1, 0, 1, 0, 0, 0, 0, 1⟩
+def Hz : M3 := ⟨-1, 0, 0, 0, -1, 0, 0, 0, 1⟩
+def Qz' : M3 := ⟨0, 1, 0, -1, 0, 0, 0, 0, 1⟩
+def frames : List M3 := [I3, Qz, Hz, Qz']
+/-- push: sideways kicks during the exchange steps; hum: a z-tilt during the gradient steps (integer stand-ins) -/
+def push : List V3 := [⟨0, 0, 0⟩, ⟨2, 3, 0⟩, ⟨0, 0, 0⟩, ⟨1, 4, 0⟩]
+def hum : List V3 := [⟨0, 0, 5⟩, ⟨0, 0, 0⟩, ⟨0, 0, 5⟩, ⟨0, 0, 0⟩]
+
+/-- L39: on the concrete sequence, err(push) + err(hum) = err(push + hum) -/
+theorem shares_add : vadd (err frames push) (err frames hum) = err frames (ladd push hum) := by decide
+
+/-- the second-order cross term of two steps (a cross product), for the known-bad -/
+def cross (u v : V3) : V3 := ⟨u.y * v.z - u.z * v.y, u.z * v.x - u.x * v.z, u.x * v.y - u.y * v.x⟩
+
+end FirstOrder

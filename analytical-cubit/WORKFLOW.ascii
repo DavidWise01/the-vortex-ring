@@ -127,3 +127,13 @@ T59 Lean     ~~> reflection = |u|⁴(c, −s) for EVERY integer c, s (homogeneou
 SCOREBOARD v0+10: caught by a control 2 (silent known-bad M5; gate 3b would have refused grind) · caught by a person 1 (re-examined the 6x cause) · retracted LIT none · corrected cause 1 (016)
 The board cannot see: the S(0,2) share of the remaining 12% between 2×2 and five-level, or a fold that differs per turn.
 T61 CI       ~~> local gate PASS, CI FAIL: CI installed numpy only; the v0+10 scorer needs scipy [C: CI]; workflow now installs both
+
+---- v0+11 · 2026-12-15 · appended ----
+T62 project  ~~> projected 2×2: peak 25.31 (moved the wrong way), instrument no closer ~~> DEAD x2; shares still add ~~> LIT
+T63 hum      ~~> ε_off −8000 (J_off halved): fold 28.75 → 17.67, drop 11.08 (called 9.5 ± 2.5) ~~> LIT; P 0.99959, leak 1e-4 ~~> LIT;
+                  −2000 (doubled): 46.77 ~~> known-bad made noise
+T64 gap      ~~> the 2×2-vs-five-level gap scales with J_off (≈ 6800·J_off): it is part of the hum's share, not (0,2) [P: re-examined] ~~> AMBER
+T65 Lean     ~~> first-order errors add for every sequence (induction); second order does not; constructive after removing simp-at-h (Classical) [C: gate 3b rule]
+[nobody asked] T66 ~~> lower ε_off is a free win: smaller fold, better peak (0.99959), same leak. The hum is cheaper to remove than to fold.
+SCOREBOARD v0+11: caught by a control 1 (axiom rule refused simp-at-h) · caught by a person 1 (the 12% story) · retracted LIT none
+The board cannot see: the mechanism of the gap; whether ε_off can go further than −8000 before the ramp leaks.
