@@ -1,0 +1,44 @@
+#!/bin/bash
+# The FAST gate · analytical cubit · v0+8. For every change. The full gate (check.sh) stays the gate of record and runs in CI.
+#  F0 coverage: every lean/KnownBad*.lean in the folder is in KB_LIST below, or this gate fails (a dropped known-bad makes noise)
+#  F1 Dot.lean compiles, 0 errors, 0 warnings
+#  F2 every known-bad rejected with exactly 2 errors, both by `decide`
+#  F3 axioms: no axiom lines; every theorem rests on propext / Quot.sound at most
+#  F4 the scorers that each finish under 15 s (timed v0+8): v0 0.2 s, v0+5 8.4 s, v0+7 10.8 s
+# Usage: check_fast.sh [--coverage-only]
+set -u; cd "$(dirname "$0")/../lean"; fail=0
+KB_LIST="KnownBad1 KnownBad2 KnownBad3 KnownBad4 KnownBad5 KnownBad6 KnownBad7 KnownBad8 KnownBad9"
+miss=0; for f in KnownBad*.lean; do n=${f%.lean}; grep -qw "$n" <<<"$KB_LIST" || { echo "F0 MISSING from fast gate: $n"; miss=$((miss+1)); }; done
+echo "F0 coverage: $(ls KnownBad*.lean | wc -l) known-bads on disk, $miss missing from the list (must be 0)"; [ $miss = 0 ] || fail=1
+if [ "${1:-}" = "--coverage-only" ]; then [ $fail = 0 ] && echo "FAST COVERAGE: PASS" || { echo "FAST COVERAGE: FAIL"; exit 1; }; exit 0; fi
+command -v lean >/dev/null || { echo "NO LEAN ON PATH"; echo "FAST GATE: FAIL"; exit 1; }
+t0=$(date +%s)
+out=$(lean -o Dot.olean Dot.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
+echo "F1 compile: errors=$e warnings=$w"; [ "$e" = 0 ] && [ "$w" = 0 ] || fail=1
+for n in $KB_LIST; do o=$(LEAN_PATH=$PWD lean $n.lean 2>&1); a=$(grep -c ': error' <<<"$o"); b=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$o")
+  echo "F2 $n: errors=$a by-decide=$b (must be 2 and 2)"; [ "$a" = 2 ] && [ "$b" = 2 ] || fail=1; done
+src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "F3a axiom lines: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
+cat > /tmp/axf_$$.lean <<'LEAN'
+import Lean
+import Dot
+open Lean in
+#eval show CoreM Unit from do
+  let env ← getEnv
+  let some idx := env.getModuleIdx? `Dot | throwError "module not found"
+  let mut n := 0; let mut bad := 0
+  for (c, ci) in env.constants.map₁.toList do
+    if env.getModuleIdxFor? c == some idx then
+      if let .thmInfo _ := ci then
+        n := n + 1
+        for a in (← collectAxioms c) do
+          if a != ``propext && a != ``Quot.sound then
+            bad := bad + 1
+            IO.println s!"OUTSIDE {c} uses {a}"
+  IO.println s!"AXSUM {n} {bad}"
+LEAN
+ax=$(LEAN_PATH=$PWD lean /tmp/axf_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
+echo "F3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
+for s in run_calls.py run_calls_v5.py run_calls_v7.py; do r=$(python3 ../tests/$s 2>&1); rc=$?; echo "F4 $s: $(tail -1 <<<"$r")"; [ $rc = 0 ] || fail=1; done
+rm -f /tmp/axf_$$.lean Dot.olean Dot.ilean
+echo "FAST elapsed: $(( $(date +%s) - t0 )) s (call G1: < 60)"
+[ $fail = 0 ] && echo "FAST GATE: PASS" || { echo "FAST GATE: FAIL"; exit 1; }

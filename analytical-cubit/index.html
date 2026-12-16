@@ -837,4 +837,87 @@ document.getElementById("asc7").textContent=
 1     THE GATE OVERWROTE A RECORD AGAIN ~~> SCORER NOW MERGES                                     [C]
 END: NOT AN ECHO; A DANCE. WHAT THE ATOMS TAKE ALONG THE TURN, TURNS IN OTHER DIRECTIONS GIVE BACK`;
 </script>
+<!-- ===================== v0+8 · 2026-12-15 · appended (v0 to v0+7 above untouched) ===================== -->
+<header><h1>v0+8 · <b>the dance with real feet</b>: BB1 on true exchange pulses</h1>
+<div class="sub">full gate PASS · fast gate 36 s · 10 LIT · 3 DEAD · the calibration made it worse, twice · Lean: BB1 cancels exactly in ℤ[√15]</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+8</h2>
+<p>Last time, the dance (BB1) won back 98% of what the atoms' wobble steals. But that dance had <b>magic feet</b>: its turns happened instantly and perfectly. This time every turn is made by a <b>real push</b>, the slow, soft-landing exchange pulse we built before, and the background magnet never switches off, even mid-turn.</p>
+<p>Result: with real feet the dance still wins back <b>96%</b>. Almost nothing escapes into the wrong room (0.02%).</p>
+<p>Then I tried to be clever. I <b>tuned</b> the three turns so the swap was perfect when there's <b>no wobble at all</b>. On that one test it looked better than ever: 99.996%. But averaged over real wobbles it was <b>almost 3 times worse than doing no dance at all</b>. The tuner found a different dance that hits one target and forgets the reason it was dancing. I boxed the tuner in, and it pushed right up against every wall and still made things worse. Lesson: <b>if you tune on one point, you lose what the dance was for.</b> The untuned dance is the answer.</p>
+<p>I also guessed wrong about shaky voltage. I thought the dance would suffer more because it has three pushes instead of one. It suffered <b>15 times less</b>. The plain swap hides a big push inside itself, but the dance's swap needs no push at all.</p>
+<p>The proof checker now shows, with exact whole-number arithmetic, that the dance's first mistake adds up to exactly <b>zero</b>. At 90° or 120° it doesn't. And the quick checks now run in 36 seconds instead of 4 minutes.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+8</h3><div class="k">BB1 with soft-landing exchange turns, gradient always on</div>
+<table>
+<tr><td>plain swap</td><td>nuclear loss 0.0479 <span class="st LIT">LIT</span></td></tr>
+<tr><td>BB1 naive holds</td><td>0.0017 · 96.4% back · P(δ=0) 0.9944 <span class="st LIT">LIT</span></td></tr>
+<tr><td>calibrated at δ=0</td><td>P 0.99996 but loss 0.134 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>calibrated, bounded</td><td>86.8% back, every shift at its bound <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>leak into (0,2)</td><td>2.2e-4 <span class="st LIT">LIT</span></td></tr>
+<tr><td>tilt σ 0.1</td><td>plain 0.0400 · BB1 0.0026–0.0030 · bare swap 4.7e-12</td></tr>
+<tr><td>φ = 0 known-bad</td><td>0.453: made noise <span class="st LIT">PASS</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+8</b><div>sim runs 2 (3.7 + 2.4 min) · scorer timings 10 · fast gate 1 (36 s) · coverage known-bad 1 · full gate 1 · Lean compiles 3 (1 unused-variable fix) · ≈ 22 tool calls this turn</div><div>wasted: the unbounded calibration (261 evaluations), kept as evidence</div><div>next: δ-averaged calibration ≈ 1 optimizer run of ~20 quadrature evals each; the fast gate makes each change cost ~36 s</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: B6 was called from a pulse count, not from what each pulse does. <i>Recorded (graveyard 015).</i></div>
+<div>W4 notes: the exact cancellation holds for every θ at φ = arccos(−θ/4π); only θ = π was proved.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+8</h3><div class="k">calls before runs · scored after</div><table id="calls8"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace BB1</b><div>unit_phi · n3 = (11, −3√15)/16 · unit_3phi</div><div>reflect_is_minus_phi: n_3φ reflected across n_φ = n_−φ</div><div>first_order_zero: π·x̂ + π·n_φ + 2π·n_−φ + π·n_φ = 0, exactly</div><div>KnownBad9: 90° ✗ (x error +1024) · 120° ✗ (−1024)</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"rational arithmetic should be enough"</b> (my rec) → not quite. sin φ = √15/4 is irrational. The right field is <b>ℚ(√15)</b>, a <b>quadratic number field</b>; here it is the ring <b>ℤ[√15]</b> with denominators carried by hand. Only the y-components need √15, and they cancel by symmetry.</div>
+<div><b>"calibrate the holds"</b> at one point → <b>overfitting / loss of robustness</b>. Robust control calibrates on the <b>ensemble-averaged fidelity</b>, the average over the noise distribution, not the nominal point.</div>
+<div><b>"fast gate / full gate"</b> → <b>tiered CI</b> (pre-commit smoke tests vs the full suite). The coverage check that fails when a test is dropped is a <b>test-inventory guard</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · four ways to swap</h3><div class="k">nuclear loss (tall) and tilt loss (deep), log scale · drag</div>
+<canvas id="q8c3" width="420" height="300"></canvas><div class="out" id="q8o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · does the first-order error close?</h3><div class="k">head-to-tail: π·x̂, π·n_φ, 2π·n_−φ, π·n_φ · slide φ · exact</div>
+<canvas id="q8c4" width="420" height="270"></canvas><label>φ (deg) <input type="range" id="q8phi" min="0" max="180" step="any" value="104.4775"></label><div class="out" id="q8o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the gate, split</h3><div class="k">seconds per check: fast towers (teal) and full-only towers (amber) · drag</div>
+<canvas id="q8c5" width="420" height="290"></canvas><div class="out" id="q8o5"></div>
+<div class="orn">ORNAMENT: the glow and the tower tops · not yet: δ-averaged calibration, drift during the 5× sequence</div></div>
+</div>
+<pre class="ascii" id="asc8"></pre>
+<script>
+"use strict";
+const V8={plain:[0.0479,0.0400],naive:[0.00172,0.0026],cal:[0.1344,0.0026],calb:[0.00631,0.00305],bare:[null,4.7e-12]};
+const CC8=[["B1","plain loss 0.047±.005","LIT","0.0479"],["B2","BB1 naive P ≥ .99","LIT",".9944"],["B3","recovers ≥ 80%","LIT","96.4%"],["B4","calibrated ≥ .999 & ≥ 90%","DEAD","−180%"],["B4b","bounded ≥ .998 & ≥ 94%","DEAD","86.8%"],["B5","leak ≤ 1e-3","LIT","2.2e-4"],["B6","BB1 tilt ≥ 1.5× plain","DEAD","0.07×"],["B6b","bare swap tilt-proof","LIT","4.7e-12"],["B7","KB φ=0 worse","LIT","0.453"],["G1","fast < 60 s","LIT","36 s"],["G2","full gate kept, CI full","LIT","file"],["G3","KB: dropped file fails","LIT","rc 1"],["L24","unit vectors","LIT","Lean"],["L25","reflection = n_−φ","LIT","Lean"],["L26","sum = 0","LIT","Lean"],["L27","90°,120° rejected","LIT","2/2"]];
+document.getElementById("calls8").innerHTML=CC8.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+// W3: 3D bars
+const q8c3=document.getElementById("q8c3"),q8x3=q8c3.getContext("2d");let q8r3=.6,q8d3=null;
+q8c3.onpointerdown=e=>q8d3=e.clientX;addEventListener("pointermove",e=>{if(q8d3===null)return;q8r3+=(e.clientX-q8d3)*.01;q8d3=e.clientX;q8draw3()});addEventListener("pointerup",()=>q8d3=null);
+function q8draw3(){const W=q8c3.width,H=q8c3.height;q8x3.clearRect(0,0,W,H);const P=p=>proj(p,q8r3,.35,W/2,H*.62,90);
+ const L=v=>v?Math.max(0,(Math.log10(v)+12)/11):0;const keys=[["plain","#ff7f45"],["naive","#7ee2a8"],["cal","#ff4466"],["calb","#e8c070"],["bare","#7fb0ff"]];
+ keys.forEach(([k,col],i)=>{const x=(i-2)*.55;[[0,-.25],[1,.25]].forEach(([j,z])=>{const h=L(V8[k][j])*1.6;if(!h)return;const a=P([x,0,z]),b=P([x,h,z]);q8x3.strokeStyle=col;q8x3.globalAlpha=j?.55:1;q8x3.lineWidth=14;q8x3.shadowColor=col;q8x3.shadowBlur=j?0:10;q8x3.beginPath();q8x3.moveTo(a[0],a[1]);q8x3.lineTo(b[0],b[1]);q8x3.stroke()});q8x3.globalAlpha=1;q8x3.shadowBlur=0;const t=P([x,-.15,-.4]);q8x3.fillStyle=col;q8x3.font="10px monospace";q8x3.fillText(k,t[0]-12,t[1]+12)});
+ q8x3.fillStyle="#aa9cae";q8x3.fillText("front: nuclear loss · back (faint): tilt loss · height ∝ log10",8,H-8)}
+q8draw3();document.getElementById("q8o3").textContent="swap      nuclear   tilt\n"+["plain","naive","cal","calb","bare"].map(k=>`${k.padEnd(9)} ${V8[k][0]===null?"   —   ":V8[k][0].toFixed(4)}   ${V8[k][1]<1e-6?V8[k][1].toExponential(1):V8[k][1].toFixed(4)}`).join("\n")+"\ncal = tuned at δ=0 only: best on the bench, worst on average";
+// W4: exact head-to-tail sum
+const q8c4=document.getElementById("q8c4"),q8x4=q8c4.getContext("2d");
+function q8draw4(){const ph=+document.getElementById("q8phi").value*Math.PI/180,W=q8c4.width,H=q8c4.height;q8x4.clearRect(0,0,W,H);
+ const v=[[1,0,"π·x̂","#e8c070"],[Math.cos(ph),Math.sin(ph),"π·n_φ","#7ee2a8"],[2*Math.cos(ph),-2*Math.sin(ph),"2π·n_−φ","#ff7f45"],[Math.cos(ph),Math.sin(ph),"π·n_φ","#7ee2a8"]];
+ let x=0,y=0;const S=48,ox=W/2-40,oy=H/2;q8x4.strokeStyle="rgba(200,180,200,.15)";for(let i=-5;i<=5;i++){q8x4.beginPath();q8x4.moveTo(ox+i*S,0);q8x4.lineTo(ox+i*S,H);q8x4.stroke()}
+ v.forEach(([dx,dy,l,c])=>{const a=[ox+x*S,oy-y*S];x+=dx;y+=dy;const b=[ox+x*S,oy-y*S];q8x4.strokeStyle=c;q8x4.lineWidth=2.5;q8x4.shadowColor=c;q8x4.shadowBlur=8;q8x4.beginPath();q8x4.moveTo(a[0],a[1]);q8x4.lineTo(b[0],b[1]);q8x4.stroke();q8x4.shadowBlur=0;q8x4.fillStyle=c;q8x4.beginPath();q8x4.arc(b[0],b[1],3.5,0,7);q8x4.fill();q8x4.font="10px monospace";q8x4.fillText(l,(a[0]+b[0])/2+4,(a[1]+b[1])/2-4)});
+ const r=Math.hypot(x,y);q8x4.strokeStyle=r<1e-3?"#7ee2a8":"#ff4466";q8x4.setLineDash([4,4]);q8x4.beginPath();q8x4.moveTo(ox+x*S,oy-y*S);q8x4.lineTo(ox,oy);q8x4.stroke();q8x4.setLineDash([]);
+ document.getElementById("q8o4").textContent=`φ = ${(ph*180/Math.PI).toFixed(2)}°   cos φ = ${Math.cos(ph).toFixed(4)}\nerror / π = (${x.toFixed(4)}, ${y.toFixed(4)})  |error| = ${r.toFixed(4)}\nx part = 1 + 4 cos φ → zero only at cos φ = −1/4 (104.48°)\ny parts cancel for EVERY φ (n_φ twice, n_−φ twice)`}
+document.getElementById("q8phi").value=Math.acos(-1/4)*180/Math.PI;document.getElementById("q8phi").oninput=q8draw4;q8draw4();
+// W5: gate towers
+const q8c5=document.getElementById("q8c5"),q8x5=q8c5.getContext("2d");let q8r5=.5,q8d5=null;
+q8c5.onpointerdown=e=>q8d5=e.clientX;addEventListener("pointermove",e=>{if(q8d5===null)return;q8r5+=(e.clientX-q8d5)*.01;q8d5=e.clientX;q8draw5()});addEventListener("pointerup",()=>q8d5=null);
+const q8T=[["Lean+KB+ax",15,1],["v0",.2,1],["v0+5",8.4,1],["v0+7",10.8,1],["v0+1",15.5,0],["v0+2",19,0],["v0+3",34.1,0],["v0+3c",17,0],["v0+4",15.4,0],["v0+4b",18.1,0],["v0+6",52.8,0],["v0+6b",60,0],["v0+8",150,0]];
+function q8draw5(){const W=q8c5.width,H=q8c5.height;q8x5.clearRect(0,0,W,H);const P=p=>proj(p,q8r5,.4,W/2,H*.7,80);
+ q8T.map((t,i)=>({t,x:(i%5-2)*.6,z:(Math.floor(i/5)-1)*.6})).sort((a,b)=>P([b.x,0,b.z])[2]-P([a.x,0,a.z])[2]).forEach(({t,x,z})=>{const h=Math.log10(1+t[1])*.9,col=t[2]?"#4fd1c5":"#e8a040";const a=P([x,0,z]),b=P([x,h,z]);q8x5.strokeStyle=col;q8x5.lineWidth=11;q8x5.shadowColor=col;q8x5.shadowBlur=t[2]?10:0;q8x5.beginPath();q8x5.moveTo(a[0],a[1]);q8x5.lineTo(b[0],b[1]);q8x5.stroke();q8x5.shadowBlur=0;q8x5.fillStyle="#f1e8f2";q8x5.font="9px monospace";q8x5.fillText(t[0],b[0]-14,b[1]-5)});
+ q8x5.fillStyle="#aa9cae";q8x5.font="10px monospace";q8x5.fillText("height ∝ log(1+s) · v0+6b, v0+8 approximate",8,H-8)}
+q8draw5();const q8f=q8T.filter(t=>t[2]).reduce((a,t)=>a+t[1],0),q8a=q8T.reduce((a,t)=>a+t[1],0);document.getElementById("q8o5").textContent=`fast gate: ${q8T.filter(t=>t[2]).length} towers, measured 36 s total\nfull gate: all ${q8T.length} towers\nsum of the full-only scorers ≈ ${(q8a-q8f).toFixed(0)} s\nF0 guard: a known-bad on disk but not in the fast list fails the fast gate`;
+document.getElementById("asc8").textContent=
+`v0+8 NUMBERING: each line is numbered by how many exchange pulses it uses (the thing B6 got wrong)
+0     THE BARE SWAP Rx(π), GRADIENT ONLY ~~> TILT LOSS 4.7e-12: NO PULSE, NOTHING TO SHAKE        LIT
+1     THE PLAIN SWAP HIDES ONE LONG PULSE ~~> NUCLEAR 0.0479, TILT 0.0400                        LIT
+3     BB1 WITH REAL SOFT-LANDING TURNS ~~> NUCLEAR 0.0017 (96.4% BACK), LEAK 2e-4                  LIT
+3.1   TUNED AT δ=0, FREE ~~> 0.99996 ON THE BENCH, 0.134 ON AVERAGE: 2.8x WORSE THAN NOTHING     DEAD
+3.2   TUNED AT δ=0, BOXED ~~> EVERY KNOB AT ITS WALL, 86.8%                                      DEAD
+3.3   fix: tune on the δ-AVERAGED loss (20-node quadrature), not on one point
+3.4   MY CALL "3 PULSES = 1.5x THE TILT" ~~> 0.07x: COUNTED PULSES, NOT WHAT THEY DO              DEAD [P]
+4     LEAN: π·x̂ + π·n_φ + 2π·n_−φ + π·n_φ = 0 IN ℤ[√15]; 90° AND 120° REJECTED                 LIT
+9     KNOWN-BADS NOW GUARDED: DROP ONE FROM THE FAST LIST AND THE FAST GATE FAILS                [C]
+36    SECONDS FOR THE FAST GATE (WAS 250)                                                       LIT
+END: THE UNTUNED DANCE IS THE ANSWER; THE TUNER HIT ITS TARGET AND MISSED THE POINT`;
+</script>
 </body></html>

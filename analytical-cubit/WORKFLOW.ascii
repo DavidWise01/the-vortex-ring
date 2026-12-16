@@ -90,3 +90,16 @@ T43 control  ~~> gate wiped the v0+6 200-draw record a second time; scorer now m
 SCOREBOARD v0+7: caught by a control 1 · caught by a person 1 · retracted LIT none
 The board cannot see: BB1 in the five-level model with real exchange pulses (here exchange is ideal and instant),
 and nuclear drift during the now 5x longer rotation.
+
+---- v0+8 · 2026-12-15 · appended ----
+T44 BB1 real ~~> five-level, soft-landing exchange pulses, gradient always on: 96.4% of the nuclear loss recovered,
+                 leak 2e-4 ~~> LIT; P at δ = 0 is 0.9944, not 0.999
+T45 calib    ~~> tune holds at δ = 0: unbounded made it 2.8x WORSE than no correction; bounded ran to its edges,
+                 86.8% ~~> DEAD x2 [C: the δ-averaged scorer]
+T46 tilt     ~~> called BB1 ≥ 1.5x plain; measured 0.07x ~~> DEAD [P: re-examined]; the swap itself is tilt-proof
+                 (4.7e-12), BB1's cost 0.003 ~~> LIT
+T47 gate     ~~> fast gate 36 s (Lean + 9 known-bads + 3 quick scorers); a dropped known-bad fails F0 [C]
+T48 Lean     ~~> BB1 cancels at first order, exactly, in ℤ[√15]; 90° and 120° do not ~~> LIT
+[nobody asked] T49 ~~> the calibration's failure is invisible to any check that looks at δ = 0 alone
+SCOREBOARD v0+8: caught by a control 2 (B4, B4b by the averaged scorer) · caught by a person 1 (B6 premise) · retracted LIT none
+The board cannot see: a δ-averaged calibration, nuclear drift during the 5x longer sequence, or the S–T− crossing in BB1.

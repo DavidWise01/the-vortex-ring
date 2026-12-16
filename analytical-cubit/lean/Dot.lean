@@ -432,3 +432,56 @@ theorem echo_scalar (p q : Int) :
 def G (a b : Int) : M2 := fun i j => if i = j then a else b
 
 end Echo
+
+/-! ## v0+8 · BB1 first-order cancellation, exact (appended; everything above untouched)
+Rationals alone are NOT enough: sin φ = √15/4. Numbers live in ℤ[√k] as pairs (a, b) = a + b·√k, with the
+denominators carried by hand as integer scales. For BB1, k = 15, 4·cos φ = −1, 4·sin φ = √15.
+In the toggling frame the first-order error of Rx(θ)·R_φ(π)·R_3φ(2π)·R_φ(π) is
+  θ·x̂ + π·n_φ + 2π·(n_3φ reflected across n_φ) + π·n_φ,   with θ = π. -/
+namespace BB1
+
+/-- a + b·√k, k fixed by the caller -/
+structure E where
+  a : Int
+  b : Int
+deriving DecidableEq, Repr
+
+def add (x y : E) : E := ⟨x.a + y.a, x.b + y.b⟩
+def neg (x : E) : E := ⟨-x.a, -x.b⟩
+def sc (n : Int) (x : E) : E := ⟨n * x.a, n * x.b⟩
+/-- multiplication in ℤ[√k] -/
+def mul (k : Int) (x y : E) : E := ⟨x.a * y.a + k * x.b * y.b, x.a * y.b + x.b * y.a⟩
+
+/-- 16·cos 2φ and 16·sin 2φ from c4 = 4 cos φ, s4 = 4 sin φ (double angle) -/
+def c2 (k : Int) (c _s : E) : E := add (sc 2 (mul k c c)) ⟨-16, 0⟩
+def s2 (k : Int) (c s : E) : E := sc 2 (mul k s c)
+/-- 64·cos 3φ and 64·sin 3φ (angle addition 2φ + φ) -/
+def c3 (k : Int) (c s : E) : E := add (mul k (c2 k c s) c) (neg (mul k (s2 k c s) s))
+def s3 (k : Int) (c s : E) : E := add (mul k (s2 k c s) c) (mul k (c2 k c s) s)
+/-- 256·(n_φ · n_3φ) -/
+def dot (k : Int) (c s : E) : E := add (mul k c (c3 k c s)) (mul k s (s3 k c s))
+/-- 1024·(reflection of n_3φ across n_φ) = 2(u·w)u − w, each part brought to scale 1024 -/
+def rx (k : Int) (c s : E) : E := add (sc 2 (mul k (dot k c s) c)) (neg (sc 16 (c3 k c s)))
+def ry (k : Int) (c s : E) : E := add (sc 2 (mul k (dot k c s) s)) (neg (sc 16 (s3 k c s)))
+/-- 1024/π × the first-order error: θ = π on x, π·u, 2π·reflection, π·u -/
+def errx (k : Int) (c s : E) : E := add (add ⟨1024, 0⟩ (sc 512 c)) (sc 2 (rx k c s))
+def erry (k : Int) (c s : E) : E := add (sc 512 s) (sc 2 (ry k c s))
+
+/-- BB1's angle: 4 cos φ = −1, 4 sin φ = √15 -/
+def cB : E := ⟨-1, 0⟩
+def sB : E := ⟨0, 1⟩
+
+/-- L24a: n_φ is a unit vector (16 = 16) -/
+theorem unit_phi : add (mul 15 cB cB) (mul 15 sB sB) = ⟨16, 0⟩ := by decide
+/-- L24b: the triple-angle step gives n_3φ = (11, −3√15)/16 -/
+theorem n3 : c3 15 cB sB = ⟨44, 0⟩ ∧ s3 15 cB sB = ⟨0, -12⟩ := by decide
+/-- L24c: n_3φ is a unit vector (4096 = 64²) -/
+theorem unit_3phi : add (mul 15 (c3 15 cB sB) (c3 15 cB sB)) (mul 15 (s3 15 cB sB) (s3 15 cB sB)) = ⟨4096, 0⟩ := by decide
+/-- the dot product n_φ·n_3φ = −7/8 -/
+theorem dot_val : dot 15 cB sB = ⟨-224, 0⟩ := by decide
+/-- L25: the reflection of n_3φ across n_φ is n_−φ = (−1/4, −√15/4), i.e. 256·(cB, −sB) at scale 1024 -/
+theorem reflect_is_minus_phi : rx 15 cB sB = sc 256 cB ∧ ry 15 cB sB = sc 256 (neg sB) := by decide
+/-- L26: BB1's total first-order error is exactly zero -/
+theorem first_order_zero : errx 15 cB sB = ⟨0, 0⟩ ∧ erry 15 cB sB = ⟨0, 0⟩ := by decide
+
+end BB1
