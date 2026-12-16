@@ -10,6 +10,14 @@ def classify(log):
     rew = int(clean.group(2)) if clean else None
     return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew,
                 reproduced=bool(cpu and clean and clean.group(1) == "PASS" and rew == 0))
+def check(d):
+    """v0+24 G1: the gate fails if any harvested runner since the pin disagreed"""
+    bad = d.get("disagreements", []); n = len(d.get("reproduced_by", []))
+    print(f"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)" + "".join(f"\n   disagreed: run {b.get('run')} {b.get('cpu')}" for b in bad)); return 1 if bad else 0
+if "--check" in sys.argv: sys.exit(check(json.load(open(os.path.join(ROOT, "records", "machines.json")))))
+if "--self-test-check" in sys.argv:
+    d = json.load(open(os.path.join(ROOT, "records", "machines.json"))); d["disagreements"] = d["disagreements"] + [dict(run=0, cpu="INJECTED", clean="PASS", rewritten=1)]
+    rc = check(d); print("SELF-TEST (one injected disagreement):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
 if "--self-test" in sys.argv:
     good = classify("FINGERPRINT cpu: X · 4 cores\nCLEAN: PASS (0 tracked file(s) rewritten, all equal by value)")
     bad = classify("FINGERPRINT cpu: X · 4 cores\nCLEAN: PASS (1 tracked file(s) rewritten, all equal by value)")

@@ -180,6 +180,12 @@
    "nper": "1000 and 8000",
    "scorer": "tests/five_level.py",
    "status": "this file"
+  },
+  "results-v0p24.json": {
+   "step": "every stepped propagator at its default step and 8x finer (CUBIT_REFINE 1 vs 8)",
+   "nper": "1000 and 8000 (five-level dt 1e-3 and 1.25e-4)",
+   "scorer": "/tmp/rescore_all.sh + tests/rescore_table.py",
+   "status": "this file"
   }
  }
 }

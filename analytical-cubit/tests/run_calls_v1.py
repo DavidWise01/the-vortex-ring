@@ -75,7 +75,7 @@ def two_level(tau, t=1.0, tr=20.0, dt=0.02, EOFF=EOFF, DB=DB):
     segs = [(const(EOFF), np.pi / (2 * DB)), (up, Tu), (const(EON), tau), (dn, Td), (const(EOFF), np.pi / (2 * DB))]
     psi = np.array([1, 0], complex)
     for f, T in segs:
-        n = 1 if getattr(f, "const", False) else max(1, int(round(T / dt))); h = T / n
+        n = 1 if getattr(f, "const", False) else max(1, int(round(T * float(__import__("os").environ.get("CUBIT_REFINE", "1")) / dt))); h = T / n   # v0+24 refine
         for k in range(n):
             e = f((k + .5) * h); c = d.adiabatic_singlet(e, t)[d.S].real
             H = np.array([[-d.J_formula(e, t), c * DB / 2], [c * DB / 2, 0]])

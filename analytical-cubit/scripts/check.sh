@@ -59,6 +59,8 @@ kbo23=$(LEAN_PATH=$PWD lean KnownBad23.lean 2>&1); kb23=$(grep -c ': error' <<<"
 echo "2w known-bad v0+22 (convergence means the next halving moves nothing): errors=$kb23 by-decide=$kd23 (must be 2 and 2)"; [ "$kb23" = 2 ] && [ "$kd23" = 2 ] || fail=1   # v0+22
 kbo24=$(LEAN_PATH=$PWD lean KnownBad24.lean 2>&1); kb24=$(grep -c ': error' <<<"$kbo24"); kd24=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo24")
 echo "2x known-bad v0+23 (a verdict survives any input change): errors=$kb24 by-decide=$kd24 (must be 2 and 2)"; [ "$kb24" = 2 ] && [ "$kd24" = 2 ] || fail=1   # v0+23
+kbo25=$(LEAN_PATH=$PWD lean KnownBad25.lean 2>&1); kb25=$(grep -c ': error' <<<"$kbo25"); kd25=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo25")
+echo "2y known-bad v0+24 (two identical copies prove it can be made again): errors=$kb25 by-decide=$kd25 (must be 2 and 2)"; [ "$kb25" = 2 ] && [ "$kd25" = 2 ] || fail=1   # v0+24
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -111,5 +113,7 @@ echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../s
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if cmp -s <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1])),sort_keys=True))" /tmp/f5_$$.json) <(python3 -c "import json,sys;print(json.dumps(json.load(open(sys.argv[1])),sort_keys=True))" ../records/$rf.json); then echo "   $cs: identical to $rf"; else echo "   $cs: DIFFERS from $rf"; fail=1; fi; done; rm -f /tmp/f5_$$.json   # v0+23
 echo "4ae machine harvest classifier (v0+23):"; mh=$(python3 ../scripts/machines.py --self-test); echo "   $mh"; grep -q "PASS (caught)" <<<"$mh" || fail=1   # v0+23
+echo "4af no harvested runner since the pin disagrees (v0+24):"; mc=$(python3 ../scripts/machines.py --check; python3 ../scripts/machines.py --self-test-check | tail -1); sed 's/^/   /' <<<"$mc"; grep -q "MACHINES CHECK: PASS" <<<"$mc" && grep -q "PASS (caught)" <<<"$mc" || fail=1   # v0+24
+echo "4ag re-score table classifier (v0+24):"; rt=$(python3 ../tests/rescore_table.py --self-test); echo "   $rt"; grep -q "PASS (all three classified)" <<<"$rt" || fail=1   # v0+24
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

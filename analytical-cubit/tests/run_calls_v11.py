@@ -44,7 +44,7 @@ def H2(eps, dB):
     a = alpha(eps) if PROJ[0] else 1.0
     return np.array([[-J_(eps, T_), a * dB / 2], [a * dB / 2, 0]], complex)
 def segc(eps, T, dB): return expm(-1j * H2(eps, dB) * T)
-def segr(fn, T, dB, n=3000):
+def segr(fn, T, dB, n=int(3000 * float(__import__("os").environ.get("CUBIT_REFINE", "1")))):   # v0+24 refine
     U = np.eye(2, dtype=complex); dt = T / n
     for k in range(n): U = expm(-1j * H2(fn((k + .5) * dt), dB) * dt) @ U
     return U

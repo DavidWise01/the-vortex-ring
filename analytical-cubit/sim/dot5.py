@@ -34,6 +34,7 @@ def ramp(e0, e1, tr):
 
 def run(segments, psi, dt):
     """segments: list of (eps_of_s, duration, t, dB). Piecewise-constant steps of size dt."""
+    dt = dt / float(__import__("os").environ.get("CUBIT_REFINE", "1"))   # v0+24: the re-score switch; default 1 changes nothing
     for f, T, t, dB in segments:
         n = 1 if getattr(f, "const", False) else max(1, int(round(T / dt)))
         h = T / n
@@ -70,6 +71,7 @@ def H5so(eps, t, dB, Bz, so):
 
 def run_H(Hf, segments, psi, dt):
     """like run(), but with a Hamiltonian factory Hf(eps, t, dB)"""
+    dt = dt / float(__import__("os").environ.get("CUBIT_REFINE", "1"))   # v0+24
     for f, T, t, dB in segments:
         n = 1 if getattr(f, "const", False) else max(1, int(round(T / dt)))
         h = T / n

@@ -2,6 +2,28 @@
  "about": "CI runners that reproduced the records bit-for-bit since the Haswell pin (v0+21). Harvested locally by scripts/machines.py; CI has no write access.",
  "runs": [
   {
+   "run": 49888850767,
+   "job": "gate (A)",
+   "commit": "0ba2015",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  },
+  {
+   "run": 49888850767,
+   "job": "gate (B)",
+   "commit": "0ba2015",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "reproduced": true
+  },
+  {
    "run": 49886283538,
    "job": "gate (A)",
    "commit": "ea68271",

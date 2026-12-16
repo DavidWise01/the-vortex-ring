@@ -303,3 +303,13 @@ SCOREBOARD v0+23: caught by a control 1 (4ad's regeneration test, now standing) 
 The board cannot see: machines that haven't come up yet. The weekly runs will show them; the harvest has to be run to count them.
 T171 CI        ~~> run 49886283538: AMD 9V74 + Intel 8573C, both regenerate and reproduce; harvest: 4 CPU models, 0 disagreements [C: CI]
 SCOREBOARD v0+23 (final): caught by a control 1 (4ad) · caught by a person 2 (/tmp producers; L89 from memory) · retracted LIT 0 · machines reproducing 4
+
+---- v0+24 · 2026-12-16 · appended ----
+T172 switch    ~~> CUBIT_REFINE divides every stepped propagator's step (dot5.run/run_H, v0+1's stepper, v0+10…13 ramp segments, make()); default 1 changes nothing ~~> V1 LIT
+T173 re-score  ~~> all 221 verdicts, REFINE 1 vs 8, two clean copies (≈ 8 and ≈ 55 min, one-off: scripts/rescore_all.sh) ~~> 2 flips, both instrument ~~> V2 V3 LIT
+T174 slack     ~~> 57 of 221 state a parseable threshold; 54 certified by the margin theorem, 3 held uncertified (K1 equality, E6, E7) ~~> V4 LIT
+[nobody asked] T175 ~~> 162 of 221 state no threshold in their sentence: the slack lives in the scorer's code ~~> 034
+T176 machines  ~~> gate 4af fails on any harvested disagreement (G1 LIT, G2 PASS); the page reads machines.json live (G3)
+T177 Lean      ~~> Regen: missing, changed, blind; KnownBad25 2/2
+SCOREBOARD v0+24: caught by a control 0 new · caught by a person 1 (the coverage gap, 034) · retracted LIT 0
+The board cannot see: the margins of 162 verdicts whose thresholds are only in code.

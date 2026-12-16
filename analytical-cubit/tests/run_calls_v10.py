@@ -31,7 +31,7 @@ def scored(tag, lit, msg): print(f"{tag} SCORED {'LIT' if lit else 'DEAD'}  {msg
 SX = np.array([[0, 1], [1, 0]], complex); SY = np.array([[0, -1j], [1j, 0]]); SZ = np.diag([1., -1.]).astype(complex)
 def H2(eps, dB): return np.array([[-d.J_formula(eps, T_), dB / 2], [dB / 2, 0]], complex)
 def seg_const(eps, T, dB): return expm(-1j * H2(eps, dB) * T)
-def seg_ramp(fn, T, dB, n=3000):
+def seg_ramp(fn, T, dB, n=int(3000 * float(__import__("os").environ.get("CUBIT_REFINE", "1")))):   # v0+24 refine
     U = np.eye(2, dtype=complex); dt = T / n
     for k in range(n): U = expm(-1j * H2(fn((k + .5) * dt), dB) * dt) @ U
     return U

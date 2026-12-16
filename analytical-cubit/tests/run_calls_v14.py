@@ -15,7 +15,7 @@ def build(eoff, tr):
     ns["naive"] = [ns["hold_for"](-ns["PHI"]), ns["hold_for"](-2 * ns["PHI"]), ns["hold_for"](2 * ns["PHI"])]; return ns
 T_, DB = 1.0, 0.01
 def H3(eps, dB): return np.array([[0, np.sqrt(2) * T_, dB / 2], [np.sqrt(2) * T_, -eps, 0], [dB / 2, 0, 0]], complex)
-def make(eoff, tr, nper=int(os.environ.get("CUBIT_NPER", "1000"))):   # v0+22: the re-score sets CUBIT_NPER; default unchanged
+def make(eoff, tr, nper=int(int(os.environ.get("CUBIT_NPER", "1000")) * float(__import__("os").environ.get("CUBIT_REFINE", "1")))):   # v0+22: the re-score sets CUBIT_NPER; default unchanged
     ns = build(eoff, tr); up, dn, nv = ns["up"], ns["dn"], ns["naive"]; n = int(nper * tr)
     def segr(fn):
         U = np.eye(3, dtype=complex); dt = tr / n

@@ -1003,3 +1003,31 @@ nper 8000 ΔP 249, floor 45. ΔP moved +67, which exceeds slack/2 = 50, and the 
 theorem concrete : (182 : Int) - 82 = 100 ∧ (67 : Int) * 2 > 100 ∧ (249 : Int) > 45 := by decide
 
 end Margin
+
+/-! ## v0+24 · Regen: only regeneration proves a record's producer exists. A record is (producer?, input, output). -/
+namespace Regen
+
+structure Rec where
+  producer : Option (Nat → Nat)
+  input : Nat
+  output : Nat
+
+/-- regeneration: the producer exists and makes the output again -/
+def regen (r : Rec) : Bool := match r.producer with
+  | none => false
+  | some p => p r.input == r.output
+
+/-- file check: the output equals a copy's output -/
+def fileCheck (r c : Rec) : Bool := r.output == c.output
+
+/-- L91: no producer → regeneration fails -/
+theorem missing (i o : Nat) : regen ⟨none, i, o⟩ = false := rfl
+
+/-- L92: a producer that no longer makes the output → regeneration fails -/
+theorem changed (p : Nat → Nat) (i o : Nat) (h : p i ≠ o) : regen ⟨some p, i, o⟩ = false := by
+  simp only [regen]; exact beq_eq_false_iff_ne.mpr h
+
+/-- L93: the file check is blind: two producer-less copies pass it and both fail regeneration -/
+theorem blind : fileCheck ⟨none, 1, 42⟩ ⟨none, 1, 42⟩ = true ∧ regen ⟨none, 1, 42⟩ = false := by decide
+
+end Regen

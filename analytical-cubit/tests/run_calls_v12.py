@@ -32,7 +32,7 @@ def scored(tag, lit, msg): print(f"{tag} SCORED {'LIT' if lit else 'DEAD'}  {msg
 T_, EOFF, DB, TR, up, dn, naive, J_ = ns["T_"], ns["EOFF"], ns["DB"], ns["TR"], ns["up"], ns["dn"], ns["naive"], ns["d"].J_formula
 # ---------- exact 3-level {S(1,1), S(0,2), T0} ----------
 def H3(eps, dB): return np.array([[0, np.sqrt(2) * T_, dB / 2], [np.sqrt(2) * T_, -eps, 0], [dB / 2, 0, 0]], complex)
-def seg3(fn, T, dB, n=6000):
+def seg3(fn, T, dB, n=int(6000 * float(__import__("os").environ.get("CUBIT_REFINE", "1")))):   # v0+24 refine
     U = np.eye(3, dtype=complex); dt = T / n
     for k in range(n): U = expm(-1j * H3(fn((k + .5) * dt), dB) * dt) @ U
     return U
@@ -56,7 +56,7 @@ SGN = [1.0]
 def H2(eps, dB, shift=0.0):
     w, V = np.linalg.eigh(np.array([[0, np.sqrt(2) * T_], [np.sqrt(2) * T_, -eps]])); a = abs(V[0, 0])
     return np.array([[-J_(eps, T_) - SGN[0] * shift, a * dB / 2], [a * dB / 2, 0]], complex)
-def segr(fn, T, dB, n=6000):
+def segr(fn, T, dB, n=int(6000 * float(__import__("os").environ.get("CUBIT_REFINE", "1")))):   # v0+24 refine
     U = np.eye(2, dtype=complex); dt = T / n
     for k in range(n):
         s = (k + .5) * dt; e = fn(s); hstep = dt * .5
