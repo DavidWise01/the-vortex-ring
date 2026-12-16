@@ -1794,4 +1794,82 @@ END: A DIFFERENCE IS ONLY AS EXACT AS THE THINGS IT SUBTRACTS</pre>
 <pre class="ascii">v0+18c  R4 (CI, AMD EPYC 7763, no AVX-512, Haswell BLAS) ~~> 21 RECORDS INSIDE THEIR CLASS, BLOCKING · 196 VERDICTS   LIT [C: CI]
         two runners, two CPU makers, one table ~~> the fingerprint says which is which
 END: THE NOTE IS NAMED, THE MACHINE IS NAMED, AND THE NUMBERS HOLD</pre>
+<!-- ===================== v0+19 · 2026-12-16 · appended (v0 to v0+18c above untouched) ===================== -->
+<header><h1>v0+19 · <b>where the note sits, derived</b> · how loud it is, not yet</h1>
+<div class="sub">full gate PASS · 201 verdicts · the strongest line is at Δ/2π to 0.1% at three biases · the π/Δ line is NOT second order · A1 survives on envelopes (−4.01) · CI pinned to Python 3.13 and ubuntu-24.04 · Lean: a residual ignores a shift, and is only as exact as its inputs</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+19</h2>
+<p><b>Why that note?</b> Each time the swap pauses on a gradient step, a little bit of the state leaks into a neighbour and swings back, like a swing pushed once: it comes back after one full swing. One full swing takes 2π/Δ. So when the step gets a bit shorter, the leftover leak goes up and down once per 2π/Δ. I predicted that number before running, and it came out right to a tenth of a percent at three different settings.</p>
+<p><b>The quiet note isn't explained.</b> I guessed the quiet note (half the period) comes from two leaks multiplying, so it should get much louder when the loud note does. It didn't: the loud note doubled, and the quiet one barely moved. That guess is in the graveyard. And the loud note itself got louder at bigger settings, when my formula said quieter. So: <i>where</i> the notes sit is understood, <i>how loud</i> they are isn't, and the board says so.</p>
+<p><b>The old law survives.</b> The rule "a longer ramp means much less wobble" (wobble ∝ T_R^−4) was measured on the quiet note. Measured again on the whole wobble, it's −4.01 instead of −4.12, the same law.</p>
+<p><b>Same computer, every time.</b> CI now uses a fixed Python and a fixed system image, and prints how close each kind of number came to its limit, so the limits can be tightened. The "too close to call" margin is now written down: the worst wobble, not the average. <b>The proof checker</b> shows that shifting all the numbers by the same amount doesn't change what's left after the fit, and that what's left is only as exact as the numbers it came from, however small it is.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+19</h3><div class="k">p 3, T_R 9, exact 3-level · peak by interpolated FFT over ±4e-3</div>
+<table>
+<tr><td>ε_off −8000</td><td>peak 1274.9 · Δ/2π 1273.2</td></tr>
+<tr><td>ε_off −16000</td><td>2548.2 · 2546.5</td></tr>
+<tr><td>ε_off −32000</td><td>5091.0 · 5093.0</td></tr>
+<tr><td>period 2π/Δ</td><td>to 0.1% <span class="st LIT">LIT</span></td></tr>
+<tr><td>π/Δ line ∝ (2π/Δ line)²</td><td>slope 0.22 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>T_R law on envelopes</td><td>−4.01 (was −4.12)</td></tr>
+<tr><td>tie-rule margin</td><td><b>envelope</b>, written first</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+19</b><div>v19 scorer 1 run (≈ 6 s) · Lean compile 2 · full gate 1 · CI 1 · ≈ 20 tool calls</div><div>wasted: one Lean compile (a shifted function wasn't unfolded before omega)</div><div>next: derive the line HEIGHTS, which needs the coupling to the upper singlet as a function of ε, not a constant g</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: the period test passed so cleanly it's tempting to trust the whole formula. The heights say the formula's prefactor is wrong. <i>Recorded (030).</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+19</h3><div class="k">calls before runs</div><table id="calls19"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace ResidualShift</b><div>resid_shift: an additive fit exact on constants → resid(P + c) = resid P</div><div>resid_error: inputs ±e → residual ±2e, whatever its size</div><div>concrete: third differences of i² + 7 and i² vanish alike</div><div>KnownBad20: value kept ✗ · error ≤ size·1e-9 ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"why the line is at 2π/Δ"</b> → <b>Rabi-type off-resonant leakage</b>: first-order (time-dependent) perturbation theory gives |a|² ∝ sin²(Δτ/2), the <b>Fourier-limited</b> transition probability for a square pulse.</div>
+<div><b>"pin the runner"</b> → a <b>hermetic</b> (or <b>reproducible</b>) build environment: fixed image, fixed interpreter, locked packages.</div>
+<div><b>"a residual is only as exact as its inputs"</b> → <b>catastrophic cancellation</b>: subtracting two nearly equal numbers keeps their absolute error and loses relative precision.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · predicted vs measured line</h3><div class="k">three biases: predicted Δ/2π (gold ring) and measured peak (dot); bar heights = the two lines' sizes · drag</div>
+<canvas id="q19c3" width="420" height="300"></canvas><div class="out" id="q19o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the leak of one turn</h3><div class="k">slide the turn's length change f: the first-order leak 2(g/Δ)²(1 − cos Δτ) traced live; period 2π/Δ</div>
+<canvas id="q19c4" width="420" height="190"></canvas><label>ε_off <select id="q19e"><option>-8000</option><option selected>-16000</option><option>-32000</option></select></label><label>f × 1e-4 <input type="range" id="q19f" min="0" max="40" value="8"></label><div class="out" id="q19o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · envelope vs ramp length</h3><div class="k">envelope at T_R 3 … 18 on log axes, with the −4.01 line · drag</div>
+<canvas id="q19c5" width="420" height="280"></canvas><div class="out" id="q19o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: the line heights, which the model doesn't explain</div></div>
+</div>
+<pre class="ascii" id="asc19"></pre>
+<script>
+"use strict";
+const Q19={"lines": {"-8000": {"fold": 15.791337296252742, "peak_freq": 1274.901162004367, "predicted_2pi": 1273.2396243126318, "line_2pi": 3.3395103837676427e-06, "line_pi": 4.0108650995550657e-07, "envelope": 3.935827591727836e-06}, "-16000": {"fold": 10.34441488767187, "peak_freq": 2548.2054128459117, "predicted_2pi": 2546.4791292590608, "line_2pi": 6.471487353561348e-06, "line_pi": 4.7034057560293656e-07, "envelope": 7.508852574833469e-06}, "-32000": {"fold": 7.729433083341042, "peak_freq": 5091.013528727411, "predicted_2pi": 5092.958198835018, "line_2pi": 7.833477519889884e-06, "line_pi": 4.82719707888819e-07, "envelope": 8.774957393042904e-06}}, "D1": true, "D2_slope": 0.2233738884093198, "D2": false, "A_env": {"3": 0.006130893100471435, "6": 3.1971960816501444e-05, "9": 2.367312828543966e-05, "12": 1.1034747888105656e-05, "18": 3.0648099386132444e-06}, "A_slope": -4.013204757253519, "A2": false, "A3": true};
+const CC19=[["D1","line at Δ/2π, 3%","LIT","0.1%"],["D2","π/Δ ∝ (2π/Δ)²","DEAD","slope 0.22"],["D3","KB π/Δ as loudest","PASS","50% off"],["A2","envelope law ≠ A1 by 0.3","DEAD","−4.01"],["A3","envelope falls < −2","LIT","−4.01"],["P1","CI: Py 3.13, glibc 2.39","AMB","CI"],["P2","residual moves &lt; 1e-12","AMB","CI"],["P3","CI passes","AMB","CI"],["P4","KB report flags 2×","PASS","2.00×"],["L71","resid_shift","LIT","Lean"],["L72","resid_error","LIT","Lean"],["L73","concrete","LIT","Lean"],["L74","KB20 rejected","PASS","2/2"]];
+document.getElementById("calls19").innerHTML=CC19.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q19K=Object.keys(Q19.lines);
+const q19c3=document.getElementById("q19c3"),q19x3=q19c3.getContext("2d");let q19r3=.5,q19d3=null;
+q19c3.onpointerdown=e=>q19d3=e.clientX;addEventListener("pointermove",e=>{if(q19d3===null)return;q19r3+=(e.clientX-q19d3)*.01;q19d3=e.clientX;q19draw3()});addEventListener("pointerup",()=>q19d3=null);
+function q19draw3(){const W=q19c3.width,H=q19c3.height;q19x3.clearRect(0,0,W,H);const P=p=>proj(p,q19r3,.3,W/2,H*.8,80),X=f=>(Math.log10(f)-3.4)*2.6;
+ Q19K.forEach((k,i)=>{const L=Q19.lines[k],z=0,x=X(L.predicted_2pi),b=P([x,0,-.4]),h1=P([x,(Math.log10(L.line_2pi)+7)*1.1,-.4]),b2=P([x,0,.4]),h2=P([x,(Math.log10(L.line_pi)+7)*1.1,.4]);
+  q19x3.strokeStyle="#ff7f45";q19x3.lineWidth=8;q19x3.beginPath();q19x3.moveTo(b[0],b[1]);q19x3.lineTo(h1[0],h1[1]);q19x3.stroke();q19x3.strokeStyle="#4fd1c5";q19x3.beginPath();q19x3.moveTo(b2[0],b2[1]);q19x3.lineTo(h2[0],h2[1]);q19x3.stroke();
+  const pr=P([x,0,0]),me=P([X(L.peak_freq),0,0]);q19x3.strokeStyle="#e8c070";q19x3.lineWidth=2;q19x3.beginPath();q19x3.arc(pr[0],pr[1],9,0,7);q19x3.stroke();q19x3.fillStyle="#f1e8f2";q19x3.shadowColor="#f1e8f2";q19x3.shadowBlur=10;q19x3.beginPath();q19x3.arc(me[0],me[1],4,0,7);q19x3.fill();q19x3.shadowBlur=0;q19x3.font="10px monospace";q19x3.fillText(k,pr[0]-18,pr[1]+22)});
+ q19x3.fillStyle="#aa9cae";q19x3.fillText("orange: 2π/Δ line · teal: π/Δ line · x: log frequency",8,14)}
+q19draw3();document.getElementById("q19o3").textContent="ε_off   peak/(Δ/2π)  2π/Δ line  π/Δ line\n"+Q19K.map(k=>{const L=Q19.lines[k];return `${k.padEnd(7)} ${(L.peak_freq/L.predicted_2pi).toFixed(4)}       ${L.line_2pi.toExponential(1)}    ${L.line_pi.toExponential(1)}`}).join("\n")+"\nwhere: derived ✓ · how loud: not (the 2π/Δ line grows, π/Δ stays)";
+const q19c4=document.getElementById("q19c4"),q19x4=q19c4.getContext("2d");
+function q19draw4(){const e=+document.getElementById("q19e").value,f0=+document.getElementById("q19f").value*1e-4,W=q19c4.width,H=q19c4.height,D=Math.sqrt(e*e+8);q19x4.clearRect(0,0,W,H);
+ const X=f=>20+f/4e-3*(W-40),Y=v=>H-25-v*(H-50)/2;q19x4.beginPath();for(let i=0;i<=600;i++){const f=i/600*4e-3,v=1-Math.cos(D*f);i?q19x4.lineTo(X(f),Y(v)):q19x4.moveTo(X(f),Y(v))}q19x4.strokeStyle="#ff7f45";q19x4.lineWidth=2;q19x4.stroke();
+ const v=1-Math.cos(D*f0);q19x4.fillStyle="#f1e8f2";q19x4.shadowColor="#ff7f45";q19x4.shadowBlur=12;q19x4.beginPath();q19x4.arc(X(f0),Y(v),6,0,7);q19x4.fill();q19x4.shadowBlur=0;
+ q19x4.fillStyle="#aa9cae";q19x4.font="10px monospace";q19x4.fillText("leak / 2(g/Δ)²   vs   f over 4e-3",20,14);
+ document.getElementById("q19o4").textContent=`Δ ${D.toFixed(1)} · period 2π/Δ = ${(2*Math.PI/D).toExponential(3)} → ${(D/2/Math.PI).toFixed(1)} per unit f\nat f ${f0.toExponential(1)}: leak = ${v.toFixed(3)} × 2(g/Δ)²\nthe period is the claim that passed; the prefactor (g/Δ)² is the one that failed`}
+["q19e","q19f"].forEach(i=>document.getElementById(i).oninput=q19draw4);q19draw4();
+const q19c5=document.getElementById("q19c5"),q19x5=q19c5.getContext("2d");let q19r5=.4,q19d5=null;
+q19c5.onpointerdown=e=>q19d5=e.clientX;addEventListener("pointermove",e=>{if(q19d5===null)return;q19r5+=(e.clientX-q19d5)*.01;q19d5=e.clientX;q19draw5()});addEventListener("pointerup",()=>q19d5=null);
+function q19draw5(){const W=q19c5.width,H=q19c5.height;q19x5.clearRect(0,0,W,H);const P=p=>proj(p,q19r5,.35,W/2,H*.8,85),T=Object.keys(Q19.A_env).map(Number),X=t=>(Math.log10(t)-.85)*3.2-1.6,Y=a=>(Math.log10(a)+6)*.75;
+ q19x5.beginPath();T.forEach((t,i)=>{const q=P([X(t),Y(Q19.A_env[t]),0]);i?q19x5.lineTo(q[0],q[1]):q19x5.moveTo(q[0],q[1])});q19x5.strokeStyle="#ff7f45";q19x5.lineWidth=2;q19x5.stroke();
+ const a0=Q19.A_env[9];q19x5.setLineDash([4,4]);q19x5.beginPath();[3,18].forEach((t,i)=>{const q=P([X(t),Y(a0*Math.pow(t/9,Q19.A_slope)),.02]);i?q19x5.lineTo(q[0],q[1]):q19x5.moveTo(q[0],q[1])});q19x5.strokeStyle="#e8c070";q19x5.stroke();q19x5.setLineDash([]);
+ T.forEach(t=>{const q=P([X(t),Y(Q19.A_env[t]),0]),g=P([X(t),0,0]);q19x5.strokeStyle="rgba(170,156,174,.3)";q19x5.beginPath();q19x5.moveTo(g[0],g[1]);q19x5.lineTo(q[0],q[1]);q19x5.stroke();q19x5.fillStyle="#ff7f45";q19x5.shadowColor="#ff7f45";q19x5.shadowBlur=10;q19x5.beginPath();q19x5.arc(q[0],q[1],5,0,7);q19x5.fill();q19x5.shadowBlur=0;q19x5.fillStyle="#f1e8f2";q19x5.font="10px monospace";q19x5.fillText("T_R "+t,g[0]-14,g[1]+14)});
+ q19x5.fillStyle="#aa9cae";q19x5.fillText("dashed: slope "+Q19.A_slope.toFixed(2)+" through T_R 9",8,14)}
+q19draw5();document.getElementById("q19o5").textContent="T_R  envelope\n"+Object.entries(Q19.A_env).map(([t,a])=>`${t.padStart(3)}  ${a.toExponential(2)}`).join("\n")+`\nslope ${Q19.A_slope.toFixed(2)} on envelopes vs −4.12 on the old fit`;
+document.getElementById("asc19").textContent=
+`v0+19 NUMBERING: each line is numbered by the frequency it is about, in units of Δ/2π
+1      THE LOUD LINE ~~> AT Δ/2π: 1.001 · 1.001 · 1.000 AT THREE BIASES · FIRST-ORDER LEAK PER TURN   D1 LIT
+1.1    ITS HEIGHT GROWS WITH |ε_off| WHILE (g/Δ)² SAYS IT SHRINKS ~~> PREFACTOR UNEXPLAINED          [nobody asked]
+2      THE QUIET LINE ~~> NOT THE SQUARE OF THE LOUD ONE (SLOPE 0.22)                                D2 DEAD · 030
+2.1    KNOWN-BAD: π/Δ AS THE LOUDEST ~~> 50% OFF EVERYWHERE                                          D3 PASS
+0      T_R LAW ON ENVELOPES ~~> −4.01 (WAS −4.12 ON THE QUIET LINE): THE LAW SURVIVES               A2 DEAD · A3 LIT
+—      CI: PYTHON 3.13 · UBUNTU 24.04 · A REPORT OF HOW CLOSE EACH CLASS CAME TO ITS LIMIT          P1–P3 → CI · P4 PASS
+—.1    TIE-RULE MARGIN = THE ENVELOPE, WRITTEN BEFORE THE NEXT COMPARISON
+Σ      LEAN: A RESIDUAL IGNORES A SHIFT, AND IS ONLY AS EXACT AS ITS INPUTS                         LIT
+END: WHERE A NOTE SITS AND HOW LOUD IT IS ARE TWO DIFFERENT CLAIMS`;
+</script>
 </body></html>

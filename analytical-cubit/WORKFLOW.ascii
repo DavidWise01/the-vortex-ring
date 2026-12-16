@@ -239,3 +239,14 @@ T130 CI        ~~> run 49847719729: fingerprint LIT (glibc 2.43, Python 3.14.4);
 T131 CI        ~~> run 49849604514 on AMD EPYC 7763 (Haswell BLAS): CLEAN PASS blocking, 196 verdicts ~~> R4 LIT
 SCOREBOARD v0+18 (final): caught by a control 3 (the spectrum; CI on R1; the fingerprint naming two machines) · caught by a person 1 (the discarded first run) · retracted LIT 0 · verdicts narrowed 1 (p 4)
 The board cannot see: why the loud line sits at 2π/Δ, and whether Python/glibc pins would shrink the residual class.
+
+---- v0+19 · 2026-12-16 · appended ----
+T132 derive    ~~> first-order leak per turn: |a|² ∝ 1 − cos Δτ, τ = τ₀ + f ~~> period 2π/Δ; peak/(Δ/2π) 1.001 · 1.001 · 1.000 ~~> D1 LIT
+T133 heights   ~~> π/Δ line flat (4.0e-7 → 4.8e-7) while 2π/Δ doubles: not second order ~~> D2 DEAD · 030
+[nobody asked] T134 ~~> the 2π/Δ line GROWS with |ε_off|; (g/Δ)² would shrink it. The prefactor is unexplained
+T135 A1        ~~> on envelopes the T_R law is −4.01 (fits gave −4.12) ~~> A2 DEAD, A3 LIT: the law survives the instrument change
+T136 CI        ~~> ubuntu-24.04 + setup-python 3.13; a per-class tightness report (advisory) + its known-bad (P4 PASS); path filter fixed
+T137 margin    ~~> tests/floor.py: MARGIN = "envelope", written before any comparison
+T138 Lean      ~~> ResidualShift: resid_shift, resid_error (±2e), third differences; KnownBad20 2/2
+SCOREBOARD v0+19: caught by a control 1 (D2's measurement) · caught by a person 1 (the workflow path filter) · retracted LIT 0
+The board cannot see: the line heights' dependence on ε (needs the ε-dependent coupling), and P1–P3 until CI runs.

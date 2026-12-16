@@ -1,14 +1,17 @@
 name: dot-gate
 on:
   push:
-    paths: ["analytical-cubit/**", ".github/workflows/analytical-dot-gate.yml"]
+    paths: ["analytical-cubit/**", ".github/workflows/analytical-cubit-gate.yml"]
   pull_request:
     paths: ["analytical-cubit/**"]
 jobs:
   gate:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04   # v0+19: pinned image (glibc 2.39)
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5   # v0+19: pinned Python
+        with:
+          python-version: "3.13"
       - name: install Lean 4.34.0
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
@@ -29,3 +32,7 @@ jobs:
           python3 analytical-cubit/scripts/check_clean.py --self-test
           python3 analytical-cubit/scripts/check_clean.py --self-test-fold
           python3 analytical-cubit/scripts/check_clean.py --self-test-undeclared
+      - name: how tight could each class be (v0+19, advisory report)
+        run: |
+          python3 analytical-cubit/scripts/check_clean.py --report
+          python3 analytical-cubit/scripts/check_clean.py --self-test-report

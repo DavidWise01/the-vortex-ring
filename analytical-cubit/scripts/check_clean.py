@@ -78,6 +78,38 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-fold":
         d = json.loads(orig); d["powers"]["3"]["fold"] *= 1.01; json.dump(d, open(f, "w"), indent=1); rc = check()
     finally: open(f, "w").write(orig)
     print("SELF-TEST (fold +1%):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+def report(path_filter=None):
+    """v0+19: for each precision class, the largest move seen against the committed records, absolute and as a fraction of its tolerance"""
+    load_prec(); best = {}
+    for p in sorted(os.listdir(os.path.join(ROOT, "records"))):
+        if not (p.startswith("results-") and p.endswith(".json")): continue
+        try: head = json.loads(git("show", f"HEAD:analytical-cubit/records/{p}"))
+        except Exception: continue
+        now = json.load(open(os.path.join(ROOT, "records", p)))
+        def walk(a, b, path):
+            if isinstance(a, dict) and isinstance(b, dict):
+                for k in a:
+                    if k in b: walk(a[k], b[k], f"{path}.{k}")
+            elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b):
+                for i, (x, y) in enumerate(zip(a, b)): walk(x, y, f"{path}[{i}]")
+            elif isinstance(a, (int, float)) and isinstance(b, (int, float)) and not isinstance(a, bool):
+                cls, t = tol_for(p, path); d = abs(a - b)
+                if t.get("none") or d == 0: return
+                tol = t.get("abs", 0) + t.get("rel", 0) * max(abs(a), abs(b)); q = d / tol if tol else float("inf")
+                if q > best.get(cls, (0, 0, ""))[0]: best[cls] = (q, d, p + path)
+        walk(head, now, "")
+    for cls, (q, d, where) in sorted(best.items()): print(f"REPORT {cls:14s} largest move {d:.2e} = {q:.2e} × its tolerance  ({where})")
+    if not best: print("REPORT: no number moved")
+    return best
+if len(sys.argv) > 1 and sys.argv[1] == "--report":
+    report(); sys.exit(0)
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-report":
+    # v0+19 P4: a residual moved by 2× its class tolerance must show up as > 1 × tolerance in the report
+    f = os.path.join(ROOT, "records", "results-v0p18.json"); orig = open(f).read()
+    try:
+        d = json.loads(orig); d["rows"]["p3"]["envelope"] += 2e-9; json.dump(d, open(f, "w"), indent=1); b = report()
+    finally: open(f, "w").write(orig)
+    good = b.get("residual", (0,))[0] > 1.5; print("SELF-TEST (residual moved 2× tolerance):", "PASS (reported)" if good else "FAIL (missed)"); sys.exit(0 if good else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-undeclared":
     # v0+17 V4: a number no rule names is exact; moving it by 1 part in a million must fail
     f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()

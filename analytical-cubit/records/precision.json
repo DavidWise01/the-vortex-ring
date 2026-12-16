@@ -132,6 +132,18 @@
    "path": "\\.(envelope|envelope_shifted\\[\\d\\]|rms_amp|line_2pi_over_D|line_pi_over_D)$",
    "class": "residual",
    "why": "residuals of P"
+  },
+  {
+   "file": "results-v0p19\\.json$",
+   "path": "\\.(line_2pi|line_pi|envelope)$|^\\.A_env\\.",
+   "class": "residual",
+   "why": "v0+19: residuals of P and their FFT lines"
+  },
+  {
+   "file": "results-v0p19\\.json$",
+   "path": "\\.peak_freq$|^\\.D2_slope$|^\\.A_slope$",
+   "class": "fit",
+   "why": "v0+19: interpolated FFT peak and log-log slopes of residuals"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

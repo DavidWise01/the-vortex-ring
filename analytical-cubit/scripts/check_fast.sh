@@ -7,7 +7,7 @@
 #  F4 the scorers that each finish under 15 s (timed v0+8): v0 0.2 s, v0+5 8.4 s, v0+7 10.8 s
 # Usage: check_fast.sh [--coverage-only]
 set -u; cd "$(dirname "$0")/../lean"; fail=0
-KB_LIST="KnownBad1 KnownBad2 KnownBad3 KnownBad4 KnownBad5 KnownBad6 KnownBad7 KnownBad8 KnownBad9 KnownBad10 KnownBad11 KnownBad12 KnownBad13 KnownBad14 KnownBad15 KnownBad16 KnownBad17 KnownBad18 KnownBad19"
+KB_LIST="KnownBad1 KnownBad2 KnownBad3 KnownBad4 KnownBad5 KnownBad6 KnownBad7 KnownBad8 KnownBad9 KnownBad10 KnownBad11 KnownBad12 KnownBad13 KnownBad14 KnownBad15 KnownBad16 KnownBad17 KnownBad18 KnownBad19 KnownBad20"
 miss=0; for f in KnownBad*.lean; do n=${f%.lean}; grep -qw "$n" <<<"$KB_LIST" || { echo "F0 MISSING from fast gate: $n"; miss=$((miss+1)); }; done
 echo "F0 coverage: $(ls KnownBad*.lean | wc -l) known-bads on disk, $miss missing from the list (must be 0)"; [ $miss = 0 ] || fail=1
 if [ "${1:-}" = "--coverage-only" ]; then [ $fail = 0 ] && echo "FAST COVERAGE: PASS" || { echo "FAST COVERAGE: FAIL"; exit 1; }; exit 0; fi
@@ -42,7 +42,7 @@ open Lean in
 LEAN
 ax=$(LEAN_PATH=$PWD lean /tmp/axf_$$.lean 2>&1); grep OUTSIDE <<<"$ax"; set -- $(grep -oE 'AXSUM [0-9]+ [0-9]+' <<<"$ax" | cut -d' ' -f2-)
 echo "F3b axioms: theorems=${1:-?} outside-the-basics=${2:-?}"; [ "${1:-0}" -gt 0 ] && [ "${2:-1}" = 0 ] || fail=1
-for s in run_calls.py run_calls_v5.py run_calls_v7.py run_calls_v11.py run_calls_v12.py run_calls_v14.py run_calls_v15.py run_calls_v16.py run_calls_v17.py precision_probe.py run_calls_v18.py; do r=$(python3 ../tests/$s 2>&1); rc=$?; echo "F4 $s: $(tail -1 <<<"$r")"; [ $rc = 0 ] || fail=1; done
+for s in run_calls.py run_calls_v5.py run_calls_v7.py run_calls_v11.py run_calls_v12.py run_calls_v14.py run_calls_v15.py run_calls_v16.py run_calls_v17.py precision_probe.py run_calls_v18.py run_calls_v19.py; do r=$(python3 ../tests/$s 2>&1); rc=$?; echo "F4 $s: $(tail -1 <<<"$r")"; [ $rc = 0 ] || fail=1; done
 rm -f /tmp/axf_$$.lean Dot.olean Dot.ilean
 el=$(( $(date +%s) - t0 ))
 if [ "$idle" = 1 ]; then

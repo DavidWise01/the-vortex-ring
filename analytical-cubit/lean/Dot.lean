@@ -865,3 +865,40 @@ theorem split (q x y : Nat) (hq : 0 < q) (hb : (x / q + 1) * q ≤ y) : x / q < 
 theorem concrete : 13 / 10 = 18 / 10 ∧ 19 / 10 ≠ 20 / 10 ∧ 20 - 19 < 10 := by decide
 
 end RoundAgree
+
+/-! ## v0+19 · ResidualShift: a fit's residual ignores a constant shift, and is only as exact as its inputs. -/
+namespace ResidualShift
+
+/-- a fit: additive, and exact on constants (a least-squares quadratic is both) -/
+structure Fit where
+  fit : (Nat → Int) → (Nat → Int)
+  add : ∀ (P Q : Nat → Int) (i : Nat), fit (fun j => P j + Q j) i = fit P i + fit Q i
+  const : ∀ (c : Int) (i : Nat), fit (fun _ => c) i = c
+
+def resid (F : Fit) (P : Nat → Int) (i : Nat) : Int := P i - F.fit P i
+
+/-- L71: shifting P by a constant leaves the residual unchanged -/
+theorem resid_shift (F : Fit) (P : Nat → Int) (c : Int) (i : Nat) :
+    resid F (fun j => P j + c) i = resid F P i := by
+  unfold resid
+  have h := F.add P (fun _ => c) i
+  rw [F.const c i] at h
+  rw [h]
+  show P i + c - (F.fit P i + c) = P i - F.fit P i
+  omega
+
+/-- L72: inputs known to ±e each → the residual is known to ±2e; its own size doesn't enter -/
+theorem resid_error (p f d1 d2 e : Int) (h1 : -e ≤ d1 ∧ d1 ≤ e) (h2 : -e ≤ d2 ∧ d2 ≤ e) :
+    -(2 * e) ≤ ((p + d1) - (f + d2)) - (p - f) ∧ ((p + d1) - (f + d2)) - (p - f) ≤ 2 * e := by
+  obtain ⟨a, b⟩ := h1; obtain ⟨c, d⟩ := h2
+  refine ⟨?_, ?_⟩ <;> omega
+
+/-- third difference on a grid: the residual of a quadratic -/
+def d3 (P : Nat → Int) (i : Nat) : Int := P (i + 3) - 3 * P (i + 2) + 3 * P (i + 1) - P i
+
+/-- L73: i² + 7 and i² have the same (zero) third differences at i = 0..4 -/
+theorem concrete :
+    (List.range 5).map (d3 (fun j => (j : Int) * j + 7)) = (List.range 5).map (d3 (fun j => (j : Int) * j)) ∧
+    (List.range 5).map (d3 (fun j => (j : Int) * j)) = [0, 0, 0, 0, 0] := by decide
+
+end ResidualShift
