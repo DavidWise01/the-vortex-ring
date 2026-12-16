@@ -81,3 +81,6 @@ Converged operating point: **p 3, fold 10.418, P 0.999861, envelope 4.4e-6** (np
 This machine was ALREADY on the Haswell kernel (the v0+18 fingerprint said so); CI's Intel runners default to SkylakeX, the AVX-512
 kernel that disagrees with every other. So the records match the common kernel, and pinning Haswell in CI should close the gap. S6, S7: CI.
 **Rec 3.** L79 · L80 · L81 **LIT** · L82 **PASS** (KnownBad22 2/2). Axioms: propext, Quot.sound (436 theorems).
+**S6 LIT, S7 LIT** (CI run 49873284427, Intel Xeon 6975P-C, OPENBLAS Haswell kernel). CLEAN PASS with **0 tracked records rewritten**:
+CI reproduced every record **bit-for-bit**. Exact class 0 (was 0.93×), residual class 0 (was 4.3e-10); report: no number moved (the one
+2.00× line is the P4 self-test's planted fault). Every last-digit difference since v0+16 was the AVX-512 kernel.

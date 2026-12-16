@@ -276,3 +276,5 @@ T154 Lean      ~~> StepError: total_le, halve, concrete; KnownBad22 (8 vs 14) 2/
 [nobody asked] T155 ~~> p 4's fold wanders (10.95 → 8.81 → 8.70) because its P maximum is flat; its TIE is the stable fact, not its fold
 SCOREBOARD v0+21: caught by a control 2 (the accuracy check at 4000; the 3-kernel probe) · caught by a person 1 (SkylakeX can't run on AMD) · retracted LIT 0
 The board cannot see: the older records (v0+8 … v0+20) at the converged step; they still carry the nper-1000 bias.
+T156 CI        ~~> run 49873284427 (Xeon 6975P-C, Haswell pinned): 0 records rewritten, bit-for-bit ~~> S6 S7 LIT [C: CI]
+SCOREBOARD v0+21 (final): caught by a control 3 (accuracy check at 4000; 3-kernel probe; CI bit-identity) · caught by a person 1 (SkylakeX on AMD) · retracted LIT 0
