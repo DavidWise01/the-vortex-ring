@@ -162,6 +162,24 @@
    "path": "^\\.step_fold_P\\.\\d+\\[0\\]$",
    "class": "optimizer",
    "why": "folds"
+  },
+  {
+   "file": "results-v0p21\\.json$",
+   "path": "\\.(fold|fold_1000|f\\d+)$",
+   "class": "optimizer",
+   "why": "v0+21: folds"
+  },
+  {
+   "file": "results-v0p21\\.json$",
+   "path": "\\.(envelope|env_1000)$",
+   "class": "residual",
+   "why": "v0+21: envelopes"
+  },
+  {
+   "file": "results-v0p21b\\.json$",
+   "path": "^\\.spread\\.",
+   "class": "noise",
+   "why": "v0+21: differences between kernels ARE the last bits; only their size class is claimed (by the S verdicts)"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

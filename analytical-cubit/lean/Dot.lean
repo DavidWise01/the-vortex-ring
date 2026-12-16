@@ -927,3 +927,33 @@ def radd (a b : Nat) : Nat := rnd (a + b)
 theorem rounded_grouping : radd (radd 5 6) 90 = 100 ∧ radd 5 (radd 6 90) = 90 := by decide
 
 end Grouping
+
+/-! ## v0+21 · StepError: a stepped evolution's error, in scaled ℕ units. Per step, phase x = Δ·dt and angle jump j give error ≤ x²·j/2. -/
+namespace StepError
+
+def bound (x j : Nat) : Nat := x * x * j / 2
+
+def sumL : List Nat → Nat | [] => 0 | a :: as => a + sumL as
+
+/-- L79: if each step's error is within its bound, the total error is within the total bound -/
+theorem total_le : ∀ (e b : List Nat), e.length = b.length → (∀ i, e.getD i 0 ≤ b.getD i 0) → sumL e ≤ sumL b
+  | [], [], _, _ => Nat.le_refl 0
+  | x :: xs, y :: ys, hl, h => by
+    have h0 := h 0
+    have ht : sumL xs ≤ sumL ys := total_le xs ys (Nat.succ.inj hl) (fun i => h (i + 1))
+    simp only [List.getD_cons_zero] at h0
+    simp only [sumL]; omega
+  | [], _ :: _, hl, _ => absurd hl (Nat.succ_ne_zero _).symm
+  | _ :: _, [], hl, _ => absurd hl (Nat.succ_ne_zero _)
+
+/-- L80: halving the phase per step quarters the bound (exact when y²·j is even) -/
+theorem halve (y j : Nat) (h : (y * y * j) % 2 = 0) : bound (2 * y) j = 4 * bound y j := by
+  unfold bound
+  have e : 2 * y * (2 * y) * j = 4 * (y * y * j) := by
+    rw [show 2 * y * (2 * y) = 4 * (y * y) by rw [Nat.mul_mul_mul_comm]]; rw [Nat.mul_assoc]
+  rw [e]; omega
+
+/-- L81: x 4, j 6 → 48; x 2, j 6 → 12 -/
+theorem concrete : bound 4 6 = 48 ∧ bound 2 6 = 12 := by decide
+
+end StepError

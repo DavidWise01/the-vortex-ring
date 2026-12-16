@@ -6,6 +6,7 @@
 #  4  the simulator scores A1-A8, including 3 known-bads that must make noise
 
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1   # v0+20 Rec 2: single-threaded maths everywhere
+export OPENBLAS_CORETYPE=Haswell   # v0+21 Rec 2: the AVX-512 kernel disagrees with every other kernel by ~1e-9; pin the common one
 set -u; cd "$(dirname "$0")/../lean"; fail=0
 command -v lean >/dev/null || { echo "0 NO LEAN ON PATH: nothing can be checked"; echo "GATE: FAIL"; exit 1; }
 out=$(lean -o Dot.olean Dot.lean 2>&1); e=$(grep -c ': error' <<<"$out"); w=$(grep -c ': warning' <<<"$out")
@@ -52,6 +53,8 @@ kbo20=$(LEAN_PATH=$PWD lean KnownBad20.lean 2>&1); kb20=$(grep -c ': error' <<<"
 echo "2t known-bad v0+19 (a residual is as exact as its own size): errors=$kb20 by-decide=$kd20 (must be 2 and 2)"; [ "$kb20" = 2 ] && [ "$kd20" = 2 ] || fail=1   # v0+19
 kbo21=$(LEAN_PATH=$PWD lean KnownBad21.lean 2>&1); kb21=$(grep -c ': error' <<<"$kbo21"); kd21=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo21")
 echo "2u known-bad v0+20 (rounded addition is associative): errors=$kb21 by-decide=$kd21 (must be 2 and 2)"; [ "$kb21" = 2 ] && [ "$kd21" = 2 ] || fail=1   # v0+20
+kbo22=$(LEAN_PATH=$PWD lean KnownBad22.lean 2>&1); kb22=$(grep -c ': error' <<<"$kbo22"); kd22=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo22")
+echo "2v known-bad v0+21 (a finer step never changes the answer): errors=$kb22 by-decide=$kd22 (must be 2 and 2)"; [ "$kb22" = 2 ] && [ "$kd22" = 2 ] || fail=1   # v0+21
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -98,5 +101,7 @@ echo "4w precision probe v0+17b (the fit's precision, measured by perturbation):
 echo "4x simulator calls v0+18 (the ripple as an envelope over the fold's class):"; sim18=$(python3 ../tests/run_calls_v18.py); rc18=$?; sed 's/^/   /' <<<"$sim18"; [ $rc18 = 0 ] || fail=1   # v0+18
 echo "4y simulator calls v0+19 (why 2π/Δ; A1 on envelopes):"; sim19=$(python3 ../tests/run_calls_v19.py); rc19=$?; sed 's/^/   /' <<<"$sim19"; [ $rc19 = 0 ] || fail=1   # v0+19
 echo "4z simulator calls v0+20 (line heights from the ramp; the step-size artifact):"; sim20=$(python3 ../tests/run_calls_v20.py); rc20=$?; sed 's/^/   /' <<<"$sim20"; [ $rc20 = 0 ] || fail=1   # v0+20
+echo "4aa simulator calls v0+21 (operating point at a converged step; step-halving accuracy check):"; sim21=$(python3 ../tests/run_calls_v21.py); rc21=$?; sed 's/^/   /' <<<"$sim21"; [ $rc21 = 0 ] || fail=1   # v0+21
+echo "4ab kernel probe v0+21 (the 0.93x leaf across forced kernels):"; sim21b=$(python3 ../tests/run_calls_v21b.py); rc21b=$?; sed 's/^/   /' <<<"$sim21b"; [ $rc21b = 0 ] || fail=1   # v0+21
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

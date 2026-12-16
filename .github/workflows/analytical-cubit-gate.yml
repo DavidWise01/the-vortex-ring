@@ -10,6 +10,7 @@ jobs:
     env:
       OPENBLAS_NUM_THREADS: "1"   # v0+20 Rec 2
       OMP_NUM_THREADS: "1"
+      OPENBLAS_CORETYPE: Haswell   # v0+21 Rec 2
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5   # v0+19: pinned Python

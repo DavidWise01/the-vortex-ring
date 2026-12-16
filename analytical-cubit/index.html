@@ -1962,4 +1962,81 @@ END: A NUMBER THAT AGREES WITH ITSELF HAS PASSED ONLY THE FIRST TEST`;
         threads aren't the cause, here or on CI · what's left: the CPU model itself
         values pass, blocking · 207 verdicts identical                                                    [C: CI]
 END: THREE SUSPECTS RULED OUT: LIBRARY VERSIONS, THE ENVIRONMENT, THE THREAD COUNT</pre>
+<!-- ===================== v0+21 · 2026-12-16 · appended (v0 to v0+20b above untouched) ===================== -->
+<header><h1>v0+21 · <b>the operating point, rebuilt on a ruler that holds</b> · and the odd computer out</h1>
+<div class="sub">full gate PASS · 221 verdicts · converged p 3: fold 10.418, P 0.999861 · every verdict survives (3 LIT, p 4 TIE) · the gate now fails if halving the step moves the fold &gt; 1e-3 · the 0.93× leaf was the AVX-512 kernel, now pinned out · Lean: a step's error ≤ (Δ·dt)²·j/2</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+21</h2>
+<p><b>Measured again, carefully.</b> Last time we learned the simulator's steps were too big. So we redid the important numbers with small steps: where the best setting is, how good it is, and how big its wobble is. The best setting moved a little (10.344 → 10.418), but every decision stayed the same. Power 3 still wins against power 2, the old default and the Hann ramp. Power 4 is still too close to call.</p>
+<p><b>A rule that checks the ruler.</b> Now the checks fail if making the steps twice as small moves the best setting by more than a thousandth. The first time I tried it, it <i>failed</i>: the steps I'd called small enough last time weren't small enough for this number. The wobble had settled, but the best setting hadn't. Twice-as-small steps again, and it passed.</p>
+<p><b>The odd computer out.</b> One stubborn number kept coming out slightly different on the test computers. I guessed it was a limit of the arithmetic itself, and three quick checks even agreed. Then I removed one kind of maths engine from the comparison and the difference vanished. One engine, the fancy AVX-512 one that some test computers use, gives slightly different answers from all the others. So now every computer is told to use the common engine.</p>
+<p><b>The proof checker</b> shows that the total error of many steps is at most the sum of each step's limit, that halving the step cuts each limit by four, and it rejects "smaller steps never change the answer" (8 vs 14).</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+21</h3><div class="k">ε_off −16000, T_R 9 · nper 8000 (halving moves the p 3 fold 6.7e-4)</div>
+<table>
+<tr><td><b>p 3</b></td><td><b>fold 10.418 · P 0.999861</b></td></tr>
+<tr><td>p 3 vs p 1.5 · p 2 · Hann</td><td>LIT · LIT · LIT <span class="st LIT">LIT</span></td></tr>
+<tr><td>p 3 vs p 4</td><td>TIE <span class="st LIT">LIT</span></td></tr>
+<tr><td>accuracy at nper 4000</td><td>2.6e-3 <span class="st DEAD">FAIL</span></td></tr>
+<tr><td>accuracy at nper 8000</td><td>6.7e-4 <span class="st LIT">PASS</span></td></tr>
+<tr><td>conditioning floor</td><td>never reached <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>non-AVX-512 kernels agree</td><td>to 1e-13</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+21</b><div>rebuild scorer 2 runs (≈ 13–17 s) · step ladder 1 · kernel probe 2 · Lean compile 1 · full gate 1 · CI 1 · ≈ 25 tool calls</div><div>wasted: the rebuild at nper 4000 (its accuracy check failed); the first kernel probe (SkylakeX in the sample hid the cause)</div><div>next: rebuild the older records (v0+8 … v0+20) at nper 8000, or mark each with its step</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents: v0+20 called nper 4000 "converged" on the line's height. The fold needed twice that. Convergence is per quantity. <i>Recorded.</i></div>
+<div>W5 notes: p 4's maximum is too flat to place to 0.1 (C10 DEAD); its TIE is the honest verdict.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+21</h3><div class="k">calls before runs · two rounds each</div><table id="calls21"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace StepError</b><div>total_le: each step within its bound → total within the total bound</div><div>halve: bound(2y, j) = 4·bound(y, j)</div><div>concrete: bound 4 6 = 48, bound 2 6 = 12</div><div>KnownBad22: finer = same ✗ (8 vs 14) · zero bound ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"halving the step must not move the fold"</b> → a <b>step-doubling (Richardson) convergence test</b>; the fold's error falling ×4 per halving is <b>second-order convergence</b>, which the midpoint propagator should give.</div>
+<div><b>"the odd kernel"</b> → <b>ISA-dependent floating point</b>: FMA/AVX-512 code paths change rounding. Pinning one is <b>kernel pinning</b>.</div>
+<div><b>"a bound nobody reaches"</b> → an <b>a priori bound</b> vs the <b>observed error</b>; a bound can't identify a cause.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the fold vs the step</h3><div class="k">p 3 fold at nper 1000 … 16000 (and the 1e-3 band around the converged value) · drag</div>
+<canvas id="q21c3" width="420" height="300"></canvas><div class="out" id="q21o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · tie rule at the converged step</h3><div class="k">pick a rival: ΔP against p 3 and the envelope margin, from the converged records</div>
+<canvas id="q21c4" width="420" height="170"></canvas><label>rival <select id="q21r"><option>p4</option><option>p2</option><option>p1.5</option><option>d3hann</option></select></label><div class="out" id="q21o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · four kernels, four points</h3><div class="k">P at f 12 … 26 under each forced kernel, offsets from the mean · log height · drag</div>
+<canvas id="q21c5" width="420" height="280"></canvas><div class="out" id="q21o5"></div>
+<div class="orn">ORNAMENT: the glow · the SkylakeX row is the first probe's (kept for the picture; the gate drops it)</div></div>
+</div>
+<pre class="ascii" id="asc21"></pre>
+<script>
+"use strict";
+const Q21={"rows": {"p1.5": {"fold": 11.978619063474614, "P": 0.9998068315758849, "envelope": 3.188411403787228e-07, "fold_1000": 11.976801069170358, "env_1000": 3.2941237282368974e-07}, "p2": {"fold": 11.242227915352062, "P": 0.999835809334926, "envelope": 6.748910919007756e-08, "fold_1000": 11.242883558918107, "env_1000": 1.563228038126141e-07}, "p3": {"fold": 10.418236257024983, "P": 0.999860756963845, "envelope": 4.4147254787407775e-06, "fold_1000": 10.34441488767187, "env_1000": 8.041832704863694e-06}, "p4": {"fold": 8.703715966091368, "P": 0.9997397699304239, "envelope": 0.00016035130612757076, "fold_1000": 10.947700768299685, "env_1000": 0.00016572004240533733}, "d3hann": {"fold": 14.706048039626705, "P": 0.9997392575868894, "envelope": 5.082886487373095e-06, "fold_1000": 14.70640899594855, "env_1000": 4.707609148835168e-06}}, "ties": {"p1.5": "LIT", "p2": "LIT", "d3hann": "LIT", "p4": "TIE"}, "C1": true, "C2": true, "C3": false, "C4": false, "C9": true, "C10": false, "C5": false, "accuracy": {"f8000": 10.418236257024983, "f16000": 10.418903835173637, "f1000": 10.34441488767187, "f2000": 10.405910380288764}, "C8": true},Q21B={"spread": {"-4000": {"12.0": 1.3162804179955856e-12, "20.0": 2.4924506902834764e-13, "25.75": 7.400746682151293e-13, "26.0": 8.872902412804251e-13}, "-16000": {"12.0": 4.880540416252188e-13, "20.0": 3.352873534367973e-14, "25.75": 2.284838984678572e-13, "26.0": 1.773026170326375e-13}}, "bound": {"-4000": 1.1161179193627623e-09, "-16000": 4.464471677451049e-09}, "S1": true, "S2": true, "S3": false},Q21F={"1000":10.344,"2000":Q21.accuracy.f2000,"4000":10.416,"8000":Q21.accuracy.f8000,"16000":Q21.accuracy.f16000};
+const Q21S={"SkylakeX vs rest at 25.75":9.2e-10,"Haswell/Sandy/Prescott at 25.75":2.3e-13};
+const CC21=[["C1","p 3 beats 1.5 / 2 / Hann","LIT","3/3"],["C2","p 4 stays TIE","LIT","TIE"],["C3","envelope order holds","DEAD","Hann↔p3"],["C4","every fold moves &gt; 0.01","DEAD","p3, p4 only"],["C5","envelopes 0.3–0.8×","DEAD","0.43–1.08"],["C6","accuracy at nper 4000","DEAD","2.6e-3"],["C7","KB old step","PASS","6.1e-2"],["C8","accuracy at nper 8000","LIT","6.7e-4"],["C9","verdicts at 8000","LIT","same"],["C10","p 4 fold within 0.1","DEAD","8.70"],["C11","ACCURACY (gate)","PASS","6.7e-4"],["S1","spread ≤ bound","LIT","trivially"],["S2","not a spot","LIT","—"],["S3","spread ∝ |ε_off|","DEAD","×0.2"],["S4","KB same kernel twice = 0","PASS","0"],["S5","Haswell switch visible","DEAD","no move"],["S6","CI exact &lt; 0.01×","AMB","CI"],["S7","CI residual &lt; 1e-11","AMB","CI"],["L79","total_le","LIT","Lean"],["L80","halve","LIT","Lean"],["L81","concrete","LIT","Lean"],["L82","KB22 rejected","PASS","2/2"]];
+document.getElementById("calls21").innerHTML=CC21.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]==="FAIL"?"DEAD":c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q21c3=document.getElementById("q21c3"),q21x3=q21c3.getContext("2d");let q21r3=.5,q21d3=null;
+q21c3.onpointerdown=e=>q21d3=e.clientX;addEventListener("pointermove",e=>{if(q21d3===null)return;q21r3+=(e.clientX-q21d3)*.01;q21d3=e.clientX;q21draw3()});addEventListener("pointerup",()=>q21d3=null);
+function q21draw3(){const W=q21c3.width,H=q21c3.height;q21x3.clearRect(0,0,W,H);const P=p=>proj(p,q21r3,.3,W/2,H*.75,85),K=Object.keys(Q21F),X=n=>(Math.log2(+n)-12)*.75,fc=Q21F["16000"],Y=f=>(f-10.33)*22;
+ [[fc-1e-3,fc+1e-3]].forEach(([a,b])=>{const p1=P([X(1000),Y(a),0]),p2=P([X(16000),Y(a),0]),p3=P([X(16000),Y(b),0]),p4=P([X(1000),Y(b),0]);q21x3.fillStyle="rgba(126,226,168,.25)";q21x3.beginPath();q21x3.moveTo(p1[0],p1[1]);q21x3.lineTo(p2[0],p2[1]);q21x3.lineTo(p3[0],p3[1]);q21x3.lineTo(p4[0],p4[1]);q21x3.fill()});
+ q21x3.beginPath();K.forEach((n,i)=>{const q=P([X(n),Y(Q21F[n]),0]);i?q21x3.lineTo(q[0],q[1]):q21x3.moveTo(q[0],q[1])});q21x3.strokeStyle="#ff7f45";q21x3.lineWidth=2.4;q21x3.shadowColor="#ff7f45";q21x3.shadowBlur=8;q21x3.stroke();q21x3.shadowBlur=0;
+ K.forEach(n=>{const q=P([X(n),Y(Q21F[n]),0]),g=P([X(n),0,0]);q21x3.strokeStyle="rgba(170,156,174,.3)";q21x3.beginPath();q21x3.moveTo(g[0],g[1]);q21x3.lineTo(q[0],q[1]);q21x3.stroke();q21x3.fillStyle="#ff7f45";q21x3.beginPath();q21x3.arc(q[0],q[1],5,0,7);q21x3.fill();q21x3.fillStyle="#f1e8f2";q21x3.font="10px monospace";q21x3.fillText(n,g[0]-12,g[1]+14)});
+ q21x3.fillStyle="#aa9cae";q21x3.fillText("green band: ±1e-3 around the finest fold",8,14)}
+q21draw3();document.getElementById("q21o3").textContent="nper    fold      Δ to next\n"+Object.keys(Q21F).map((n,i,a)=>`${n.padEnd(6)}  ${Q21F[n].toFixed(4)}  ${i<a.length-1?(Q21F[a[i+1]]-Q21F[n]).toExponential(1):""}`).join("\n")+"\nhalving 8000 → 16000: 6.7e-4 ≤ 1e-3 → the gate's check passes";
+const q21c4=document.getElementById("q21c4"),q21x4=q21c4.getContext("2d");
+function q21draw4(){const b=document.getElementById("q21r").value,R=Q21.rows,W=q21c4.width,H=q21c4.height;q21x4.clearRect(0,0,W,H);const dP=R.p3.P-R[b].P,fl=R.p3.envelope+R[b].envelope,m=Math.max(Math.abs(dP),fl)*1.15,X=v=>W/2+v/m*(W/2-20);
+ q21x4.fillStyle="rgba(232,192,112,.25)";q21x4.fillRect(X(-fl),40,X(fl)-X(-fl),60);q21x4.strokeStyle="#e8c070";q21x4.strokeRect(X(-fl),40,X(fl)-X(-fl),60);const v=dP>fl?"p 3 wins (LIT)":(-dP>fl?"rival wins":"TIE");q21x4.fillStyle=v==="TIE"?"#e8c070":"#7ee2a8";q21x4.shadowColor=q21x4.fillStyle;q21x4.shadowBlur=10;q21x4.beginPath();q21x4.arc(X(dP),70,8,0,7);q21x4.fill();q21x4.shadowBlur=0;q21x4.fillStyle="#f1e8f2";q21x4.font="11px monospace";q21x4.fillText("margin ±(env p3 + env rival)",X(-fl)+4,32);q21x4.fillText(v,W/2-40,140);
+ document.getElementById("q21o4").textContent=`p3 P ${R.p3.P.toFixed(6)} · ${b} P ${R[b].P.toFixed(6)}\nΔP ${dP.toExponential(2)} vs margin ${fl.toExponential(2)} → ${v}`}
+document.getElementById("q21r").onchange=q21draw4;q21draw4();
+const q21c5=document.getElementById("q21c5"),q21x5=q21c5.getContext("2d");let q21r5=.4,q21d5=null;
+q21c5.onpointerdown=e=>q21d5=e.clientX;addEventListener("pointermove",e=>{if(q21d5===null)return;q21r5+=(e.clientX-q21d5)*.01;q21d5=e.clientX;q21draw5()});addEventListener("pointerup",()=>q21d5=null);
+function q21draw5(){const W=q21c5.width,H=q21c5.height;q21x5.clearRect(0,0,W,H);const P=p=>proj(p,q21r5,.35,W/2,H*.8,80),fs=["12.0","20.0","25.75","26.0"],X=i=>(i-1.5)*.9;
+ const rows=[["SkylakeX (first probe)",9.2e-10,"#ff4466",-.6],["Haswell / Sandybridge / Prescott",null,"#4fd1c5",.6]];
+ rows.forEach(([l,v,col,z])=>{fs.forEach((f,i)=>{const s=v!==null?(f==="25.75"?9.2e-10:[1.8e-10,5.5e-10,9.2e-10,7.6e-10][i]):Q21B.spread["-16000"][f],h=(Math.log10(s)+14)*.5,b=P([X(i),0,z]),q=P([X(i),h,z]);q21x5.strokeStyle=col;q21x5.lineWidth=8;q21x5.shadowColor=col;q21x5.shadowBlur=8;q21x5.beginPath();q21x5.moveTo(b[0],b[1]);q21x5.lineTo(q[0],q[1]);q21x5.stroke();q21x5.shadowBlur=0;if(z<0){q21x5.fillStyle="#f1e8f2";q21x5.font="10px monospace";q21x5.fillText("f "+f,b[0]-14,b[1]+14)}});const e=P([X(3),0,z]);q21x5.fillStyle=col;q21x5.font="10px monospace";q21x5.fillText(l,e[0]-150,e[1]-62)});
+ q21x5.fillStyle="#aa9cae";q21x5.fillText("height: log10 spread (+14)",8,14)}
+q21draw5();document.getElementById("q21o5").textContent="spread at −16000\nwith SkylakeX:    1.8e-10 … 9.2e-10\nwithout it:       "+Object.values(Q21B.spread["-16000"]).map(v=>v.toExponential(1)).join(" · ")+"\nthe difference was one kernel, not the arithmetic's floor";
+document.getElementById("asc21").textContent=
+`v0+21 NUMBERING: each line is numbered by the ramp step it was computed at (nper)
+1000   THE OLD STEP ~~> FOLD 10.344 · HALVING MOVES IT 6.1e-2                                  C7 PASS (noise)
+4000   "CONVERGED" LAST TURN (BY THE LINE) ~~> HALVING MOVES THE FOLD 2.6e-3                   C6 DEAD
+8000   HALVING MOVES THE FOLD 6.7e-4 ≤ 1e-3 ~~> THE GATE'S ACCURACY CHECK                      C8 LIT · C11 PASS
+8000.1 p 3: FOLD 10.418 · P 0.999861 · ENVELOPE 4.4e-6 · BEATS 1.5, 2, HANN · p 4 TIE         C1 C2 C9 LIT
+8000.2 p 4's MAXIMUM IS FLAT: 8.81 → 8.70                                                       C10 DEAD
+8000.3 fix: REBUILD OR LABEL EVERY OLDER RECORD WITH ITS STEP
+—      THE 0.93× LEAF: NOT A CONDITIONING FLOOR, ONE KERNEL (AVX-512) ~~> HASWELL PINNED        S3 DEAD · 032
+—.1    S6 S7: CI WITH THE PIN SCORES IT
+Σ      LEAN: TOTAL ERROR ≤ SUM OF STEP BOUNDS · HALF THE STEP, A QUARTER OF THE BOUND           LIT
+END: CONVERGENCE BELONGS TO EACH NUMBER, NOT TO THE SIMULATION`;
+</script>
 </body></html>
