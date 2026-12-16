@@ -87,3 +87,10 @@ across v0 to v0+16) are IDENTICAL to the local gate's. Only digits below each me
 | C5 | records/verdicts.txt (the gate's 182 verdict lines, sorted) is reproduced byte for byte by CI's fresh gate: BLOCKING | CI |
 | C6 | KNOWN-BAD: one verdict flipped in a gate log (a LIT made DEAD) must fail the verdict check | must make noise |
 | C7 | The JSON value comparison stays, reported but NOT blocking, until each scorer declares its numbers' precision (next turn) | CI log |
+
+## Third round scored (CI run 49818067754, success)
+| id | score | measured |
+|----|-------|----------|
+| C5 | LIT | CI's fresh gate reproduced all 182 verdict lines byte for byte |
+| C6 | PASS | one flipped verdict caught, in CI's own log |
+| C7 | LIT (advisory) | this run the values also matched within 1e-4 (18 records rewritten, all equal by value). The previous CI run's did not, so runners differ between runs; the verdicts held on both |

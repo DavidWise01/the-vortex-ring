@@ -195,3 +195,6 @@ T100 clean   ~~> C1 DEAD in CI: folds moved ~1e-7 across machines (optimizers st
 T101 fix     ~~> tolerance 1e-4 (the optimizers' precision); no period recorded without signal; C4 self-tests (date, fold +1%) caught
 T102 clean   ~~> C3 DEAD in CI at 1e-4: near-zero folds (abs 1e-3), fit amplitudes (~0.5%), noise floors [C: CI]
 T103 verdict ~~> all 182 verdicts identical CI vs local; records/verdicts.txt is now the blocking check; values advisory (C7) [P: re-examined]
+T104 CI      ~~> run 49818067754: VERDICTS PASS (182 identical), flipped verdict caught; values within 1e-4 on THIS runner (not the last one) ~~> C5 LIT
+SCOREBOARD v0+16 (final): caught by a control 3 (CI on C1, CI on C3, the self-tests) · caught by a person 2 (the "gentler always" slogan; precision vs method) · retracted LIT 1 (v0+16 row's C1, corrected in v0+16b)
+The board cannot see: each number's precision, declared by the scorer that made it. Until then, the values are advisory.
