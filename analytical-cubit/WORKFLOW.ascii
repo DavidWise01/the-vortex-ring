@@ -191,3 +191,5 @@ T98 Lean     ~~> landing order: half as steep → twice the squared time; gentle
 [nobody asked] T99 ~~> the fixed ramp time is a budget: time saved at one end is spent at the other
 SCOREBOARD v0+16: caught by a control 0 so far (C1 is CI's) · caught by a person 1 (the "gentler always" slogan) · retracted LIT none
 The board cannot see: a ramp shaped by the local gap itself (constant adiabaticity), which would spend the time budget on purpose.
+T100 clean   ~~> C1 DEAD in CI: folds moved ~1e-7 across machines (optimizers stop anywhere within xatol 1e-3), and a noise-fit period [C: CI]
+T101 fix     ~~> tolerance 1e-4 (the optimizers' precision); no period recorded without signal; C4 self-tests (date, fold +1%) caught

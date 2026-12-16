@@ -57,7 +57,7 @@ g = globals(); ns2 = build(-16000.0); g.update(EOFF=ns2["EOFF"], up=ns2["up"], d
 fs16 = np.arange(-2, 26.01, .25); ps16 = np.array([seq3(f) for f in fs16]); rip16 = float((ps16 - np.polyval(np.polyfit(fs16, ps16, 2), fs16)).std())
 res["Q4"] = [rip4, rip16]; res["Q4_lit"] = scored("Q4", .5 <= rip16 / rip4 <= 2, f"ripple rms: -4000 {rip4:.2e}, -16000 {rip16:.2e} (ratio {rip16/rip4:.2f})")
 res["fine16"] = [[float(a), float(b)] for a, b in zip(fs16, ps16)]
-kb = micro(-4000.0, 27.5, model="2"); res["Q5"] = kb
+kb = micro(-4000.0, 27.5, model="2"); res["Q5"] = {k: v for k, v in kb.items() if k != "period" or kb["rms"] >= 1e-12}   # v0+16 C3: no period recorded when there is no signal to fit
 say("Q5", kb["rms"] < 1e-7, f"KNOWN-BAD plain 2x2 (no upper singlet) micro-scan: residual rms {kb['rms']:.1e} (must show no oscillation)")
 def seq3c(f, cuts):
     a, b, c_, d_ = cuts

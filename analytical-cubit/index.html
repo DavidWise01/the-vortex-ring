@@ -1566,4 +1566,13 @@ document.getElementById("asc16").textContent=
 ∞      LEAN: HALF AS STEEP → TWICE THE SQUARED TIME; GENTLER → LONGER             LIT
 END: THE RAMP'S TIME IS A BUDGET: WHAT YOU SAVE AT ONE END YOU SPEND AT THE OTHER`;
 </script>
+<!-- ===================== v0+16b · 2026-12-16 · appended correction (the v0+16 row above is left as committed) ===================== -->
+<section class="eli"><h2>CORRECTION · v0+16b · the clean check, scored by CI</h2>
+<p>The v0+16 row above marks <b>C1</b> ("the gate leaves the tree clean") LIT. It was written before CI scored it. <b>CI scored it DEAD</b>: a fresh gate on another machine changed seven records beyond 1e-9. The folds moved by about 1e-7, because they come out of optimizers that stop anywhere within their own 1e-3 tolerance. And one known-bad recorded a "period" fitted to pure noise (8e-16).</p>
+<p>Fix, called before its run (C3): compare to <b>1e-4</b> relative, the optimizers' real precision, and stop recording a period when there is no signal. Known-bads (C4): a written date and a fold moved by 1% must both still be caught, and both are, locally. The next CI run scores C3. Like you're five: I asked the ruler for nine decimal places, but it only ever measured four.</p>
+</section>
+<pre class="ascii">v0+16b  C1 (by value to 1e-9) ~~> CI: 7 records moved ~1e-7, one noise-fit period         DEAD [C: CI]
+        C3 (to 1e-4, the optimizers' own precision; no period from noise) ~~> scored by the next CI run
+        C4 known-bads at 1e-4: a written date, a fold +1% ~~> both caught locally            PASS
+END: A RECORD IS ONLY AS PRECISE AS THE METHOD THAT MADE IT</pre>
 </body></html>

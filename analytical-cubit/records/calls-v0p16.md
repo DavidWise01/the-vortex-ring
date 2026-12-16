@@ -62,3 +62,16 @@ the middle, where the gap is moderate, and the ripple climbs back. The best ripp
 **New default by the written rule (P): ε_off −16000, T_R 9, landing power p = 3.** The trade, recorded: P +4.8e-5 against 6× the ripple
 (7.7e-7) and 15× the leak (1.1e-5) of p = 1.5, both still under the 2e-4 bound.
 C1 and C2 are scored by CI and the self-test after the commit (below).
+
+## C1 and C2 scored (CI run 49815189622, then a second round written before its own CI run)
+| id | score | measured |
+|----|-------|----------|
+| C1 | DEAD | CI's fresh gate changed 7 records beyond 1e-9: folds by ~1e-7 relative (e.g. 25.415388 vs 25.415393), and v0+13's Q5 "period" 2.4e-4 vs 1.9e-4 |
+| C2 | PASS | the self-test catches a written date (local and CI) |
+Re-examined: the fold numbers come out of bounded optimizers with xatol 1e-3. Where an optimizer stops inside its tolerance depends on
+last-bit arithmetic, which differs between machines. The records are only DEFINED to about 1e-4 (1e-3 on folds ≈ 10), so 1e-9 asked for
+precision the method never had. Q5's "period" is a sinusoid fitted to a residual of 8e-16: a number with no meaning, recorded anyway.
+| id | call | scored by |
+|----|------|-----------|
+| C3 | Tolerance 1e-4 relative (the optimizers' own precision), and Q5 records no period when the residual is < 1e-12: the next CI run's clean check PASSES | CI |
+| C4 | KNOWN-BAD: still caught at 1e-4: the self-test's written date (a new key), and a fold moved by 1% | must make noise |
