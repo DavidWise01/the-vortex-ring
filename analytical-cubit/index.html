@@ -1692,4 +1692,8 @@ END: REPRODUCIBLE IS NOT THE SAME AS KNOWN</pre>
         ~~> one probe row (spread under a 1e-12 nudge) differs ×10: that nudge is the machine's own noise   DEAD
         fix: that row is declared "no digits" ~~> Z5: the next CI run scores it
 END: AN INSTRUMENT CAN'T MEASURE BELOW ITS OWN FLOOR</pre>
+<pre class="ascii">v0+17d  Z5 (CI, a third runner) ~~> one new leaf: 3.2e-10 moved 3.5e-19 ABSOLUTE (1.1e-9 of itself)      DEAD [C: CI]
+        cause: "exact" was relative only; last-bit noise in O(1) numbers is absolute (~1e-16)
+        fix: exact = rel 1e-9 + abs 1e-14 ~~> Z6: the next CI run scores it
+END: SMALL NUMBERS INHERIT THE NOISE OF THE BIG ONES THEY CAME FROM</pre>
 </body></html>

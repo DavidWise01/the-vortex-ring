@@ -116,3 +116,13 @@ machines' own last-bit noise in P, so it measures the machine, not the method. *
 | id | call | scored by |
 |----|------|-----------|
 | Z5 | With the 1e-12 row declared noise (no digits), CI passes the value check, blocking, on its next runner | CI |
+
+## Z5 scored by CI (run 49840285720): DEAD
+A third runner, a third new leaf: `results-v0p3.json .C_scan[7][2]`, 3.18400286e-10, moved 3.5e-19 **absolute** (1.1e-9 relative, just over).
+The exact class was purely relative, which holds a small number to a precision its arithmetic never had: last-bit noise in O(1) probabilities
+is absolute (~1e-16), not relative. Every CI exact-class move so far is ≤ 6.7e-16 absolute.
+## Sixth round · v0+17d (written before CI runs it)
+| id | call | scored by |
+|----|------|-----------|
+| Z6 | With `exact` = rel 1e-9 **+ abs 1e-14**, the next CI runner passes the value check, blocking | CI |
+| Z7 | Still noisy: the three self-tests (date, fold +1%, undeclared P × (1+1e-6) = 1e-6 absolute ≫ 1e-14) all caught | self-tests |

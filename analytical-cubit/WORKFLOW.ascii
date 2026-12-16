@@ -220,3 +220,4 @@ T119 table     ~~> + optimum-value · every peak() fold · floor_amps · |x| < 1
 SCOREBOARD v0+17 (amended): caught by a control 2 (the held-out kernel, CI on V5) · caught by a person 3 (the 1e-4 misread; Δ² vs Δ³; the anchor) · retracted LIT 0 · stamps split 1 (Z1)
 The board cannot see: CI's kernel, still. Z3 is CI's to score; the amplitude's factor-2 definition stands until it is measured as an envelope.
 T120 CI        ~~> run 49839015662: all 22 results records inside their class (anchor fix holds); probe 1e-12 row ×10 ~~> Z3 split LIT/DEAD; that row → noise; Z5 to CI
+T121 CI        ~~> run 49840285720: C_scan[7][2] moved 3.5e-19 abs (1.1e-9 rel) ~~> Z5 DEAD; exact gets an absolute floor 1e-14; Z6 to CI

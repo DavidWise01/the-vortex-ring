@@ -4,7 +4,8 @@
  "classes": {
   "exact": {
    "rel": 1e-09,
-   "why": "straight propagation: expm / matrix products of a fixed sequence; only the last bits may differ"
+   "abs": 1e-14,
+   "why": "straight propagation of O(1) probabilities: last bits differ by ~1e-16 ABSOLUTE after many operations, so a small value (3e-10) can't be held to 1e-9 of itself; floor 1e-14 (CI's largest absolute exact-class move: 6.7e-16)"
   },
   "optimizer": {
    "abs": 0.001,
