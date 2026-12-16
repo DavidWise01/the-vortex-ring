@@ -13,7 +13,7 @@ jobs:
         run: |
           curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.34.0
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-      - name: install numpy
-        run: python3 -m pip install --quiet numpy
+      - name: install numpy and scipy
+        run: python3 -m pip install --quiet numpy scipy
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         run: bash analytical-cubit/scripts/check.sh
