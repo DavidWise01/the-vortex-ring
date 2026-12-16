@@ -705,3 +705,40 @@ theorem hum_off_only_push (p p' : V3) : cross (vadd p vzero) (vadd p' vzero) = c
   cases (cross p p'); simp only [vadd, vzero, Int.add_zero]
 
 end MixedOff
+
+/-! ## v0+14 · the detour's phase is k·Δ·f (appended; everything above untouched)
+A path that spans a list of turns picks up phase Δ·ΣL_i. Shortening every spanned turn by f changes that by exactly
+−k·Δ·f, with k the number of spanned turns, for every list, every Δ and every f. -/
+namespace DetourPhase
+
+def sumL : List Int → Int
+  | [] => 0
+  | x :: xs => x + sumL xs
+
+def shorten (f : Int) : List Int → List Int
+  | [] => []
+  | x :: xs => (x - f) :: shorten f xs
+
+/-- L49: Σ(L_i − f) = ΣL_i − length·f, every list -/
+theorem sum_shorten (f : Int) : ∀ (ls : List Int), sumL (shorten f ls) = sumL ls - (ls.length : Int) * f
+  | [] => by simp only [shorten, sumL, List.length_nil, Int.natCast_zero, Int.zero_mul, Int.sub_zero]
+  | x :: xs => by
+      have ih := sum_shorten f xs
+      simp only [shorten, sumL, List.length_cons, ih, Int.natCast_add, Int.add_mul]
+      omega
+
+/-- L50: the phase Δ·Σ changes by exactly −k·Δ·f, k = number of spanned turns -/
+theorem phase_shift (Δ f : Int) (ls : List Int) :
+    Δ * sumL (shorten f ls) = Δ * sumL ls - (ls.length : Int) * (Δ * f) := by
+  rw [sum_shorten, Int.mul_sub, Int.mul_left_comm]
+
+/-- the sequence's four gradient turns (in units of π/ΔB) and which the detour spans: the two middle ones -/
+def turns : List Int := [1, 1, 2, 1]
+def span : List Bool := [false, true, true, false]
+/-- a cut pattern (how much each turn is shortened per unit f), and the detour's phase rate: Σ over spanned turns of the cut -/
+def rate (cuts : List Int) : Int := ((span.zip cuts).filter (·.1)).foldr (fun p acc => p.2 + acc) 0
+
+/-- L51: both middle turns cut → k = 2 · the π-turn only → 1 · the outer turns only → 0 -/
+theorem rates : rate [0, 1, 1, 0] = 2 ∧ rate [0, 1, 0, 0] = 1 ∧ rate [1, 0, 0, 1] = 0 := by decide
+
+end DetourPhase

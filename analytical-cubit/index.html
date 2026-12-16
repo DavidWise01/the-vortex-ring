@@ -1331,4 +1331,81 @@ document.getElementById("asc13").textContent=
 4e-5   THE NOISE FLOOR AT −4000 (2.4e-5 AT −16000): CLOSER RESULTS ARE A TIE
 END: AN EXACT FACTOR OF TWO IS A COUNTING ERROR. COUNT THE TURNS`;
 </script>
+<!-- ===================== v0+14 · 2026-12-16 · appended (v0 to v0+13 above untouched) ===================== -->
+<header><h1>v0+14 · <b>slow the swing</b>: the ripple down 10×, a new default, and the floor made a rule</h1>
+<div class="sub">full gate PASS · 10 LIT · 1 DEAD · default now ε_off −16000, ramp time 9 · v0+12 D3 is a TIE by rule · Lean: the detour's phase is k·Δ·f for every sequence</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+14</h2>
+<p><b>Slowing the swing.</b> The ripple comes from a sliver of the electron pair that gets bumped into a faster-spinning state when the voltage swings too quickly. So I tried swinging more slowly: 3, 6, 9, 12 and 18 time units. The slower the swing, the smaller the sliver, and it shrank much faster than I guessed. I said doubling the swing time would make it 4× smaller; tripling it made it about <b>90× smaller</b>. A swing that lands gently gets gentler surprisingly fast.</p>
+<p><b>But not too slow.</b> A slower swing also gives the magnet's sideways push more time to act, so past 9 units the swap starts getting worse again. The best spot is <b>9</b>: the ripple is 10× smaller, the swap is better (99.973%), and the whole sequence is only 1% longer. I checked it in the full five-room model before switching, and it held. New default.</p>
+<p><b>The tie rule.</b> I wrote down when two results count as a tie: if they're closer than their two ripples added together. Applied to an old result, "parking 8× further is a bit better than 4×", the rule says <b>tie</b>. That claim is now marked as one.</p>
+<p><b>The proof checker</b> now shows, for any sequence of turns, that shortening the turns a path crosses changes its phase by exactly (number of turns) × (speed) × (amount). The two-turn detour gets 2, and the outer turns get 0.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+14</h3><div class="k">ramp time vs the ripple, at ε_off −16000</div>
+<table>
+<tr><td>T_R 3 (known-bad)</td><td>ripple 6.3e-4 <span class="st LIT">PASS</span></td></tr>
+<tr><td>T_R 6 (old)</td><td>2.4e-5 · P 0.999673</td></tr>
+<tr><td><b>T_R 9</b></td><td><b>2.3e-6 · P 0.999728</b> <span class="st LIT">LIT</span></td></tr>
+<tr><td>T_R 12 / 18</td><td>1.8e-6 / 2.7e-7 · P falls</td></tr>
+<tr><td>"ripple ∝ T_R⁻²"</td><td>slope −3.86 <span class="st DEAD">DEAD</span></td></tr>
+<tr><td>five-level, T_R 9</td><td>fold 13.089 · leak 4.8e-5 <span class="st LIT">LIT</span></td></tr>
+<tr><td>v0+12 D3 by rule</td><td>TIE (3.7e-5 ≤ 4.6e-5)</td></tr>
+<tr><td>v0+11 H2 by rule</td><td>LIT (2.9e-4 > 7.0e-5)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+14</b><div>3-level scorer runs 3 (≈ 4 s each: 5 ramp times, 4 floors) · five-level T_R 9 scan 1 (46 s, second lane) · Lean compiles 3 (two cast-lemma fixes) · fast gate 2 (90 s while the second lane was still busy; 37 s alone) · full gate 1 (6.8 min) · ≈ 25 tool calls</div><div>wasted: none in the runs. The 90 s was CPU contention, re-timed alone at 37 s</div><div>next: re-time the fast gate and make the 60 s budget fail it; a smoother far end of the ramp vs simply a longer ramp</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: the fast gate took 90 s under load and still printed PASS: its 60 s budget only prints and never fails. Alone it takes 37 s. A budget that can't fail isn't a budget, and one that fails under load needs an idle check first. <i>Recorded, to fix next.</i></div>
+<div>W2 notes: the rule retracted a LIT to a TIE (v0+12 D3), the first retraction by rule rather than by a person.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+14</h3><div class="k">calls before runs · two rounds</div><table id="calls14"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace DetourPhase</b><div>sum_shorten: Σ(L−f) = ΣL − length·f, every list (induction)</div><div>phase_shift: Δ·Σ changes by −k·(Δf)</div><div>rates: the detour's k = 2 · 1 · 0 for the three cut patterns</div><div>KnownBad15: k = 1 ✗ · outer turns count ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"lands gently gets gentler surprisingly fast"</b> → the <b>adiabatic theorem</b> with smooth driving: for an <b>analytic</b> ramp, excitation is suppressed faster than any power of 1/T (in the ideal case <b>exponentially</b>, à la Dykhne–Davis–Pechukas). Power laws come from <b>kinks</b> (derivative discontinuities).</div>
+<div><b>"a tie rule"</b> → a <b>significance threshold</b> set by the <b>systematic error</b> (here a deterministic ripple, not random noise).</div>
+<div><b>"a budget that only prints"</b> → an <b>advisory</b>, not a <b>gating</b>, check.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · ripple vs ramp time</h3><div class="k">log ripple amplitude (orange) and P at the vertex (teal) vs T_R · drag</div>
+<canvas id="q14c3" width="420" height="300"></canvas><div class="out" id="q14o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the tie rule</h3><div class="k">two peaks, each with its ripple band · slide the gap · TIE unless the gap clears both bands</div>
+<canvas id="q14c4" width="420" height="220"></canvas><label>ΔP (×1e-5) <input type="range" id="q14d" min="0" max="12" step="0.1" value="3.7"></label><label>ripple A (×1e-5) <input type="range" id="q14a" min="0.2" max="4" step="0.1" value="2.3"></label><div class="out" id="q14o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the trade</h3><div class="k">each ramp time as a bar: P at the vertex (height) · glow: the new default · drag</div>
+<canvas id="q14c5" width="420" height="290"></canvas><div class="out" id="q14o5"></div>
+<div class="orn">ORNAMENT: the glow · not yet: a smoother far end of the ramp; the fast gate's budget made to fail</div></div>
+</div>
+<pre class="ascii" id="asc14"></pre>
+<script>
+"use strict";
+const Q14R={"3": [28.2, 0.997442, 0.0006304084700641512], "6": [12.15, 0.999673, 2.3684325118954168e-05], "9": [13.09, 0.999728, 2.2599054422110114e-06], "12": [14.43, 0.999687, 1.798094076314021e-06], "18": [16.3, 0.999564, 2.721526742296548e-07]};
+const CC14=[["A1","slope in [−2.5, −1.5]","DEAD","−3.86"],["A2","T_R 12 < 1e-5","LIT","1.8e-6"],["A3","P no worse","LIT",".999687"],["A4","KB T_R 3 louder","LIT","6.3e-4"],["A5","five-level fold ±0.3","LIT","13.089"],["A6","P beats T_R 6 by rule","LIT","+5.5e-5"],["A7","leak ≤ 2e-4","LIT","4.8e-5"],["F1","D3 → TIE","LIT","TIE"],["F2","H2 → LIT","LIT","LIT"],["F3","KB rule says both","LIT","TIE/LIT"],["L49","Σ(L−f) ∀ lists","LIT","Lean"],["L50","phase −kΔf","LIT","Lean"],["L51","k = 2/1/0","LIT","Lean"],["L52","KB15 rejected","LIT","2/2"]];
+document.getElementById("calls14").innerHTML=CC14.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q14K=["3","6","9","12","18"];
+const q14c3=document.getElementById("q14c3"),q14x3=q14c3.getContext("2d");let q14r3=.5,q14d3=null;
+q14c3.onpointerdown=e=>q14d3=e.clientX;addEventListener("pointermove",e=>{if(q14d3===null)return;q14r3+=(e.clientX-q14d3)*.01;q14d3=e.clientX;q14draw3()});addEventListener("pointerup",()=>q14d3=null);
+function q14draw3(){const W=q14c3.width,H=q14c3.height;q14x3.clearRect(0,0,W,H);const P=p=>proj(p,q14r3,.3,W/2,H*.55,95),X=t=>Math.log2(t/3)/Math.log2(6)*3-1.5;
+ [[k=>(Math.log10(Q14R[k][2])+7)/4*1.6-.6,"#ff7f45",-.3,"log ripple"],[k=>(Q14R[k][1]-.9974)/.0024*1.6-.6,"#4fd1c5",.3,"P at vertex"]].forEach(([fy,col,z,l])=>{q14x3.beginPath();Q14K.forEach((k,i)=>{const q=P([X(+k),fy(k),z]);i?q14x3.lineTo(q[0],q[1]):q14x3.moveTo(q[0],q[1])});q14x3.strokeStyle=col;q14x3.lineWidth=2.4;q14x3.shadowColor=col;q14x3.shadowBlur=8;q14x3.stroke();q14x3.shadowBlur=0;
+  Q14K.forEach(k=>{const q=P([X(+k),fy(k),z]);q14x3.fillStyle=k==="9"?"#f1e8f2":col;q14x3.beginPath();q14x3.arc(q[0],q[1],k==="9"?6:3.5,0,7);q14x3.fill();q14x3.font="10px monospace";q14x3.fillText(k,q[0]+5,q[1]-5)});const q=P([X(18),fy("18"),z]);q14x3.fillStyle=col;q14x3.fillText(l,q[0]-30,q[1]+16)});
+ q14x3.fillStyle="#aa9cae";q14x3.font="10px monospace";q14x3.fillText("x: T_R 3 → 18 (log) · white: the new default, 9",8,H-8)}
+q14draw3();document.getElementById("q14o3").textContent="T_R  fold    P(vertex)  ripple\n"+Q14K.map(k=>`${k.padStart(2)}   ${Q14R[k][0].toFixed(2).padStart(5)}   ${Q14R[k][1].toFixed(6)}  ${Q14R[k][2].toExponential(1)}`).join("\n")+"\nslope 6 → 18: −3.86 (I called −2)";
+const q14c4=document.getElementById("q14c4"),q14x4=q14c4.getContext("2d");
+function q14draw4(){const d=+document.getElementById("q14d").value,a=+document.getElementById("q14a").value,W=q14c4.width,H=q14c4.height;q14x4.clearRect(0,0,W,H);
+ const Y=v=>H-30-v/14*(H-60),xa=130,xb=290,pa=2,pb=2+d;[[xa,pa,"#7ee2a8"],[xb,pb,"#e8c070"]].forEach(([x,p,col])=>{q14x4.fillStyle=col+"33";q14x4.fillRect(x-30,Y(p+a),60,Y(p-a)-Y(p+a));q14x4.fillStyle=col;q14x4.beginPath();q14x4.arc(x,Y(p),6,0,7);q14x4.fill()});
+ const tie=d<=2*a;q14x4.fillStyle=tie?"#e8c070":"#7ee2a8";q14x4.font="bold 16px monospace";q14x4.fillText(tie?"TIE":"LIT",W/2-18,26);
+ document.getElementById("q14o4").textContent=`ΔP = ${d.toFixed(1)}e-5 · floor A_a + A_b = ${(2*a).toFixed(1)}e-5 → ${tie?"TIE":"LIT"}\nv0+12 D3: ΔP 3.7e-5 vs 2.4e-5 + 2.2e-5 = 4.6e-5 → TIE (rule, tests/floor.py)\nat the new default the ripple is 2.3e-6: the floor drops 10×`}
+["q14d","q14a"].forEach(id=>document.getElementById(id).oninput=q14draw4);q14draw4();
+const q14c5=document.getElementById("q14c5"),q14x5=q14c5.getContext("2d");let q14r5=.6,q14d5=null;
+q14c5.onpointerdown=e=>q14d5=e.clientX;addEventListener("pointermove",e=>{if(q14d5===null)return;q14r5+=(e.clientX-q14d5)*.01;q14d5=e.clientX;q14draw5()});addEventListener("pointerup",()=>q14d5=null);
+function q14draw5(){const W=q14c5.width,H=q14c5.height;q14x5.clearRect(0,0,W,H);const P=p=>proj(p,q14r5,.35,W/2,H*.7,80);
+ Q14K.forEach((k,i)=>{const r=Q14R[k],x=(i-2)*.75,h=Math.max(.05,(r[1]-.9974)/.0024*2),z=0,a=P([x,0,z]),b=P([x,h,z]),col=k==="9"?"#4fd1c5":"#7ee2a8";
+  q14x5.strokeStyle=col;q14x5.lineWidth=10;q14x5.shadowColor=col;q14x5.shadowBlur=k==="9"?16:2;q14x5.beginPath();q14x5.moveTo(a[0],a[1]);q14x5.lineTo(b[0],b[1]);q14x5.stroke();q14x5.shadowBlur=0;q14x5.fillStyle="#f1e8f2";q14x5.font="10px monospace";q14x5.fillText(`T_R ${k}`,b[0]-16,b[1]-8)});
+ q14x5.fillStyle="#aa9cae";q14x5.fillText("height ∝ P at the vertex (from 0.9974) · left to right: T_R 3, 6, 9, 12, 18",8,H-8)}
+q14draw5();document.getElementById("q14o5").textContent="new default: ε_off −16000, T_R 9\nripple 2.3e-6 · P 0.999728 · leak 4.8e-5 · sequence 1625 units (+1.1%)\nlonger ramps: smaller ripple, but the push gets more time and P falls";
+document.getElementById("asc14").textContent=
+`v0+14 NUMBERING: each line is numbered by the ramp time T_R it runs at
+3      THE SWING TOO FAST ~~> RIPPLE 6.3e-4                                       KNOWN-BAD (noise)
+6      THE OLD DEFAULT ~~> RIPPLE 2.4e-5 · P 0.999673
+6.1    "RIPPLE ∝ T_R⁻²" ~~> SLOPE −3.86: A SMOOTH LANDING BEATS ANY POWER         DEAD [P]
+9      THE NEW DEFAULT ~~> RIPPLE 2.3e-6 · P 0.999728 · LEAK 4.8e-5 (FIVE-LEVEL)  LIT
+9.1    the rule: TIE unless |ΔP| > A_a + A_b ~~> v0+12 D3 becomes a TIE           [C]
+12     SLOWER ~~> RIPPLE 1.8e-6 BUT P 0.999687                                     LIT
+18     SLOWER STILL ~~> RIPPLE 2.7e-7 BUT P 0.999564: THE PUSH GETS TIME
+∞      LEAN: SHORTEN k SPANNED TURNS BY f → PHASE −k·Δ·f, EVERY SEQUENCE          LIT
+END: SLOW THE SWING, BUT NOT SO SLOW THAT THE PUSH CATCHES UP`;
+</script>
 </body></html>

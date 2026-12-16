@@ -159,3 +159,14 @@ T78 Lean     ~~> mixed term = 0 when either cause is off; with the hum off, seco
 [nobody asked] T79 ~~> the fast gate stays at 44 s: the v0+13 scorer (10 s) runs in the full gate only
 SCOREBOARD v0+13: caught by a control 0 · caught by a person 1 (the factor-of-2 count) · retracted LIT none · AMBER promoted 1 (the mixed term)
 The board cannot see: whether a ramp shape could cut the upper-singlet amplitude itself, the root of the ripple.
+
+---- v0+14 · 2026-12-16 · appended ----
+T80 ramps    ~~> soft landing T_R 3/6/9/12/18 at ε_off −16000: ripple 6.3e-4 / 2.4e-5 / 2.3e-6 / 1.8e-6 / 2.7e-7; slope −3.86 ~~> "T⁻²" DEAD [P]
+T81 trade    ~~> P at the vertex peaks at T_R 9 (0.999728); longer ramps grow the fold and lose P ~~> five-level confirms (A5–A7 LIT)
+T82 default  ~~> ε_off −16000, T_R 9: ripple 2.3e-6, P 0.999728, leak 4.8e-5, +1.1% sequence length
+T83 floor    ~~> tests/floor.py: TIE unless |ΔP| > A_a + A_b; v0+12 D3 → TIE, v0+11 H2 → LIT [C: a rule, not a sentence]
+T84 Lean     ~~> phase shift = −k·Δ·f for every list (induction); the detour's k = 2 / 1 / 0 by decide
+[nobody asked] T85 ~~> the floor itself moved: at the new default it is 10× smaller, so earlier ties may now be resolvable
+SCOREBOARD v0+14: caught by a control 1 (the rule turned D3 into a tie) · caught by a person 1 (the T⁻² law) · retracted LIT 1 → TIE (v0+12 D3)
+The board cannot see: whether a landing shape beats length (e.g. a smoother far end), or the full gate re-run at the new default.
+T86 timing   ~~> fast gate 90 s while the five-level scan still ran in the second lane; 37 s alone. The 60 s budget only prints [P: re-timed]
