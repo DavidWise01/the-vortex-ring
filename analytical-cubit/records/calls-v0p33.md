@@ -47,3 +47,5 @@ Total error T(N) = a/N² + b·N. In integers, compare 2N²·T: 2a + 2bN³. With 
 
 **Appended note on Rec 3:** the balance 2a/N³ = b is where the step error a/N² is HALF the drift b·N (from the derivative), not equal to it.
 Equal errors give N = (a/b)^(1/3), about 3.2 for a = 32, and the nearest grid point 3 is worse than 4.
+
+**CI (appended):** runs 50105448454 (d5639c3) and 50105482471 (55953be) PASS, jobs A and B · ci_watch PASS · machines 0 disagree.
