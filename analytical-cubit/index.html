@@ -2954,7 +2954,7 @@ END: A DRIFT CAN BE EVERYWHERE AND STILL MATTER ALMOST NOWHERE; MEASURE IT AGAIN
 <pre class="ascii" id="asc33"></pre>
 <script>
 "use strict";
-const CC33=[["M1", "exactly one matters: v0+5 S1", "LIT", "stake 42.3"], ["M2", "KB: stake 0.05 no, 0.5 yes", "LIT", "PASS"], ["M3", "0 expensive candidates", "DEAD", "5 zero checks"], ["S1", "S1x = S1 at 1×, ≤ 1e-8", "LIT", "5.0e-10"], ["S2", "S1x settles, order ≥ 1.5", "LIT", "2.04"], ["S3", "live 222; not converging 0", "LIT", "222 · 0"], ["S4", "gate under 20 min", "—", "see ledger"], ["L119", "T(N) ≥ T(N₀) for all N", "LIT", "identity"], ["L120", "grid a = 32: best only at 4", "LIT", "decide"], ["L121", "KB34: finer helps ✗ · equal is best ✗", "LIT", "2 errors"]];
+const CC33=[["M1", "exactly one matters: v0+5 S1", "LIT", "stake 42.3"], ["M2", "KB: stake 0.05 no, 0.5 yes", "LIT", "PASS"], ["M3", "0 expensive candidates", "DEAD", "5 zero checks"], ["S1", "S1x = S1 at 1×, ≤ 1e-8", "LIT", "5.0e-10"], ["S2", "S1x settles, order ≥ 1.5", "LIT", "2.04"], ["S3", "live 222; not converging 0", "LIT", "222 · 0"], ["S4", "gate under 20 min", "LIT", "710 s"], ["L119", "T(N) ≥ T(N₀) for all N", "LIT", "identity"], ["L120", "grid a = 32: best only at 4", "LIT", "decide"], ["L121", "KB34: finer helps ✗ · equal is best ✗", "LIT", "2 errors"]];
 document.getElementById("calls33").innerHTML=CC33.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
 const Q33D=[35.64,38.04,45.43],Q33L=[31.95,30.45,30.09];
 const q33c3=document.getElementById("q33c3"),q33x3=q33c3.getContext("2d");let q33r3=.6,q33d3=null;
@@ -2976,7 +2976,7 @@ function q33draw5(){const W=q33c5.width,H=q33c5.height,x=q33x5;x.clearRect(0,0,W
  [["v0+5 S1",1.533e-8,3.622e-10],["v0+7 P1",2.18e-12,1.61e-9]].forEach(([n,dr,st],i)=>{const X=(i-.5)*3;[[dr,"#ff9a5c",-.4],[st,"#9a93a8",.4]].forEach(([v,c,z])=>{const b=P([X,0,z]),t=P([X,S(v),z]);x.strokeStyle=c;x.lineWidth=10;x.shadowColor=c;x.shadowBlur=c[1]==="f"?8:0;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0});
   const q=P([X,-.5,0]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(n,q[0]-24,q[1]+12)});
  x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("orange taller than grey: the drift wins",6,14)}
-q33draw5();document.getElementById("q33o5").textContent="v0+5 S1 stake 42.3 · v0+7 P1 stake 0.0014\nleft out of W1–W4:\n· the expensive scorers at 16×/32× in long double (skipped on a 1× check)\n· S4's timing: read the ledger; the house doesn't judge clocks\n· quad precision, to see the last of the step error";
+q33draw5();document.getElementById("q33o5").textContent="v0+5 S1 stake 42.3 · v0+7 P1 stake 0.0014\nleft out of W1–W4:\n· the expensive scorers at 16×/32× in long double (skipped on a 1× check)\n· quad precision, to see the last of the step error";
 document.getElementById("asc33").textContent=
 `v0+33 NUMBERING: each line is numbered by its stake (drift ÷ step error), rounded
 42      v0+5 S1 ~~> DRIFT 1.53e-8 ÷ STEP ERROR 3.62e-10 ~~> MATTERS ~~> S1x IN THE GATE, S1 RETIRED           M1 M2 S1 S3 LIT
