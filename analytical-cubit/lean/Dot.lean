@@ -1297,3 +1297,29 @@ theorem holds_below (v0 bar s e1 e2 : Int) (hs : bar - v0 ≥ s) (h : e1.natAbs 
 /-- L123: tight: s = 10, e₁ = −4, e₂ = −6 (sum of sizes exactly s) lands exactly on the bar -/
 theorem tight : (10 : Int) + (-4) + (-6) - 0 = 0 ∧ (-4 : Int).natAbs + (-6 : Int).natAbs = 10 := by decide
 end TwoErrors
+
+/-! v0+35 · a calibration factor that covers each measured drift covers their maximum (L125, L126). The screen picks k so that
+dᵢ ≤ k·bᵢ for every measured pair; then the largest drift is covered by k times the largest bound. Covering an AVERAGE says nothing
+about any one case. -/
+namespace CoverMax
+def maxD : List (Nat × Nat) → Nat | [] => 0 | p :: ps => max p.1 (maxD ps)
+def maxB : List (Nat × Nat) → Nat | [] => 0 | p :: ps => max p.2 (maxB ps)
+/-- L125: dᵢ ≤ k·bᵢ for every pair ⇒ max d ≤ k · max b -/
+theorem covers_max (k : Nat) : ∀ l : List (Nat × Nat), (∀ p ∈ l, p.1 ≤ k * p.2) → maxD l ≤ k * maxB l
+  | [], _ => by simp [maxD]
+  | p :: ps, h => by
+    have hp : p.1 ≤ k * p.2 := h p (by simp)
+    have ih := covers_max k ps (fun q hq => h q (by simp [hq]))
+    have e1 : k * p.2 ≤ k * maxB (p :: ps) := Nat.mul_le_mul_left k (by simp only [maxB]; exact Nat.le_max_left _ _)
+    have e2 : k * maxB ps ≤ k * maxB (p :: ps) := Nat.mul_le_mul_left k (by simp only [maxB]; exact Nat.le_max_right _ _)
+    simp only [maxD]; omega
+/-- L126: the largest drift belongs to some pair in the list (so it was itself one of the covered cases) -/
+theorem max_attained : ∀ l : List (Nat × Nat), l ≠ [] → ∃ p ∈ l, p.1 = maxD l
+  | [], h => absurd rfl h
+  | p :: [], _ => ⟨p, by simp, by simp [maxD]⟩
+  | p :: q :: qs, _ => by
+    obtain ⟨r, hr, he⟩ := max_attained (q :: qs) (by simp)
+    by_cases hc : p.1 ≥ maxD (q :: qs)
+    · exact ⟨p, by simp, by simp only [maxD] at *; omega⟩
+    · exact ⟨r, by simp [hr], by simp only [maxD] at *; omega⟩
+end CoverMax

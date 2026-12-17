@@ -324,6 +324,36 @@
    "path": ".",
    "class": "exact",
    "why": "v0+34: the screen's table, recomputed and compared by gate line 4an"
+  },
+  {
+   "file": "ladder-v0p35\\.json$",
+   "path": "\\.(double|change)$",
+   "class": "noise",
+   "why": "v0+35: these ARE round-off (machine-level digits), only their size is claimed"
+  },
+  {
+   "file": "ladder-v0p35\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+35: 40-digit values, bars and the cleared flags"
+  },
+  {
+   "file": "drift-inputs-v0p35\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+35: screen inputs"
+  },
+  {
+   "file": "drift-screen-v0p35\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+35: screen table, checked by gate line 4an"
+  },
+  {
+   "file": "kernel-spreads-v0p35\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+35: two CI CPUs' printed spreads, compared once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

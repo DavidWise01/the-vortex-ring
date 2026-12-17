@@ -82,6 +82,8 @@ kbo34=$(LEAN_PATH=$PWD lean KnownBad34.lean 2>&1); kb34=$(grep -c ': error' <<<"
 echo "2ah known-bad v0+33 (finer steps always help): errors=$kb34 by-decide=$kd34 (must be 2 and 2)"; [ "$kb34" = 2 ] && [ "$kd34" = 2 ] || fail=1   # v0+33
 kbo35=$(LEAN_PATH=$PWD lean KnownBad35.lean 2>&1); kb35=$(grep -c ': error' <<<"$kbo35"); kd35=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo35")
 echo "2ai known-bad v0+34 (each error alone under the slack suffices): errors=$kb35 by-decide=$kd35 (must be 2 and 2)"; [ "$kb35" = 2 ] && [ "$kd35" = 2 ] || fail=1   # v0+34
+kbo36=$(LEAN_PATH=$PWD lean KnownBad36.lean 2>&1); kb36=$(grep -c ': error' <<<"$kbo36"); kd36=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo36")
+echo "2aj known-bad v0+35 (a k covering the average covers every case): errors=$kb36 by-decide=$kd36 (must be 2 and 2)"; [ "$kb36" = 2 ] && [ "$kd36" = 2 ] || fail=1   # v0+35
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -135,6 +137,7 @@ echo "4ak peak positions by parabola v0+31:"; sim31=$(python3 ../tests/run_calls
 echo "4al superseded verdicts (v0+32):"; sp=$(python3 ../scripts/superseded.py --self-test; python3 ../scripts/superseded.py); sed 's/^/   /' <<<"$sp"; grep -q "PASS (both caught)" <<<"$sp" && grep -q "SUPERSEDED: PASS" <<<"$sp" || fail=1   # v0+32
 echo "4am S1 in long double v0+33:"; sim33=$(python3 ../tests/run_calls_v33.py); rc33=$?; sed 's/^/   /' <<<"$sim33"; [ $rc33 = 0 ] || fail=1   # v0+33
 echo "4an drift-bound screen (v0+34):"; ds=$(python3 ../scripts/drift_screen.py --self-test; python3 ../scripts/drift_screen.py --check); sed 's/^/   /' <<<"$ds"; grep -q "PASS (all caught)" <<<"$ds" && grep -q "DRIFT SCREEN: PASS" <<<"$ds" || fail=1   # v0+34
+echo "4ao precision ladder off the stepper (v0+35):"; ld=$(python3 ../tests/ladder_v0p35.py --self-test; python3 ../tests/ladder_v0p35.py; python3 ../scripts/kernel_spreads.py --self-test; python3 ../scripts/kernel_spreads.py); sed 's/^/   /' <<<"$ld"; grep -q "LADDER v0: PASS" <<<"$ld" && grep -q "KERNEL SPREADS SELF-TEST.*PASS" <<<"$ld" && grep -q "LADDER SELF-TEST.*PASS" <<<"$ld" || fail=1   # v0+35
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "

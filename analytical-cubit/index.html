@@ -3065,4 +3065,72 @@ document.getElementById("asc34").textContent=
 2       LEAN: |e₁| + |e₂| < s ⇒ HOLDS · KB35 2/2                                                       L122 L123 L124 LIT
 END: A ROUGH BOUND CAN CLEAR WHAT IT'S LOOSE ENOUGH TO COVER; WHAT IT CAN'T, IT MUST LIST BY NAME`;
 </script>
+
+<!-- ===================== v0+35 · 2026-12-17 · appended (v0 to v0+34 above untouched) ===================== -->
+<header><h1>v0+35 · <b>close the eight</b>: 6 cleared by a second way, 3 exact by construction, 2 waiting on a second chip</h1>
+<div class="sub">40-digit ladder on v0's checks: 6/6 under 1% of bar · v9 in long double: 0.32% of bar (and it was on the stepper after all) · exact class {A5, F5, T1} · flagged at 1× 18 → 15 · S2 S3: full-precision spreads on two CI CPUs · Lean: covering each measured drift covers the largest</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+35</h2>
+<p><b>Eight answers were still unproved.</b> Last time our rough rounding check left eight answers it couldn't vouch for. This time each one got a test of its own.</p>
+<p><b>Five of them are our very first checks</b>, things like "these chances add up to one". We redid them with 40 digits instead of the usual 16, using the same random numbers, and nothing moved by more than a hundredth of the distance to its line.</p>
+<p><b>One we had wrong.</b> We'd said it didn't use our main simulator. It does. So we turned on the extra-digits switch, and it moved by three-thousandths of the distance to its line. Cleared.</p>
+<p><b>Two measure how computer chips round numbers.</b> Extra digits would change the very thing they measure. So instead, two different chips run them and we compare. Those two stay open until the comparison comes back.</p>
+<p><b>Three answers were never at risk.</b> "6 equals 6" can't drift. They're now in their own "exact" box and stop being flagged.</p>
+<p><b>The proof checker</b> shows that if a safety factor covers every measured case one by one, it also covers the biggest one. It rejects "covers the average, so it covers every case": if the holes are 1 and 9, the average is 5, and a fence built for 5 lets the 9 through.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+35</h3><div class="k">tests/ladder_v0p35.py · scripts/kernel_spreads.py · drift_screen.py exact class · records/*-v0p35.json</div>
+<table>
+<tr><td>the eight</td><td>v0 A1 A2 A4 A5 A6 · v9 · v21b S2 S3</td></tr>
+<tr><td>40-digit ladder</td><td><b>6 / 6</b> cleared (A5_tpm included)</td></tr>
+<tr><td>v9 long double</td><td>0 → 3.2e-12 (bar 1e-9)</td></tr>
+<tr><td>exact by construction</td><td>A5 · F5 · T1</td></tr>
+<tr><td>flagged at 1×</td><td>18 → <b>15</b> (13 cleared, 2 open)</td></tr>
+<tr><td>open</td><td><b>S2, S3</b>: second CPU</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+35</b><div>runs: v9 in long double at 1× (103 s) · the 40-digit ladder (seconds) · full gate 2 (the first ran without Lean on its PATH and checked nothing: wasted) · Lean 3 · CI 1</div><div>reused: every 1× record in /tmp/o33_1; v0+34's screen code</div><div>wasted: gate run 1; the picture's first label sat on a star</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: two CI CPUs of the same vendor and BLAS build are a weak second way for S2 S3. <i>Recorded, not resolved.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+35</h3><div class="k">calls before runs, scores after</div><table id="calls35"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace CoverMax</b><div>covers_max: ∀ p ∈ l, d ≤ k·b ⇒ maxD l ≤ k · maxB l</div><div>max_attained: l ≠ [] ⇒ ∃ p ∈ l, p.d = maxD l</div><div>KnownBad36: average covers each ✗ · max covers each ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"precision ladder"</b> → <b>extended-precision (multiprecision) re-evaluation</b>; with the same inputs it isolates <b>round-off</b> from discretisation.</div>
+<div><b>"compute it two ways"</b> → <b>N-version</b> or <b>cross-platform reproducibility</b> testing; it shows that the answers agree, not that either one is right.</div>
+<div><b>"k covers every drift"</b> → a <b>uniform bound</b> (sup over cases). Covering the mean is an <b>average-case</b> bound, which says nothing about any one case.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the ladder: change vs 1% of bar</h3><div class="k">each check is a pair of posts: amber, the change from 16 to 40 digits; grey, 1% of its bar · log height · drag</div>
+<canvas id="q35c3" width="420" height="300"></canvas><div class="out" id="q35o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · average vs every case (L125, L127)</h3><div class="k">two holes, a fence of height k·b; slide the drifts</div>
+d₁ <input id="q35a4" type="range" min="0" max="12" step="1" value="1"> d₂ <input id="q35b4" type="range" min="0" max="12" step="1" value="9"> k·b <input id="q35k4" type="range" min="1" max="12" step="1" value="5">
+<canvas id="q35c4" width="420" height="160"></canvas><div class="out" id="q35o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the flags, and what's left out</h3><div class="k">gold: exact · green: cleared · red: open · drag</div>
+<canvas id="q35c5" width="420" height="260"></canvas><div class="out" id="q35o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc35"></pre>
+<script>
+"use strict";
+const Q35F=[["v0", "A1", true, false], ["v0", "A2", true, false], ["v0", "A4", true, false], ["v0", "A5", true, true], ["v0", "A6", true, false], ["v1", "B1", true, false], ["v1", "B7b", true, false], ["v2", "N7", true, false], ["v21b", "S2", false, false], ["v21b", "S3", false, false], ["v4", "F5", true, true], ["v5", "S4", true, false], ["v5", "T1", true, true], ["v6", "H-instrument", true, false], ["v6", "H4", true, false], ["v7", "E1", true, false], ["v7", "E4", true, false], ["v9", "instrument", true, false]];
+const Q35L=[["A1", 4.440892098500626e-16, 4.440892098500626e-16, 1e-12], ["A2", 2.220446049250313e-16, 2.220446049250313e-16, 1e-12], ["A4", 1.7763568394002505e-15, 1.7763568394002505e-15, 1e-10], ["A5", 1.1102230246251565e-16, 1.1102230246251565e-16, 1e-12], ["A5_tpm", 2.6855550169612016e-16, 1.1534548804503417e-17, 1e-10], ["A6", 1.3877787807814457e-16, 5.4780479220008245e-17, 1e-10]];
+const CC35=[["C1", "five v0 checks change < 1% of bar in 40 digits", "LIT", "6 / 6"], ["C2", "v9 long double moves p0n < 1e-11", "LIT", "3.2e-12"], ["C3", "v21b S2 S3 same to 1% on two CI CPUs", "—", "pending CI"], ["C4", "all eight close", "AMBER", "6 of 8; S2 S3 wait"], ["C5", "KB: ladder fails a planted 2%", "LIT", "not cleared"], ["E1", "A5 F5 T1 exact; flagged 18 → 15", "LIT", "15"], ["E2", "no zero check is exact", "LIT", "0"], ["E3", "KB: 1.0 vs 0.9 not exact", "LIT", "caught"], ["L125", "covers each ⇒ covers max", "LIT*", "covers_max"], ["L126", "the max is one of the cases", "LIT*", "max_attained"], ["L127", "KB36: average covers ✗ · max covers each ✗", "LIT*", "2 / 2"]];
+document.getElementById("calls35").innerHTML=CC35.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2].replace('*','')}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q35c3=document.getElementById("q35c3"),q35x3=q35c3.getContext("2d");let q35r3=.5,q35d3=null;
+q35c3.onpointerdown=e=>q35d3=e.clientX;addEventListener("pointermove",e=>{if(q35d3===null)return;q35r3+=(e.clientX-q35d3)*.01;q35d3=e.clientX;q35draw3()});addEventListener("pointerup",()=>q35d3=null);
+function q35draw3(){const W=q35c3.width,H=q35c3.height,x=q35x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q35r3,.3,W/2,H*.8,70),Y=v=>(Math.log10(Math.max(v,1e-18))+18)/1.6;
+ const post=(px,pz,h,c)=>{const a=P([px,0,pz]),b=P([px,h,pz]);x.strokeStyle=c;x.lineWidth=7;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()};
+ Q35L.forEach((r,i)=>{const px=(i-(Q35L.length-1)/2)*.42;post(px,-.12,Y(r[3]*.01),"#9a93a8");post(px,.12,Y(r[2]),"#e8a33c");const q=P([px,0,.3]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[0],q[0]-12,q[1]+12)});x.lineWidth=1;
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("height = log10 + 18 · amber below grey: cleared",6,14)}
+q35draw3();document.getElementById("q35o3").textContent=Q35L.map(r=>`${r[0]}: change ${r[2].toExponential(1)} · 1% of bar ${(r[3]*.01).toExponential(0)} · ${r[2]<.01*r[3]?"cleared":"NOT cleared"}`).join("\n");
+(function(){const c=document.getElementById("q35c4"),x=c.getContext("2d"),W=c.width,H=c.height,g=id=>+document.getElementById(id).value;
+ function go(){const d1=g("q35a4"),d2=g("q35b4"),f=g("q35k4"),Yv=v=>H-14-v*(H-30)/12;x.clearRect(0,0,W,H);
+  [[d1,110],[d2,250]].forEach(([d,X])=>{x.fillStyle=d<=f?"#7ee2a8":"#ff6b6b";x.fillRect(X,Yv(d),60,H-14-Yv(d));x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText("d="+d,X+14,Yv(d)-4)});
+  x.strokeStyle="#e8c070";x.lineWidth=2;x.beginPath();x.moveTo(60,Yv(f));x.lineTo(W-40,Yv(f));x.stroke();x.lineWidth=1;x.fillStyle="#e8c070";x.fillText("fence k·b = "+f,W-120,Yv(f)-4);
+  const av=(d1+d2)/2;x.setLineDash([4,4]);x.strokeStyle="#9a93a8";x.beginPath();x.moveTo(60,Yv(av));x.lineTo(W-40,Yv(av));x.stroke();x.setLineDash([]);x.fillStyle="#9a93a8";x.fillText("average "+av,8,Yv(av)+3);
+  const each=d1<=f&&d2<=f;document.getElementById("q35o4").textContent=`average ${av} ≤ ${f}: ${av<=f} · every case covered: ${each} · max d = ${Math.max(d1,d2)} ≤ ${f}: ${Math.max(d1,d2)<=f}\n${av<=f&&!each?"the average passes and a case gets through: this is KnownBad36's first claim":"L125: each covered ⇔ the max covered (one bound shared by both)"}`}
+ ["q35a4","q35b4","q35k4"].forEach(id=>document.getElementById(id).oninput=go);go()})();
+const q35c5=document.getElementById("q35c5"),q35x5=q35c5.getContext("2d");let q35r5=.6,q35d5=null;
+q35c5.onpointerdown=e=>q35d5=e.clientX;addEventListener("pointermove",e=>{if(q35d5===null)return;q35r5+=(e.clientX-q35d5)*.01;q35d5=e.clientX;q35draw5()});addEventListener("pointerup",()=>q35d5=null);
+function q35draw5(){const W=q35c5.width,H=q35c5.height,x=q35x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q35r5,.4,W/2,H*.62,70);
+ Q35F.forEach((r,i)=>{const q=P([(i%6-2.5)*.48,(1-Math.floor(i/6))*.75,(i%3-1)*.3]);x.fillStyle=r[3]?"#e8c070":(r[2]?"#7ee2a8":"#ff6b6b");x.shadowColor=x.fillStyle;x.shadowBlur=8;x.beginPath();x.arc(q[0],q[1],6,0,7);x.fill();x.shadowBlur=0;x.fillStyle="#f1e8f2";x.font="9px monospace";x.fillText(r[0]+" "+r[1],q[0]+8,q[1]+3)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText(Q35F.length+" shown: 15 flagged + 3 exact",6,14)}
+q35draw5();document.getElementById("q35o5").textContent="open: "+Q35F.filter(r=>!r[2]&&!r[3]).map(r=>r[0]+" "+r[1]).join(", ")+"\nleft out of W1–W4:\n· k = 10 is a uniform bound over just TWO measured drifts. L125 makes it cover their max, not cases nobody has measured\n· two CI CPUs share a vendor and a BLAS build, so it is a weak second way\n· A5_tpm and A6 keep ~2e-16 at 40 digits: the 60-node quadrature's own error, not round-off";
+document.getElementById("asc35").textContent="v0+35 NUMBERING: each line is numbered by its share of the eight (n/8), the open ones last\n8/8   THE EIGHT FROM v0+34 ~~> EACH GETS ITS OWN SECOND WAY, NOT THE STEPPER'S SWITCH\n5/8   v0 A1 A2 A4 A5 A6 ~~> 40 DIGITS, SAME DRAWS ~~> LARGEST CHANGE 1.8e-15 vs 1e-12 ~~> CLEARED        C1 LIT\n1/8   v9 ~~> IT WAS ON THE STEPPER (v0+34 WAS WRONG) ~~> LONG DOUBLE 0 → 3.2e-12, 0.32% OF BAR             C2 LIT ~~> 049\n2/8   v21b S2 S3 ~~> CHIP ROUNDING, SO A SECOND CHIP ~~> GATE 4ao PRINTS FULL DIGITS ~~> WAIT FOR CI      C3 —\n1/8   (A5 ALSO) EXACT BY CONSTRUCTION ~~> WITH F5 T1, 3 LEAVE THE FLAGS ~~> 18 → 15                         E1 LIT\n0/8   LEAN: EACH COVERED ⇒ MAX COVERED; AVERAGE COVERED ⇏ EACH ~~> KB36 2/2                               L125–127\nEND: A BOUND IS SAFE ONLY IF ITS k COVERS EVERY MEASURED CASE ON ITS OWN, NOT THE AVERAGE";
+</script>
 </body></html>

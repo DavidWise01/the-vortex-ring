@@ -424,3 +424,14 @@ T244 kinds     ~~> superseded.json: 10 method, 1 round-off (S1 → S1x, stake 42
 T245 Lean      ~~> TwoErrors: holds, holds_below (omega), tight (decide) ~~> L122 L123 LIT; KnownBad35 2/2 L124 LIT
 SCOREBOARD v0+34: caught by a control 2 (k = 1 failing on v0+5 S1; the screen's 3 non-zero flags) · caught by a person 0 · retracted LIT 0
 The board cannot see: the 8 open verdicts' real drift (they need their own precision ladder, off the five-level stepper).
+
+v0+35 (2026-12-17) · close the eight · exact by construction · k covers the max
+T246 ladder    ~~> v0 A1 A2 A4 A5 A6 redone in 40-digit mpmath (same rng draws, same 60 nodes) ~~> 6/6 change < 1% of bar ~~> C1 LIT
+T247 v9        ~~> CUBIT_LD=1 at 1x ~~> p0n 0 → 3.2e-12, bar 1e-9 ~~> 0.32% ~~> C2 LIT ~~> [control] the calls caught v0+34's wrong "off the stepper" (tombstone 049)
+T248 kernels   ~~> v21b S2 S3 can't use long double (that changes what they measure) ~~> second CPU instead ~~> gate 4ao prints full spreads ~~> C3 pending CI
+T249 exact     ~~> slack 0, integer v and bar, or v = bar = n within 4 ulp ~~> {A5, F5, T1} ~~> flagged 18 → 15 ~~> E1 E2 E3 LIT
+T250 screen    ~~> files versioned v0p35 (v0+34's frozen) ~~> 13 cleared + 2 open = 15 ~~> C4 AMBER until C3
+T251 Lean      ~~> CoverMax.covers_max (induction, omega), max_attained ~~> L125 L126; KnownBad36 2/2 decide ~~> L127
+T252 [nobody asked] A5_tpm and A6 keep ~2e-16 at 40 digits: quadrature error of the 60-node rule, not round-off; under 1% of bar either way
+SCOREBOARD v0+35: caught by a control 1 (writing the calls caught v9's wrong label before any run) · caught by a person 0 · retracted LIT 0
+The board cannot see: whether two CI CPUs are different enough to be a real second way for S2 and S3. Same vendor, same BLAS build, different model is a weak test.

@@ -8,10 +8,17 @@
   --self-test   an uncovered measured drift must FAIL the calibration; a planted at-risk row must be flagged"""
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records")
+VER = "v0p35"   # v0+35: the exact class and new clearances write new files; v0+34's stay as they were
 T_STEP, EPS, EPS_LD = 2e-6, 1.11e-16, 1.08e-19
 def bound(row, R, k):
     N = R * row["t1"] / T_STEP; e = EPS_LD if row.get("long_double") else EPS
     return k * e * N * max(abs(row["value"]), abs(row["bar"]), 1.0)
+def exact(row):
+    """v0+35: exact by construction. Slack exactly 0 (an input or integer on its bar), both value and bar integers, or a value that is an
+    integer to within 4 ulp with a bar within 1e-6 of that integer (a check against 1 or 0 from the other side). Listed, not flagged."""
+    v, b = row["value"], row["bar"]; n = round(v)
+    if row["slack"] == 0 or (float(v).is_integer() and float(b).is_integer()): return True
+    return n != 0 and abs(v - n) <= 4 * 2.22e-16 * abs(n) and abs(b - n) <= 1e-6
 def calibrate(rows, measured):
     by = {(r["scorer"], r["tag"]): r for r in rows}
     for k in (1, 10, 100, 1000):
@@ -21,13 +28,13 @@ def screen(inp):
     rows, measured = inp["rows"], inp["measured"]; k = calibrate(rows + inp.get("measured_rows", []), measured)
     out = []
     for r in rows:
-        b1, b32 = bound(r, 1, k), bound(r, 32, k); zero = abs(r["value"]) <= r["bar"] <= 1e-6
-        out.append(dict(scorer=r["scorer"], tag=r["tag"], slack=r["slack"], B1=b1, B32=b32, risk1=b1 >= r["slack"], risk32=b32 >= r["slack"],
-                        zero_check=zero, cleared_by=inp["cleared"].get(f"{r['scorer']}:{r['tag']}")))
+        b1, b32 = bound(r, 1, k), bound(r, 32, k); zero = abs(r["value"]) <= r["bar"] <= 1e-6; ex = exact(r)
+        out.append(dict(scorer=r["scorer"], tag=r["tag"], slack=r["slack"], B1=b1, B32=b32, risk1=(not ex) and b1 >= r["slack"], risk32=(not ex) and b32 >= r["slack"],
+                        zero_check=zero, exact=ex, cleared_by=inp["cleared"].get(f"{r['scorer']}:{r['tag']}")))
     return k, out
 def summary(k, out):
     r1 = [o for o in out if o["risk1"]]; r32 = [o for o in out if o["risk32"]]
-    return dict(k=k, verdicts=len(out), risk1=len(r1), risk1_zero=sum(o["zero_check"] for o in r1), risk1_cleared=sum(bool(o["cleared_by"]) for o in r1),
+    return dict(k=k, verdicts=len(out), exact=[f"{o['scorer']}:{o['tag']}" for o in out if o["exact"]], risk1=len(r1), risk1_zero=sum(o["zero_check"] for o in r1), risk1_cleared=sum(bool(o["cleared_by"]) for o in r1),
                 risk1_open=[f"{o['scorer']}:{o['tag']}" for o in r1 if not o["cleared_by"]], risk32=len(r32), risk32_zero=sum(o["zero_check"] for o in r32))
 if __name__ == "__main__":
     a = sys.argv[1:]
@@ -55,10 +62,17 @@ if __name__ == "__main__":
                    "run_calls_v4:F5": "long double 1x (v0+34): unchanged; its binding comparison is between input parameters, not computed values",
                    "run_calls_v5:S4": "long double 1x (v0+34): 7.3e-37 → 0", "run_calls_v5:T1": "long double 1x (v0+34): unchanged; an integer (6 vs 6)",
                    "run_calls_v7:E1": "long double 1x (v0+34): unchanged", "run_calls_v7:E4": "long double 1x (v0+34): unchanged"}
+        LAD = json.load(open(os.path.join(REC, "ladder-v0p35.json")))
+        for tg in ("A1", "A2", "A4", "A5", "A6"): cleared[f"run_calls:{tg}"] = f"40-digit ladder (v0+35): change {LAD[tg]['change']:.1e} < 1% of bar {LAD[tg]['bar']:.0e}"
+        cleared["run_calls_v9:instrument"] = "long double 1x (v0+35): 0 → 3.2e-12 < 1% of bar 1e-9"
+        if os.path.exists(os.path.join(REC, "kernel-spreads-v0p35.json")):
+            KS = json.load(open(os.path.join(REC, "kernel-spreads-v0p35.json")))
+            for tg in ("S2", "S3"):
+                if KS.get(tg, {}).get("cleared"): cleared[f"run_calls_v21b:{tg}"] = KS[tg]["why"]
         json.dump(dict(rows=rows, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared),
-                  open(os.path.join(REC, "drift-inputs-v0p34.json"), "w"), indent=1)
-        k, out = screen(json.load(open(os.path.join(REC, "drift-inputs-v0p34.json"))))
-        json.dump(dict(summary=summary(k, out), rows=out), open(os.path.join(REC, "drift-screen-v0p34.json"), "w"), indent=1)
+                  open(os.path.join(REC, f"drift-inputs-{VER}.json"), "w"), indent=1)
+        k, out = screen(json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))))
+        json.dump(dict(summary=summary(k, out), rows=out), open(os.path.join(REC, f"drift-screen-{VER}.json"), "w"), indent=1)
         print(json.dumps(summary(k, out), indent=1)); sys.exit(0)
     if a[:1] == ["--self-test"]:
         r = dict(scorer="x", tag="t", value=0.2, bar=0.2156, slack=0.0156, t1=6, long_double=False)
@@ -66,11 +80,13 @@ if __name__ == "__main__":
         ok = ok and calibrate([r], [dict(scorer="x", tag="t", R=32, drift=1.0)]) is None        # nothing covers an absurd drift: the screen refuses
         k, out = screen(dict(rows=[dict(r, slack=1e-12, value=0.0, bar=1e-12)], measured=[dict(scorer="x", tag="t", R=1, drift=0.0)], cleared={}))
         ok = ok and out[0]["risk1"] and out[0]["zero_check"]
-        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        ok = ok and not exact(dict(value=1.0, bar=0.9, slack=0.1)) and exact(dict(value=1.0, bar=1 - 1e-12, slack=1e-12)) and exact(dict(value=6.0, bar=6.0, slack=0.0))   # v0+35 E3
+        ok = ok and not exact(dict(value=4.4e-16, bar=1e-12, slack=1e-12))   # a zero check is not exact
+        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--check"]:
-        k, out = screen(json.load(open(os.path.join(REC, "drift-inputs-v0p34.json")))); S = summary(k, out)
-        stored = json.load(open(os.path.join(REC, "drift-screen-v0p34.json")))
+        k, out = screen(json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json")))); S = summary(k, out)
+        stored = json.load(open(os.path.join(REC, f"drift-screen-{VER}.json")))
         same = stored["summary"] == S and len(stored["rows"]) == len(out) and all(
             x["scorer"] == y["scorer"] and x["tag"] == y["tag"] and x["risk1"] == y["risk1"] and x["risk32"] == y["risk32"] and math.isclose(x["B1"], y["B1"], rel_tol=1e-12) for x, y in zip(stored["rows"], out))
-        print(f"DRIFT SCREEN: {'PASS' if same and k else 'FAIL'} (k = {k}; {S['verdicts']} live numeric verdicts; at risk at 1x: {S['risk1']} ({S['risk1_zero']} zero checks, {S['risk1_cleared']} cleared by measurement, open: {', '.join(S['risk1_open']) or 'none'}); at risk at 32x: {S['risk32']})")
+        print(f"DRIFT SCREEN: {'PASS' if same and k else 'FAIL'} (k = {k}; {S['verdicts']} live numeric verdicts; exact by construction: {', '.join(S['exact']) or 'none'}; at risk at 1x: {S['risk1']} ({S['risk1_zero']} zero checks, {S['risk1_cleared']} cleared by measurement, open: {', '.join(S['risk1_open']) or 'none'}); at risk at 32x: {S['risk32']})")
         sys.exit(0 if same and k else 1)
