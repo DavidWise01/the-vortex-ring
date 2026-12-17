@@ -1109,3 +1109,43 @@ theorem ratio_mono : ∀ b < 13, ∀ a < b, a + 1 ≤ b →
       < (a + 1) * (a + 1) * (a + 1) * (b * b * b + a * (b * b) + a * a * b) := by decide
 
 end ConvRatio
+
+/-! v0+28 · the tournament (L104, L105). A pick made by a chain of matches: the holder meets each challenger in turn, and a win
+replaces the holder. Which matches get played depends on earlier results, so "every match stands" needs an induction: if every match the
+ORIGINAL run played has the same result in the perturbed run, the perturbed run plays the same matches (played_same) and picks the
+same winner (pick_stands). In the tie rule, "a match stands" is L98 applied to that match. -/
+namespace Tournament
+def step (w : Nat → Nat → Bool) (h c : Nat) : Nat := if w h c then c else h
+def pick (w : Nat → Nat → Bool) : Nat → List Nat → Nat
+  | h, [] => h
+  | h, c :: cs => pick w (step w h c) cs
+def played (w : Nat → Nat → Bool) : Nat → List Nat → List (Nat × Nat)
+  | _, [] => []
+  | h, c :: cs => (h, c) :: played w (step w h c) cs
+theorem played_same (w w' : Nat → Nat → Bool) : ∀ (cs : List Nat) (h : Nat),
+    (∀ p ∈ played w h cs, w' p.1 p.2 = w p.1 p.2) → played w' h cs = played w h cs := by
+  intro cs; induction cs with
+  | nil => intro h _; rfl
+  | cons c cs ih =>
+    intro h hs
+    have hc : w' h c = w h c := hs (h, c) (by simp [played])
+    have hst : step w' h c = step w h c := by simp [step, hc]
+    have rest : ∀ p ∈ played w (step w h c) cs, w' p.1 p.2 = w p.1 p.2 := fun p hp => hs p (by simp [played, hp])
+    simp only [played, hst, ih _ rest]
+theorem pick_stands (w w' : Nat → Nat → Bool) : ∀ (cs : List Nat) (h : Nat),
+    (∀ p ∈ played w h cs, w' p.1 p.2 = w p.1 p.2) → pick w' h cs = pick w h cs := by
+  intro cs; induction cs with
+  | nil => intro h _; rfl
+  | cons c cs ih =>
+    intro h hs
+    have hc : w' h c = w h c := hs (h, c) (by simp [played])
+    have hst : step w' h c = step w h c := by simp [step, hc]
+    have rest : ∀ p ∈ played w (step w h c) cs, w' p.1 p.2 = w p.1 p.2 := fun p hp => hs p (by simp [played, hp])
+    simp only [pick, hst, ih _ rest]
+
+/-- W2 itself: candidates 0..3 are p 1.5, 2, 3, 4. Results at REFINE 1: 2 beats 1.5, 3 beats 2, 4 does not beat 3. The pick is 2 (p 3),
+and the matches played are exactly (0,1), (1,2), (2,3) -/
+def w2 (h c : Nat) : Bool := (h == 0 && c == 1) || (h == 1 && c == 2)
+theorem w2_pick : pick w2 0 [1, 2, 3] = 2 := by decide
+theorem w2_played : played w2 0 [1, 2, 3] = [(0, 1), (1, 2), (2, 3)] := by decide
+end Tournament

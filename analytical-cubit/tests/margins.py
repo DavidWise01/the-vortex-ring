@@ -120,6 +120,41 @@ def converge_row(m18, m816, m1632=None):
         r["move_16_32"] = m1632; r["order"] = (math.log2(m816 / m1632) if m816 > 0 and m1632 > 0 else None)
         r["settled"] = r["order"] is not None and r["order"] >= 0.8
     return r
+ROUNDING = 1e-14
+def order_label(m816, m1632):
+    """v0+28: the main label, from two successive halvings (8×→16×, 16×→32×). The 1×→8× ratio is only a first look."""
+    if m816 == 0 and m1632 == 0: return "unmoved", None
+    if m816 < ROUNDING and m1632 < ROUNDING: return "at rounding", None
+    if m1632 == 0: return "settled", math.inf
+    if m816 == 0: return "not converging", -math.inf
+    p = math.log2(m816 / m1632)
+    return ("settled" if p >= 0.8 else "slow" if p > 0 else "not converging"), p
+def turned(X, Y, Z):
+    """v0+28: did the operand that moves most from 16× to 32× reverse direction? An order read from sizes alone assumes it didn't
+    (Richardson needs same-sign differences)."""
+    best, k = -1.0, None
+    for i, (x, y, z) in enumerate(zip(X, Y, Z)):
+        if not x["numeric"]: continue
+        for f in ("a", "b"):
+            if abs(z[f] - y[f]) > best: best, k = abs(z[f] - y[f]), (i, f)
+    if k is None or best == 0: return False
+    i, f = k; d1, d2 = Y[i][f] - X[i][f], Z[i][f] - Y[i][f]
+    return d1 * d2 < 0
+def orders(d1, d8, d16, d32):
+    L = lambda d, f: json.load(open(os.path.join(d, f)))
+    rows = []
+    for f in sorted(os.listdir(d8)):
+        if not f.endswith(".json") or not all(os.path.exists(os.path.join(d, f)) for d in (d1, d16, d32)): continue
+        S = [L(d, f) for d in (d1, d8, d16, d32)]
+        for tag, c1 in S[0].items():
+            cs = [s.get(tag) for s in S]
+            if any(c is None or len(c) != len(c1) for c in cs) or classify(c1) != "numeric": continue
+            m = [move(cs[i], cs[i + 1]) for i in range(3)]
+            lab, p = order_label(m[1], m[2])
+            tn = lab in ("settled", "slow") and turned(cs[1], cs[2], cs[3])   # v0+28: a reversal is flagged, not a label: it can still shrink fast
+            first = "unmoved" if m[0] == 0 and m[1] == 0 else ("step-like" if m[0] and m[1] / m[0] <= STEP_LIKE else "noise-like")
+            rows.append(dict(scorer=f[:-5], tag=tag, moves=m, order=p, label=lab, turned=tn, first_look=first))
+    return rows
 def converge(dirs, pairs):
     L = lambda d, s: json.load(open(os.path.join(d, s + ".json")))
     out = []
@@ -148,7 +183,16 @@ if __name__ == "__main__":
         X = dict(op="Tie", a=1.0, b=0.6, dP=1.0, amps=(0.3, 0.3)); m = 0.4
         ok = ok and not links_stand([X], [dict(X, dP=1.0 - 0.11, a=0.89)]) and links_stand([X], [dict(X, dP=5.0, a=5.0)])
         c2 = converge_row(1.0, 0.4, 0.5); ok = ok and c2["status"] == "noise-like" and not c2["settled"]
+        # v0+28 K4: order 2 → settled at 2.00; zero moves → unmoved, never settled; a growing move → not converging
+        l2, p2 = order_label(4e-6, 1e-6); l0, _ = order_label(0.0, 0.0); lg, _ = order_label(1e-6, 3e-6)
+        R = lambda v: [dict(op="Gt", a=v, b=0.3, numeric=True, result=True)]
+        ok = ok and turned(R(0.2644), R(0.2686), R(0.2662)) and not turned(R(5.97), R(5.76), R(5.71))   # KB: A2's own turn must be caught
+        ok = ok and l2 == "settled" and abs(p2 - 2) < 1e-12 and l0 == "unmoved" and lg == "not converging" and order_label(1e-16, 2e-16)[0] == "at rounding"
         print("SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read, pick read, order):", "PASS (all four classified)" if ok else f"FAIL {st}"); sys.exit(0 if ok else 1)
+    if sys.argv[1] == "--orders":   # margins.py --orders OUT.json D1 D8 D16 D32
+        rows = orders(*sys.argv[3:7]); json.dump(rows, open(sys.argv[2], "w"), indent=1, default=str)
+        from collections import Counter; C = Counter(r["label"] for r in rows)
+        print(f"ORDERS: {len(rows)} numeric verdicts · " + " · ".join(f"{k} {v}" for k, v in sorted(C.items())) + f" · turned {sum(r['turned'] for r in rows)}"); sys.exit(0)
     if sys.argv[1] == "--converge":   # margins.py --converge OUT.json D1 D8 D16 [D32] scorer:tag ...
         dirs = [a for a in sys.argv[3:] if os.path.isdir(a)]; pairs = [tuple(a.split(":")) for a in sys.argv[3:] if ":" in a]
         rows = converge(dirs, pairs); json.dump(rows, open(sys.argv[2], "w"), indent=1)

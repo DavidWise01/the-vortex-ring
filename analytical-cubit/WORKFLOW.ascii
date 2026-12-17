@@ -349,3 +349,14 @@ T196 refine 32 ~~> W1 4.61, D2 3.02, S2 1.18, S3 1.40 settle; A2 0.71 doesn't ~~
 T198 Lean      ~~> ConvRatio: ratio_le, ratio_eq, ratio_mono ~~> L101 L102 LIT; KnownBad28 2/2 L103 LIT
 SCOREBOARD v0+27: caught by a control 1 (REFINE 32 overturned "noise" for S2/S3) · caught by a person 1 (W2's failing link was moving the safe way) · retracted LIT 0
 The board cannot see: whether A2 (order 0.71) is still pre-asymptotic at 32×, or converging slower than first order.
+
+---- v0+28 · 2026-12-16 · appended ----
+T199 cost      ~~> full re-run ≈ 49 min at 8×, so ≈ 300 min at 16× + 32×: not done. 20 cheap scorers + v0+1 at 16× and 32×; 8 named not covered
+T200 A2 at 64× ~~> order 0.7996; the operand turned back at 64× (0.2686 → 0.2662) ~~> A1 DEAD ~~> 039 · A2 LIT
+T201 orders    ~~> margins.py --orders: 133 numeric verdicts labelled from 8×→16×→32×: settled 53 / 65 moving ~~> K1 K2 K3 K4 LIT
+T202 turned()  ~~> a direction reversal is a flag; the first draft's "oscillating" label hid fast alternating convergence [P: caught before the record]
+T203 Z2        ~~> the probe's known-bad goes silent at 16× and 32×: one spread falls under its own 1e-3 bar ~~> K5 DEAD ~~> 040 [C: the order run]
+[nobody asked] T204 ~~> 7 of 8 not-converging rows are optimizer outputs; tolerance, not step, sets their move (AMBER)
+T205 Lean      ~~> Tournament: pick_stands, played_same (induction), w2_pick, w2_played ~~> L104 L105 LIT; KnownBad29 2/2 L106 LIT
+SCOREBOARD v0+28: caught by a control 1 (Z2 silent at finer steps) · caught by a person 1 (the oscillating label) · retracted LIT 0
+The board cannot see: the 8 scorers not covered, and whether the optimizer explanation for the 8 non-converging rows is right.

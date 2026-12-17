@@ -204,6 +204,12 @@
    "nper": "1000, 8000, 16000 and 32000",
    "scorer": "scripts/margins_some.sh + tests/margins.py --table / --converge",
    "status": "this file"
+  },
+  "results-v0p28.json": {
+   "step": "20 scorers at CUBIT_REFINE 1, 8, 16 and 32 (records from v0+25..v0+28 runs, merged by scorer); v0+19 at 64",
+   "nper": "1000 to 64000",
+   "scorer": "scripts/margins_some.sh + tests/margins.py --orders",
+   "status": "this file"
   }
  }
 }

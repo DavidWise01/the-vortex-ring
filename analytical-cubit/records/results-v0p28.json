@@ -1,0 +1,1799 @@
+{
+ "turn": "v0+28",
+ "A2": {
+  "operand": [
+   0.10679524276450536,
+   0.25746330347430924,
+   0.26440139990970746,
+   0.2686471321958317,
+   0.2662079427152886
+  ],
+  "threshold": 0.3,
+  "steps": [
+   1,
+   8,
+   16,
+   32,
+   64
+  ],
+  "moves": [
+   0.15066806070980387,
+   0.006938096435398222,
+   0.0042457322861242375,
+   0.0024391894805431136
+  ],
+  "order_8_16_32": 0.7085,
+  "order_16_32_64": 0.79961
+ },
+ "orders": [
+  {
+   "scorer": "run_calls",
+   "tag": "A1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A5",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A6",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A7",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4",
+   "moves": [
+    4.935963271335275e-06,
+    5.594669505448735e-08,
+    1.3986021452083719e-08
+   ],
+   "order": 2.0000672860883855,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B5",
+   "moves": [
+    8.616968591355823e-07,
+    7.056078686834902e-11,
+    1.7640446310591756e-11
+   ],
+   "order": 1.9999795872591717,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B6",
+   "moves": [
+    7.1951800628689e-09,
+    8.475092849735688e-11,
+    2.1186163934316937e-11
+   ],
+   "order": 2.000106783665407,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B7b",
+   "moves": [
+    1.274125820405203e-06,
+    1.5184621227071204e-08,
+    3.8447827144239e-09
+   ],
+   "order": 1.9816369490705397,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4c",
+   "moves": [
+    4.144104497894041e-06,
+    5.2290830998558135e-08,
+    1.3073437443722469e-08
+   ],
+   "order": 1.9999194737100017,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4c-instrument",
+   "moves": [
+    4.144104497894041e-06,
+    5.2290830998558135e-08,
+    1.3073437443722469e-08
+   ],
+   "order": 1.9999194737100017,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4b",
+   "moves": [
+    5.3087874379298405e-06,
+    3.620297828188512e-08,
+    9.050955374068081e-09
+   ],
+   "order": 1.999966398149936,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4d",
+   "moves": [
+    9.086927388324284e-08,
+    1.2905410629038272e-09,
+    3.167097140099884e-10
+   ],
+   "order": 2.026743023359567,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B4d-instrument",
+   "moves": [
+    4.9724241426194425e-06,
+    1.2905410629038272e-09,
+    3.167097140099884e-10
+   ],
+   "order": 2.026743023359567,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "rec2",
+   "moves": [
+    4.3398258039450965e-06,
+    1.974366559132079e-09,
+    4.901942185497887e-10
+   ],
+   "order": 2.009964490155277,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P0",
+   "moves": [
+    4.9977514359200725e-06,
+    4.999259447080462e-06,
+    4.031552869321331e-12
+   ],
+   "order": 20.24194732841089,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P1",
+   "moves": [
+    4.186416916240887e-06,
+    7.540157390906188e-06,
+    2.0070433137675536e-07
+   ],
+   "order": 5.231450981394499,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P2",
+   "moves": [
+    1.851683350651001e-05,
+    7.7658938124614e-06,
+    2.735359540650961e-06
+   ],
+   "order": 1.505421504629909,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P3",
+   "moves": [
+    8.589335450892577e-06,
+    8.703821153588365e-06,
+    3.429517692943307e-06
+   ],
+   "order": 1.3436432137688223,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P4",
+   "moves": [
+    3.3904358538450197e-06,
+    1.024454416409526e-05,
+    1.8511852072577994e-05
+   ],
+   "order": -0.8535934487197621,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H0",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0",
+   "moves": [
+    0.0698786068468813,
+    0.10840351239244583,
+    0.0
+   ],
+   "order": Infinity,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G2",
+   "moves": [
+    9.768585655933748e-07,
+    1.1531394505936987e-08,
+    2.8217677083830495e-09
+   ],
+   "order": 2.0308958570636846,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G3",
+   "moves": [
+    8.927180061846229e-07,
+    1.0480952994385007e-08,
+    2.6060540392336407e-09
+   ],
+   "order": 2.00783099666963,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R0",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R1",
+   "moves": [
+    9.809733292343026e-07,
+    1.1683987111155147e-08,
+    2.920518937798988e-09
+   ],
+   "order": 2.0002360268871033,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R2",
+   "moves": [
+    9.373519880284675e-07,
+    1.1158626023188845e-08,
+    2.797417408828551e-09
+   ],
+   "order": 1.9959919543973446,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4b",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0b",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A1",
+   "moves": [
+    0.827222880583173,
+    0.09002020148201773,
+    0.2529352963196878
+   ],
+   "order": -1.4904476757136162,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A2",
+   "moves": [
+    8.056641715486638e-08,
+    4.799223682879843e-07,
+    3.1510268510985346e-10
+   ],
+   "order": 10.572763292451722,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A3",
+   "moves": [
+    1.9272222762101165e-06,
+    8.950770981064338e-07,
+    1.6525225099428553e-07
+   ],
+   "order": 2.437342031667844,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A4",
+   "moves": [
+    0.00011835081535210964,
+    0.00019408475955765502,
+    0.00021919087695050524
+   ],
+   "order": -0.17550091709757207,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F1",
+   "moves": [
+    5.836253148366516e-07,
+    6.40038950867387e-08,
+    2.2781214391185073e-08
+   ],
+   "order": 1.4903150515181671,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F2",
+   "moves": [
+    1.49404715250599e-07,
+    2.8120636132031784e-09,
+    6.768724832744485e-10
+   ],
+   "order": 2.0546732570987603,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A5",
+   "moves": [
+    0.007046179285062237,
+    0.0024003603021363062,
+    0.0006246009148132003
+   ],
+   "order": 1.9422443879587816,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A6",
+   "moves": [
+    5.354160119816321e-07,
+    4.6676820549918456e-08,
+    9.167079340853049e-08
+   ],
+   "order": -0.9737558666199849,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A7",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S1",
+   "moves": [
+    3.2947379046192974e-06,
+    2.0377850249830208e-08,
+    4.689056510343744e-08
+   ],
+   "order": -1.2022958026513235,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S2",
+   "moves": [
+    2.4570341241481053e-05,
+    4.3386964787561766e-07,
+    1.0632510338837164e-07
+   ],
+   "order": 2.028779405570508,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S3",
+   "moves": [
+    0.014050591235754695,
+    1.3705806267694243e-08,
+    4.16092760247011e-09
+   ],
+   "order": 1.7198101079592294,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S4",
+   "moves": [
+    3.8831629973402865e-05,
+    5.9626987475417667e-05,
+    5.250792955097572e-06
+   ],
+   "order": 3.5053582348076966,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S5",
+   "moves": [
+    0.09090535045403936,
+    0.007269750570767952,
+    0.1361492595997651
+   ],
+   "order": -4.227139461268742,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S6",
+   "moves": [
+    3.0981373391733386e-07,
+    4.0755700499660416e-08,
+    9.378113020687489e-08
+   ],
+   "order": -1.2022958026513235,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S7",
+   "moves": [
+    2.651680601972739e-05,
+    4.425310661249071e-07,
+    1.0848190878931518e-07
+   ],
+   "order": 2.028324268694152,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G1",
+   "moves": [
+    0.001817994307597104,
+    1.2051055547246392e-05,
+    3.6113578083529774e-06
+   ],
+   "order": 1.73854624436804,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G2",
+   "moves": [
+    6.8412728214728e-08,
+    1.2487618529997055e-09,
+    3.012933731478195e-10
+   ],
+   "order": 2.051257525083594,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W0",
+   "moves": [
+    2.517416259806282e-05,
+    4.339026737909535e-07,
+    1.063201328088681e-07
+   ],
+   "order": 2.0289566644859875,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W1",
+   "moves": [
+    4.601424521048489e-07,
+    6.08844120704524e-08,
+    2.492719022721587e-09
+   ],
+   "order": 4.610280731773054,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W3",
+   "moves": [
+    2.243984802208317,
+    0.013632004876996007,
+    0.0020020773105571266
+   ],
+   "order": 2.7674281665386253,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W4",
+   "moves": [
+    2.9246818396009575e-05,
+    2.027469066106112e-05,
+    2.58532300807671e-06
+   ],
+   "order": 2.971263456828333,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X1",
+   "moves": [
+    0.07382136935639494,
+    0.0006675781472171849,
+    0.0001636359756478356
+   ],
+   "order": 2.0284467675775684,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X2",
+   "moves": [
+    5.28555180319577e-07,
+    6.21331739234519e-08,
+    2.1914256495736616e-09
+   ],
+   "order": 4.825422115539898,
+   "label": "settled",
+   "turned": true,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K2",
+   "moves": [
+    3.8831629973402865e-05,
+    0.0001518382543984223,
+    0.00012654201315141956
+   ],
+   "order": 0.26291885876811594,
+   "label": "slow",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K3",
+   "moves": [
+    6.248808951188343e-08,
+    2.1664635705424767e-08,
+    2.573673632507757e-14
+   ],
+   "order": 19.68308142993912,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K4",
+   "moves": [
+    7.25260043010767e-06,
+    6.703202284907839e-06,
+    5.902944799629495e-12
+   ],
+   "order": 20.114984189810002,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K5",
+   "moves": [
+    3.576683924280612e-05,
+    0.00014815276088849395,
+    1.4916675882976666e-05
+   ],
+   "order": 3.3120875336317197,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E1",
+   "moves": [
+    0.016972833149956346,
+    0.026910367051587447,
+    0.0008860738219802489
+   ],
+   "order": 4.92459135906265,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E7",
+   "moves": [
+    1.2090357419299498e-06,
+    3.666924800841765e-08,
+    2.7116770680755063e-09
+   ],
+   "order": 3.7573133962360936,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E5",
+   "moves": [
+    0.04265445042560667,
+    0.01696475668965669,
+    0.010597140047864051
+   ],
+   "order": 0.6788657755836252,
+   "label": "slow",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D1",
+   "moves": [
+    4.887175599765925e-07,
+    1.1411333122879341e-07,
+    3.2912833458631496e-08
+   ],
+   "order": 1.7937452053257572,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D2",
+   "moves": [
+    5.952447388967849,
+    1.756288375224634,
+    0.21579345333271327
+   ],
+   "order": 3.0248067462120662,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D3",
+   "moves": [
+    2.4435877998829625e-07,
+    5.7056665614396707e-08,
+    1.64564167848269e-08
+   ],
+   "order": 1.7937452004592263,
+   "label": "settled",
+   "turned": true,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A2",
+   "moves": [
+    0.15066806070980387,
+    0.006938096435398222,
+    0.0042457322861242375
+   ],
+   "order": 0.7085264881251694,
+   "label": "slow",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A3",
+   "moves": [
+    0.15066806070980387,
+    0.006938096435398222,
+    0.0042457322861242375
+   ],
+   "order": 0.7085264881251694,
+   "label": "slow",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H6",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H8",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H9",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H10",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H5",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H7",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C9",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C10",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C5",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C8",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C11",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C7",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S1",
+   "moves": [
+    1.528888127211303e-12,
+    7.229772336359019e-13,
+    3.191891195797325e-13
+   ],
+   "order": 1.1795387435471472,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S2",
+   "moves": [
+    1.528888127211303e-11,
+    7.229772336359019e-12,
+    3.191891195797325e-12
+   ],
+   "order": 1.1795387435471472,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S3",
+   "moves": [
+    3.0171420917213254e-12,
+    1.3989920333301598e-12,
+    5.3179682879545e-13
+   ],
+   "order": 1.3954406677141236,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R2",
+   "moves": [
+    1.9486879572623594e-05,
+    6.078445230781136e-07,
+    1.5139187551391035e-07
+   ],
+   "order": 2.0054145677232325,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R4",
+   "moves": [
+    9.743439786311786e-05,
+    2.8729857415310533e-07,
+    7.18033809077312e-08
+   ],
+   "order": 2.0004271519013943,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O-instrument",
+   "moves": [
+    1.1567191326999904e-07,
+    1.1567191326999904e-07,
+    0.0
+   ],
+   "order": Infinity,
+   "label": "settled",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M5b",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F4",
+   "moves": [
+    1.3165734967404523e-08,
+    3.6349233085292143e-16,
+    9.38932633899603e-16
+   ],
+   "order": null,
+   "label": "at rounding",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F5",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F6",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v4b",
+   "tag": "M6",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S1",
+   "moves": [
+    3.953599144956854e-06,
+    2.407559929196168e-09,
+    7.382668698596717e-09
+   ],
+   "order": -1.6165707080106602,
+   "label": "not converging",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S2",
+   "moves": [
+    3.78849381377222e-05,
+    4.922608791702032e-07,
+    1.2176229446936304e-07
+   ],
+   "order": 2.015355640512952,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S4",
+   "moves": [
+    2.880092767938714e-37,
+    1.6513668761552893e-36,
+    3.8099315316289804e-37
+   ],
+   "order": null,
+   "label": "at rounding",
+   "turned": false,
+   "first_look": "noise-like"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T3",
+   "moves": [
+    1.512203266617739e-08,
+    1.9800580988195426e-16,
+    1.725270588285449e-16
+   ],
+   "order": null,
+   "label": "at rounding",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E0",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E1",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E2",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E3",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E4",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E5",
+   "moves": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "order": null,
+   "label": "unmoved",
+   "turned": false,
+   "first_look": "unmoved"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "P1",
+   "moves": [
+    9.506866822661664e-07,
+    6.50760090259439e-09,
+    1.6107083444794057e-09
+   ],
+   "order": 2.0144304914698217,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "P1-instrument",
+   "moves": [
+    9.506866822661664e-07,
+    6.50760090259439e-09,
+    1.6107083444794057e-09
+   ],
+   "order": 2.0144304914698217,
+   "label": "settled",
+   "turned": false,
+   "first_look": "step-like"
+  }
+ ],
+ "covered": [
+  "run_calls",
+  "run_calls_v1",
+  "run_calls_v11",
+  "run_calls_v12",
+  "run_calls_v14",
+  "run_calls_v15",
+  "run_calls_v16",
+  "run_calls_v17",
+  "run_calls_v18",
+  "run_calls_v19",
+  "run_calls_v20",
+  "run_calls_v21",
+  "run_calls_v21b",
+  "run_calls_v3",
+  "run_calls_v4",
+  "run_calls_v4b",
+  "run_calls_v5",
+  "run_calls_v7"
+ ],
+ "not_covered": [
+  "run_calls_v2",
+  "run_calls_v3c",
+  "run_calls_v6",
+  "run_calls_v6b",
+  "run_calls_v8",
+  "run_calls_v9",
+  "run_calls_v10",
+  "run_calls_v13"
+ ],
+ "z2_known_bad_by_step": {
+  "1": "3.3e-03 / 6.2e-03 PASS",
+  "8": "4.2e-03 / 3.1e-03 PASS",
+  "16": "1.4e-03 / 8.7e-04 FAIL",
+  "32": "9.3e-04 / 3.0e-03 FAIL"
+ },
+ "flips_16_32": [
+  "v0+15 S0 (instrument: reproduce old values; expected)",
+  "precision_probe Z2 (known-bad, silent at 16\u00d7 and 32\u00d7)"
+ ]
+}
