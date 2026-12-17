@@ -52,3 +52,5 @@ isn't a verdict its scorer prints; margins.py --orders marks superseded rows and
 is set by the ratio gap ÷ step move: 42 for v0+5 S1 (the signal is a slope of leaks ~5e-7, so round-off competes), 0.0014 for v0+7 P1.
 Not run: v0+1, 2, 3b, 3c, 6, 8 (≈ 5× their ≈ 40 min at 32× in double).
 **Gate cost:** ≈ 18 min.
+
+**CI (appended):** run 50091844988 (333e2c2) PASS, jobs A (32 min) and B (14 min) · ci_watch PASS · machines 0 disagree.
