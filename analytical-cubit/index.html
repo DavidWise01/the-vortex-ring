@@ -2762,4 +2762,83 @@ document.getElementById("asc30").textContent=
 2m       LEAN: 1 UNIT ↦ A FULL GRID STEP AFTER ROUNDING, FOR EVERY GRID · KB31 2/2                         L110 L111 L112 LIT
 END: A SEARCH CAN'T FIND A TOP FLATTER THAN ITS LAST DIGIT, AND A ROUNDED NUMBER HAS NO ORDER`;
 </script>
+
+<!-- ===================== v0+31 · 2026-12-17 · appended (v0 to v0+30b above untouched) ===================== -->
+<header><h1>v0+31 · <b>peaks by parabola: all four settle</b> · v0+5 S1's drift was round-off, under it real error of order 2</h1>
+<div class="sub">full gate PASS · 232 verdict lines (228 + P1p–P4p) · new scorer run_calls_v31 (v0+11 untouched) · orders 1.92, 1.20, 2.04, 2.00 · long double: S1 moves 1.49e-9 → 3.62e-10 (order 2.04) where double grew; double − long double doubles per halving · Lean: a fitted vertex moves at most 2δ/|D|</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+31</h2>
+<p><b>Fit the hill, don't climb it.</b> Last time one peak was too flat to find by walking uphill. Three more answers used the same walking method, so we rewrote all four to fit a curve across each hilltop instead, and kept the old ones untouched. They give the same answers, and all four now settle down neatly as the steps get finer.</p>
+<p><b>The drift was rounding.</b> v0+5 S1 drifted a little further every time we made the steps finer, always the same way. We ran it again keeping about three more digits at every step. The drift vanished. What's left shrinks properly, four times smaller each time the step halves. The gap between the ordinary and the extra-digits run doubles each time the steps double: more steps, more rounding.</p>
+<p><b>Two of our own bars were wrong.</b> We said the extra digits would shrink the move 100 times. It shrank 20 times, because what's left is real error that no number of digits can remove. And we expected the extra-digits arithmetic to be a bit tidier than it is.</p>
+<p><b>The proof checker</b> shows that when you fit the top of a hill from three points, the top moves by at most twice the data's wobble divided by how curved the hill is. A flat hill magnifies everything. It rejects "the top moves no more than the data does".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+31</h3><div class="k">tests/run_calls_v31.py · tests/v5s1_extended_v0p31.py</div>
+<table>
+<tr><td>verdict lines</td><td>232 (228 + 4) <span class="st LIT">LIT</span></td></tr>
+<tr><td>parabola peaks settled</td><td><b>4 / 4</b></td></tr>
+<tr><td>residual / window depth</td><td>2.9e-13 / 1.6e-8</td></tr>
+<tr><td>S1, long double, moves</td><td>1.49e-9 → 3.62e-10</td></tr>
+<tr><td>S1, long double, order</td><td><b>2.04</b></td></tr>
+<tr><td>double − long double</td><td>3.7e-9 · 7.6e-9 · 1.5e-8</td></tr>
+<tr><td>long double (this machine)</td><td>80-bit, eps 1.08e-19</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+31</b><div>runs: v31 at 1/8/16/32× (≈ 40 s) · S1 in long double at 8/16/32× (50 + 96 + 183 s) · full gate 1 (≈ 17 min) · Lean 2 · CI 1</div><div>reused: v0+28 and v0+30 double-precision S1 values</div><div>wasted: one record write with the double values under the wrong step labels, fixed before commit</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W4: the round-off gap grows ∝ N; any many-step, small-signal verdict can carry one. <i>Recorded, not surveyed.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+31</h3><div class="k">calls before runs, scores after</div><table id="calls31"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Vertex3</b><div>three points at −h, 0, +h: X·D = N, N = a − c, D = a − 2b + c</div><div>moves_le: same D, a and c moved ≤ δ ⇒ |ΔX·D| ≤ 2δ</div><div>moves_le_div: |ΔX|·|D| ≤ 2δ · reached: (0,1,0) → (1,1,−1)</div><div>KnownBad32: vertex ≤ data ✗ · fixed middle ⇒ fixed vertex ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"extended precision"</b> → numpy's <code>longdouble</code> here is <b>x87 80-bit extended</b> (64-bit mantissa, eps 1.08e-19), not IEEE quad (eps 1.9e-34). It buys ~3 digits.</div>
+<div><b>the drift</b> → <b>systematic (biased) round-off accumulation</b>: error ∝ N, not √N. The split into step error and round-off is a <b>precision-ladder</b> (double vs extended) test.</div>
+<div><b>"sensitivity"</b> → the <b>condition number</b> of the vertex in the data: 1/|D| per half-spacing.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · four peaks, search vs parabola</h3><div class="k">height: log move · along: 1→8, 8→16, 16→32 · grey: v0+11's search · green: parabola · drag</div>
+<canvas id="q31c3" width="420" height="300"></canvas><div class="out" id="q31o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · S1 in double and in long double</h3><div class="k">S1's operand − 0.2156203 (×1e-9) at each step · toggle which to show</div>
+<label><input type="checkbox" id="q31d4" checked> double</label> <label><input type="checkbox" id="q31l4" checked> long double</label>
+<canvas id="q31c4" width="420" height="200"></canvas><div class="out" id="q31o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the vertex's sensitivity, and what's left out</h3><div class="k">vertex move per unit data move (1/|D|) as the curvature shrinks · drag</div>
+<canvas id="q31c5" width="420" height="260"></canvas><div class="out" id="q31o5"></div>
+<div class="orn">ORNAMENT: the glow and the surface tint</div></div>
+</div>
+<pre class="ascii" id="asc31"></pre>
+<script>
+"use strict";
+const Q31N=[["P1p", [3.7369430927469693e-06, 4.4185291869780485e-08, 1.1680882039399876e-08], 1.9194169958003624, false], ["P2p", [1.8684715463734847e-07, 2.2092645490801033e-09, 9.643592591146444e-10], 1.195923576608095, true], ["P3p", [3.30485730160035e-06, 3.979285168043134e-08, 9.69294688957234e-09], 2.037502039263234, false], ["P4p", [3.775670613492821e-06, 4.467101888394609e-08, 1.1166868318923662e-08], 2.0001145134940232, false]];
+const Q31O=[["P1", [4.186416916240887e-06, 7.540157390906188e-06, 2.0070433137675536e-07], 5.231450981394499, true, "settled"], ["P2", [1.851683350651001e-05, 7.7658938124614e-06, 2.735359540650961e-06], 1.505421504629909, true, "settled"], ["P3", [8.589335450892577e-06, 8.703821153588365e-06, 3.429517692943307e-06], 1.3436432137688223, true, "settled"], ["P4", [3.3904358538450197e-06, 1.024454416409526e-05, 1.8511852072577994e-05], -0.8535934487197621, false, "not converging"]];
+const Q31L=[0.21562033194580676, 0.21562033045450013, 0.21562033009228898];
+const Q31D=[0.215620335635, 0.215620338043, 0.215620345425, 0.215620362029];
+const CC31=[["B1", "1×: P1p–P4p = originals", "LIT", "4 / 4"], ["B2", "all four settle", "LIT", "1.20–2.04"], ["B3", "residual ≤ 1e-11", "LIT", "≤ 2.9e-13"], ["B4", "KB P4p misses by > 2, at 1× and 16×", "LIT", "3.34"], ["X1", "long double = double at 8× (≤ 1e-8)", "LIT", "3.7e-9"], ["X2", "long double move ≥ 100× smaller", "DEAD", "20×; order 2.04"], ["X3", "Taylor = eigh; unitary ≤ 1e-18", "DEAD", "1.1e-18"], ["L113", "|ΔX·D| ≤ 2δ", "LIT", "omega"], ["L114", "the bound is reached", "LIT", "decide"], ["L115", "KB32: vertex ≤ data ✗ · fixed middle ✗", "LIT", "2 errors"]];
+document.getElementById("calls31").innerHTML=CC31.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q31c3=document.getElementById("q31c3"),q31x3=q31c3.getContext("2d");let q31r3=.6,q31d3=null;
+q31c3.onpointerdown=e=>q31d3=e.clientX;addEventListener("pointermove",e=>{if(q31d3===null)return;q31r3+=(e.clientX-q31d3)*.01;q31d3=e.clientX;q31draw3()});addEventListener("pointerup",()=>q31d3=null);
+function q31draw3(){const W=q31c3.width,H=q31c3.height,x=q31x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q31r3,.4,W/2,H*.6,24);
+ [[Q31O,"#9a93a8",-.25],[Q31N,"#7ee2a8",.25]].forEach(([S,c,dz])=>S.forEach((r,i)=>{const z=(i-1.5)*1.5+dz;x.strokeStyle=c;x.lineWidth=2.5;x.shadowColor=c;x.shadowBlur=c[1]==="7"?8:0;x.beginPath();r[1].forEach((m,k)=>{const q=P([(k-1)*3,(Math.log10(m)+10)*.6,z]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0;
+  if(dz>0){const q=P([3.4,(Math.log10(r[1][2])+10)*.6,z]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[0],q[0],q[1])}}));
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green falls; grey levels off or climbs",6,14)}
+q31draw3();document.getElementById("q31o3").textContent="verdict  search (v0+11)            parabola (v0+31)\n"+Q31O.map((o,i)=>`${o[0]}       ${o[4].padEnd(14)} ${(o[2]===null?"—":o[2].toFixed(2)).padStart(6)}${o[3]?" turned":""}   ${Q31N[i][2].toFixed(2)}${Q31N[i][3]?" turned":""}`).join("\n");
+(function(){const c=document.getElementById("q31c4"),x=c.getContext("2d"),W=c.width,H=c.height;
+ function go(){x.clearRect(0,0,W,H);const X=i=>40+i*(W-80)/3,Y=v=>H-25-(v-0.2156203)*1e9/80*(H-50);
+  const sets=[[document.getElementById("q31d4").checked,Q31D,"#ff9a5c",[0,1,2,3]],[document.getElementById("q31l4").checked,Q31L,"#7ee2a8",[0,1,2]]];
+  sets.forEach(([on,v,c,idx])=>{if(!on)return;x.strokeStyle=c;x.lineWidth=2.5;x.beginPath();v.forEach((a,i)=>i?x.lineTo(X(idx[i]),Y(a)):x.moveTo(X(idx[i]),Y(a)));x.stroke();v.forEach((a,i)=>{x.fillStyle=c;x.beginPath();x.arc(X(idx[i]),Y(a),4,0,7);x.fill()})});
+  x.fillStyle="#aa9cae";x.font="10px monospace";["8×","16×","32×","64×"].forEach((l,i)=>x.fillText(l,X(i)-8,H-6));
+  document.getElementById("q31o4").textContent=`double: ${Q31D.map(v=>((v-0.2156203)*1e9).toFixed(2)).join(", ")} (×1e-9, climbing)\nlong double: ${Q31L.map(v=>((v-0.2156203)*1e9).toFixed(2)).join(", ")} (×1e-9, settling, order 2.04)`}
+ document.getElementById("q31d4").onchange=go;document.getElementById("q31l4").onchange=go;go()})();
+const q31c5=document.getElementById("q31c5"),q31x5=q31c5.getContext("2d");let q31r5=.7,q31d5=null;
+q31c5.onpointerdown=e=>q31d5=e.clientX;addEventListener("pointermove",e=>{if(q31d5===null)return;q31r5+=(e.clientX-q31d5)*.01;q31d5=e.clientX;q31draw5()});addEventListener("pointerup",()=>q31d5=null);
+function q31draw5(){const W=q31c5.width,H=q31c5.height,x=q31x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q31r5,.45,W/2,H*.7,28);
+ for(let i=0;i<14;i++)for(let j=0;j<6;j++){const D=.25+i*.25,dl=.2+j*.3,s=Math.min(2*dl/D,6),q=P([(i-6.5)*.45,s*.7,(j-2.5)*.6]);x.fillStyle=`hsla(${200-s*25},70%,60%,.85)`;x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()}
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("height: vertex move 2δ/|D| · left: flat (small |D|) · depth: δ",6,14)}
+q31draw5();document.getElementById("q31o5").textContent="left out of W1–W4:\n· the old searched verdicts P1–P4 still stand beside the new ones\n· which other many-step verdicts carry a round-off gap ∝ N\n· long double here is 80-bit; IEEE quad would show whether 1e-10 is all step error";
+document.getElementById("asc31").textContent=
+`v0+31 NUMBERING: each line is numbered by the precision it was measured in, in bits of mantissa
+53      v0+11's SEARCH ~~> P1–P3 REVERSE, P4 GROWS
+53      PARABOLA AT A STATED WINDOW ~~> P1p 1.92 · P2p 1.20 · P3p 2.04 · P4p 2.00 ~~> SETTLED            B1 B2 B3 B4 LIT
+53.1    fix: RETIRE THE SEARCHED P1–P4 IN FAVOUR OF P1p–P4p
+53      v0+5 S1 IN DOUBLE ~~> MOVES CLIMB · GAP TO LONG DOUBLE 3.7e-9 · 7.6e-9 · 1.5e-8 (∝ N)
+64      v0+5 S1 IN LONG DOUBLE ~~> 1.49e-9 → 3.62e-10 · ORDER 2.04                                     X1 LIT · X2 DEAD ~~> 043
+64.1    fix: SURVEY THE MANY-STEP FIVE-LEVEL VERDICTS FOR A GAP ∝ N
+64      THE LONG-DOUBLE STEP: UNITARY TO 1.1e-18, NOT 1e-18                                           X3 DEAD ~~> 044
+—       LEAN: |ΔX·D| ≤ 2δ · REACHED AT (0,1,0) → (1,1,−1) · KB32 2/2                                  L113 L114 L115 LIT
+END: A FLAT PEAK MAGNIFIES EVERY WOBBLE; A BIASED ROUNDING ADDS UP WITH EVERY STEP`;
+</script>
 </body></html>

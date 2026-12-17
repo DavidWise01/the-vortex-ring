@@ -381,3 +381,13 @@ T216 P4        ~~> curvature 6.3e-6: P is flat to one floating-point unit across
 T218 Lean      ~~> RoundJump: below, above, jump, no_order (Nat lemmas), vertex_case (decide) ~~> L110 L111 LIT; KnownBad31 2/2 L112 LIT
 SCOREBOARD v0+30: caught by a control 1 (the probe's parabola fit next to Brent showed the gap) · caught by a person 0 · retracted LIT 0
 The board cannot see: v0+11 P1–P3 re-read by a parabola fit, or what the per-step drift in v0+5 actually is.
+
+---- v0+31 · 2026-12-17 · appended ----
+T219 parabola  ~~> run_calls_v31.py: P1p–P4p, peak = vertex of 21 points on a stated window (± 0.05); v0+11 untouched ~~> same answers at 1× ~~> B1 B3 LIT
+T220 orders    ~~> P1p 1.92 · P2p 1.20 (turned) · P3p 2.04 · P4p 2.00: all settled; the originals P1–P3 had all reversed, P4 grew ~~> B2 LIT
+T221 long dbl  ~~> v0+5 S1 with state and propagator in 80-bit long double at 8×, 16×, 32× ~~> moves 1.49e-9, 3.62e-10, order 2.04 ~~> X1 LIT · X2 DEAD ~~> 043
+T222 the gap   ~~> double − long double: 3.7e-9, 7.6e-9, 1.5e-8: doubles per halving, round-off ∝ N [C: the long-double run]
+T223 X3        ~~> unitarity 1.1e-18 vs the called 1e-18 (80-bit eps 1.08e-19) ~~> X3 DEAD ~~> 044 · bar 1e-17 recorded
+T224 Lean      ~~> Vertex3: moves_le (|ΔX·D| ≤ 2δ), moves_le_div, reached (decide) ~~> L113 L114 LIT; KnownBad32 2/2 L115 LIT
+SCOREBOARD v0+31: caught by a control 2 (X3's own bar; the long-double run splitting step error from round-off) · caught by a person 0 · retracted LIT 0
+The board cannot see: which other five-level verdicts carry a round-off gap ∝ N at 32× (any with many steps and a small signal).

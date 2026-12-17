@@ -1222,3 +1222,23 @@ end RoundJump
 
 /-- the v0+29 case: grid 1e-3 in units of 1e-4 (m = 5): 13.0885 rounds to 13.089, 13.0884 to 13.088 -/
 theorem vertex_case : RoundJump.rnd 5 130885 = 130890 ∧ RoundJump.rnd 5 130884 = 130880 := by decide
+
+/-! v0+31 · the three-point vertex is linear in the data (L113, L114). Its sensitivity is 1/|D|: a flat peak (small |D|) magnifies every
+data change, which is why v0+30 fitted 21 points across ±0.05 (large effective D) instead of comparing neighbours. -/
+namespace Vertex3
+/-! three points at −h, 0, +h with values a, b, c. N = a − c, D = a − 2b + c (the curvature, negative at a peak).
+The vertex x* satisfies 2·x*·D = h·N. Work in X = 2x*/h (half-spacing units): X·D = N, all integers. -/
+/-- L113: with D unchanged and a, c each moved by at most δ, the vertex moves by |ΔX·D| ≤ 2δ, so |Δx*| ≤ h·δ/|D| -/
+theorem moves_le (a c a' c' D X X' δ : Int) (hX : X * D = a - c) (hX' : X' * D = a' - c')
+    (ha : (a' - a).natAbs ≤ δ.natAbs) (hc : (c' - c).natAbs ≤ δ.natAbs) :
+    ((X' - X) * D).natAbs ≤ 2 * δ.natAbs := by
+  have e : (X' - X) * D = (a' - c') - (a - c) := by rw [Int.sub_mul, hX, hX']
+  rw [e]; omega
+/-- L114: the bound is reached: a peak (0, 1, 0) with a and c moved by +1 and −1 keeps D = −2 and moves X from 0 to −1: |ΔX·D| = 2 = 2δ -/
+theorem reached : (0 : Int) * (0 - 2 * 1 + 0) = 0 - 0 ∧ (-1 : Int) * (1 - 2 * 1 + (-1)) = 1 - (-1) ∧ (((-1 : Int) - 0) * (-2)).natAbs = 2 * 1 := by decide
+/-- L113b: the same bound with the curvature divided out: |ΔX|·|D| ≤ 2δ, so the vertex moves at most 2δ/|D| half-spacings -/
+theorem moves_le_div (a c a' c' D X X' δ : Int) (hX : X * D = a - c) (hX' : X' * D = a' - c')
+    (ha : (a' - a).natAbs ≤ δ.natAbs) (hc : (c' - c).natAbs ≤ δ.natAbs) :
+    (X' - X).natAbs * D.natAbs ≤ 2 * δ.natAbs := by
+  rw [← Int.natAbs_mul]; exact moves_le a c a' c' D X X' δ hX hX' ha hc
+end Vertex3

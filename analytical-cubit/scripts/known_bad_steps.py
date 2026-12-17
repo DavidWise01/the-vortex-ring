@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # expensive scorers (≈ 80% of a full run's cost, v0+28 ledger) are named, not run
 CHEAP = ["run_calls", "precision_probe", "run_calls_v3", "run_calls_v4", "run_calls_v5", "run_calls_v7", "run_calls_v11", "run_calls_v12",
-         "run_calls_v14", "run_calls_v15", "run_calls_v16", "run_calls_v17", "run_calls_v18", "run_calls_v19", "run_calls_v20", "run_calls_v21", "run_calls_v21b", "run_calls_v30"]
+         "run_calls_v14", "run_calls_v15", "run_calls_v16", "run_calls_v17", "run_calls_v18", "run_calls_v19", "run_calls_v20", "run_calls_v21", "run_calls_v21b", "run_calls_v30", "run_calls_v31"]
 NOT_RUN = ["run_calls_v1", "run_calls_v2", "run_calls_v3c", "run_calls_v6", "run_calls_v6b", "run_calls_v8", "run_calls_v9", "run_calls_v10", "run_calls_v13"]
 EXCEPT = {("precision_probe", "Z2"): "retired at 16x: its 1e-6 shift falls under its own bar (tombstone 040); Z2b replaces it"}
 PAT = re.compile(r'\b(?:say|scored|verdict)\(\s*"([A-Za-z0-9-]+)"[^\n]*KNOWN-BAD')
