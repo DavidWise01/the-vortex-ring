@@ -402,3 +402,14 @@ T229 retire    ~~> records/superseded.json: 10 old → new; scripts/superseded.p
 T231 Lean      ~~> OneWay: sum_le, reached (induction), alternating (decide) ~~> L116 L117 LIT; KnownBad33 2/2 L118 LIT
 SCOREBOARD v0+32: caught by a control 1 (the gap tool flagged a non-leak) · caught by a person 0 · retracted LIT 0
 The board cannot see: v0+1, 2, 3b, 3c, 6, 8 in long double (the expensive five-level scorers), or quad precision.
+
+---- v0+33 · 2026-12-17 · appended ----
+T232 stake     ~~> ld_gap: stake = gap(32) ÷ long-double step move; matters = grows AND stake > 0.1 ~~> v0+5 S1 42.3 matters; v0+7 P1 0.0014 doesn't ~~> M1 M2 LIT
+T233 screen    ~~> expensive five-level verdicts with slack < 1e-6 at 1×: 5, all zero checks ~~> M3 DEAD ~~> 046
+T234 1× in LD  ~~> v0+1, 2, 6 in long double at 1× (≈ 3.5 min): the five move ≤ 9e-15; 0 lines change ~~> long double not worth their cost (by measurement)
+T235 S1x       ~~> run_calls_v33.py: S1 with CUBIT_LD=1 set inside; 7 s at 1×; DEAD like S1; operands agree to 5.0e-10 ~~> S1 LIT
+T236 orders    ~~> S1x moves 3.96e-6, 1.49e-9, 3.62e-10: order 2.04, settled; S1 retired ~~> live labels: settled 61, slow 4, at rounding 3, unmoved 65, not converging 0 ~~> S2 S3 LIT
+T237 Lean      ~~> BestStep: ident (2x³ + y³ − 3yx² = (x − y)²(2x + y)), gap_nonneg, best (T(N) ≥ T(N₀) cross-multiplied), grid, grid_unique ~~> L119 L120 LIT; KnownBad34 2/2 L121 LIT
+[nobody asked] T238 ~~> the balance 2a/N³ = b is where the step error is HALF the drift, not equal to it; "equal" picks N = 3 on the grid, worse than 4
+SCOREBOARD v0+33: caught by a control 1 (the screen's own count of 5) · caught by a person 1 (reading the five as zero checks) · retracted LIT 0
+The board cannot see: the expensive scorers at 32× in long double, or any verdict whose bar is far from zero AND whose slack is under 1e-6.

@@ -2913,4 +2913,79 @@ document.getElementById("asc32").textContent=
 N·ε     LEAN: ONE-WAY ERRORS SUM ≤ N·ε, = N·ε WHEN ALL LEAN FULLY · KB33 2/2                            L116 L117 L118 LIT
 END: A DRIFT CAN BE EVERYWHERE AND STILL MATTER ALMOST NOWHERE; MEASURE IT AGAINST THE ERROR IT COMPETES WITH`;
 </script>
+
+<!-- ===================== v0+33 · 2026-12-17 · appended (v0 to v0+32b above untouched) ===================== -->
+<header><h1>v0+33 · <b>"does it matter" is a number now</b> · S1 runs in long double in the gate · nothing left "not converging"</h1>
+<div class="sub">full gate PASS · 233 verdict lines, 222 live (11 superseded) · stake = drift ÷ step error: v0+5 S1 42.3 (matters), v0+7 P1 0.0014 · S1x settles at order 2.04 · expensive scorers: 5 zero checks, none within reach, long double not worth it · Lean: the best step is where step error is half the drift</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+33</h2>
+<p><b>A number for "does it matter".</b> We now divide the rounding drift by the answer's ordinary step-size error. For the answer we fixed last time, the drift is 42 times the error, so it matters a lot. For the one we found last turn, it's about 1/700, so it doesn't.</p>
+<p><b>Do the slow programs need the extra digits?</b> We looked for answers that sit close enough to their line for a tiny drift to push them over. We found five, but all five are checks that something is exactly zero, with a very small line. Running them once with extra digits moved them by less than a hundred-trillionth. So the slow programs don't need extra digits, and we've saved that time.</p>
+<p><b>The fixed answer joins the checks.</b> The drifting answer now runs with extra digits inside our full check. It takes 7 seconds, gives the same result, and settles properly as the steps get finer. The old version is retired, still printed. Nothing on our list says "not settling" any more.</p>
+<p><b>The proof checker</b> shows that the best step size is where the step error has fallen to half the drift, not where the two are equal. Go finer than that and the answer gets worse. It rejects "finer steps always help" and "the best is where they're equal".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+33</h3><div class="k">tests/ld_gap_v0p32.py (stake) · tests/run_calls_v33.py (S1x) · records/superseded.json</div>
+<table>
+<tr><td>verdict lines · live</td><td>233 · <b>222</b></td></tr>
+<tr><td>stake, v0+5 S1</td><td><b>42.3</b> (matters)</td></tr>
+<tr><td>stake, v0+7 P1</td><td>0.0014</td></tr>
+<tr><td>S1x order (8→16→32×)</td><td><b>2.04</b></td></tr>
+<tr><td>S1x vs S1 at 1×</td><td>5.0e-10</td></tr>
+<tr><td>expensive candidates</td><td>5 zero checks, moved ≤ 9e-15</td></tr>
+<tr><td>live labels</td><td>settled 61 · slow 4 · not conv. 0</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+33</b><div>runs: S1x at 1/8/16/32× (7 + 48 + 93 + 175 s) · v0+1, 2, 6 in long double at 1× (≈ 3.5 min) · full gate 1 · Lean 3 · CI 1</div><div>saved: v0+1, 2, 3c, 6, 6b, 8 in long double at 16×/32× (≈ 3 h), not needed per the 1× check</div><div>reused: every double record from v0+28; v0+32's long-double records</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5: a zero check's slack is its bar; compare drift with the bar, not with "1e-6". <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+33</h3><div class="k">calls before runs, scores after</div><table id="calls33"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace BestStep</b><div>ident: 2x³ + y³ − 3y·x² = (x − y)²(2x + y)</div><div>gap_nonneg: b ≥ 0, N, N₀ ≥ 0 ⇒ b·(…) ≥ 0</div><div>best: 2a = bN₀³ ⇒ N²·2N₀²T(N₀) ≤ N₀²·2N²T(N)</div><div>grid / grid_unique: a = 32, b = 1, N < 100: best only at 4</div><div>KnownBad34: finer always helps ✗ · equal errors is best ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"balanced"</b> → the optimum of a/N² + bN is where the <b>derivative</b> is zero: 2a/N³ = b, i.e. truncation error = ½ × round-off. "Equal errors" is a different (and worse) rule.</div>
+<div><b>"does it matter"</b> → a <b>signal-to-noise</b> (or error-budget) ratio between the two error sources.</div>
+<div><b>"zero check"</b> → an <b>absolute-tolerance</b> test of an identity; slack there is the tolerance itself, so a relative screen misreads it.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · S1 and S1x across the steps</h3><div class="k">height: S1's operand − 0.2156203 (×1e-9) · orange: double · green: long double · drag</div>
+<canvas id="q33c3" width="420" height="300"></canvas><div class="out" id="q33o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the best step, live</h3><div class="k">T(N) = a/N² + b·N · slide a (b = 1) · red: the derivative's balance N₀ = (2a/b)^(1/3) · amber: where the two are equal</div>
+<input id="q33s4" type="range" min="4" max="200" step="1" value="32"> <span id="q33v4"></span>
+<canvas id="q33c4" width="420" height="200"></canvas><div class="out" id="q33o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · stake per verdict, and what's left out</h3><div class="k">bars: drift (orange) and step error (grey) for the two growing gaps, log scale · drag</div>
+<canvas id="q33c5" width="420" height="260"></canvas><div class="out" id="q33o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc33"></pre>
+<script>
+"use strict";
+const CC33=[["M1", "exactly one matters: v0+5 S1", "LIT", "stake 42.3"], ["M2", "KB: stake 0.05 no, 0.5 yes", "LIT", "PASS"], ["M3", "0 expensive candidates", "DEAD", "5 zero checks"], ["S1", "S1x = S1 at 1×, ≤ 1e-8", "LIT", "5.0e-10"], ["S2", "S1x settles, order ≥ 1.5", "LIT", "2.04"], ["S3", "live 222; not converging 0", "LIT", "222 · 0"], ["S4", "gate under 20 min", "—", "see ledger"], ["L119", "T(N) ≥ T(N₀) for all N", "LIT", "identity"], ["L120", "grid a = 32: best only at 4", "LIT", "decide"], ["L121", "KB34: finer helps ✗ · equal is best ✗", "LIT", "2 errors"]];
+document.getElementById("calls33").innerHTML=CC33.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const Q33D=[35.64,38.04,45.43],Q33L=[31.95,30.45,30.09];
+const q33c3=document.getElementById("q33c3"),q33x3=q33c3.getContext("2d");let q33r3=.6,q33d3=null;
+q33c3.onpointerdown=e=>q33d3=e.clientX;addEventListener("pointermove",e=>{if(q33d3===null)return;q33r3+=(e.clientX-q33d3)*.01;q33d3=e.clientX;q33draw3()});addEventListener("pointerup",()=>q33d3=null);
+function q33draw3(){const W=q33c3.width,H=q33c3.height,x=q33x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q33r3,.4,W/2,H*.7,22);
+ [[Q33D,"#ff9a5c",-1],[Q33L,"#7ee2a8",1]].forEach(([v,c,z])=>{x.strokeStyle=c;x.lineWidth=3;x.shadowColor=c;x.shadowBlur=8;x.beginPath();v.forEach((a,i)=>{const q=P([(i-1)*3,(a-28)*.35,z]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0;v.forEach((a,i)=>{const q=P([(i-1)*3,(a-28)*.35,z]);x.fillStyle=c;x.beginPath();x.arc(q[0],q[1],4,0,7);x.fill()})});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("8×, 16×, 32×: orange climbs, green settles",6,14)}
+q33draw3();document.getElementById("q33o3").textContent="double:      35.64 → 38.04 → 45.43 (×1e-9 above 0.2156203)\nlong double: 31.95 → 30.45 → 30.09 · order 2.04\nS1x is what the gate now runs; S1 is retired";
+(function(){const c=document.getElementById("q33c4"),x=c.getContext("2d"),W=c.width,H=c.height;
+ function go(){const a=+document.getElementById("q33s4").value,b=1,N0=Math.cbrt(2*a/b),Ne=Math.cbrt(a/b),T=N=>a/(N*N)+b*N;document.getElementById("q33v4").textContent="a = "+a;x.clearRect(0,0,W,H);
+  const X=N=>20+(N-.5)/(Math.max(12,2*N0))*(W-40),Tmax=T(.9),Y=t=>H-15-Math.min(t,Tmax)/Tmax*(H-30);
+  x.strokeStyle="#7aa2ff";x.lineWidth=2;x.beginPath();for(let i=0;i<=200;i++){const N=.9+i/200*(Math.max(12,2*N0)-.9);i?x.lineTo(X(N),Y(T(N))):x.moveTo(X(N),Y(T(N)))}x.stroke();
+  [[N0,"#ff6b6b"],[Ne,"#e8c070"]].forEach(([n,c])=>{x.fillStyle=c;x.beginPath();x.arc(X(n),Y(T(n)),5,0,7);x.fill()});
+  document.getElementById("q33o4").textContent=`balance N₀ = ${N0.toFixed(2)} → T = ${T(N0).toFixed(3)}\nequal errors N = ${Ne.toFixed(2)} → T = ${T(Ne).toFixed(3)} (worse by ${(T(Ne)-T(N0)).toFixed(3)})`}
+ document.getElementById("q33s4").oninput=go;go()})();
+const q33c5=document.getElementById("q33c5"),q33x5=q33c5.getContext("2d");let q33r5=.7,q33d5=null;
+q33c5.onpointerdown=e=>q33d5=e.clientX;addEventListener("pointermove",e=>{if(q33d5===null)return;q33r5+=(e.clientX-q33d5)*.01;q33d5=e.clientX;q33draw5()});addEventListener("pointerup",()=>q33d5=null);
+function q33draw5(){const W=q33c5.width,H=q33c5.height,x=q33x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q33r5,.4,W/2,H*.72,30),S=v=>(Math.log10(v)+12.5)*.9;
+ [["v0+5 S1",1.533e-8,3.622e-10],["v0+7 P1",2.18e-12,1.61e-9]].forEach(([n,dr,st],i)=>{const X=(i-.5)*3;[[dr,"#ff9a5c",-.4],[st,"#9a93a8",.4]].forEach(([v,c,z])=>{const b=P([X,0,z]),t=P([X,S(v),z]);x.strokeStyle=c;x.lineWidth=10;x.shadowColor=c;x.shadowBlur=c[1]==="f"?8:0;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0});
+  const q=P([X,-.5,0]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(n,q[0]-24,q[1]+12)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("orange taller than grey: the drift wins",6,14)}
+q33draw5();document.getElementById("q33o5").textContent="v0+5 S1 stake 42.3 · v0+7 P1 stake 0.0014\nleft out of W1–W4:\n· the expensive scorers at 16×/32× in long double (skipped on a 1× check)\n· S4's timing: read the ledger; the house doesn't judge clocks\n· quad precision, to see the last of the step error";
+document.getElementById("asc33").textContent=
+`v0+33 NUMBERING: each line is numbered by its stake (drift ÷ step error), rounded
+42      v0+5 S1 ~~> DRIFT 1.53e-8 ÷ STEP ERROR 3.62e-10 ~~> MATTERS ~~> S1x IN THE GATE, S1 RETIRED           M1 M2 S1 S3 LIT
+42.1    fix: WRITE THE STAKE INTO superseded.json's REASON FOR EVERY ROUND-OFF RETIREMENT
+2       S1x ~~> ORDER 2.04 ~~> SETTLED · LIVE: NOT CONVERGING 0                                              S2 LIT
+0.0014  v0+7 P1 ~~> GROWS, DOESN'T MATTER
+0       EXPENSIVE FIVE-LEVEL: 5 ZERO CHECKS ~~> MOVED ≤ 9e-15 IN LONG DOUBLE ~~> NOT WORTH ≈ 3 h              M3 DEAD ~~> 046
+0.1     fix: SCREEN ZERO CHECKS BY DRIFT ÷ BAR, NOT BY SLACK < 1e-6
+½       LEAN: T(N) ≥ T(N₀) WHERE STEP ERROR = ½ DRIFT · KB34 2/2                                             L119 L120 L121 LIT
+END: STOP REFINING WHERE THE STEP ERROR HAS FALLEN TO HALF THE DRIFT; PAST THAT, FINER IS WORSE`;
+</script>
 </body></html>

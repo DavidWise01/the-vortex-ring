@@ -1,15 +1,71 @@
 {
  "why": "v0+32: append-only retirement. The old verdict lines stay printed and stay in records/verdicts.txt; counts and order labels use the replacement.",
  "entries": [
-  {"old": "run_calls_v14:A1", "new": "run_calls_v30:A1s", "turn": "v0+30", "reason": "amplitude window at round(vertex, 3) jumps (v0+29)"},
-  {"old": "run_calls_v14:A4", "new": "run_calls_v30:A4s", "turn": "v0+30", "reason": "same window"},
-  {"old": "run_calls_v14:A6", "new": "run_calls_v30:A6s", "turn": "v0+30", "reason": "same window"},
-  {"old": "run_calls_v15:S1", "new": "run_calls_v30:S1s", "turn": "v0+30", "reason": "same window"},
-  {"old": "run_calls_v15:S5", "new": "run_calls_v30:S5s", "turn": "v0+30", "reason": "same window"},
-  {"old": "run_calls_v15:S6", "new": "run_calls_v30:S6s", "turn": "v0+30", "reason": "same window"},
-  {"old": "run_calls_v11:P1", "new": "run_calls_v31:P1p", "turn": "v0+31", "reason": "peak position by search can't resolve below √(ε/c) (v0+30)"},
-  {"old": "run_calls_v11:P2", "new": "run_calls_v31:P2p", "turn": "v0+31", "reason": "same search"},
-  {"old": "run_calls_v11:P3", "new": "run_calls_v31:P3p", "turn": "v0+31", "reason": "same search"},
-  {"old": "run_calls_v11:P4", "new": "run_calls_v31:P4p", "turn": "v0+31", "reason": "same search"}
+  {
+   "old": "run_calls_v14:A1",
+   "new": "run_calls_v30:A1s",
+   "turn": "v0+30",
+   "reason": "amplitude window at round(vertex, 3) jumps (v0+29)"
+  },
+  {
+   "old": "run_calls_v14:A4",
+   "new": "run_calls_v30:A4s",
+   "turn": "v0+30",
+   "reason": "same window"
+  },
+  {
+   "old": "run_calls_v14:A6",
+   "new": "run_calls_v30:A6s",
+   "turn": "v0+30",
+   "reason": "same window"
+  },
+  {
+   "old": "run_calls_v15:S1",
+   "new": "run_calls_v30:S1s",
+   "turn": "v0+30",
+   "reason": "same window"
+  },
+  {
+   "old": "run_calls_v15:S5",
+   "new": "run_calls_v30:S5s",
+   "turn": "v0+30",
+   "reason": "same window"
+  },
+  {
+   "old": "run_calls_v15:S6",
+   "new": "run_calls_v30:S6s",
+   "turn": "v0+30",
+   "reason": "same window"
+  },
+  {
+   "old": "run_calls_v11:P1",
+   "new": "run_calls_v31:P1p",
+   "turn": "v0+31",
+   "reason": "peak position by search can't resolve below \u221a(\u03b5/c) (v0+30)"
+  },
+  {
+   "old": "run_calls_v11:P2",
+   "new": "run_calls_v31:P2p",
+   "turn": "v0+31",
+   "reason": "same search"
+  },
+  {
+   "old": "run_calls_v11:P3",
+   "new": "run_calls_v31:P3p",
+   "turn": "v0+31",
+   "reason": "same search"
+  },
+  {
+   "old": "run_calls_v11:P4",
+   "new": "run_calls_v31:P4p",
+   "turn": "v0+31",
+   "reason": "same search"
+  },
+  {
+   "old": "run_calls_v5:S1",
+   "new": "run_calls_v33:S1x",
+   "turn": "v0+33",
+   "reason": "one-way round-off in double is 42\u00d7 the step error at 32\u00d7 (v0+31, v0+32); long double converges at order 2"
+  }
  ]
 }

@@ -1261,3 +1261,28 @@ theorem reached (ε : Nat) : ∀ N, (List.replicate N ε).sum = N * ε
 /-- for contrast: errors of alternating sign (+ε, −ε, …) never total more than ε in size: 8 steps of ±3 -/
 theorem alternating : ([3, -3, 3, -3, 3, -3, 3, -3] : List Int).sum = 0 ∧ ([3, -3, 3, -3, 3, -3, 3] : List Int).sum = 3 := by decide
 end OneWay
+
+/-! v0+33 · the best step size (L119, L120). Step error a/N² falls, one-way round-off b·N rises; the total T(N) = a/N² + b·N is
+smallest at N₀ with 2a/N₀³ = b, where the step error is HALF the round-off, not equal to it. Cross-multiplied by 2N²N₀², T(N) ≥ T(N₀) is
+b·N₀²·(N − N₀)²·(2N + N₀) ≥ 0. Past N₀, refining makes the answer worse. -/
+namespace BestStep
+theorem ident (x y : Int) :
+    (x * x * x + x * x * x) + y * y * y - (y * (x * x) + y * (x * x) + y * (x * x)) = (x - y) * (x - y) * ((x + x) + y) := by
+  simp only [Int.mul_sub, Int.mul_add, Int.mul_comm, Int.mul_left_comm]; omega
+theorem sq_nonneg' (z : Int) : 0 ≤ z * z := by
+  rcases Int.le_total 0 z with h | h
+  · exact Int.mul_nonneg h h
+  · exact Int.mul_nonneg_of_nonpos_of_nonpos h h
+theorem gap_nonneg (b N N0 : Int) (hb : 0 ≤ b) (hN : 0 ≤ N) (h0 : 0 ≤ N0) :
+    0 ≤ b * ((N * N * N + N * N * N) + N0 * N0 * N0 - (N0 * (N * N) + N0 * (N * N) + N0 * (N * N))) := by
+  rw [ident]; exact Int.mul_nonneg hb (Int.mul_nonneg (sq_nonneg' _) (by omega))
+/-- T(N) ≥ T(N₀), cross-multiplied: with 2a = b·N₀³, N₀²·(2a + 2b·N³) ≥ N²·(2a + 2b·N₀³) -/
+theorem best (a b N N0 : Int) (hb : 0 ≤ b) (hN : 0 ≤ N) (h0 : 0 ≤ N0) (hbal : a + a = b * (N0 * N0 * N0)) :
+    N * N * ((a + a) + (b * (N0 * N0 * N0) + b * (N0 * N0 * N0))) ≤ N0 * N0 * ((a + a) + (b * (N * N * N) + b * (N * N * N))) := by
+  have g := Int.mul_nonneg (sq_nonneg' N0) (gap_nonneg b N N0 hb hN h0)
+  rw [hbal]
+  simp only [Int.mul_sub, Int.mul_add, Int.mul_comm, Int.mul_left_comm] at g ⊢; omega
+/-- L120: the grid case a = 32, b = 1 (N₀ = 4): N²·T(N) = 32 + N³ ≥ 6N² = N²·T(4), equality only at N = 4 -/
+theorem grid : ∀ N < 100, 6 * (N * N) ≤ 32 + N * N * N := by decide
+theorem grid_unique : ∀ N < 100, 6 * (N * N) = 32 + N * N * N → N = 4 := by decide
+end BestStep

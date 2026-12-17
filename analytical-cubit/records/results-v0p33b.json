@@ -1,0 +1,94 @@
+{
+ "turn": "v0+33",
+ "stake": {
+  "v5_S1": {
+   "gap16": 7.588e-09,
+   "gap32": 1.533e-08,
+   "ld_step_move": 3.622e-10,
+   "stake": 42.3,
+   "matters": true
+  },
+  "v7_P1": {
+   "gap16": 1.07e-12,
+   "gap32": 2.18e-12,
+   "ld_step_move": 1.61e-09,
+   "stake": 0.0014,
+   "matters": false
+  }
+ },
+ "S1x": {
+  "operand_1x_long_double": 0.21562428873298956,
+  "operand_1x_double": 0.21562428923427612,
+  "moves": [
+   3.957e-06,
+   1.491e-09,
+   3.622e-10
+  ],
+  "order": 2.04
+ },
+ "screen": {
+  "rule": "candidate if slack at 1x < 1e-6",
+  "candidates": [
+   {
+    "scorer": "run_calls_v6",
+    "tag": "H-instrument",
+    "slack": 9.991326382620117e-16,
+    "source": "m26_1"
+   },
+   {
+    "scorer": "run_calls_v6",
+    "tag": "H4",
+    "slack": 9.999999999999998e-13,
+    "source": "m26_1"
+   },
+   {
+    "scorer": "run_calls_v2",
+    "tag": "N7",
+    "slack": 1e-12,
+    "source": "mar_1"
+   },
+   {
+    "scorer": "run_calls_v1",
+    "tag": "B1",
+    "slack": 9.99928945726424e-11,
+    "source": "m26_1"
+   },
+   {
+    "scorer": "run_calls_v1",
+    "tag": "B7b",
+    "slack": 1e-09,
+    "source": "m26_1"
+   }
+  ],
+  "long_double_1x": {
+   "v6 H4": [
+    1.4985724720992278e-28,
+    0.0
+   ],
+   "v6 H-instrument": [
+    8.673617379884035e-19,
+    8.673617379884035e-19
+   ],
+   "v2 N7": [
+    0.0,
+    0.0
+   ],
+   "v1 B1": [
+    7.105427357601002e-15,
+    7.105427357601002e-15
+   ],
+   "v1 B7b": [
+    0.0,
+    9.041216126465246e-15
+   ]
+  },
+  "lines_changed_1x": 0
+ },
+ "orders_live": {
+  "unmoved": 65,
+  "settled": 61,
+  "slow": 4,
+  "at rounding": 3
+ },
+ "superseded": 11
+}

@@ -78,6 +78,8 @@ kbo32=$(LEAN_PATH=$PWD lean KnownBad32.lean 2>&1); kb32=$(grep -c ': error' <<<"
 echo "2af known-bad v0+31 (the vertex moves no more than the data does): errors=$kb32 by-decide=$kd32 (must be 2 and 2)"; [ "$kb32" = 2 ] && [ "$kd32" = 2 ] || fail=1   # v0+31
 kbo33=$(LEAN_PATH=$PWD lean KnownBad33.lean 2>&1); kb33=$(grep -c ': error' <<<"$kbo33"); kd33=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo33")
 echo "2ag known-bad v0+32 (one-way round-off stays within √N·ε): errors=$kb33 by-decide=$kd33 (must be 2 and 2)"; [ "$kb33" = 2 ] && [ "$kd33" = 2 ] || fail=1   # v0+32
+kbo34=$(LEAN_PATH=$PWD lean KnownBad34.lean 2>&1); kb34=$(grep -c ': error' <<<"$kbo34"); kd34=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo34")
+echo "2ah known-bad v0+33 (finer steps always help): errors=$kb34 by-decide=$kd34 (must be 2 and 2)"; [ "$kb34" = 2 ] && [ "$kd34" = 2 ] || fail=1   # v0+33
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -129,6 +131,7 @@ echo "4ab kernel probe v0+21 (the 0.93x leaf across forced kernels):"; sim21b=$(
 echo "4aj stated amplitude windows v0+30:"; sim30=$(python3 ../tests/run_calls_v30.py); rc30=$?; sed 's/^/   /' <<<"$sim30"; [ $rc30 = 0 ] || fail=1   # v0+30
 echo "4ak peak positions by parabola v0+31:"; sim31=$(python3 ../tests/run_calls_v31.py); rc31=$?; sed 's/^/   /' <<<"$sim31"; [ $rc31 = 0 ] || fail=1   # v0+31
 echo "4al superseded verdicts (v0+32):"; sp=$(python3 ../scripts/superseded.py --self-test; python3 ../scripts/superseded.py); sed 's/^/   /' <<<"$sp"; grep -q "PASS (both caught)" <<<"$sp" && grep -q "SUPERSEDED: PASS" <<<"$sp" || fail=1   # v0+32
+echo "4am S1 in long double v0+33:"; sim33=$(python3 ../tests/run_calls_v33.py); rc33=$?; sed 's/^/   /' <<<"$sim33"; [ $rc33 = 0 ] || fail=1   # v0+33
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "
