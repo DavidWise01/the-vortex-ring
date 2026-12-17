@@ -52,3 +52,5 @@ NOT (order 0.71). The ratio rule assumes 1× is already in the asymptotic range.
 pre-asymptotic, so the ratio misreads them both ways. The ratio is a screen. The order from consecutive halvings is the test.
 **Also:** with the one-sided per-link test, v0+15 S7 (two-input yes, four-way no, last turn's dissent) passes four-way too. Of all 13 tie
 verdicts, 13 now stand, link by link.
+
+**CI (appended):** run 49954347200 (7a11c21) PASS, jobs A and B · ci_watch PASS · machines under both pins, 0 disagree.
