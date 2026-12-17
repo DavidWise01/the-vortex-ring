@@ -446,3 +446,21 @@ T258 G1        ~~> [nobody asked] every cleared verdict has slack ≥ 1% of its 
 T259 Lean      ~~> SameSide.stays_above / stays_below (omega) ~~> the linter found the two-sided change bound half-unused ~~> one-sided, stronger ~~> L128 L129; KnownBad37 2/2 ~~> L130
 SCOREBOARD v0+36: caught by a control 2 (the calls caught rec 1's premise; the variant tool caught S2) · caught by a person 0 · retracted LIT 1 (v0+35b C3, S2)
 The board cannot see: whether S2's 8.3× move matters. Its verdict held and its margin grew, but the 1% rule can't tell a harmless move from a harmful one. Only the verdict-under-variant test can.
+
+v0+37 (2026-12-17) · variant-verdict rule · the law misses the norm · the direct class
+T260 flag      ~~> S3 is a FAILED call (recorded false) ~~> "holds" means keeps its RECORDED result
+T261 rule      ~~> every variant keeps the recorded result AND slack ≥ original ~~> S1 S2 cleared · S3 slack shrank 0.07% ~~> S3 open      R1 R2 LIT
+T262 trace     ~~> v12–v18 never reach dot5 ~~> CUBIT_LD can't measure them ~~> sim/ldx_site: long-double scipy expm at interpreter start   X1 LIT
+T263 v18       ~~> 1x long double: E1 7.45e-4, E5 1.75e-3 ~~> 2.7e5 / 6.3e5 × the k=10 bound ~~> no flip
+T264 anchor    ~~> hypothesis: window anchor jumped ~~> ±1e-14 vertex nudge moves E1 by 0 ~~> DEAD ~~> 053
+T265 referee   ~~> P(f) 1.3e-9 apart ~~> one 4.7e6-norm matrix: scipy double 3.6e-10 off, long double 1.3e-12 (40-digit mpmath) ~~> ε·‖A‖, not ε·N
+T266 sweep     ~~> every scorer off dot5, 1x long double ~~> 120 verdicts, 16 scorers, 0 flips, max stake 0.133 (Z2, a known-bad) ~~> 35 above k's bound
+T267 32x       ~~> v18 at 32x ~~> verdict words identical, E4 2.35e-11 vs slack 1.2e-7 ~~> ratio 2.6e-4                X2 X3 LIT
+T268 screen    ~~> law class: k=10 over 12 drifts (+ v0+32's free gaps) ~~> direct class: 109 verdicts by stake < 0.1 ~~> K1 DEAD ~~> 052
+T269 Lean      ~~> VariantVerdict.carries_above / below / safe_under_min ~~> KB38 2/2                                       L131–L133
+T270 [nobody asked] v0+10 calls numpy det: no 80-bit kernel ~~> cast down at that boundary only
+SCOREBOARD v0+37: caught by a control 3 (the calls caught S3's recorded false; the long-double run caught the law's blind spot; the
+           mpmath referee decided which expm was wrong) · caught by a person 0 · caught by me tracing 2 (the anchor hypothesis; my
+           margins_some.sh comment swallowing the copy) · retracted LIT 0 · DEAD calls 1 (K1)
+The board cannot see: the 32x behaviour of 105 direct-class verdicts (only v18 was run at 32x), and whether dot5's scorers also call
+scipy expm with a large norm somewhere outside the stepper. The LD switch and the LDX patch were never run together on them.

@@ -1336,3 +1336,15 @@ theorem stays_below (v bar c : Int) (hs : 100 * (bar - v) ≥ bar) (hc : 100 * c
 /-- the slack condition is tight: slack exactly 1% of the bar, a change just under 1% of it, still lands on the bar's side -/
 theorem tight : (100 * ((1010 : Int) - 1000) ≥ 1000) ∧ (100 * (-9 : Int) > -1000) ∧ ((1010 : Int) + -9 > 1000) := by decide
 end SameSide
+
+/-! v0+37 · the variant-verdict rule (L131, L132). A verdict is recorded with slack s (distance to the bar on its recorded side). A
+variant run keeps the recorded side with slack s' ≥ s. Then any later change toward the bar smaller than s keeps the VARIANT on the
+recorded side too: the original guarantee carries over. Holding under ONE variant says nothing about another (KnownBad38). -/
+namespace VariantVerdict
+/-- L131: recorded above the bar with slack s; the variant sits at least s above; a change toward the bar under s keeps it above -/
+theorem carries_above (bar s v' c : Int) (hv : v' - bar ≥ s) (hc : -s < c) : v' + c > bar := by omega
+/-- L132: recorded under the bar (zero checks, and failed calls like v0+21b S3); the variant at least s under; stays under -/
+theorem carries_below (bar s v' c : Int) (hv : bar - v' ≥ s) (hc : c < s) : v' + c < bar := by omega
+/-- the general form: whatever the variant's own slack s', it is safe under changes smaller than min(s, s'); s' ≥ s is what makes min = s -/
+theorem safe_under_min (bar s s' v' c : Int) (hv : v' - bar ≥ s') (hc : -(min s s') < c) : v' + c > bar := by omega
+end VariantVerdict

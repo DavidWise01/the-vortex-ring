@@ -8,7 +8,7 @@
   --self-test   an uncovered measured drift must FAIL the calibration; a planted at-risk row must be flagged"""
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records")
-VER = "v0p36"   # v0+36: more measured drifts, the reopened S2 and the G1 audit; v0+35's files stay as they were
+VER = "v0p37"   # v0+37: the direct (long-double) class, the variant-verdict rule, v0+32's free gaps; v0+36's files stay as they were
 T_STEP, EPS, EPS_LD = 2e-6, 1.11e-16, 1.08e-19
 def bound(row, R, k):
     N = R * row["t1"] / T_STEP; e = EPS_LD if row.get("long_double") else EPS
@@ -24,13 +24,21 @@ def calibrate(rows, measured):
     for k in (1, 10, 100, 1000):
         if all(bound(by[(m["scorer"], m["tag"])], m["R"], k) >= m["drift"] for m in measured): return k
     return None
+STAKE_MAX = 0.1   # v0+37: a directly measured verdict is cleared when every operand's |change in (a − b)| / |a − b| is under this
 def screen(inp):
     rows, measured = inp["rows"], inp["measured"]; k = calibrate(rows + inp.get("measured_rows", []), measured)
+    D = {(d["scorer"], d["tag"], d["R"]): d for d in inp.get("direct", [])}; DS = {d["scorer"] for d in inp.get("direct", [])}
     out = []
     for r in rows:
         b1, b32 = bound(r, 1, k), bound(r, 32, k); zero = abs(r["value"]) <= r["bar"] <= 1e-6; ex = exact(r)
+        if r["scorer"] in DS:   # v0+37: the bound law does not apply (norm-scaled expm error); the verdict is measured instead
+            d1, d32 = D.get((r["scorer"], r["tag"], 1)), D.get((r["scorer"], r["tag"], 32))
+            ok = lambda d: d is not None and not d["flipped"] and d["stake"] < STAKE_MAX
+            out.append(dict(scorer=r["scorer"], tag=r["tag"], value=r["value"], bar=r["bar"], slack=r["slack"], B1=b1, B32=b32, risk1=False, risk32=False, zero_check=zero, exact=ex,
+                            cleared_by=None, direct=True, d1=d1, d32=d32, direct_ok1=ex or ok(d1), direct_ok32=ex or ok(d32), outside_law=bool(d1 and d1["drift"] > b1)))
+            continue
         out.append(dict(scorer=r["scorer"], tag=r["tag"], value=r["value"], bar=r["bar"], slack=r["slack"], B1=b1, B32=b32, risk1=(not ex) and b1 >= r["slack"], risk32=(not ex) and b32 >= r["slack"],
-                        zero_check=zero, exact=ex, cleared_by=inp["cleared"].get(f"{r['scorer']}:{r['tag']}")))
+                        zero_check=zero, exact=ex, cleared_by=inp["cleared"].get(f"{r['scorer']}:{r['tag']}"), direct=False))
     by = {(r["scorer"], r["tag"]): r for r in rows + inp.get("measured_rows", [])}
     ratios = [dict(m, ratio=m["drift"] / bound(by[(m["scorer"], m["tag"])], m["R"], k)) for m in measured] if k else []
     return k, out, ratios
@@ -42,7 +50,10 @@ def summary(k, out, ratios=(), reopened=None):
     return dict(k=k, verdicts=len(out), exact=[f"{o['scorer']}:{o['tag']}" for o in out if o["exact"]], risk1=len(r1), risk1_zero=sum(o["zero_check"] for o in r1), risk1_cleared=sum(bool(o["cleared_by"]) for o in r1),
                 risk1_open=[f"{o['scorer']}:{o['tag']}" for o in r1 if not o["cleared_by"]], risk32=len(r32), risk32_zero=sum(o["zero_check"] for o in r32),
                 measured=len(ratios), max_ratio=max((m["ratio"] for m in ratios), default=None), max_ratio_by=max(ratios, key=lambda m: m["ratio"])["scorer"] + ":" + max(ratios, key=lambda m: m["ratio"])["tag"] if ratios else None,
-                g1_fail=g1(out), reopened=sorted(reopened or {}))
+                g1_fail=g1(out), reopened=sorted(reopened or {}),
+                direct=sum(o["direct"] for o in out), direct_open1=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and not o["direct_ok1"]],
+                direct_measured32=sum(o["direct"] and o["d32"] is not None for o in out), direct_unscreened32=sum(o["direct"] and not o["direct_ok32"] for o in out),
+                outside_law=sum(o["direct"] and o["outside_law"] for o in out), direct_flipped=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and o["d1"] and o["d1"]["flipped"]])
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--build"]:
@@ -88,7 +99,16 @@ if __name__ == "__main__":
                 else:
                     cleared.pop(f"run_calls_v21b:{tg}", None)
                     reopened[f"run_calls_v21b:{tg}"] = f"numpy SIMD unpinned (v0+36): change {c['change']:.2e} vs 1% of bar {0.01*c['bar']:.1e}"
-        json.dump(dict(rows=rows, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared, reopened=reopened),
+        # v0+37: the variant-verdict rule replaces the 1% rule for the verdicts that measure rounding (v0+21b S1 S2 S3)
+        VV = json.load(open(os.path.join(REC, "variant-verdict-v0p37.json")))
+        for tg, v in VV.items():
+            key = f"run_calls_v21b:{tg}"
+            if v["cleared"]: cleared[key] = "variant-verdict rule (v0+37): every variant kept the recorded result and its slack did not shrink"; reopened.pop(key, None)
+            else: cleared.pop(key, None); reopened[key] = "variant-verdict rule (v0+37): " + "; ".join(f"{x['variant']} slack {x['slack']:.3e} vs {v['slack0']:.3e}" for x in v["variants"] if not (x["kept"] and x["grew"]))
+        # v0+37: v0+32's survey (tests/ld_gap_v0p32.py, long double at 32x) left three nonzero gaps the screen never used; two new families
+        measured += [dict(scorer="run_calls_v3", tag="R2", R=32, drift=2.030e-15), dict(scorer="run_calls_v3", tag="R4", R=32, drift=1.554e-14), dict(scorer="run_calls_v4", tag="F4", R=32, drift=7.390e-16)]
+        direct = json.load(open(os.path.join(REC, "ldx-sweep-v0p37.json")))["rows"]
+        json.dump(dict(rows=rows, direct=direct, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared, reopened=reopened),
                   open(os.path.join(REC, f"drift-inputs-{VER}.json"), "w"), indent=1)
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I)
         json.dump(dict(summary=summary(k, out, ratios, I.get("reopened")), rows=out, ratios=ratios), open(os.path.join(REC, f"drift-screen-{VER}.json"), "w"), indent=1)
@@ -103,16 +123,25 @@ if __name__ == "__main__":
         r2 = dict(r, tag="u"); b1 = bound(r, 32, 1); b2 = bound(r2, 32, 1)
         ok = ok and calibrate([r, r2], [dict(scorer="x", tag="t", R=32, drift=0.1 * b1), dict(scorer="x", tag="u", R=32, drift=1.9 * b2)]) == 10
         # v0+36 G1: a cleared row whose slack is 0.5% of its bar must be caught
+        # v0+37: a directly measured verdict with stake 0.2 must stay open; one at 0.01 is cleared; a flip is reported
+        dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=[dict(scorer="x", tag="t", R=32, drift=0.0)], measured_rows=[r], cleared={},
+                                  direct=[dict(scorer="y", tag="d", R=1, drift=0.1, stake=0.2, flipped=False)]))
+        ok = ok and dout[0]["direct"] and not dout[0]["direct_ok1"] and summary(dk, dout)["direct_open1"] == ["y:d"]
+        dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=[dict(scorer="x", tag="t", R=32, drift=0.0)], measured_rows=[r], cleared={},
+                                  direct=[dict(scorer="y", tag="d", R=1, drift=0.01, stake=0.01, flipped=True)]))
+        ok = ok and summary(dk, dout)["direct_flipped"] == ["y:d"] and not dout[0]["direct_ok1"]
         ok = ok and g1([dict(scorer="x", tag="t", slack=0.005, bar=1.0, cleared_by="planted", exact=False)]) == ["x:t"] and g1([dict(scorer="x", tag="t", slack=0.02, bar=1.0, cleared_by="ok", exact=False)]) == []
         ok = ok and not exact(dict(value=1.0, bar=0.9, slack=0.1)) and exact(dict(value=1.0, bar=1 - 1e-12, slack=1e-12)) and exact(dict(value=6.0, bar=6.0, slack=0.0))   # v0+35 E3
         ok = ok and not exact(dict(value=4.4e-16, bar=1e-12, slack=1e-12))   # a zero check is not exact
-        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--check"]:
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I); S = summary(k, out, ratios, I.get("reopened"))
         stored = json.load(open(os.path.join(REC, f"drift-screen-{VER}.json")))
         same = stored["summary"] == S and len(stored["rows"]) == len(out) and all(
             x["scorer"] == y["scorer"] and x["tag"] == y["tag"] and x["risk1"] == y["risk1"] and x["risk32"] == y["risk32"] and math.isclose(x["B1"], y["B1"], rel_tol=1e-12) for x, y in zip(stored["rows"], out))
         same = same and not S["g1_fail"] and S["max_ratio"] is not None and S["max_ratio"] <= 1
+        print(f"DRIFT SCREEN direct class (v0+37, long double, the bound law does not apply): {S['direct']} verdicts · flipped: {', '.join(S['direct_flipped']) or 'none'} · open at 1x (stake ≥ {STAKE_MAX}): {', '.join(S['direct_open1']) or 'none'} · measured at 32x: {S['direct_measured32']} · unscreened at 32x: {S['direct_unscreened32']} · drift above k's bound: {S['outside_law']}")
+        same = same and not S["direct_flipped"]
         print(f"DRIFT SCREEN k: covers each of {S['measured']} measured drifts one by one (largest drift/bound {S['max_ratio']:.3f}, {S['max_ratio_by']}); G1 slack ≥ 1% of bar on every cleared verdict: {'yes' if not S['g1_fail'] else 'NO: ' + ', '.join(S['g1_fail'])}; reopened: {', '.join(S['reopened']) or 'none'}")
         print(f"DRIFT SCREEN: {'PASS' if same and k else 'FAIL'} (k = {k}; {S['verdicts']} live numeric verdicts; exact by construction: {', '.join(S['exact']) or 'none'}; at risk at 1x: {S['risk1']} ({S['risk1_zero']} zero checks, {S['risk1_cleared']} cleared by measurement, open: {', '.join(S['risk1_open']) or 'none'}); at risk at 32x: {S['risk32']})")
         sys.exit(0 if same and k else 1)

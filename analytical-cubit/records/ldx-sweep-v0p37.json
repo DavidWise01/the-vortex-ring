@@ -1,0 +1,996 @@
+{
+ "rows": [
+  {
+   "scorer": "precision_probe",
+   "tag": "Z2",
+   "drift": 0.0003031363138613092,
+   "stake": 0.13323000356007744,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M0",
+   "drift": 2.297051437949449e-13,
+   "stake": 2.1155655122981962e-10,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M2",
+   "drift": 5.74207348336131e-13,
+   "stake": 4.863930982520258e-14,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M3",
+   "drift": 1.730171561575844e-12,
+   "stake": 1.0485661959097928e-13,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M4",
+   "drift": 1.9070532388809625e-06,
+   "stake": 1.0040257532946548e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M5",
+   "drift": 1.214074742961202e-05,
+   "stake": 1.1700572971191735e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M5b",
+   "drift": 5.088972095279587e-06,
+   "stake": 9.397255412103773e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M6",
+   "drift": 3.4321105978180576e-06,
+   "stake": 1.7606842535505378e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M7",
+   "drift": 1.3665806516627299e-05,
+   "stake": 3.7203823825595045e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M8",
+   "drift": 1.214074742961202e-05,
+   "stake": 6.897453462245835e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T4",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T5",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T6",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P0",
+   "drift": 1.9984014443252818e-15,
+   "stake": 2.5555508526016658e-11,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P1",
+   "drift": 5.299855132534503e-07,
+   "stake": 2.642821331950958e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P2",
+   "drift": 1.3789857980839315e-05,
+   "stake": 1.3037684037380762e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P3",
+   "drift": 1.085419275170807e-05,
+   "stake": 3.1681287466569805e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P4",
+   "drift": 1.9070532388809625e-06,
+   "stake": 4.201643695483769e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H0",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H1",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H2",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H4",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0",
+   "drift": 2.725320413787813e-08,
+   "stake": 2.7916722426221783e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G2",
+   "drift": 1.2110135116927268e-10,
+   "stake": 1.391184813100235e-10,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G3",
+   "drift": 2.1448798293022264e-10,
+   "stake": 1.1040286909585705e-10,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G1",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D1",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D2",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D4",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D5",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R0",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R1",
+   "drift": 2.7959856652159942e-12,
+   "stake": 6.822870065486181e-12,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R2",
+   "drift": 5.5209170568559784e-12,
+   "stake": 4.2423931634411694e-12,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4b",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0b",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X1",
+   "drift": 2.2453150450019166e-12,
+   "stake": 2.9819176842935834e-11,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X2",
+   "drift": 1.4095391520640987e-12,
+   "stake": 5.370754013341535e-12,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X3",
+   "drift": 2.7249313916399842e-12,
+   "stake": 5.472110458183986e-12,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X4",
+   "drift": 1.1802114840975264e-11,
+   "stake": 8.4977315484205e-13,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q1",
+   "drift": 3.0646251092392163e-09,
+   "stake": 7.661370832207356e-09,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q2",
+   "drift": 1.3061126402647005e-08,
+   "stake": 3.2661952108324624e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q3",
+   "drift": 2.5293249716895616e-08,
+   "stake": 7.090028023231951e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q4",
+   "drift": 1.9067704026820564e-07,
+   "stake": 1.7385765226000495e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q5",
+   "drift": 5.995419823361897e-16,
+   "stake": 5.995419821025004e-09,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q6",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q7",
+   "drift": 8.566375234148795e-12,
+   "stake": 2.116862642713593e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A1",
+   "drift": 0.0001460431494280101,
+   "stake": 8.994250127921164e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A2",
+   "drift": 3.1772360026328283e-12,
+   "stake": 3.7348312187405406e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A3",
+   "drift": 2.7865632024060005e-10,
+   "stake": 2.251616313810654e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A4",
+   "drift": 2.8881141755487255e-09,
+   "stake": 4.503640361264002e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F1",
+   "drift": 5.742511219146429e-11,
+   "stake": 6.444697183376347e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F2",
+   "drift": 1.769584592791265e-11,
+   "stake": 7.972443518639175e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A5",
+   "drift": 1.8095322165123662e-06,
+   "stake": 6.03181094073325e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A6",
+   "drift": 1.1087538395406936e-11,
+   "stake": 3.8668905244041947e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A7",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S0",
+   "drift": 1.8595839801349712e-06,
+   "stake": 9.930838577031307e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S1",
+   "drift": 6.368567339933446e-12,
+   "stake": 8.317363797994309e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S2",
+   "drift": 1.691957685068246e-11,
+   "stake": 5.74943657681499e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S3",
+   "drift": 8.267857296573311e-07,
+   "stake": 1.3906509009335375e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S4",
+   "drift": 2.5474269359733784e-11,
+   "stake": 1.3028232379223726e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S5",
+   "drift": 1.7961604470428938e-07,
+   "stake": 5.937209922887495e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S6",
+   "drift": 2.5194894606742188e-11,
+   "stake": 4.270274492006637e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S7",
+   "drift": 1.2420742212526648e-10,
+   "stake": 2.1702409909943233e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G1",
+   "drift": 4.579146644090315e-07,
+   "stake": 1.526384594661849e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G2",
+   "drift": 2.519489460709953e-11,
+   "stake": 3.3213388299885915e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W0",
+   "drift": 2.8536339957696555e-10,
+   "stake": 0.00016168966044374775,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W1",
+   "drift": 4.511312640734341e-11,
+   "stake": 0.0003941671694823585,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W2",
+   "drift": 5.369968399527962e-11,
+   "stake": 7.758774048171319e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W3",
+   "drift": 1.48499109720035e-06,
+   "stake": 9.788894776234492e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W4",
+   "drift": 1.2737134679866892e-11,
+   "stake": 2.3512033982847532e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X1",
+   "drift": 2.0430140352800663e-06,
+   "stake": 6.810093169866096e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X2",
+   "drift": 7.03080210141253e-11,
+   "stake": 1.4962715848846046e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X3",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K1",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K2",
+   "drift": 2.367135253002889e-11,
+   "stake": 1.0334029722963258e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K3",
+   "drift": 7.098332158986802e-12,
+   "stake": 1.8532551934357896e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K4",
+   "drift": 4.9153024529123004e-11,
+   "stake": 7.124286700690307e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K5",
+   "drift": 7.098332158986802e-11,
+   "stake": 7.662780021895282e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E1",
+   "drift": 0.0007454045294332801,
+   "stake": 0.011956865063317767,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E4",
+   "drift": 2.3489521439046257e-10,
+   "stake": 0.005055108398068949,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E7",
+   "drift": 1.528781545800939e-10,
+   "stake": 8.932652391297833e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E5",
+   "drift": 0.001749082223090892,
+   "stake": 0.0024815261989685976,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D1",
+   "drift": 1.3117543251617292e-07,
+   "stake": 4.571363960200302e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D2",
+   "drift": 9.348667029396296e-06,
+   "stake": 7.322948312353419e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D3",
+   "drift": 6.558771625808646e-08,
+   "stake": 3.2901195694781394e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A2",
+   "drift": 8.645619018921025e-06,
+   "stake": 4.474847898482644e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A3",
+   "drift": 8.645619018921025e-06,
+   "stake": 4.294455885745606e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H6",
+   "drift": 3.507652997836175e-06,
+   "stake": 7.107339308104669e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H8",
+   "drift": 2.1744371103024043e-11,
+   "stake": 5.514002102723389e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H9",
+   "drift": 8.995184255233823e-07,
+   "stake": 2.828234670412872e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H10",
+   "drift": 4.790070632365584e-07,
+   "stake": 1.6454496986777085e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H5",
+   "drift": 17235368.15625,
+   "stake": 7.610457562277994e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H7",
+   "drift": 5.162791139197084e-06,
+   "stake": 1.3004979293859095e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C1",
+   "drift": 1.1861651660893813e-09,
+   "stake": 5.551741063855328e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C2",
+   "drift": 1.788647008282851e-09,
+   "stake": 3.831537072404794e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C4",
+   "drift": 1.982682462653429e-09,
+   "stake": 2.4232230301359684e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C9",
+   "drift": 1.788647008282851e-09,
+   "stake": 5.551741063855328e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C10",
+   "drift": 2.860265031046083e-06,
+   "stake": 0.00030808429387428333,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C5",
+   "drift": 0.0009311270026592933,
+   "stake": 0.005545432388501162,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C8",
+   "drift": 9.016876134637641e-10,
+   "stake": 2.7124799585690107e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C11",
+   "drift": 9.016876134637641e-10,
+   "stake": 2.7124799585690107e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C7",
+   "drift": 5.988253981570324e-08,
+   "stake": 9.898677938576094e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "A1s",
+   "drift": 0.0001460431494280101,
+   "stake": 8.994250127921164e-05,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "A4s",
+   "drift": 2.8881141755487255e-09,
+   "stake": 4.503640361264002e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "A6s",
+   "drift": 1.1087538395406936e-11,
+   "stake": 3.8668905244041947e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "S1s",
+   "drift": 6.368567339933446e-12,
+   "stake": 8.317363797994309e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "S5s",
+   "drift": 1.7961604470428938e-07,
+   "stake": 5.937209922887495e-07,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v30",
+   "tag": "S6s",
+   "drift": 2.5194894606742188e-11,
+   "stake": 4.270274492006637e-06,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v31",
+   "tag": "P1p",
+   "drift": 5.073950148926087e-10,
+   "stake": 2.530173310534558e-10,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v31",
+   "tag": "P2p",
+   "drift": 5.074163311746815e-10,
+   "stake": 5.046889184052983e-10,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v31",
+   "tag": "P3p",
+   "drift": 2.2382096176443156e-13,
+   "stake": 1.851170364586524e-12,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v31",
+   "tag": "P4p",
+   "drift": 5.080416087821504e-10,
+   "stake": 1.1193285766281266e-08,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v6b",
+   "tag": "H1b",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v6b",
+   "tag": "H2b",
+   "drift": 0.0,
+   "stake": 0.0,
+   "flipped": false,
+   "R": 1
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E1",
+   "drift": 0.00012550641726094547,
+   "stake": 0.0016701581568614008,
+   "flipped": false,
+   "R": 32
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E4",
+   "drift": 2.3521481893623955e-11,
+   "stake": 1.4642846288285042e-05,
+   "flipped": false,
+   "R": 32
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E7",
+   "drift": 4.2219228113538065e-11,
+   "stake": 4.743065491765282e-05,
+   "flipped": false,
+   "R": 32
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E5",
+   "drift": 0.0014338072403639046,
+   "stake": 0.002259298455393883,
+   "flipped": false,
+   "R": 32
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "S1": {
+  "recorded": true,
+  "slack0": 4.464241861284952e-09,
+  "variants": [
+   {
+    "variant": "V1",
+    "result": true,
+    "slack": 4.464241861284952e-09,
+    "kept": true,
+    "grew": true
+   },
+   {
+    "variant": "V2",
+    "result": true,
+    "slack": 4.464243193552581e-09,
+    "kept": true,
+    "grew": true
+   }
+  ],
+  "cleared": true
+ },
+ "S2": {
+  "recorded": true,
+  "slack0": 9.2148511043888e-15,
+  "variants": [
+   {
+    "variant": "V1",
+    "result": true,
+    "slack": 9.2148511043888e-15,
+    "kept": true,
+    "grew": true
+   },
+   {
+    "variant": "V2",
+    "result": true,
+    "slack": 1.0680345496894005e-14,
+    "kept": true,
+    "grew": true
+   }
+  ],
+  "cleared": true
+ },
+ "S3": {
+  "recorded": false,
+  "slack0": 1.4246936963502321e-12,
+  "variants": [
+   {
+    "variant": "V1",
+    "result": false,
+    "slack": 1.4246936963502321e-12,
+    "kept": true,
+    "grew": true
+   },
+   {
+    "variant": "V2",
+    "result": false,
+    "slack": 1.424471651745307e-12,
+    "kept": true,
+    "grew": false
+   }
+  ],
+  "cleared": false
+ }
+}

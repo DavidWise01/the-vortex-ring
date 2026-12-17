@@ -330,6 +330,30 @@
    "nper": "n/a",
    "scorer": "scripts/drift_screen.py",
    "status": "checked by gate line 4an"
+  },
+  "variant-verdict-v0p37.json": {
+   "step": "v0+21b kernel probe at its default step, three parent envs",
+   "nper": "v0+21b default",
+   "scorer": "scripts/variant_verdict.py --write",
+   "status": "built once; gate line 4aq reprints it"
+  },
+  "ldx-sweep-v0p37.json": {
+   "step": "each scorer's default at 1x; v0+18 also at 32x (CUBIT_REFINE=32)",
+   "nper": "each scorer's default",
+   "scorer": "scripts/ldx_sweep.py --build",
+   "status": "built once from margins records; gate line 4aq prints it"
+  },
+  "drift-inputs-v0p37.json": {
+   "step": "1x records (v0+25 \u2026 v0+33); run times at 1x",
+   "nper": "each scorer's default",
+   "scorer": "scripts/drift_screen.py --build",
+   "status": "built once"
+  },
+  "drift-screen-v0p37.json": {
+   "step": "derived from drift-inputs-v0p37.json",
+   "nper": "n/a",
+   "scorer": "scripts/drift_screen.py",
+   "status": "checked by gate line 4an"
   }
  }
 }
