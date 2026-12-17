@@ -59,3 +59,5 @@ edge, the window jumps and the amplitude jumps with it. Hold the anchor and the 
 p gives a peak position that settles at order p/2 at best, and any last-bit wobble in P is amplified. That would explain why the tolerance
 didn't matter.
 **Gate cost:** the new line 4ai adds 5 m 46 s (24 known-bads × 2 steps, 2 cores). The full gate now runs ≈ 15 min. check_fast is unchanged.
+
+**CI (appended):** run 50057626106 (0244fd6) PASS, jobs A and B, with the new line 4ai · ci_watch PASS · machines 0 disagree.
