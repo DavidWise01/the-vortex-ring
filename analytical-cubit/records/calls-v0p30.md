@@ -50,3 +50,5 @@ error. Curvature c = 6.3e-6, so over ±1e-5 in f, P changes by 6e-16 (≈ 1 ulp 
 place the peak more finely than √(ε/c) ≈ 5.9e-6, and Brent's wandering (3e-6 … 2e-5, larger with a tighter xatol, which then samples the
 flat band more) sits right on that floor. A parabola fitted across ±0.05 doesn't compare neighbours; it settles at order 2.
 **Gate cost:** ≈ 16 min (the new scorer, plus its pair in 4ai).
+
+**CI (appended):** run 50065114815 (3bb82a5) PASS, jobs A and B · ci_watch PASS · machines 0 disagree.
