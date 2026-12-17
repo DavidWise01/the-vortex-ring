@@ -45,3 +45,11 @@ lets numpy use AVX-512 where the CPU has it (this machine does, and so do both C
 **Ada's note on D2:** seven of the nine measured drifts sit near 0 against their bounds, so they don't constrain k. k = 10 still rests on one case (v0+5 S1). Adding cases that are far from the line doesn't test the factor. Only cases near ratio 1 do.
 
 GATE v0+36: PASS (233 verdict lines unchanged; 3b: 551 theorems, 0 axioms outside the basics; 2ak 2/2; 4ap V1 identical). L128 L129 LIT* → LIT.
+
+## v0+36b · after CI 50158133644 (dot-gate PASS, jobs A and B)
+
+| call | result | stamp |
+|---|---|---|
+| K3 | Job A (AMD EPYC 7763, Zen 3, no AVX-512): V1 and V2 both bit-identical. Job B (AMD EPYC 9V74, Zen 4, AVX-512): V1 identical; V2 moves S2 by 2.66e-15 and S3 by 6.66e-16, digit for digit the same as this Intel machine. | LIT |
+
+Finding: S2's move follows **AVX-512 dispatch**, not the vendor or the CPU model. Without AVX-512 there is no second way to take: V2 equals V0. With it, the move reproduces exactly across Intel and AMD. So V2 is deterministic, and the reopening of S2 is a property of the code path, not noise.
