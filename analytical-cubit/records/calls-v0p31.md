@@ -54,3 +54,5 @@ curvature halved the move doubles. (b) "the vertex never moves when the peak hei
 each time the steps double (∝ N, biased, not a √N random walk). Under it, the long-double value converges at order 2.04. The 64× double
 value (0.2156203620) carries the largest gap of all. Note: long double here is the 80-bit x87 format, about 3 more digits than double, not quad.
 **Gate cost:** ≈ 17 min.
+
+**CI (appended):** run 50075956832 (adbb90f) PASS, jobs A (19 min) and B (31 min) · ci_watch PASS · machines 0 disagree.
