@@ -2841,4 +2841,76 @@ document.getElementById("asc31").textContent=
 —       LEAN: |ΔX·D| ≤ 2δ · REACHED AT (0,1,0) → (1,1,−1) · KB32 2/2                                  L113 L114 L115 LIT
 END: A FLAT PEAK MAGNIFIES EVERY WOBBLE; A BIASED ROUNDING ADDS UP WITH EVERY STEP`;
 </script>
+
+<!-- ===================== v0+32 · 2026-12-17 · appended (v0 to v0+31b above untouched) ===================== -->
+<header><h1>v0+32 · <b>the drift is everywhere and matters almost nowhere</b> · 10 verdicts retired, lines kept</h1>
+<div class="sub">full gate PASS · 232 verdict lines, 222 live · v0+3, v0+4, v0+7 in long double at 16× and 32×: 1 verdict's gap grows with N (v0+7 P1, ×2.04) but it is 1/740 of its step error · superseded.json + gate 4al · live labels: settled 60, not converging 1 · Lean: one-way errors add up to N·ε</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+32</h2>
+<p><b>Looking for the same drift elsewhere.</b> Last time one answer drifted because tiny rounding mistakes, always leaning one way, added up. We checked three more programs the same way, once with ordinary digits and once with extra digits. In one answer the rounding did add up the same way, doubling each time the steps doubled. But it was about 700 times smaller than the answer's ordinary error from the step size. So it's there, and it doesn't matter. What matters is how big the drift is next to the error it's competing with.</p>
+<p><b>Retiring old answers without erasing them.</b> Ten old answers have newer, better versions now. We wrote a list that says "this old one is replaced by that new one". The old lines are still printed and kept, but our counts use only the new ones. A checker makes sure every name on the list is real and that nothing is replaced twice in a chain.</p>
+<p><b>The proof checker</b> shows that if every step adds a small error that always leans the same way, N steps add up to at most N times that error, and exactly that when every step leans the full amount. Errors that wobble both ways can cancel; one-way errors can't. It rejects "it stays within √N", which is the rule for the wobbling kind.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+32</h3><div class="k">CUBIT_LD in sim/dot5.py · tests/ld_gap_v0p32.py · records/superseded.json · scripts/superseded.py</div>
+<table>
+<tr><td>verdict lines · live</td><td>232 · <b>222</b></td></tr>
+<tr><td>verdicts compared, double vs long double</td><td>24 numeric in 3 scorers</td></tr>
+<tr><td>gaps growing with N</td><td>1 (v0+7 P1, + its instrument)</td></tr>
+<tr><td>its gap ÷ its step move</td><td><b>0.0014</b> (v0+5 S1: 42)</td></tr>
+<tr><td>lines differing</td><td>0</td></tr>
+<tr><td>live labels</td><td>settled 60 · slow 4 · not conv. 1</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+32</b><div>runs: v0+3, v0+4, v0+7 in long double at 16× (≈ 12 min) and 32× (≈ 25 min), both cores · double records reused from v0+28 · full gate 1 · Lean 2 · CI 1</div><div>not done, by cost: v0+1, 2, 3b, 3c, 6, 8 in long double (≈ 5× their ≈ 40 min at 32× double)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5: the flag (grows with N) and the stake (gap ÷ step move) are different questions. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+32</h3><div class="k">calls before runs, scores after</div><table id="calls32"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace OneWay</b><div>sum_le: ∀ x ∈ l, x ≤ ε ⇒ l.sum ≤ l.length·ε</div><div>reached: (replicate N ε).sum = N·ε</div><div>alternating: ±3 eight times sums to 0</div><div>KnownBad33: within √N·ε ✗ · (Nε)² ≤ Nε² ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"does the drift matter"</b> → compare <b>round-off error</b> with <b>truncation (discretisation) error</b>: the step size where they cross is the <b>optimal step</b>; below it, refining makes the answer worse.</div>
+<div><b>"retire without editing"</b> → an <b>append-only deprecation map</b> (a tombstone index), the same idea as a database's soft delete.</div>
+<div><b>"one way vs random"</b> → <b>systematic (biased) vs stochastic</b> round-off: N·ε vs √N·ε.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the gaps, double vs long double</h3><div class="k">x: log gap at 16× · y: log gap at 32× · above the line: grows ≥ 1.5× · drag</div>
+<canvas id="q32c3" width="420" height="300"></canvas><div class="out" id="q32o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · round-off vs step error</h3><div class="k">slide N (steps); step error ∝ 1/N², one-way round-off ∝ N · where they cross is the best you can do</div>
+<input id="q32s4" type="range" min="0" max="100" step="1" value="40"> <span id="q32v4"></span>
+<canvas id="q32c4" width="420" height="200"></canvas><div class="out" id="q32o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · one-way vs alternating sums, and what's left out</h3><div class="k">partial sums of 60 errors of size ε: one way (orange) climbs as N·ε; alternating (green) stays within ε · drag</div>
+<canvas id="q32c5" width="420" height="260"></canvas><div class="out" id="q32o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc32"></pre>
+<script>
+"use strict";
+const Q32G=[["v3", "R2", 1.1375449193717913e-15, 2.0302769881963556e-15, false, 0.001283197258472738], ["v3", "R4", 1.2934098236883074e-14, 1.554312234475219e-14, false, 0.27807031989190767], ["v4", "F4", 1.9714861253933291e-16, 7.39019305820432e-16, false, 0.3], ["v7", "P1", 1.071143174158351e-12, 2.180366998061345e-12, true, 0.9996694851234402], ["v7", "P1-instrument", 1.071143174158351e-12, 2.180366998061345e-12, true, 0.9996694851234402]];
+const CC32=[["D1", "CUBIT_LD unset: gate unchanged", "LIT", "232 lines"], ["D2", "≥ 1 gap grows with N", "LIT", "v0+7 P1 ×2.04"], ["D3", "every flagged one is a leak", "DEAD", "P near 1"], ["D4", "no line differs, double vs long double", "LIT", "0 / 3 scorers"], ["D5", "KB: growing flagged, constant not", "LIT", "PASS"], ["U1", "live = 232 − 10", "LIT", "222"], ["U2", "KB: bogus tag and chain fail", "LIT", "PASS"], ["U3", "orders leave out exactly the 10", "LIT", "10"], ["L116", "N errors in [0,ε] sum ≤ N·ε", "LIT", "induction"], ["L117", "N copies of ε sum to N·ε", "LIT", "induction"], ["L118", "KB33: within √N·ε ✗ · (Nε)² ≤ Nε² ✗", "LIT", "2 errors"]];
+document.getElementById("calls32").innerHTML=CC32.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q32c3=document.getElementById("q32c3"),q32x3=q32c3.getContext("2d");let q32r3=.5,q32d3=null;
+q32c3.onpointerdown=e=>q32d3=e.clientX;addEventListener("pointermove",e=>{if(q32d3===null)return;q32r3+=(e.clientX-q32d3)*.01;q32d3=e.clientX;q32draw3()});addEventListener("pointerup",()=>q32d3=null);
+function q32draw3(){const W=q32c3.width,H=q32c3.height,x=q32x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q32r3,.35,W/2,H*.6,26),L=v=>Math.log10(Math.max(v,1e-17))+14;
+ const a=P([-3,-3+.18,0]),b=P([3,3+.18,0]);x.strokeStyle="rgba(232,192,112,.7)";x.setLineDash([4,4]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.setLineDash([]);
+ Q32G.forEach((r,i)=>{const q=P([L(r[2]),L(r[3]),(i%3-1)*.7]);x.fillStyle=r[4]?"#ff6b6b":"#7ee2a8";x.shadowColor=x.fillStyle;x.shadowBlur=r[4]?10:0;x.beginPath();x.arc(q[0],q[1],5,0,7);x.fill();x.shadowBlur=0;x.fillStyle="#f1e8f2";x.font="9px monospace";x.fillText(r[0]+" "+r[1],q[0]+7,q[1])});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("red: grows with N · green: doesn't (gaps of 0 not drawn)",6,14)}
+q32draw3();document.getElementById("q32o3").textContent=Q32G.map(r=>`${(r[0]+" "+r[1]).padEnd(17)} ${r[2].toExponential(2)} → ${r[3].toExponential(2)}${r[4]?"  GROWS":""}`).join("\n");
+(function(){const c=document.getElementById("q32c4"),x=c.getContext("2d"),W=c.width,H=c.height;
+ function go(){const k=+document.getElementById("q32s4").value,N=Math.pow(10,2+k/25);document.getElementById("q32v4").textContent="N = "+N.toExponential(1);x.clearRect(0,0,W,H);
+  const X=n=>20+(Math.log10(n)-2)/4*(W-40),Y=e=>H-15-(Math.log10(e)+16)/13*(H-30),tr=n=>1e-5*Math.pow(1e2/n,2),ro=n=>1.1e-16*n*.3;
+  [[tr,"#7aa2ff"],[ro,"#ff9a5c"],[n=>tr(n)+ro(n),"#f1e8f2"]].forEach(([f,c])=>{x.strokeStyle=c;x.lineWidth=2;x.beginPath();for(let i=0;i<=80;i++){const n=Math.pow(10,2+i/20),y=Y(f(n));i?x.lineTo(X(n),y):x.moveTo(X(n),y)}x.stroke()});
+  x.fillStyle="#ffd38a";x.beginPath();x.arc(X(N),Y(tr(N)+ro(N)),5,0,7);x.fill();
+  document.getElementById("q32o4").textContent=`step error ${tr(N).toExponential(1)} · round-off ${ro(N).toExponential(1)} → ${tr(N)>ro(N)?"step error dominates: refine":"round-off dominates: refining makes it worse"}\n(illustrative curves, not fitted to any verdict)`}
+ document.getElementById("q32s4").oninput=go;go()})();
+const q32c5=document.getElementById("q32c5"),q32x5=q32c5.getContext("2d");let q32r5=.6,q32d5=null;
+q32c5.onpointerdown=e=>q32d5=e.clientX;addEventListener("pointermove",e=>{if(q32d5===null)return;q32r5+=(e.clientX-q32d5)*.01;q32d5=e.clientX;q32draw5()});addEventListener("pointerup",()=>q32d5=null);
+function q32draw5(){const W=q32c5.width,H=q32c5.height,x=q32x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q32r5,.4,W/2,H*.75,30);
+ [[i=>i,"#ff9a5c",-.6],[i=>i%2,"#7ee2a8",.6]].forEach(([f,c,z])=>{x.strokeStyle=c;x.lineWidth=2.5;x.shadowColor=c;x.shadowBlur=6;x.beginPath();for(let i=0;i<=60;i++){const q=P([(i-30)*.1,f(i)*.08,z]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();x.shadowBlur=0});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("orange: N·ε · green: ≤ ε",6,14)}
+q32draw5();document.getElementById("q32o5").textContent="left out of W1–W4:\n· v0+1, 2, 3b, 3c, 6, 8 not run in long double (cost)\n· 80-bit long double only; quad would show the last of the step error\n· W4's curves are illustrative, not measured\n· superseded verdicts still print; only counts and labels skip them";
+document.getElementById("asc32").textContent=
+`v0+32 NUMBERING: each line is numbered by how much its gap grew per doubling of the steps
+×2.04   v0+7 P1 ~~> GAP 1.07e-12 → 2.18e-12 · ON P = 0.99967 · GAP ÷ STEP MOVE 0.0014 · HARMLESS         D2 LIT · D3 DEAD ~~> 045
+×2.04.1 fix: REPORT GAP ÷ STEP MOVE BESIDE EVERY GROWS FLAG
+×1      v0+3, v0+4 ~~> NO GAP ABOVE 1e-13 · 0 LINES DIFFER                                               D4 D5 LIT
+×1.1    fix: v0+1, 2, 3b, 3c, 6, 8 IN LONG DOUBLE WHEN THEIR COST IS WORTH IT
+—       SUPERSEDED.JSON ~~> 10 RETIRED, LINES KEPT ~~> LIVE 222 OF 232 · GATE 4al                        U1 U2 U3 LIT
+N·ε     LEAN: ONE-WAY ERRORS SUM ≤ N·ε, = N·ε WHEN ALL LEAN FULLY · KB33 2/2                            L116 L117 L118 LIT
+END: A DRIFT CAN BE EVERYWHERE AND STILL MATTER ALMOST NOWHERE; MEASURE IT AGAINST THE ERROR IT COMPETES WITH`;
+</script>
 </body></html>

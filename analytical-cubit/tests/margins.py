@@ -140,6 +140,11 @@ def turned(X, Y, Z):
     if k is None or best == 0: return False
     i, f = k; d1, d2 = Y[i][f] - X[i][f], Z[i][f] - Y[i][f]
     return d1 * d2 < 0
+def _sup():   # v0+32: retired verdicts (records/superseded.json) stay in the table, marked, and out of the counts
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts")); from superseded import superseded_keys; return superseded_keys()
+    except Exception: return set()
+SUP = _sup()
 def orders(d1, d8, d16, d32):
     L = lambda d, f: json.load(open(os.path.join(d, f)))
     rows = []
@@ -153,7 +158,7 @@ def orders(d1, d8, d16, d32):
             lab, p = order_label(m[1], m[2])
             tn = lab in ("settled", "slow") and turned(cs[1], cs[2], cs[3])   # v0+28: a reversal is flagged, not a label: it can still shrink fast
             first = "unmoved" if m[0] == 0 and m[1] == 0 else ("step-like" if m[0] and m[1] / m[0] <= STEP_LIKE else "noise-like")
-            rows.append(dict(scorer=f[:-5], tag=tag, moves=m, order=p, label=lab, turned=tn, first_look=first))
+            rows.append(dict(scorer=f[:-5], tag=tag, moves=m, order=p, label=lab, turned=tn, first_look=first, superseded=(f[:-5], tag) in SUP))
     return rows
 def converge(dirs, pairs):
     L = lambda d, s: json.load(open(os.path.join(d, s + ".json")))
@@ -191,8 +196,8 @@ if __name__ == "__main__":
         print("SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read, pick read, order):", "PASS (all four classified)" if ok else f"FAIL {st}"); sys.exit(0 if ok else 1)
     if sys.argv[1] == "--orders":   # margins.py --orders OUT.json D1 D8 D16 D32
         rows = orders(*sys.argv[3:7]); json.dump(rows, open(sys.argv[2], "w"), indent=1, default=str)
-        from collections import Counter; C = Counter(r["label"] for r in rows)
-        print(f"ORDERS: {len(rows)} numeric verdicts · " + " · ".join(f"{k} {v}" for k, v in sorted(C.items())) + f" · turned {sum(r['turned'] for r in rows)}"); sys.exit(0)
+        from collections import Counter; nsup = sum(r["superseded"] for r in rows); rows_all = rows; rows = [r for r in rows if not r["superseded"]]; C = Counter(r["label"] for r in rows)
+        print(f"ORDERS: {len(rows)} live numeric verdicts ({nsup} superseded left out) · " + " · ".join(f"{k} {v}" for k, v in sorted(C.items())) + f" · turned {sum(r['turned'] for r in rows)}"); sys.exit(0)
     if sys.argv[1] == "--converge":   # margins.py --converge OUT.json D1 D8 D16 [D32] scorer:tag ...
         dirs = [a for a in sys.argv[3:] if os.path.isdir(a)]; pairs = [tuple(a.split(":")) for a in sys.argv[3:] if ":" in a]
         rows = converge(dirs, pairs); json.dump(rows, open(sys.argv[2], "w"), indent=1)

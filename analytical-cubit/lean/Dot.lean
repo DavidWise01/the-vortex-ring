@@ -1242,3 +1242,22 @@ theorem moves_le_div (a c a' c' D X X' δ : Int) (hX : X * D = a - c) (hX' : X' 
     (X' - X).natAbs * D.natAbs ≤ 2 * δ.natAbs := by
   rw [← Int.natAbs_mul]; exact moves_le a c a' c' D X X' δ hX hX' ha hc
 end Vertex3
+
+/-! v0+32 · round-off that always leans one way adds up linearly (L116, L117). Each step adds an error in [0, ε]; after N steps the
+total is in [0, N·ε], and it reaches N·ε when every step leans the full amount. v0+31 measured exactly this growth (the double −
+long-double gap doubled each time the step count doubled). Errors of random sign can cancel; one-way errors cannot. -/
+namespace OneWay
+/-- L116: N errors, each between 0 and ε (Nat: ≥ 0 by type), sum to at most N·ε -/
+theorem sum_le (ε : Nat) : ∀ l : List Nat, (∀ x ∈ l, x ≤ ε) → l.sum ≤ l.length * ε
+  | [], _ => by simp
+  | x :: xs, h => by
+    have hx : x ≤ ε := h x (by simp)
+    have ih := sum_le ε xs (fun y hy => h y (by simp [hy]))
+    simp only [List.sum_cons, List.length_cons, Nat.succ_mul]; omega
+/-- L117: and N copies of ε sum to exactly N·ε: one-direction round-off reaches the linear bound -/
+theorem reached (ε : Nat) : ∀ N, (List.replicate N ε).sum = N * ε
+  | 0 => by simp
+  | N + 1 => by rw [List.replicate_succ, List.sum_cons, reached ε N, Nat.succ_mul]; omega
+/-- for contrast: errors of alternating sign (+ε, −ε, …) never total more than ε in size: 8 steps of ±3 -/
+theorem alternating : ([3, -3, 3, -3, 3, -3, 3, -3] : List Int).sum = 0 ∧ ([3, -3, 3, -3, 3, -3, 3] : List Int).sum = 3 := by decide
+end OneWay

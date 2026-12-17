@@ -252,6 +252,18 @@
    "nper": "v0+11 and v0+5 defaults \u00d7 refine",
    "scorer": "tests/margins.py --orders, tests/v5s1_extended_v0p31.py",
    "status": "this file"
+  },
+  "results-v0p32.json": {
+   "step": "v0+3, v0+4, v0+7 at CUBIT_REFINE 16 and 32, double (v0+28 records) and long double (CUBIT_LD=1)",
+   "nper": "16000, 32000",
+   "scorer": "tests/ld_gap_v0p32.py, tests/margins.py --orders",
+   "status": "this file"
+  },
+  "superseded.json": {
+   "step": "none (a map of verdict tags)",
+   "nper": "n/a",
+   "scorer": "scripts/superseded.py",
+   "status": "hand-written, checked by gate line 4al"
   }
  }
 }

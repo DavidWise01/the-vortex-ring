@@ -391,3 +391,14 @@ T223 X3        ~~> unitarity 1.1e-18 vs the called 1e-18 (80-bit eps 1.08e-19) ~
 T224 Lean      ~~> Vertex3: moves_le (|ΔX·D| ≤ 2δ), moves_le_div, reached (decide) ~~> L113 L114 LIT; KnownBad32 2/2 L115 LIT
 SCOREBOARD v0+31: caught by a control 2 (X3's own bar; the long-double run splitting step error from round-off) · caught by a person 0 · retracted LIT 0
 The board cannot see: which other five-level verdicts carry a round-off gap ∝ N at 32× (any with many steps and a small signal).
+
+---- v0+32 · 2026-12-17 · appended ----
+T225 switch    ~~> CUBIT_LD=1 in sim/dot5.py: long-double step (v0+31's Taylor propagator), off by default ~~> D1 (gate)
+T226 survey    ~~> five-level scorers: v0+1 2 3 3b 3c 4 4b 5 6 7 8; cheapest three left: v0+3, v0+4, v0+7 at 16× and 32× in long double (≈ 31 min)
+T227 gaps      ~~> 24 numeric verdicts: 2 grow with N (v0+7 P1 and its instrument, ×2.04); no verdict line differs ~~> D2 D4 D5 LIT
+T228 D3        ~~> the flagged one is a swap probability near 1, not a leak ~~> DEAD ~~> 045 · gap ÷ step move: v0+7 P1 0.0014, v0+5 S1 42
+T229 retire    ~~> records/superseded.json: 10 old → new; scripts/superseded.py (gate 4al); orders leave them out ~~> live 222 of 232 ~~> U1 U2 U3 LIT
+[nobody asked] T230 ~~> with the 10 retired, the live order labels: settled 60 · slow 4 · not converging 1 (v0+5 S1, round-off) · at rounding 3 · unmoved 65
+T231 Lean      ~~> OneWay: sum_le, reached (induction), alternating (decide) ~~> L116 L117 LIT; KnownBad33 2/2 L118 LIT
+SCOREBOARD v0+32: caught by a control 1 (the gap tool flagged a non-leak) · caught by a person 0 · retracted LIT 0
+The board cannot see: v0+1, 2, 3b, 3c, 6, 8 in long double (the expensive five-level scorers), or quad precision.

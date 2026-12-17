@@ -21,8 +21,31 @@ def J_formula(eps, t):
 
 
 def step(H, psi, dt):
+    if _LD: return _step_ld(H, psi, dt)                     # v0+32: CUBIT_LD=1 only (default off: this line does nothing)
     w, V = np.linalg.eigh(H)
     return V @ (np.exp(-1j * w * dt) * (V.conj().T @ psi))
+
+
+# v0+32: the long-double propagator from v0+31 (tests/v5s1_extended_v0p31.py), behind CUBIT_LD=1. The state stays in clongdouble
+# from the first step on; H is still built in double. Used only to split step error from round-off; never by the gate.
+_LD = __import__("os").environ.get("CUBIT_LD", "0") == "1"
+def _step_ld(H, psi, dt):
+    CL = np.clongdouble; A = (-1j * dt) * np.asarray(H, dtype=CL)
+    nrm = float(np.max(np.sum(np.abs(A), axis=1))); s = max(0, int(np.ceil(np.log2(max(nrm, 1e-300) / 0.25))))
+    A = A / CL(2 ** s); U = np.eye(A.shape[0], dtype=CL); term = np.eye(A.shape[0], dtype=CL)
+    for k in range(1, 30):
+        term = term @ A / CL(k); U = U + term
+        if np.max(np.abs(term)) < 1e-24: break
+    for _ in range(s): U = U @ U
+    return U @ np.asarray(psi, dtype=CL)
+if _LD:   # records written under CUBIT_LD hold numpy long doubles; let json write them as floats (CUBIT_LD runs never touch the repo)
+    import json as _json
+    _d0 = _json.JSONEncoder.default
+    def _d(self, o):
+        if isinstance(o, (np.floating, np.complexfloating)): return float(o.real) if isinstance(o, np.complexfloating) else float(o)
+        if isinstance(o, np.ndarray): return o.astype(complex if np.iscomplexobj(o) else float).tolist()
+        return _d0(self, o)
+    _json.JSONEncoder.default = _d
 
 
 def ramp(e0, e1, tr):
