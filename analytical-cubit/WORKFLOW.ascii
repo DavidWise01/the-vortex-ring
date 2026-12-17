@@ -413,3 +413,14 @@ T237 Lean      ~~> BestStep: ident (2x³ + y³ − 3yx² = (x − y)²(2x + y)),
 [nobody asked] T238 ~~> the balance 2a/N³ = b is where the step error is HALF the drift, not equal to it; "equal" picks N = 3 on the grid, worse than 4
 SCOREBOARD v0+33: caught by a control 1 (the screen's own count of 5) · caught by a person 1 (reading the five as zero checks) · retracted LIT 0
 The board cannot see: the expensive scorers at 32× in long double, or any verdict whose bar is far from zero AND whose slack is under 1e-6.
+
+---- v0+34 · 2026-12-17 · appended ----
+T239 screen    ~~> scripts/drift_screen.py: B(R) = k·ε·N(R)·scale over 201 live numeric verdicts at 1×; k = 10, the smallest power of ten covering both measured drifts (k = 1 misses v0+5 S1) ~~> Z1 LIT
+T240 flagged   ~~> 18 at 1×: 15 zero checks + 3 exact (v0 A5, v0+4 F5, v0+5 T1) ~~> Z2 DEAD ~~> 047 [C: the screen]
+T241 cleared   ~~> v0+4, 5, 7 in long double at 1× (66 s): F5, S4, T1, E1, E4 unchanged or → 0; with v0+33's five: 10 cleared ~~> Z3 LIT
+T242 open      ~~> 8 left, all off the five-level stepper (v0, v0+9, v0+21b) ~~> Z4 DEAD ~~> 048
+T243 gate 4an  ~~> --check recomputes the stored table; --self-test fails on an uncovered drift, an absurd drift and a planted at-risk zero check ~~> Z5
+T244 kinds     ~~> superseded.json: 10 method, 1 round-off (S1 → S1x, stake 42.3); the check fails on low stake, no stake, no kind ~~> R1 R2 LIT
+T245 Lean      ~~> TwoErrors: holds, holds_below (omega), tight (decide) ~~> L122 L123 LIT; KnownBad35 2/2 L124 LIT
+SCOREBOARD v0+34: caught by a control 2 (k = 1 failing on v0+5 S1; the screen's 3 non-zero flags) · caught by a person 0 · retracted LIT 0
+The board cannot see: the 8 open verdicts' real drift (they need their own precision ladder, off the five-level stepper).

@@ -4,6 +4,7 @@ a verdict its scorer prints (a scored/say/verdict call with that tag), no replac
 tag may appear twice. Prints the live count = verdict lines − entries. --self-test: a bogus tag and a chain must each FAIL."""
 import json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STAKE_MIN = 0.1
 def load(): return json.load(open(os.path.join(ROOT, "records", "superseded.json")))["entries"]
 def prints(scorer, tag):
     p = os.path.join(ROOT, "tests", scorer + ".py")
@@ -15,6 +16,9 @@ def problems(E):
             s, t = e[side].split(":")
             if not prints(s, t): bad.append(f"{e[side]} is not a verdict its scorer prints")
         if e["new"] in olds: bad.append(f"{e['old']} → {e['new']}, which is itself superseded (a chain)")
+        k = e.get("kind")   # v0+34: every retirement says why; a round-off retirement must show the drift wins (stake > 0.1)
+        if k not in ("round-off", "method"): bad.append(f"{e['old']} has no kind (round-off or method)")
+        if k == "round-off" and not (isinstance(e.get("stake"), (int, float)) and e["stake"] > STAKE_MIN): bad.append(f"{e['old']} is a round-off retirement without a stake > {STAKE_MIN}")
     if len(set(olds)) != len(olds): bad.append("an old tag is listed twice")
     return bad
 def superseded_keys(): return {tuple(e["old"].split(":")) for e in load()}
@@ -22,10 +26,14 @@ if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
         E = load(); ok = not problems(E)
         ok = ok and problems(E + [{"old": "run_calls_v14:A1", "new": "run_calls_v30:NOPE"}]) != []
-        ok = ok and problems(E[:1] + [{"old": "run_calls_v30:A1s", "new": "run_calls_v30:A4s"}]) != []
-        print("SUPERSEDED SELF-TEST (bogus tag, chain):", "PASS (both caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        ok = ok and problems(E[:1] + [{"old": "run_calls_v30:A1s", "new": "run_calls_v30:A4s", "kind": "method"}]) != []
+        base = {"old": "run_calls_v5:S1", "new": "run_calls_v33:S1x"}   # v0+34 R2: low stake, no stake, no kind must each fail
+        ok = ok and all(problems([dict(base, **x)]) != [] for x in ({"kind": "round-off", "stake": 0.05}, {"kind": "round-off"}, {}))
+        ok = ok and problems([dict(base, kind="round-off", stake=42.3)]) == []
+        print("SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):", "PASS (both caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
     E = load(); bad = problems(E)
     n = len([w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w])
     for b in bad: print("   " + b)
-    print(f"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired, lines stay printed · verdict lines {n} · live {n - len(E)})")
+    nr = sum(e.get("kind") == "round-off" for e in E)
+    print(f"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} · lines stay printed · verdict lines {n} · live {n - len(E)})")
     sys.exit(0 if not bad else 1)

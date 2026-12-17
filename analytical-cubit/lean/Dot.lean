@@ -1286,3 +1286,14 @@ theorem best (a b N N0 : Int) (hb : 0 ≤ b) (hN : 0 ≤ N) (h0 : 0 ≤ N0) (hba
 theorem grid : ∀ N < 100, 6 * (N * N) ≤ 32 + N * N * N := by decide
 theorem grid_unique : ∀ N < 100, 6 * (N * N) = 32 + N * N * N → N = 4 := by decide
 end BestStep
+
+/-! v0+34 · stepping error and drift add (L122, L123). A verdict whose true value clears its bar by s holds if the stepping error e₁
+and the drift e₂ TOGETHER stay under s: |e₁| + |e₂| < s. The sum is what counts, not each one alone, and not their signed sum. -/
+namespace TwoErrors
+/-- L122: |e₁| + |e₂| < s, v₀ − bar ≥ s ⇒ (v₀ + e₁ + e₂) − bar > 0 -/
+theorem holds (v0 bar s e1 e2 : Int) (hs : v0 - bar ≥ s) (h : e1.natAbs + e2.natAbs < s) : v0 + e1 + e2 - bar > 0 := by omega
+/-- L122b: the same for a verdict below its bar (bar − v₀ ≥ s) -/
+theorem holds_below (v0 bar s e1 e2 : Int) (hs : bar - v0 ≥ s) (h : e1.natAbs + e2.natAbs < s) : bar - (v0 + e1 + e2) > 0 := by omega
+/-- L123: tight: s = 10, e₁ = −4, e₂ = −6 (sum of sizes exactly s) lands exactly on the bar -/
+theorem tight : (10 : Int) + (-4) + (-6) - 0 = 0 ∧ (-4 : Int).natAbs + (-6 : Int).natAbs = 10 := by decide
+end TwoErrors

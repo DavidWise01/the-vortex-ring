@@ -276,6 +276,18 @@
    "nper": "v0+5 / v0+1, 2, 6 defaults \u00d7 refine",
    "scorer": "tests/margins.py --orders, tests/ld_gap_v0p32.py",
    "status": "this file"
+  },
+  "drift-inputs-v0p34.json": {
+   "step": "1x records (v0+25, v0+26, v0+30, v0+31, v0+33); run times at 1x",
+   "nper": "each scorer's default",
+   "scorer": "scripts/drift_screen.py --build",
+   "status": "built once"
+  },
+  "drift-screen-v0p34.json": {
+   "step": "derived from drift-inputs-v0p34.json",
+   "nper": "n/a",
+   "scorer": "scripts/drift_screen.py",
+   "status": "checked by gate line 4an"
   }
  }
 }
