@@ -53,3 +53,5 @@ earlier results, so this is an induction, not a single step.
 The first draft made "oscillating" a label, which hid fast alternating convergence; the flag replaced it before the count was recorded.
 **Not converging (AMBER reading, not measured):** 7 of the 8 are folds or P values found by an optimizer (v0+14, v0+15, v0+5). An optimizer's
 tolerance doesn't shrink with the step, so past some step size the optimizer, not the step, sets the move.
+
+**CI (appended):** run 49966932755 (fc920d2) PASS, jobs A and B · ci_watch PASS · machines 0 disagree.
