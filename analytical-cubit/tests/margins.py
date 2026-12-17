@@ -27,6 +27,11 @@ def __m_cmp(lf, rfs, ops):
     a = lf(); out = True
     for rf, op in zip(rfs, ops):
         b = rf(); r = bool(OPS[op](a, b)); na, nb = num(a), num(b)
+        if hasattr(a, "pick_ties"):   # v0+27: a pick made by a chain of tie verdicts: record the chain, the membership test is structure
+            for x in a.pick_ties: REC.setdefault(CUR[0], []).append(dict(op="Tie", a=abs(x.tie_dP), b=x.tie_floor, dP=x.tie_dP, amps=x.tie_amps, numeric=True, result=r))
+            REC.setdefault(CUR[0], []).append(dict(op=op, a=num(a), b=None, numeric=False, guard=True, result=r)); out = out and r; a = b
+            if not out: break
+            continue
         tl = a if isinstance(a, (list, tuple)) and a and all(hasattr(x, "tie_dP") for x in a) else None
         if tl is not None:   # v0+26: a list of tie-rule verdicts compared as a whole (v0+21 C9): one record per verdict in it
             for x in tl: REC.setdefault(CUR[0], []).append(dict(op="Tie", a=abs(x.tie_dP), b=x.tie_floor, dP=x.tie_dP, amps=x.tie_amps, numeric=True, result=r))
@@ -81,9 +86,11 @@ def table(d1, d8):
                 if cb is not None and len(cb) == len(ca) and all(x["numeric"] or x.get("guard") for x in cb):
                     sh = max(max(abs(x["a"] - y["a"]), abs(x["b"] - y["b"])) for x, y in zip(ca, cb) if x["numeric"]); row["shift"] = sh
                     row["status"] = "flipped" if ra != rb else ("certified" if 2 * sh <= row["slack"] else "held-uncertified")
-                    if all(x["op"] == "Tie" and x.get("amps") for x in ca + cb):   # v0+26 L98: three inputs, each moving under m/4, keep the verdict
-                        s4 = max(max(abs(x["dP"] - y["dP"]), abs(x["amps"][0] - y["amps"][0]), abs(x["amps"][1] - y["amps"][1])) for x, y in zip(ca, cb))
+                    if all(x["op"] == "Tie" and x.get("amps") for x in ca + cb if x["numeric"]) and any(x["op"] == "Tie" for x in ca):   # v0+26 L98: three inputs, each moving under m/4, keep the verdict
+                        s4 = max(max(abs(x["dP"] - y["dP"]), abs(x["amps"][0] - y["amps"][0]), abs(x["amps"][1] - y["amps"][1])) for x, y in zip(ca, cb) if x["numeric"])
                         row["shift4"] = s4; row["tie4"] = 4 * s4 < row["slack"]
+                        row["links"] = links_stand(ca, cb)   # v0+27: per link, one-sided (L98)
+                        if row["status"] == "held-uncertified" and row["links"]: row["status"] = "certified-per-link"
                 else: row["status"] = "flipped" if cb is not None and ra[:len(rb)] != rb else "shape-changed"
             else: row["status"] = k if (cb is None or ra == rb) else "flipped"
             # v0+25: a verdict flips only if its printed line flips; a changed sub-comparison inside all()/any() is not a flip
@@ -94,6 +101,32 @@ def table(d1, d8):
             row["dup"] = len(V1.get(tag, [])) > 1
             rows.append(row)
     return rows
+STEP_LIKE = 1 / 8   # v0+27: a first-order step error moves 1/14 as far from 8× to 16× as from 1× to 8× (Lean ConvRatio); noise doesn't shrink
+def move(X, Y): return max(max(abs(x["a"] - y["a"]), abs(x["b"] - y["b"])) for x, y in zip(X, Y) if x["numeric"])
+def harmful(x, y):
+    """v0+27, Lean TieCompose (L98): only a move toward the boundary counts. Decided (|ΔP| > floor): |ΔP| falling, a wobble rising.
+    TIE (|ΔP| ≤ floor): |ΔP| rising, a wobble falling. Returns the largest harmful move of the three inputs."""
+    dec = abs(x["dP"]) > x["b"]; s = 1 if x["dP"] >= 0 else -1; toward = s * (x["dP"] - y["dP"])   # > 0: ΔP moved toward 0 (or past it)
+    if dec: return max(0.0, toward, y["amps"][0] - x["amps"][0], y["amps"][1] - x["amps"][1])
+    return max(0.0, abs(y["dP"]) - abs(x["dP"]), x["amps"][0] - y["amps"][0], x["amps"][1] - y["amps"][1])
+def links_stand(ca, cb):
+    """every tie link passes its OWN one-sided four-way test: 4·(largest harmful move) < its own slack"""
+    T = [(x, y) for x, y in zip(ca, cb) if x["op"] == "Tie"]
+    return bool(T) and all(4 * harmful(x, y) < abs(x["a"] - x["b"]) for x, y in T)
+def converge_row(m18, m816, m1632=None):
+    r = dict(move_1_8=m18, move_8_16=m816, ratio=(m816 / m18 if m18 else None))
+    r["status"] = "unmoved" if m18 == 0 and m816 == 0 else ("step-like" if m18 and m816 / m18 <= STEP_LIKE else "noise-like")
+    if m1632 is not None:
+        r["move_16_32"] = m1632; r["order"] = (math.log2(m816 / m1632) if m816 > 0 and m1632 > 0 else None)
+        r["settled"] = r["order"] is not None and r["order"] >= 0.8
+    return r
+def converge(dirs, pairs):
+    L = lambda d, s: json.load(open(os.path.join(d, s + ".json")))
+    out = []
+    for s, t in pairs:
+        S = [L(d, s)[t] for d in dirs]; ms = [move(S[i], S[i + 1]) for i in range(len(S) - 1)]
+        out.append(dict(scorer=s, tag=t, **converge_row(*ms)))
+    return out
 if __name__ == "__main__":
     if sys.argv[1] == "--self-test":
         A = {"Q1": [dict(op="Lt", a=1.0, b=2.0, numeric=True, result=True)], "Q2": [dict(op="Lt", a=1.0, b=2.0, numeric=True, result=True)],
@@ -106,7 +139,21 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); from floor import compare   # v0+26 T5: a tie verdict behaves as its string, and its numbers are read
         REC.clear(); __m_tag("T5"); tv = compare(0.9998, 0.9999, 1e-6, 1e-6)
         ok = ok and tv == "LIT" and __m_cmp(lambda: tv, [lambda: "LIT"], ["Eq"]) and REC["T5"][0]["op"] == "Tie" and abs(REC["T5"][0]["a"] - 1e-4) < 1e-12
-        print("SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read):", "PASS (all four classified)" if ok else f"FAIL {st}"); sys.exit(0 if ok else 1)
+        from floor import carry_pick   # v0+27 P4: a pick behaves as its plain number, and the chain is read
+        pk = carry_pick(3, [tv]); ok = ok and (pk in (1.5, 2)) is False and f"{pk}" == "3" and json.dumps(pk) == "3"
+        REC.clear(); __m_tag("P4"); __m_cmp(lambda: pk, [lambda: (1.5, 2)], ["In"]); ok = ok and classify(REC["P4"]) == "numeric" and REC["P4"][0]["op"] == "Tie"
+        # v0+27 C1/C2: first-order step error is step-like with order ≈ 1; noise is noise-like; noise that shrinks once must not read as order ≥ 1
+        e = lambda k: 1e-3 / k; c1 = converge_row(e(1) - e(8), e(8) - e(16), e(16) - e(32)); ok = ok and c1["status"] == "step-like" and abs(c1["order"] - 1) < 1e-9
+        # v0+27 KNOWN-BAD: a harmful move just over m/4 must fail the one-sided test; a big helpful move must pass it
+        X = dict(op="Tie", a=1.0, b=0.6, dP=1.0, amps=(0.3, 0.3)); m = 0.4
+        ok = ok and not links_stand([X], [dict(X, dP=1.0 - 0.11, a=0.89)]) and links_stand([X], [dict(X, dP=5.0, a=5.0)])
+        c2 = converge_row(1.0, 0.4, 0.5); ok = ok and c2["status"] == "noise-like" and not c2["settled"]
+        print("SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read, pick read, order):", "PASS (all four classified)" if ok else f"FAIL {st}"); sys.exit(0 if ok else 1)
+    if sys.argv[1] == "--converge":   # margins.py --converge OUT.json D1 D8 D16 [D32] scorer:tag ...
+        dirs = [a for a in sys.argv[3:] if os.path.isdir(a)]; pairs = [tuple(a.split(":")) for a in sys.argv[3:] if ":" in a]
+        rows = converge(dirs, pairs); json.dump(rows, open(sys.argv[2], "w"), indent=1)
+        for r in rows: print(f"   {r['scorer']:15s} {r['tag']:4s} ratio {r['ratio']:.3f} {r['status']}" + (f" · order {r['order']:.2f} {'settled' if r['settled'] else 'not settled'}" if 'order' in r and r['order'] is not None else ""))
+        sys.exit(0)
     if sys.argv[1] == "--table":
         rows = table(sys.argv[2], sys.argv[3]); from collections import Counter; C = Counter(r["status"] for r in rows)
         print(f"MARGINS: {len(rows)} verdicts · " + " · ".join(f"{k} {v}" for k, v in sorted(C.items())))

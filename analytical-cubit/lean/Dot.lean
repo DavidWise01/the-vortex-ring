@@ -1080,3 +1080,32 @@ theorem tie_stands_abs (dP a b m e1 e2 e3 : Int) (h : dP - (a + b) ≥ m)
 theorem third_is_edge : (3 : Int) - 1 - 1 - 1 = 0 := by decide
 
 end TieCompose
+
+/-! v0+27 · the convergence-ratio bound (L101, L102). A step error of order p shrinks as e·u^k at step 2^-k, u = 2^-p. Measured from 1× to
+8× it moves e(1 − u³); from 8× to 16× it moves e(u³ − u⁴). Their ratio is u³(1 − u)/(1 − u³) = u³/(1 + u + u²). Put u = a/b:
+ratio ≤ 1/14 ⟺ 14a³ ≤ b³ + ab² + a²b. Order p ≥ 1 is u ≤ 1/2, i.e. 2a ≤ b. -/
+namespace ConvRatio
+
+/-- L101: order ≥ 1 ⇒ ratio ≤ 1/14. Each of the three terms is bounded by its value at b = 2a: 8a³ + 4a³ + 2a³ = 14a³ -/
+theorem ratio_le (a b : Nat) (h : 2 * a ≤ b) : 14 * (a * a * a) ≤ b * b * b + a * (b * b) + (a * a) * b := by
+  have h1 : (2 * a) * (2 * a) * (2 * a) ≤ b * b * b := Nat.mul_le_mul (Nat.mul_le_mul h h) h
+  have h2 : a * ((2 * a) * (2 * a)) ≤ a * (b * b) := Nat.mul_le_mul_left a (Nat.mul_le_mul h h)
+  have h3 : (a * a) * (2 * a) ≤ (a * a) * b := Nat.mul_le_mul_left (a * a) h
+  have e1 : (2 * a) * (2 * a) * (2 * a) = 8 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]; omega
+  have e2 : a * ((2 * a) * (2 * a)) = 4 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]; omega
+  have e3 : (a * a) * (2 * a) = 2 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]
+  omega
+
+/-- L101b: equality at exactly first order (b = 2a): the bound 1/14 is reached, not beaten -/
+theorem ratio_eq (a : Nat) : 14 * (a * a * a) = (2 * a) * (2 * a) * (2 * a) + a * ((2 * a) * (2 * a)) + (a * a) * (2 * a) := by
+  have e1 : (2 * a) * (2 * a) * (2 * a) = 8 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]; omega
+  have e2 : a * ((2 * a) * (2 * a)) = 4 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]; omega
+  have e3 : (a * a) * (2 * a) = 2 * (a * a * a) := by simp only [Nat.mul_assoc, Nat.mul_left_comm a 2]
+  omega
+
+/-- L102: on a grid (b ≤ 12), raising u = a/b to (a+1)/b strictly raises the ratio: a lower order always reads as a larger ratio -/
+theorem ratio_mono : ∀ b < 13, ∀ a < b, a + 1 ≤ b →
+    a * a * a * (b * b * b + (a + 1) * (b * b) + (a + 1) * (a + 1) * b)
+      < (a + 1) * (a + 1) * (a + 1) * (b * b * b + a * (b * b) + a * a * b) := by decide
+
+end ConvRatio

@@ -1,0 +1,239 @@
+{
+ "turn": "v0+27",
+ "W2": {
+  "row": {
+   "scorer": "run_calls_v16",
+   "tag": "W2",
+   "cls": "numeric",
+   "n": 4,
+   "slack": 1.7242967355370874e-05,
+   "shift": 4.8529594692592326e-05,
+   "status": "certified-per-link",
+   "shift4": 4.8529594692592326e-05,
+   "tie4": false,
+   "links": true,
+   "dup": false
+  },
+  "chain_refine1": [
+   {
+    "op": "Tie",
+    "a": 2.9592889661311794e-05,
+    "b": 1.5243195396662372e-07,
+    "dP": 2.9592889661311794e-05,
+    "amps": [
+     1.1717984874378621e-07,
+     3.5252105222837495e-08
+    ],
+    "numeric": true,
+    "result": false
+   },
+   {
+    "op": "Tie",
+    "a": 1.8225722252518395e-05,
+    "b": 9.82754897147519e-07,
+    "dP": 1.8225722252518395e-05,
+    "amps": [
+     3.5252105222837495e-08,
+     9.475027919246815e-07
+    ],
+    "numeric": true,
+    "result": false
+   },
+   {
+    "op": "Tie",
+    "a": 7.245743872863475e-05,
+    "b": 1.986513764760895e-05,
+    "dP": -7.245743872863475e-05,
+    "amps": [
+     9.475027919246815e-07,
+     1.8917634855684267e-05
+    ],
+    "numeric": true,
+    "result": false
+   },
+   {
+    "op": "In",
+    "a": 3.0,
+    "b": null,
+    "numeric": false,
+    "guard": true,
+    "result": false
+   }
+  ]
+ },
+ "tie_links": [
+  [
+   "run_calls_v14",
+   "F1",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v14",
+   "F2",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v14",
+   "F3",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v14",
+   "A6",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v15",
+   "S2",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v15",
+   "S7",
+   "certified",
+   false,
+   true
+  ],
+  [
+   "run_calls_v15",
+   "G2",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v16",
+   "X2",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v17",
+   "K4",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v21",
+   "C1",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v21",
+   "C2",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v21",
+   "C9",
+   "certified",
+   true,
+   true
+  ],
+  [
+   "run_calls_v16",
+   "W2",
+   "certified-per-link",
+   false,
+   true
+  ],
+  [
+   "run_calls_v16",
+   "X2",
+   "certified",
+   true,
+   true
+  ]
+ ],
+ "converge": [
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W1",
+   "move_1_8": 4.601424521048489e-07,
+   "move_8_16": 6.08844120704524e-08,
+   "ratio": 0.13231644198866305,
+   "status": "noise-like",
+   "move_16_32": 2.492719022721587e-09,
+   "order": 4.610280731773054,
+   "settled": true
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D2",
+   "move_1_8": 5.952447388967849,
+   "move_8_16": 1.756288375224634,
+   "ratio": 0.2950531538472234,
+   "status": "noise-like",
+   "move_16_32": 0.21579345333271327,
+   "order": 3.0248067462120662,
+   "settled": true
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S2",
+   "move_1_8": 1.528888127211303e-11,
+   "move_8_16": 7.229772336359019e-12,
+   "ratio": 0.4728777866531116,
+   "status": "noise-like",
+   "move_16_32": 3.191891195797325e-12,
+   "order": 1.1795387435471472,
+   "settled": true
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S3",
+   "move_1_8": 3.0171420917213254e-12,
+   "move_8_16": 1.3989920333301598e-12,
+   "ratio": 0.46368118928466295,
+   "status": "noise-like",
+   "move_16_32": 5.3179682879545e-13,
+   "order": 1.3954406677141236,
+   "settled": true
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W3",
+   "move_1_8": 2.243984802208317,
+   "move_8_16": 0.013632004876996007,
+   "ratio": 0.006074909626651964,
+   "status": "step-like",
+   "move_16_32": 0.0020020773105571266,
+   "order": 2.7674281665386253,
+   "settled": true
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A2",
+   "move_1_8": 0.15066806070980387,
+   "move_8_16": 0.006938096435398222,
+   "ratio": 0.046048886557061554,
+   "status": "step-like",
+   "move_16_32": 0.0042457322861242375,
+   "order": 0.7085264881251694,
+   "settled": false
+  }
+ ],
+ "dirs": [
+  "/tmp/mar_1 (v0+25)",
+  "/tmp/mar_8 (v0+25)",
+  "/tmp/m26_16 (v0+26)",
+  "/tmp/m27_32 (this turn)"
+ ],
+ "step_like_threshold": 0.125
+}

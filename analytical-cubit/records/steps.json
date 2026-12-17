@@ -198,6 +198,12 @@
    "nper": "1000, 8000 and 16000",
    "scorer": "scripts/margins_some.sh + tests/margins.py",
    "status": "this file"
+  },
+  "results-v0p27.json": {
+   "step": "v0+16 at CUBIT_REFINE 1 vs 8 (W2's chain); v0+16, v0+19, v0+21b at REFINE 32 joined to the v0+25 REFINE 1/8 and v0+26 REFINE 16 records",
+   "nper": "1000, 8000, 16000 and 32000",
+   "scorer": "scripts/margins_some.sh + tests/margins.py --table / --converge",
+   "status": "this file"
   }
  }
 }

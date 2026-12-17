@@ -2446,4 +2446,82 @@ document.getElementById("asc26").textContent=
 11     (3)  LEAN: MARGIN m SURVIVES THREE HARMFUL MOVES UNDER m/4 · ONLY THE HARMFUL SIDE · m ≥ 0     L98 L99 L100 LIT
 END: A VERDICT THAT CARRIES ITS NUMBERS CAN BE CHECKED; ONE THAT PICKS A WINNER STILL CAN'T`;
 </script>
+
+<!-- ===================== v0+27 · 2026-12-16 · appended (v0 to v0+26b above untouched) ===================== -->
+<header><h1>v0+27 · <b>the last default-chooser checked</b>, and the order measured from three halvings</h1>
+<div class="sub">full gate PASS · 221 verdicts unchanged · W2's pick carries the 3 tie verdicts that made it · certified link by link, one-sided · all 13 tie verdicts stand · REFINE 32: W1, D2, S2, S3 settle (orders 4.6, 3.0, 1.2, 1.4), A2 doesn't (0.7) · Lean: order ≥ 1 ⇒ ratio ≤ 1/14</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+27</h2>
+<p><b>The winner remembers its race.</b> W2 asks which landing shape wins. The winner is found by a little tournament: 1.5 against 2, the winner against 3, the winner against 4. Now the winner carries the result of every match it played. If no match could have gone the other way, the winner can't change.</p>
+<p><b>Look at which way it moved.</b> One match looked shaky, because its numbers moved a lot when we made the steps finer. But they moved the safe way: the gap between the two got <i>bigger</i>. Our proof from last time already said only moves toward the line count. This time the checker uses that, and W2 passes.</p>
+<p><b>Getting closer, measured properly.</b> Last turn, four answers looked like jiggle. This time we halved the step again, to 32 times finer, and watched three halvings in a row. All four kept shrinking steadily, so they really are getting closer. One that looked fine, A2, is the slow one. Our first test was fooled because the very first step wasn't yet "small enough" for the rule to apply.</p>
+<p><b>The proof checker</b> shows that real error, shrinking at least as fast as the step, makes the second move at most 1/14 of the first. It's exactly 1/14 at the slowest such rate. It rejects "under half means real error", with a jiggle that shrinks a little and isn't.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+27</h3><div class="k">floor.carry_pick · margins.harmful / links_stand · margins.py --converge</div>
+<table>
+<tr><td>verdicts printed</td><td>221 (unchanged <span class="st LIT">LIT</span>)</td></tr>
+<tr><td>W2</td><td>numeric · <b>certified per link</b></td></tr>
+<tr><td>tie verdicts standing</td><td><b>13 of 13</b> (S7 resolved)</td></tr>
+<tr><td>still categorical</td><td>A8 only (None-checks)</td></tr>
+<tr><td>settled at 32× (order ≥ 0.8)</td><td>W1 · D2 · S2 · S3 · W3</td></tr>
+<tr><td>not settled</td><td>A2 (order 0.71)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+27</b><div>margin runs: v0+16 at REFINE 1 and 8 (≈ 10 s), v0+16/v0+19/v0+21b at 32 (106 s) · REFINE 1/8/16 records reused from disk · full gate 1 · Lean compile 3 · CI 1</div><div>wasted: nothing re-derived; one Lean try to find the proof shape</div><div>next: A2 at 64×; the order test as the instrument's status</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 reports: the 1×→8× ratio misread 5 of 6 rows; it is a screen, not the test. <i>Recorded.</i></div><div>v0+26's S7 dissent: resolved by the one-sided test.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+27</h3><div class="k">calls before runs, scores after</div><table id="calls27"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace ConvRatio</b><div>ratio_le: 2a ≤ b ⇒ 14a³ ≤ b³ + ab² + a²b</div><div>ratio_eq: equality at b = 2a (first order hits 1/14)</div><div>ratio_mono: larger u, larger ratio (b ≤ 12)</div><div>KnownBad28: ½ ⇒ order 1 ✗ (u = 9/10) · strict at 1st order ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"settle"</b> → <b>asymptotic range</b>: an order estimate means something only once the step is small enough that the leading error term dominates. Our 1× is outside it for these rows.</div>
+<div><b>"best minus runner-up"</b> → the <b>decision margin of an argmax</b>. For a pick made by a tournament, every match is a link, and the pick is as robust as its weakest link.</div>
+<div><b>"only the harmful direction"</b> → a <b>one-sided (monotone) robustness bound</b>.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · moves across four step sizes</h3><div class="k">height: log move · along: 1→8, 8→16, 16→32 · green: settled (order ≥ 0.8) · drag</div>
+<canvas id="q27c3" width="420" height="300"></canvas><div class="out" id="q27o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · ratio vs order (the Lean bound)</h3><div class="k">ratio = u³/(1+u+u²), u = 2^−p · slide p</div>
+<input id="q27p4" type="range" min="0" max="3" step="0.01" value="1"> <span id="q27v4"></span>
+<canvas id="q27c4" width="420" height="220"></canvas><div class="out" id="q27o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · W2's tournament, and what's left out</h3><div class="k">each link: slack (tall), total move, harmful move · drag</div>
+<canvas id="q27c5" width="420" height="260"></canvas><div class="out" id="q27o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc27"></pre>
+<script>
+"use strict";
+const Q27L=[["1.5\u21922", 2.9592889661311794e-05, 1.5243195396662372e-07, 2.8977759041759477e-05, 6.235459004647077e-08, 2.944045770734517e-05, 6.151306195523176e-07, 6.151306195523176e-07], ["2\u21923", 1.8225722252518395e-05, 9.82754897147519e-07, 2.4947628919136378e-05, 5.009478093372454e-07, 1.7242967355370874e-05, 0.0, 6.721906666617983e-06], ["3\u21924", -7.245743872863475e-05, 1.986513764760895e-05, -0.00012098703342122707, 2.7797953207282933e-05, 5.25923010810258e-05, 8.392958011778834e-06, 4.8529594692592326e-05]];
+const Q27C=[["v16", "W1", 4.601424521048489e-07, 6.08844120704524e-08, 2.492719022721587e-09, 0.13231644198866305, 4.610280731773054], ["v19", "D2", 5.952447388967849, 1.756288375224634, 0.21579345333271327, 0.2950531538472234, 3.0248067462120662], ["v21b", "S2", 1.528888127211303e-11, 7.229772336359019e-12, 3.191891195797325e-12, 0.4728777866531116, 1.1795387435471472], ["v21b", "S3", 3.0171420917213254e-12, 1.3989920333301598e-12, 5.3179682879545e-13, 0.46368118928466295, 1.3954406677141236], ["v16", "W3", 2.243984802208317, 0.013632004876996007, 0.0020020773105571266, 0.006074909626651964, 2.7674281665386253], ["v19", "A2", 0.15066806070980387, 0.006938096435398222, 0.0042457322861242375, 0.046048886557061554, 0.7085264881251694]];
+const CC27=[["P1", "221 lines unchanged", "LIT", "221"], ["P2", "W2 numeric, 3 tie records", "LIT", "3"], ["P3", "W2 certified four-way (global)", "DEAD", "per-link only"], ["P4", "KB: a pick acts as its number", "LIT", "PASS"], ["C1", "synthetic 1st order: order 1", "LIT", "1.000"], ["C2", "KB: shrinks-once noise ≠ order 1", "LIT", "PASS"], ["C3", "W1, D2 settle at 32×", "LIT", "4.61, 3.02"], ["C4", "S2, S3 don't settle", "DEAD", "1.18, 1.40"], ["L101", "order ≥ 1 ⇒ ratio ≤ 1/14", "LIT", "no decide"], ["L102", "lower order, larger ratio (grid)", "LIT", "decide"], ["L103", "KB28: ½ ⇒ order 1 ✗ · strict 1/14 ✗", "LIT", "2 errors"]];
+document.getElementById("calls27").innerHTML=CC27.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q27c3=document.getElementById("q27c3"),q27x3=q27c3.getContext("2d");let q27r3=.6,q27d3=null;
+q27c3.onpointerdown=e=>q27d3=e.clientX;addEventListener("pointermove",e=>{if(q27d3===null)return;q27r3+=(e.clientX-q27d3)*.01;q27d3=e.clientX;q27draw3()});addEventListener("pointerup",()=>q27d3=null);
+function q27draw3(){const W=q27c3.width,H=q27c3.height,x=q27x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q27r3,.4,W/2,H*.6,26);
+ Q27C.forEach((r,i)=>{const z=(i-2.5)*1.1;const ok=r[6]!==null&&r[6]>=.8;x.strokeStyle=ok?"#7ee2a8":"#ff9a5c";x.lineWidth=3;x.shadowColor=x.strokeStyle;x.shadowBlur=8;x.beginPath();
+  [r[2],r[3],r[4]].forEach((m,k)=>{const q=P([(k-1)*3,(Math.log10(m)+12)*.26-1.5,z]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0;
+  const q=P([3.4,(Math.log10(r[4])+12)*.26-1.5,z]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[1],q[0],q[1])});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("each line falls by its order per halving on the right",6,14)}
+q27draw3();document.getElementById("q27o3").textContent="row      ratio(1×→8×→16×)  order(8×→16×→32×)\n"+Q27C.map(r=>`${(r[0]+" "+r[1]).padEnd(9)} ${r[5].toFixed(3)} ${r[5]<=.125?"step-like ":"noise-like"}   ${r[6]===null?"—":r[6].toFixed(2)} ${r[6]>=.8?"settled":"not settled"}`).join("\n");
+(function(){const c=document.getElementById("q27c4"),x=c.getContext("2d"),W=c.width,H=c.height,R=p=>{const u=Math.pow(2,-p);return u*u*u/(1+u+u*u)};
+ function go(){const p=+document.getElementById("q27p4").value;document.getElementById("q27v4").textContent="p = "+p.toFixed(2);x.clearRect(0,0,W,H);const X=q=>20+q/3*(W-40),Y=r=>H-20-r/ (1/3)*(H-40);
+  x.strokeStyle="rgba(232,192,112,.6)";x.setLineDash([4,4]);[[1/8,"1/8 screen"],[1/14,"1/14 (Lean, p = 1)"]].forEach(([v,l])=>{x.beginPath();x.moveTo(20,Y(v));x.lineTo(W-20,Y(v));x.stroke();x.fillStyle="#e8c070";x.font="10px monospace";x.fillText(l,W-130,Y(v)-3)});x.setLineDash([]);
+  x.strokeStyle="#7aa2ff";x.lineWidth=2;x.beginPath();for(let q=0;q<=3;q+=.02){const y=Y(R(q));q?x.lineTo(X(q),y):x.moveTo(X(q),y)}x.stroke();
+  x.fillStyle="#ff9a5c";x.beginPath();x.arc(X(p),Y(R(p)),5,0,7);x.fill();
+  document.getElementById("q27o4").textContent=`p = ${p.toFixed(2)} → ratio ${R(p).toFixed(4)} (${R(p)<=1/14+1e-12?"≤ 1/14":"> 1/14"})\nthe ratio assumes 1× is already asymptotic; the order from three halvings doesn't`}
+ document.getElementById("q27p4").oninput=go;go()})();
+const q27c5=document.getElementById("q27c5"),q27x5=q27c5.getContext("2d");let q27r5=.7,q27d5=null;
+q27c5.onpointerdown=e=>q27d5=e.clientX;addEventListener("pointermove",e=>{if(q27d5===null)return;q27r5+=(e.clientX-q27d5)*.01;q27d5=e.clientX;q27draw5()});addEventListener("pointerup",()=>q27d5=null);
+function q27draw5(){const W=q27c5.width,H=q27c5.height,x=q27x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q27r5,.4,W/2,H*.72,32),S=v=>Math.max(0,(Math.log10(Math.max(v,1e-9))+9)*.6);
+ Q27L.forEach((l,i)=>{const X=(i-1)*2;[[l[5],"#7ee2a8",-.5],[4*l[7],"rgba(200,190,210,.6)",0],[4*l[6],"#ff9a5c",.5]].forEach(([v,c,dz])=>{const b=P([X,0,dz]),t=P([X,S(v),dz]);x.strokeStyle=c;x.lineWidth=9;x.shadowColor=c;x.shadowBlur=c[0]=="#"?8:0;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0});
+  const q=P([X,-.5,0]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(l[0],q[0]-14,q[1]+12)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green: slack · grey: 4×total move · orange: 4×harmful move",6,14)}
+q27draw5();document.getElementById("q27o5").textContent=Q27L.map(l=>`${l[0]}: slack ${l[5].toExponential(2)} · 4×move ${(4*l[7]).toExponential(2)} · 4×harmful ${(4*l[6]).toExponential(2)} → ${4*l[6]<l[5]?"stands":"no guarantee"}`).join("\n")+"\nleft out of W1–W4:\n· A8 is still categorical: only None-checks\n· A2 settles slower than first order, or 32× is still pre-asymptotic for it\n· the 1/8 screen is a screen; it misread 5 of 6 rows";
+document.getElementById("asc27").textContent=
+`v0+27 NUMBERING: each line is numbered by the step multiple it was measured at; fixes take the next multiple
+1×8     W2'S PICK CARRIES ITS 3 MATCHES ~~> LINE UNCHANGED ~~> NUMERIC                               P1 P2 P4 LIT
+1×8.a   GLOBAL FOUR-WAY: FAILED ON A LINK MOVING THE SAFE WAY                                       P3 DEAD ~~> 037
+1×8.b   ONE-SIDED, PER LINK (L98 AS PROVED) ~~> W2 STANDS · S7 STANDS · 13 OF 13 TIE VERDICTS
+8×16×32 W1 4.61 · D2 3.02 · S2 1.18 · S3 1.40 ~~> SETTLED                                          C3 LIT · C4 DEAD ~~> 038
+8×16×32 A2 0.71 ~~> NOT SETTLED
+64      fix: A2 AT 64× (IS IT SLOW, OR STILL PRE-ASYMPTOTIC?)
+64.1    fix: THE ORDER FROM THREE HALVINGS AS THE INSTRUMENT'S STATUS; THE RATIO AS A SCREEN
+∞       LEAN: ORDER ≥ 1 ⇒ RATIO ≤ 1/14, EQUAL AT ORDER 1 · KB28 2/2                                  L101 L102 L103 LIT
+END: A WINNER IS AS SAFE AS ITS WEAKEST MATCH, AND A TREND NEEDS THREE POINTS`;
+</script>
 </body></html>

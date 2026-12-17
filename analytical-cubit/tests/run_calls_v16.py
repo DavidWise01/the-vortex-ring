@@ -19,9 +19,11 @@ use_shape("soft"); res["powers"] = {str(k): v for k, v in rows.items()}
 say("W0", abs(rows[1.5]["P"] - 0.999806) < 2e-6 and abs(rows[1]["P"] - 0.999728) < 2e-6, "instrument: p = 1 and 1.5 reproduce v0+14/v0+15")
 seq = [rows[p]["amp"] for p in (1.5, 2, 3, 4)]
 res["W1_lit"] = scored("W1", all(b < a or (a < 1e-8 and b < 1e-8) for a, b in zip(seq, seq[1:])), "ripple p 1.5 → 4: " + " → ".join(f"{x:.1e}" for x in seq))
-best = 1.5
+best = 1.5; chain = []
 for p in (2, 3, 4):
-    if compare(rows[best]["P"], rows[p]["P"], rows[best]["amp"], rows[p]["amp"]) == "LIT": best = p
+    c = compare(rows[best]["P"], rows[p]["P"], rows[best]["amp"], rows[p]["amp"]); chain.append(c)
+    if c == "LIT": best = p
+from floor import carry_pick; best = carry_pick(best, chain)   # v0+27: the pick carries the comparisons that made it
 res["best_p"] = best
 res["W2_lit"] = scored("W2", best in (1.5, 2), f"best p by the tie rule: {best} (P: " + ", ".join(f"p{p} {rows[p]['P']:.6f}" for p in (1.5, 2, 3, 4)) + ")")
 res["W3_lit"] = scored("W3", rows[4]["fold"] > rows[1.5]["fold"], f"fold p 4 {rows[4]['fold']:.2f} vs p 1.5 {rows[1.5]['fold']:.2f}")

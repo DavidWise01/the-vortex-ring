@@ -66,6 +66,8 @@ kbo26=$(LEAN_PATH=$PWD lean KnownBad26.lean 2>&1); kb26=$(grep -c ': error' <<<"
 echo "2z known-bad v0+25 (machines agree on all features): errors=$kb26 by-decide=$kd26 (must be 2 and 2)"; [ "$kb26" = 2 ] && [ "$kd26" = 2 ] || fail=1   # v0+25
 kbo27=$(LEAN_PATH=$PWD lean KnownBad27.lean 2>&1); kb27=$(grep -c ': error' <<<"$kbo27"); kd27=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo27")
 echo "2aa known-bad v0+26 (moves under m/2 each suffice): errors=$kb27 by-decide=$kd27 (must be 2 and 2)"; [ "$kb27" = 2 ] && [ "$kd27" = 2 ] || fail=1   # v0+26
+kbo28=$(LEAN_PATH=$PWD lean KnownBad28.lean 2>&1); kb28=$(grep -c ': error' <<<"$kbo28"); kd28=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo28")
+echo "2ab known-bad v0+27 (a ratio under ½ means order ≥ 1): errors=$kb28 by-decide=$kd28 (must be 2 and 2)"; [ "$kb28" = 2 ] && [ "$kd28" = 2 ] || fail=1   # v0+27
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean

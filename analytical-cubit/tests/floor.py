@@ -3,6 +3,11 @@ class TieVerdict(str):
     """v0+26: compares exactly like the plain string 'LIT' / 'TIE' / 'DEAD', but carries the numbers that decided it (ΔP and the floor)"""
     def __new__(cls, v, dP, floor, amps=None):
         o = str.__new__(cls, v); o.tie_dP = float(dP); o.tie_floor = float(floor); o.tie_amps = tuple(map(float, amps)) if amps else None; return o
+def carry_pick(v, ties):
+    """v0+27: a choice made by a chain of tie-rule comparisons, carried as the plain number (int stays int, so it prints the same)
+    plus the TieVerdicts that made it. If none of them changes, the choice can't change."""
+    base = int if isinstance(v, int) and not isinstance(v, bool) else float
+    o = type("Pick" + base.__name__, (base,), {})(v); o.pick_ties = list(ties); return o
 def compare(p_a, p_b, amp_a, amp_b, want="greater"):
     """want='greater': the call was p_b > p_a. Returns 'TIE', 'LIT' or 'DEAD' (as a TieVerdict carrying ΔP and the floor)."""
     d = p_b - p_a

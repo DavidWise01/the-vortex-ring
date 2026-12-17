@@ -339,3 +339,13 @@ T190 refine 16 ~~> the ten named verdicts' scorers at 16×: all shrink; ratio �
 T192 Lean      ~~> TieCompose: the linter showed only the harmful direction is used, and the one-sided form then needs 0 ≤ m [C: linter] ~~> L98 L99 LIT; KnownBad27 2/2 L100 LIT
 SCOREBOARD v0+26: caught by a control 1 (the unused-variable linter on L98) · caught by a person 1 (the ½ rule too loose, 036) · retracted LIT 0
 The board cannot see: W2's margin (best vs runner-up is not recorded) and whether the four noise-like verdicts settle at 32×.
+
+---- v0+27 · 2026-12-16 · appended ----
+T193 pick      ~~> carry_pick: W2's best p carries the 3 tie verdicts that chose it; printed line unchanged ~~> P1 P2 P4 LIT
+T194 one-sided ~~> the global four-way test failed W2 on a link whose gap WIDENED; harmful(): only moves toward the boundary count (L98 as proved) ~~> P3 DEAD ~~> 037 ~~> W2 certified-per-link; S7's dissent resolved [P: I read the link]
+T195 order     ~~> --converge: ratio (1×→8×→16×) and the order from 8×→16×→32× ~~> C1 C2 LIT
+T196 refine 32 ~~> W1 4.61, D2 3.02, S2 1.18, S3 1.40 settle; A2 0.71 doesn't ~~> C3 LIT · C4 DEAD ~~> 038
+[nobody asked] T197 ~~> the 1×→8× ratio misreads 5 of 6 rows both ways: 1× is pre-asymptotic for them
+T198 Lean      ~~> ConvRatio: ratio_le, ratio_eq, ratio_mono ~~> L101 L102 LIT; KnownBad28 2/2 L103 LIT
+SCOREBOARD v0+27: caught by a control 1 (REFINE 32 overturned "noise" for S2/S3) · caught by a person 1 (W2's failing link was moving the safe way) · retracted LIT 0
+The board cannot see: whether A2 (order 0.71) is still pre-asymptotic at 32×, or converging slower than first order.
