@@ -50,3 +50,5 @@ Value v₀ with v₀ − bar ≥ s > 0; stepping error e₁ and drift e₂.
 its own. It's loose by 1e6 or more on zero checks (it flags v0+6 H4 at 2.5e-8 against a measured change of 1.5e-28 → 0), so only a
 measurement can clear those. The 8 left open need a precision test of their own: they don't step through sim/dot5.py.
 **Gate cost:** 705 s.
+
+**CI (appended):** run 50116302762 (11afac3) PASS, jobs A and B · ci_watch PASS · machines 0 disagree.
