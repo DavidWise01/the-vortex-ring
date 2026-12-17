@@ -9,11 +9,8 @@
   ],
   "risk1": 15,
   "risk1_zero": 15,
-  "risk1_cleared": 13,
-  "risk1_open": [
-   "run_calls_v21b:S2",
-   "run_calls_v21b:S3"
-  ],
+  "risk1_cleared": 15,
+  "risk1_open": [],
   "risk32": 18,
   "risk32_zero": 18
  },
@@ -1552,7 +1549,7 @@
    "risk32": true,
    "zero_check": true,
    "exact": false,
-   "cleared_by": null
+   "cleared_by": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 3.2e-16"
   },
   {
    "scorer": "run_calls_v21b",
@@ -1564,7 +1561,7 @@
    "risk32": true,
    "zero_check": true,
    "exact": false,
-   "cleared_by": null
+   "cleared_by": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 1.6e-14"
   },
   {
    "scorer": "run_calls_v3",

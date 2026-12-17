@@ -1851,6 +1851,8 @@
   "run_calls:A4": "40-digit ladder (v0+35): change 1.8e-15 < 1% of bar 1e-10",
   "run_calls:A5": "40-digit ladder (v0+35): change 1.1e-16 < 1% of bar 1e-12",
   "run_calls:A6": "40-digit ladder (v0+35): change 5.5e-17 < 1% of bar 1e-10",
-  "run_calls_v9:instrument": "long double 1x (v0+35): 0 \u2192 3.2e-12 < 1% of bar 1e-9"
+  "run_calls_v9:instrument": "long double 1x (v0+35): 0 \u2192 3.2e-12 < 1% of bar 1e-9",
+  "run_calls_v21b:S2": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 3.2e-16",
+  "run_calls_v21b:S3": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 1.6e-14"
  }
 }

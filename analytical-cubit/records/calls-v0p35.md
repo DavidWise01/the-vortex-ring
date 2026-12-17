@@ -56,3 +56,12 @@ of that integer (a check against 1 or 0 from the other side). Exact verdicts are
 Correction: the drift screen now writes `drift-*-v0p35.json` instead of overwriting v0+34's files. v0+34's records stay as they were, frozen.
 
 GATE v0+35: PASS (233 verdict lines unchanged; 3b: 546 theorems, 0 axioms outside the basics; 2aj errors=2 by-decide=2). L125–L127 LIT* → LIT.
+
+## v0+35b · after CI 50148237179 (dot-gate PASS, jobs A and B)
+
+| call | result | stamp |
+|---|---|---|
+| C3 | S2 and S3 operands are bit-identical on Xeon Platinum 8370C (job A), Xeon 6975P-C (job B), and this machine's Xeon @ 2.30GHz. Change 0 against 1% of bar (3.2e-16, 1.6e-14). Cleared. | LIT |
+| C4 | all eight close: the screen's open list is empty (15 flagged at 1×, 15 cleared; 3 exact). | LIT |
+
+Caveat, recorded and not resolved: OPENBLAS_CORETYPE=Haswell pins the same kernel on every CPU, so bit-identical output is partly by construction. This is a weak second way, as W5 said. A stronger one is in the recommendations.

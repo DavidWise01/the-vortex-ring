@@ -1,0 +1,46 @@
+{
+ "cpus": [
+  "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+  "Intel(R) Xeon(R) 6975P-C"
+ ],
+ "values": [
+  {
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "S2": [
+    2.298161660974074e-13,
+    4.89386309254769e-13,
+    3.219646771412954e-14,
+    1.7463808177353712e-13
+   ],
+   "S3": [
+    8.134604101428522e-13,
+    2.0222712393547226e-13
+   ]
+  },
+  {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "S2": [
+    2.298161660974074e-13,
+    4.89386309254769e-13,
+    3.219646771412954e-14,
+    1.7463808177353712e-13
+   ],
+   "S3": [
+    8.134604101428522e-13,
+    2.0222712393547226e-13
+   ]
+  }
+ ],
+ "S2": {
+  "change": 0.0,
+  "bar": 3.2196e-14,
+  "cleared": true,
+  "why": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 3.2e-16"
+ },
+ "S3": {
+  "change": 0.0,
+  "bar": 1.6267e-12,
+  "cleared": true,
+  "why": "second CPU (v0+35): Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz vs Intel(R) Xeon(R) 6975P-C: largest operand change 0.0e+00 vs 1% of bar 1.6e-14"
+ }
+}
