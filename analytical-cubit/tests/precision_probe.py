@@ -29,5 +29,6 @@ for p in ("2", "3"):
     row["anchor_minmax_over_class"] = [float(min(Aw)), float(max(Aw))]; row["anchor_ratio"] = float(max(Aw) / min(Aw))
     out[p] = row; print(p, {k: (f"{x:.2e}" if not isinstance(x, list) else [f"{y:.2e}" for y in x]) for k, x in row.items()})
 json.dump(out, open(os.path.join(HERE, "..", "records", "precision-probe-v0p17b.json"), "w"), indent=1)
-ok = all(out[p]["rel_spread_window_1e-6"] > 1e-3 for p in out)   # KNOWN-BAD Z2: an un-rounded anchor moved 1e-6 must move the amplitude > 0.1%
-print("Z2", "PASS" if ok else "FAIL", " KNOWN-BAD anchor shifted 1e-6: amplitude spread " + " / ".join(f"{out[p]['rel_spread_window_1e-6']:.1e}" for p in out)); sys.exit(0 if ok else 1)
+def say(tag, good, msg):   # v0+26: the same "Z2 PASS  …" line, through a call the margin instrument can see
+    print(f"{tag} {'PASS' if good else 'FAIL'}  {msg}"); return bool(good)
+ok = say("Z2", all(out[p]["rel_spread_window_1e-6"] > 1e-3 for p in out), "KNOWN-BAD anchor shifted 1e-6: amplitude spread " + " / ".join(f"{out[p]['rel_spread_window_1e-6']:.1e}" for p in out)); sys.exit(0 if ok else 1)

@@ -20,7 +20,8 @@ for name in ("p1.5", "p2", "p3", "p4", "d3hann"):
 res["rows"] = rows; R = rows
 def tie(a, b):
     dP = R[a]["P"] - R[b]["P"]; fl = R[a]["envelope"] + R[b]["envelope"]; v = "LIT" if dP > fl else ("DEAD" if -dP > fl else "TIE")
-    print(f"   tie rule: {a} vs {b}: ΔP {dP:.2e} vs margin {fl:.2e} → {v}"); return v
+    print(f"   tie rule: {a} vs {b}: ΔP {dP:.2e} vs margin {fl:.2e} → {v}")
+    from floor import TieVerdict; return TieVerdict(v, dP, fl, (R[a]["envelope"], R[b]["envelope"]))   # v0+26: carries ΔP and the floor
 t = {b: tie("p3", b) for b in ("p1.5", "p2", "d3hann", "p4")}; res["ties"] = t
 res["C1"] = scored("C1", all(t[b] == "LIT" for b in ("p1.5", "p2", "d3hann")), "p 3 over p 1.5 / p 2 / Hann: " + " · ".join(t[b] for b in ("p1.5", "p2", "d3hann")))
 res["C2"] = scored("C2", t["p4"] == "TIE", f"p 3 vs p 4: {t['p4']}")

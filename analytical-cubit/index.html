@@ -2369,4 +2369,81 @@ document.getElementById("asc25").textContent=
 Σ      LEAN: PINNED TO A SHARED LEVEL, TWO MACHINES AGREE                                             LIT
 END: THE MARGIN LIVES IN THE COMPARISON, SO READ THE COMPARISON`;
 </script>
+
+<!-- ===================== v0+26 · 2026-12-17 · appended (v0 to v0+25 above untouched) ===================== -->
+<header><h1>v0+26 · <b>the tie rule carries its numbers</b>: 14 of 16 reached · the ten named, at 16×</h1>
+<div class="sub">full gate PASS · 221 verdicts unchanged · tie verdicts carry ΔP and both wobbles · 8 of 8 unreached now reached · REFINE 16: all 10 shrink, 6 like real step error, 4 like noise · Lean: a margin of m survives three moves under m/4 (only the harmful direction counts)</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+26</h2>
+<p><b>The yes that shows how much.</b> Our most important answers, the ones that picked the best setting, only ever said "yes", "no" or "too close to call". Now each one carries the two numbers that decided it: how far apart the two results were, and how much wobble that gap had to beat. That let us check 12 more answers for safety, and 11 of them passed. The one that can't be checked like this, W2, isn't comparing two numbers. It picks a winner out of four.</p>
+<p><b>Eight that nobody could see.</b> Eight answers printed their verdict their own way, so the watcher missed them. They now go through the same door as everything else, and the printed words haven't changed by a single letter. All eight are reached, and seven of them are proved safe.</p>
+<p><b>Getting closer, or just jiggling?</b> We took the ten answers that held but weren't proved safe and ran them with steps 16 times finer. All ten moved less from 8× to 16× than from 1× to 8×. But a real step error should shrink a lot, to about a fourteenth for the simplest kind. Six of them did. The other four shrank only to about half, which looks more like jiggle than getting closer. Our own rule for "getting closer" was too easy to pass, and we've said so in the record.</p>
+<p><b>The proof checker</b> shows that if an answer has room m, and each of its three numbers moves by less than a quarter of m, the answer can't change. It also found two things we hadn't said. Only a move in the bad direction matters, and the room has to be at least zero, which the way we'd written it had been assuming without saying. It rejects "under half each is enough", because three halves add up to more than the room.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+26</h3><div class="k">floor.TieVerdict · tests/margins.py · scripts/margins_some.sh</div>
+<table>
+<tr><td>verdicts printed</td><td>221 (unchanged <span class="st LIT">LIT</span>)</td></tr>
+<tr><td>categorical → numeric</td><td><b>14 of 16</b> (12 tie rule, 2 guards)</td></tr>
+<tr><td>still categorical</td><td>A8 (None-checks) · W2 (argmax)</td></tr>
+<tr><td>tie verdicts, 4-way certified</td><td>11 of 12 (S7 ✗)</td></tr>
+<tr><td>unreached → reached</td><td>8 of 8 · 7 certified</td></tr>
+<tr><td>named ten at 16×</td><td>10 shrink · 6 step-like · 4 noise-like</td></tr>
+<tr><td>certified by 8→16 alone</td><td>7 of 10</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+26</b><div>targeted margin runs: REFINE 1 (15 scorers), 8 (10 + v0+6b), 16 (7 scorers) · tie scorers re-run twice after the instrument grew · full gate 2 · Lean compile 3 · CI 1 · ci_watch 1</div><div>wasted: the first tie re-run (amplitudes not yet carried separately) and one Lean compile (the m ≥ 0 hypothesis)</div><div>next: W2 as a comparison (best vs runner-up), the order-aware convergence rule in the instrument</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W3 dissents from R2's score: by the rule as written S2/S3 "converge"; by the step order they don't. <i>Recorded, not resolved.</i></div><div>W5 notes: S7 passes one sufficient test and fails the other. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+26</h3><div class="k">calls before runs, scores after</div><table id="calls26"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace TieCompose</b><div>tie_stands: 0 ≤ m, ΔP−(A_a+A_b) ≥ m, ΔP down &lt; m/4, each floor up &lt; m/4 → still LIT</div><div>dead_stands · tie_slack_left (4·slack &gt; m) · tie_stands_abs (the called two-sided form)</div><div>third_is_edge: m/3 each leaves 0</div><div>KnownBad27: under m/2 each ✗ · half and half ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"converging or just noisy"</b> → the accepted test is the <b>observed order of convergence</b> (Richardson): the order p is log₂ of how much the change shrinks each time the step halves. You can read p off the move ratio; a fixed "½" threshold can't tell order 0 (noise) from order 1.</div>
+<div><b>"route through scored"</b> → this is <b>single point of instrumentation</b>: one entry every verdict passes through, so the watcher sees them all.</div>
+<div><b>"margin composes"</b> → the general statement is <b>Lipschitz robustness</b> of the decision function: slack m, and the sum of input moves (weighted by sensitivity) under m.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · the ten named, 1×→8×→16×</h3><div class="k">height: log move · back row 1×→8×, front row 8×→16× · green if the shrink is step-like (ratio ≤ 1/8) · drag</div>
+<canvas id="q26c3" width="420" height="300"></canvas><div class="out" id="q26o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · run the margin yourself</h3><div class="k">pick a tie verdict, push its three inputs the harmful way</div>
+<select id="q26s4"></select> move each by <input id="q26m4" type="range" min="0" max="0.6" step="0.01" value="0.2"> <span id="q26v4"></span> of m
+<canvas id="q26c4" width="420" height="200"></canvas><div class="out" id="q26o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · every tie record, and what's left out</h3><div class="k">x: log floor · y: log |ΔP| · the diagonal sheet is |ΔP| = floor (TIE below, decided above) · drag</div>
+<canvas id="q26c5" width="420" height="260"></canvas><div class="out" id="q26o5"></div>
+<div class="orn">ORNAMENT: the glow and the sheet's tint</div></div>
+</div>
+<pre class="ascii" id="asc26"></pre>
+<script>
+"use strict";
+const Q26P=[["v14", "F1", 3.7012236257072395e-05, 4.592268007739469e-05], ["v14", "F2", 0.0002921685004443342, 7.020586268414628e-05], ["v14", "F3", 0.0, 4e-05], ["v14", "F3", 0.00039999999999995595, 4e-05], ["v14", "A6", 5.537292723822862e-05, 2.6699918976337657e-05], ["v15", "S2", -0.0001827576671074027, 1.8532330435622466e-05], ["v15", "S7", 7.786202452542135e-05, 3.151680340587176e-06], ["v15", "G2", 7.823482610247456e-05, 2.377179848743786e-06], ["v16", "X2", 4.805349251024715e-05, 1.0646826406684677e-06], ["v17", "K4", -0.00011424677652682735, 1.5837638850216317e-06], ["v21", "C1", 5.3925387960895854e-05, 4.733566619674612e-06], ["v21", "C1", 2.4947628919136378e-05, 4.4822145881529e-06], ["v21", "C1", 0.00012149937695693502, 9.49761196644694e-06], ["v21", "C2", 0.00012098703342122707, 0.00016476603160653358], ["v21", "C9", 5.3925387960895854e-05, 4.733566619674612e-06], ["v21", "C9", 2.4947628919136378e-05, 4.4822145881529e-06], ["v21", "C9", 0.00012149937695693502, 9.49761196644694e-06], ["v21", "C9", 0.00012098703342122707, 0.00016476603160653358]];
+const Q26R=[["v1", "B7b", 1.274125820405203e-06, 1.5184621227071204e-08, 0.01191767797488173, false], ["v6", "H3", 4.816779753902267e-05, 2.2820143819046734e-07, 0.004737634889899049, true], ["v14", "A1", 0.827222880583173, 0.09002020148201773, 0.10882218516315165, true], ["v16", "W1", 4.601424521048489e-07, 6.08844120704524e-08, 0.13231644198866305, false], ["v16", "W3", 2.243984802208317, 0.013632004876996007, 0.006074909626651964, true], ["v18", "E7", 1.2090357419299498e-06, 3.666924800841765e-08, 0.03032933331638613, true], ["v19", "D2", 5.952447388967849, 1.756288375224634, 0.2950531538472234, true], ["v19", "A2", 0.15066806070980387, 0.006938096435398222, 0.046048886557061554, true], ["v21b", "S2", 1.528888127211303e-11, 7.229772336359019e-12, 0.4728777866531116, false], ["v21b", "S3", 3.0171420917213254e-12, 1.3989920333301598e-12, 0.46368118928466295, true]];
+const CC26=[["T1", "221 verdict lines unchanged", "LIT", "221"], ["T2", "8 unreached now reached", "LIT", "8/8"], ["T3", "≥ 8 of 16 categorical turn numeric", "LIT", "14"], ["T4", "every default-chooser certified (4-way)", "DEAD", "4/5: W2 is an argmax"], ["T5", "KB: tie verdict = its string, numbers read", "LIT", "PASS"], ["R1", "≥ 6 of 10 converging (½ rule)", "LIT", "10"], ["R2", "S2, S3 noisy", "DEAD", "0.47, 0.46 < ½"], ["R3", "A1, W3 converging", "LIT", "0.11, 0.006"], ["L98", "three moves < m/4 keep the verdict", "LIT", "+2 findings"], ["L99", "m/3 each is the edge", "LIT", "decide"], ["L100", "KB27: under m/2 each ✗ · half and half ✗", "LIT", "2 errors"]];
+document.getElementById("calls26").innerHTML=CC26.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q26c3=document.getElementById("q26c3"),q26x3=q26c3.getContext("2d");let q26r3=.6,q26d3=null;
+q26c3.onpointerdown=e=>q26d3=e.clientX;addEventListener("pointermove",e=>{if(q26d3===null)return;q26r3+=(e.clientX-q26d3)*.01;q26d3=e.clientX;q26draw3()});addEventListener("pointerup",()=>q26d3=null);
+function q26draw3(){const W=q26c3.width,H=q26c3.height,x=q26x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q26r3,.4,W/2,H*.62,22);
+ Q26R.forEach((r,i)=>{const X=(i-4.5)*1.2;[[r[2],-1.2],[r[3],1.2]].forEach(([m,z],k)=>{const h=(Math.log10(m)+13)*.55,b=P([X,0,z]),t=P([X,h,z]);x.strokeStyle=k?(r[4]<=.125?"#7ee2a8":"#ff9a5c"):"rgba(200,190,210,.55)";x.lineWidth=7;x.shadowColor=x.strokeStyle;x.shadowBlur=k?8:0;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0});
+  const l=P([X,-.6,1.8]);x.fillStyle="#f1e8f2";x.font="9px monospace";x.fillText(r[1],l[0]-8,l[1]+10)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("grey: move 1×→8× · colour: move 8×→16× (green: step-like, orange: noise-like)",6,14)}
+q26draw3();document.getElementById("q26o3").textContent="ratio = move(8→16) / move(1→8); first-order step error ≈ 0.07, second ≈ 0.012\n"+Q26R.map(r=>`${(r[0]+" "+r[1]).padEnd(9)} ${r[4].toFixed(3)} ${r[4]<=.125?"step-like":"noise-like"}${r[5]?" · certified 8→16":""}`).join("\n");
+(function(){const sel=document.getElementById("q26s4"),c=document.getElementById("q26c4"),x=c.getContext("2d");Q26P.forEach((p,i)=>{const o=document.createElement("option");o.value=i;o.textContent=p[0]+" "+p[1]+" #"+i;sel.appendChild(o)});
+ function go(){const p=Q26P[+sel.value],f=+document.getElementById("q26m4").value,dP=Math.abs(p[2]),fl=p[3],m=Math.abs(dP-fl),W=c.width,H=c.height;document.getElementById("q26v4").textContent=f.toFixed(2);
+  const side=dP>fl?1:-1,dP2=dP-side*f*m,fl2=fl+side*2*f*m,keeps=(dP2>fl2)===(dP>fl);x.clearRect(0,0,W,H);const S=v=>20+v/Math.max(dP,fl,dP2,fl2)*(W-40);
+  [[dP,fl,"before",40],[dP2,fl2,"after",110]].forEach(([a,b,l,y])=>{x.fillStyle="#7aa2ff";x.fillRect(20,y,S(a)-20,22);x.fillStyle="rgba(255,154,92,.75)";x.fillRect(20,y+26,S(b)-20,22);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(l+": |ΔP| (blue) vs floor (orange)",20,y-4)});
+  document.getElementById("q26o4").textContent=`m = ${m.toExponential(2)} · each input moved ${f.toFixed(2)}·m the harmful way\n${f<.25?"under m/4: the theorem guarantees it holds":"at or over m/4: no guarantee"} · it ${keeps?"holds":"FLIPS"}`}
+ sel.onchange=go;document.getElementById("q26m4").oninput=go;go()})();
+const q26c5=document.getElementById("q26c5"),q26x5=q26c5.getContext("2d");let q26r5=.7,q26d5=null;
+q26c5.onpointerdown=e=>q26d5=e.clientX;addEventListener("pointermove",e=>{if(q26d5===null)return;q26r5+=(e.clientX-q26d5)*.01;q26d5=e.clientX;q26draw5()});addEventListener("pointerup",()=>q26d5=null);
+function q26draw5(){const W=q26c5.width,H=q26c5.height,x=q26x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q26r5,.45,W/2,H*.62,30),L=v=>Math.log10(Math.max(Math.abs(v),1e-12))+5;
+ const c=[[-3,-3,-2],[3,3,-2],[3,3,2],[-3,-3,2]].map(q=>P([q[0],q[1],q[2]]));x.fillStyle="rgba(232,192,112,.12)";x.beginPath();c.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.fill();
+ Q26P.forEach((p,i)=>{const q=P([L(p[3]),L(p[2]),(i%5-2)*.8]),dec=Math.abs(p[2])>p[3];x.fillStyle=dec?"#7ee2a8":"#c58bff";x.shadowColor=x.fillStyle;x.shadowBlur=8;x.beginPath();x.arc(q[0],q[1],4,0,7);x.fill();x.shadowBlur=0});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green: decided (|ΔP| > floor) · violet: TIE",6,14)}
+q26draw5();document.getElementById("q26o5").textContent=`${Q26P.length} tie records across v0+14..v0+21 (REFINE 1)\nleft out of W1–W4:\n· W2 picks the best of four by the tie rule; "best" is an argmax, so its margin is best vs runner-up, not yet recorded\n· A8 is pure None-checks (a known-bad): nothing to measure\n· S7: certified by the 2-input test, not by the 4-way one; both are sufficient, neither necessary\n· C1/C2: shift 0 because v0+21 reads converged records that REFINE doesn't touch`;
+document.getElementById("asc26").textContent=
+`v0+26 NUMBERING: each line is numbered by its count written in base 2, and a fix under it borrows that number
+1110   (14) CATEGORICAL ~~> NUMERIC: 12 THROUGH THE TIE RULE'S OWN NUMBERS, 2 THROUGH GUARDS            T3 LIT
+1011   (11) TIE VERDICTS CERTIFIED FOUR-WAY (of 12) ~~> S7 HOLDS ON ONE TEST, NOT THE OTHER
+1000   (8)  UNREACHED ~~> REACHED, PRINTED LINES BYTE-IDENTICAL ~~> 7 CERTIFIED                       T1 T2 LIT
+1010   (10) NAMED AT 16× ~~> ALL SHRINK ~~> 6 LIKE STEP ERROR, 4 LIKE NOISE                           R1 R3 LIT · R2 DEAD
+10     (2)  STILL CATEGORICAL: A8 NONE-CHECKS · W2 ARGMAX                                            T4 DEAD
+10.1        fix: RECORD W2 AS best − runner-up AGAINST THE FLOOR
+1010.1      fix: PUT THE ORDER-AWARE RULE (ratio ≤ 1/8) IN THE INSTRUMENT, NOT THE ½ RULE
+11     (3)  LEAN: MARGIN m SURVIVES THREE HARMFUL MOVES UNDER m/4 · ONLY THE HARMFUL SIDE · m ≥ 0     L98 L99 L100 LIT
+END: A VERDICT THAT CARRIES ITS NUMBERS CAN BE CHECKED; ONE THAT PICKS A WINNER STILL CAN'T`;
+</script>
 </body></html>

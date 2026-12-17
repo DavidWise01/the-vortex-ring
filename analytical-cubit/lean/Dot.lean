@@ -1047,3 +1047,36 @@ def m2 (x i : Nat) : Nat := if x = 4 then 10 * i + x + 1 else 10 * i + x
 theorem at_level_3 : ∀ i < 20, m1 3 i = m2 3 i := by decide
 
 end Pinned
+
+/-! v0+26 · the tie rule's margin splits four ways (L98, L99). The tie rule says LIT when ΔP − (A_a + A_b) > 0. If that slack is at
+least m, and each of the three inputs moves by less than m/4, the three moves together stay under 3m/4, so the slack stays above m/4 > 0:
+the verdict stands. Units are integers (say 1e-9 of probability), so omega decides it. -/
+namespace TieCompose
+
+/-- L98: three inputs, each moved by less than m/4 IN THE HARMFUL DIRECTION (ΔP down, either floor up), cannot use up a margin of m.
+The gate's unused-variable linter showed the other three bounds were never used: a move in the helpful direction can be any size. -/
+theorem tie_stands (dP a b m e1 e2 e3 : Int) (hm : 0 ≤ m) (h : dP - (a + b) ≥ m)
+    (h1 : -m < 4 * e1) (h2 : 4 * e2 < m) (h3 : 4 * e3 < m) :
+    (dP + e1) - ((a + e2) + (b + e3)) > 0 := by omega
+
+/-- L98b: the same for the DEAD side (ΔP below −(A_a + A_b) by at least m); here the harmful move of ΔP is upward -/
+theorem dead_stands (dP a b m e1 e2 e3 : Int) (hm : 0 ≤ m) (h : -dP - (a + b) ≥ m)
+    (h1 : 4 * e1 < m) (h2 : 4 * e2 < m) (h3 : 4 * e3 < m) :
+    -(dP + e1) - ((a + e2) + (b + e3)) > 0 := by omega
+
+/-- L98c: and the slack left over is more than m/4 (this one needs no sign on m; the two above need 0 ≤ m, which the two-sided
+bounds of the call had implied without saying so: −m < 4e < m forces m > 0) -/
+theorem tie_slack_left (dP a b m e1 e2 e3 : Int) (h : dP - (a + b) ≥ m)
+    (h1 : -m < 4 * e1) (h2 : 4 * e2 < m) (h3 : 4 * e3 < m) :
+    4 * ((dP + e1) - ((a + e2) + (b + e3))) > m := by omega
+
+/-- L98d: the two-sided form the call wrote (|move| < m/4 each) follows from the one-sided one -/
+theorem tie_stands_abs (dP a b m e1 e2 e3 : Int) (h : dP - (a + b) ≥ m)
+    (h1 : 4 * e1.natAbs < m) (h2 : 4 * e2.natAbs < m) (h3 : 4 * e3.natAbs < m) :
+    (dP + e1) - ((a + e2) + (b + e3)) > 0 :=
+  tie_stands dP a b m e1 e2 e3 (by omega) h (by omega) (by omega) (by omega)
+
+/-- L99: m/3 each is the edge: three moves of m/3 against margin m (m = 3) leave slack exactly 0, so the rule says TIE, not LIT -/
+theorem third_is_edge : (3 : Int) - 1 - 1 - 1 = 0 := by decide
+
+end TieCompose

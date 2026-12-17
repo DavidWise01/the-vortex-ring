@@ -329,3 +329,13 @@ T185 ci_watch  ~~> every run since the last checked, loud on unacknowledged fail
 T186 Lean      ~~> Pinned: agree_when_pinned, at_level_3; KnownBad26 2/2
 SCOREBOARD v0+25: caught by a control 1 (ci_watch on its first run) · caught by a person 1 (E4 flip vs sub-comparison) · retracted LIT 0
 The board cannot see: the tie rule's margins (categorical here) and the 8 unreached verdicts.
+
+---- v0+26 · 2026-12-17 · appended ----
+T187 tie rule  ~~> floor.compare and v0+21's tie() return a TieVerdict: a string that compares as before and carries ΔP, the floor and both wobbles ~~> T1 T5 LIT
+T188 routing   ~~> the 8 unreached (v0+1 B4…B4d, v0+4b M6, v0+6b H1b H2b, probe Z2) print through verdict()/say(); lines byte-identical ~~> T2 LIT
+T189 classes   ~~> 14 of 16 categorical now numeric (12 tie, 2 None/key guards); A8 and W2 stay categorical ~~> T3 LIT · T4 DEAD (W2 is an argmax) ~~> 035
+T190 refine 16 ~~> the ten named verdicts' scorers at 16×: all shrink; ratio ≤ 1/8 for 6, 0.13–0.47 for W1 D2 S2 S3 ~~> R1 R3 LIT · R2 DEAD by its own ½ rule ~~> 036
+[nobody asked] T191 ~~> v0+15 S7: certified by the two-input test, not by the four-way one; both sufficient, neither necessary
+T192 Lean      ~~> TieCompose: the linter showed only the harmful direction is used, and the one-sided form then needs 0 ≤ m [C: linter] ~~> L98 L99 LIT; KnownBad27 2/2 L100 LIT
+SCOREBOARD v0+26: caught by a control 1 (the unused-variable linter on L98) · caught by a person 1 (the ½ rule too loose, 036) · retracted LIT 0
+The board cannot see: W2's margin (best vs runner-up is not recorded) and whether the four noise-like verdicts settle at 32×.

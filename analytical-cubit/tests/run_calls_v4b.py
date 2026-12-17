@@ -33,8 +33,11 @@ se = np.sqrt(np.var(out["swap"]) / N + np.var(out["return"]) / N)
 v4 = json.load(open(os.path.join(os.path.dirname(__file__), "..", "records", "results-v0p4.json")))
 pred = (0.9828 - 0.0169) * v4["MC"]["C_1f"]
 print(f"M6 five-level, 1/f through the whole pulse, {N} paths: P(swap) {ps:.4f}, P(return) {pr:.4f}, contrast {ps-pr:.4f} +/- {se:.4f}; phase model {pred:.4f}")
+def verdict(tag, cond, end="\n", msg=""):
+    """v0+26: the same "TAG SCORED LIT/DEAD" line as before, through a call the margin instrument can see"""
+    print(f"{tag} SCORED {'LIT' if cond else 'DEAD'}" + (f"  {msg}" if msg else ""), end=end); return bool(cond)
 lit = abs((ps - pr) - pred) <= 0.06
-print(f"M6 SCORED {'LIT' if lit else 'DEAD'}  |five-level - phase model| = {abs((ps-pr)-pred):.4f} (call <= 0.06)")
+verdict("M6", abs((ps - pr) - pred) <= 0.06, msg=f"|five-level - phase model| = {abs((ps-pr)-pred):.4f} (call <= 0.06)")   # v0+26
 v4["M6"] = {"swap": out["swap"], "return": out["return"], "contrast": ps - pr, "se": se, "pred": pred}
 json.dump(v4, open(os.path.join(os.path.dirname(__file__), "..", "records", "results-v0p4.json"), "w"), indent=1, default=float)
 ok = abs((ps - pr) - pred) <= 0.12

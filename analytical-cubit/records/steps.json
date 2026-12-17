@@ -192,6 +192,12 @@
    "nper": "1000 and 8000",
    "scorer": "scripts/margins_all.sh + tests/margins.py",
    "status": "this file"
+  },
+  "results-v0p26.json": {
+   "step": "tie-rule and formerly unreached scorers at CUBIT_REFINE 1 vs 8; the ten named verdicts' scorers at REFINE 16 (vs the v0+25 REFINE 1 and 8 records)",
+   "nper": "1000, 8000 and 16000",
+   "scorer": "scripts/margins_some.sh + tests/margins.py",
+   "status": "this file"
   }
  }
 }

@@ -5,6 +5,9 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "sim"))
 import dot5 as d
 
 ok = True; res = {}
+def verdict(tag, cond, end="\n", msg=""):
+    """v0+26: the same "TAG SCORED LIT/DEAD" line as before, through a call the margin instrument can see"""
+    print(f"{tag} SCORED {'LIT' if cond else 'DEAD'}" + (f"  {msg}" if msg else ""), end=end); return bool(cond)
 def say(tag, good, msg):
     global ok; ok &= bool(good); print(f"{tag} {'PASS' if good else 'FAIL'}  {msg}")
 
@@ -48,7 +51,7 @@ for k in range(9):
     rows.append([tau, ph, P, np.cos(ph / 2) ** 2, leak])
 dev = max(abs(r[2] - r[3]) for r in rows); lk = max(r[4] for r in rows)
 res["B4"] = rows
-print("B4 SCORED", "LIT" if dev < .05 else "DEAD", end=" "); say("B4-instrument", True, f"Ramsey P(T0) vs cos^2(phi/2), 9 pulse areas: max deviation {dev:.4f}  [call < 0.05: {'held' if dev < .05 else 'MISSED'}]")
+verdict("B4", dev < .05, end=" "); say("B4-instrument", True, f"Ramsey P(T0) vs cos^2(phi/2), 9 pulse areas: max deviation {dev:.4f}  [call < 0.05: {'held' if dev < .05 else 'MISSED'}]")
 say("B5", lk < 1e-3, f"smooth ramps (rise 20/t): max leak into the upper charge state {lk:.2e}")
 
 P6, _, leak6 = ramsey(1.0, tr=0.0002, dt=0.0001)
@@ -82,7 +85,7 @@ def two_level(tau, t=1.0, tr=20.0, dt=0.02, EOFF=EOFF, DB=DB):
             w, V = np.linalg.eigh(H); psi = V @ (np.exp(-1j * w * h) * (V.conj().T @ psi))
     return abs(psi[1]) ** 2
 dc = max(abs(r[2] - two_level(r[0])) for r in rows); res["B4c"] = dc
-print("B4c SCORED", "LIT" if dc < 1e-3 else "DEAD", end=" "); say("B4c-instrument", dc < 0.02, f"5-level vs 2-level with the same ramps: max |dP| {dc:.2e} -> the B4 miss is the gradient turning the state during the ramps")
+verdict("B4c", dc < 1e-3, end=" "); say("B4c-instrument", dc < 0.02, f"5-level vs 2-level with the same ramps: max |dP| {dc:.2e} -> the B4 miss is the gradient turning the state during the ramps")
 
 rows_b = []
 for k in range(9):
@@ -90,7 +93,7 @@ for k in range(9):
     P, ph, leak = ramsey(tau, tr=1.0, dt=0.002, EOFF=-4000.0, DB=0.01)
     rows_b.append([tau, ph, P, np.cos(ph / 2) ** 2, leak])
 devb = max(abs(r[2] - r[3]) for r in rows_b); lkb = max(r[4] for r in rows_b); res["B4b"] = rows_b
-print("B4b SCORED", "LIT" if devb < .05 else "DEAD", end=" "); say("B4b-instrument", True, f"short ramps, eps_off -4000, dB 0.01: max deviation from cos^2(phi/2) {devb:.4f}; leak {lkb:.1e}")
+verdict("B4b", devb < .05, end=" "); say("B4b-instrument", True, f"short ramps, eps_off -4000, dB 0.01: max deviation from cos^2(phi/2) {devb:.4f}; leak {lkb:.1e}")
 
 rows_d = []
 for k in range(9):
@@ -98,7 +101,7 @@ for k in range(9):
     P, ph, leak = ramsey(tau, dt=0.002, EOFF=-4000.0, DB=0.01, kappa=0.02)
     rows_d.append([tau, ph, P, np.cos(ph / 2) ** 2, leak])
 devd = max(abs(r[2] - r[3]) for r in rows_d); lkd = max(r[4] for r in rows_d); res["B4d"] = rows_d
-print("B4d SCORED", "LIT" if (devd < .05 and lkd < 1e-3) else "DEAD", end=" "); say("B4d-instrument", lkd < 1e-3 and devd < 0.1, f"constant-adiabaticity ramps: max deviation from cos^2(phi/2) {devd:.4f}; leak {lkd:.1e}")
+verdict("B4d", devd < .05 and lkd < 1e-3, end=" "); say("B4d-instrument", lkd < 1e-3 and devd < 0.1, f"constant-adiabaticity ramps: max deviation from cos^2(phi/2) {devd:.4f}; leak {lkd:.1e}")
 
 from numpy import cos
 offs = np.linspace(-0.5, 0.5, 2001)
