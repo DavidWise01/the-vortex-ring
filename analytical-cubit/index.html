@@ -2603,4 +2603,83 @@ document.getElementById("asc28").textContent=
 1×      LEAN: EVERY PLAYED MATCH STANDS ⇒ SAME MATCHES, SAME PICK · KB29 2/2                          L104 L105 L106 LIT
 END: A TREND NEEDS THREE POINTS AND ONE DIRECTION, AND AN ALARM NEEDS CHECKING AT EVERY SETTING`;
 </script>
+
+<!-- ===================== v0+29 · 2026-12-17 · appended (v0 to v0+28b above untouched) ===================== -->
+<header><h1>v0+29 · <b>the alarm fixed, every known-bad checked at 16×</b> · the growth was the window's anchor, not the step</h1>
+<div class="sub">full gate PASS · 222 verdict lines (221 + Z2b) · Z2b ≥ 10× its bar at every step · new gate line 4ai: 24 known-bads at 1× and 16×, all hold (+5 m 46 s) · fixed anchors: 5 of 5 measured amplitudes settle · P4 doesn't settle at 100× tighter tolerance · Lean: a path that reverses still stays inside a halving interval</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+29</h2>
+<p><b>A louder alarm.</b> Our planted alarm got too quiet when the steps got finer. We added a second, louder one that pushes ten times harder. It stays at least ten times over its bar at every step size we tried. We also built a checker that runs <i>every</i> planted alarm twice, once at the normal step and once 16 times finer, and fails if any of them changes its answer. All 24 it can run kept their answers. Running that check adds about six minutes to the full gate.</p>
+<p><b>Glue to the pencil line.</b> Some ripple sizes seemed to grow as the steps got finer. Their measuring window was lined up on a point that we rounded to three decimal places. When the point crept across a rounding edge, the window jumped, and the ripple size jumped with it. When we held every window in one fixed place, all five we tested settled down nicely. The steps were fine all along.</p>
+<p><b>One we guessed wrong.</b> For P4 we guessed that the search's tolerance was the cause, so we made it 100 times stricter. Nothing changed. Our new guess is that P4's peak is so flat on top that the exact top is hard to pin down. We haven't tested that yet.</p>
+<p><b>The proof checker</b> shows that a path can zig-zag every single step and still close in on one place, as long as each step is at most half the one before. It rejects "if it zig-zags it can't be settling".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+29</h3><div class="k">precision_probe Z2b · scripts/known_bad_steps.py · tests/anchor_probe_v0p29.py</div>
+<table>
+<tr><td>verdict lines</td><td>222 (221 + Z2b) <span class="st LIT">LIT</span></td></tr>
+<tr><td>Z2b lowest spread / bar</td><td><b>1.0e-2 / 1e-3</b></td></tr>
+<tr><td>known-bads at 1× and 16×</td><td><b>24 / 24</b> hold (Z2 excepted)</td></tr>
+<tr><td>amplitudes, fixed anchor</td><td>5 / 5 settle (0.88–2.02)</td></tr>
+<tr><td>amplitudes, own anchor</td><td>5 / 5 grow</td></tr>
+<tr><td>vertex</td><td>settles, 1.72–2.01</td></tr>
+<tr><td>P4 at xatol 1e-7</td><td>grows <span class="st DEAD">DEAD</span></td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+29</b><div>runs: anchor probe at 1/8/16/32× (80 s) · probe at 4 steps (≈ 40 s) · known-bad check twice (≈ 12 min) · full gate 1 (≈ 15 min) · Lean 4 · CI 1</div><div>reused: v0+28's 1/8/16/32× records for the comparison</div><div>wasted: two Lean attempts on index rewriting · the gate is now ≈ 15 min; each run of it costs that</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 records: Rec 2's premise (a tolerance) held for 1 of 8. <i>Recorded.</i></div><div>W5: the finder misses known-bads not labelled on their own line. <i>Recorded, not resolved.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+29</h3><div class="k">calls before runs, scores after</div><table id="calls29"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace ShrinkPath</b><div>partial_bound: |x(k+m) − x(k)|·2^(k+m) + 2C ≤ 2C·2^m (induction, triangle)</div><div>stays_inside: |x(n) − x(k)|·2^k ≤ 2C, any signs</div><div>alt: +256 −128 +64 … stays inside (decide)</div><div>KnownBad30: reverses ⇒ escapes ✗ · ends between the reversal ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"tighten the search's tolerance"</b> → for 7 of 8 there was no search: a <b>fixed-grid least-squares vertex</b>. The amplitude jumps were <b>discontinuities from rounding</b>: round() is not continuous, so a quantity built on it has no convergence order.</div>
+<div><b>"shrinking interval"</b> → this is the <b>Cauchy criterion</b> with a <b>geometric tail bound</b>: summable moves give a Cauchy sequence, whatever their signs.</div>
+<div><b>P4's flat top</b> → <b>ill-conditioned argmax</b>: near a smooth maximum, position error ∝ √(value error).</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · seven amplitudes, two anchors</h3><div class="k">height: log amplitude · along: 1×, 8×, 16×, 32× · red: own anchor · green: fixed anchor · drag</div>
+<canvas id="q29c3" width="420" height="300"></canvas><div class="out" id="q29o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the halving interval (L107)</h3><div class="k">the path reverses every step; slide k to see the band 2C/2^k around x(k)</div>
+<input id="q29s4" type="range" min="0" max="7" step="1" value="2"> <span id="q29v4"></span>
+<canvas id="q29c4" width="420" height="200"></canvas><div class="out" id="q29o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · Z2 vs Z2b at four steps, and what's left out</h3><div class="k">bars: the two spreads of each · the sheet is the bar 1e-3 · drag</div>
+<canvas id="q29c5" width="420" height="260"></canvas><div class="out" id="q29o5"></div>
+<div class="orn">ORNAMENT: the glow and the sheet's tint</div></div>
+</div>
+<pre class="ascii" id="asc29"></pre>
+<script>
+"use strict";
+const Q29A=[["soft-3", [0.0006905840913450489, 0.0005722332759929392, 0.0007663180355505943, 0.000547127158600089], [0.0006905840913450489, 0.0005544785599602388, 0.0005621286277920392, 0.0005644669513368775]], ["soft-6", [2.3751413791786223e-05, 2.410459679032915e-05, 2.4346390595558193e-05, 2.422516734566555e-05], [2.3751413791786223e-05, 2.4696682257822495e-05, 2.4663714862748028e-05, 2.46551307698248e-05]], ["soft-9", [3.03450049184339e-06, 2.724686757926056e-06, 2.7654424584257165e-06, 2.6716613282188416e-06], [3.03450049184339e-06, 1.936521709867708e-06, 1.936736444765579e-06, 1.9368533662507248e-06]], ["soft-12", [1.4929596097892393e-06, 1.5735260269441057e-06, 1.0936036586561214e-06, 1.0932885559710115e-06], [1.4929596097892393e-06, 1.1364142790083423e-06, 1.1481826528255645e-06, 1.151155846423357e-06]], ["soft-18", [2.2589937516646181e-07, 5.805642628952165e-07, 5.82579594438046e-07, 4.2691440132240714e-07], [2.2589937516646181e-07, 3.926134098973251e-07, 3.9599146144973383e-07, 3.968210482072115e-07]], ["cosine-9", [1.5497829943779077e-05, 1.8792567848398375e-05, 1.8792567378137192e-05, 1.879256755493407e-05], [1.5497829943779077e-05, 1.57130880100197e-05, 1.5713086260735354e-05, 1.5713086437974478e-05]], ["gentle-9", [1.1717984874378621e-07, 4.8767120529058044e-08, 5.0015882382057604e-08, 5.031717575520546e-08], [1.1717984874378621e-07, 5.5884018301031584e-08, 5.755923001386638e-08, 5.797936047881396e-08]]];
+const Q29G=[["v14 A1", -1.4904476757136162, 2.0187895510264493], ["v14 A4", -0.17550091709757207, 1.7099979761372015], ["v14 A6", -1.2022958026513235, 0.87701661177558], ["v15 S1", -1.2022958026513235, 0.87701661177558], ["v15 S6", -1.2022958026513235, 1.9954341255598946]];
+const Q29Z=[["1\u00d7", 0.0033, 0.0062, 0.03, 0.062], ["8\u00d7", 0.0042, 0.0031, 0.039, 0.031], ["16\u00d7", 0.0014, 0.00087, 0.01, 0.011], ["32\u00d7", 0.00093, 0.003, 0.01, 0.03]];
+const CC29=[["Z1", "Z2b ≥ 3× its bar at 1/8/16/32×", "LIT", "≥ 10×"], ["Z2", "≥ 15 known-bads, all hold at 16×", "LIT", "24 / 24"], ["Z3", "KB: planted flip fails the check", "LIT", "PASS"], ["Z4", "221 lines + Z2b", "LIT", "222"], ["G1", "fixed anchors: ≥ 5 of 7 settle", "LIT", "5 / 5 measured"], ["G2", "own anchors reproduce v0+28", "LIT", "exact"], ["G3", "the vertex itself settles", "LIT", "1.72–2.01"], ["G4", "P4 at xatol 1e-7 settles", "DEAD", "order −2.26"], ["L107", "|x(n) − x(k)|·2^k ≤ 2C", "LIT", "induction"], ["L108", "a path reversing every step stays inside", "LIT", "decide"], ["L109", "KB30: reverses ⇒ diverges ✗ · ends between ✗", "LIT", "2 errors"]];
+document.getElementById("calls29").innerHTML=CC29.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q29c3=document.getElementById("q29c3"),q29x3=q29c3.getContext("2d");let q29r3=.6,q29d3=null;
+q29c3.onpointerdown=e=>q29d3=e.clientX;addEventListener("pointermove",e=>{if(q29d3===null)return;q29r3+=(e.clientX-q29d3)*.01;q29d3=e.clientX;q29draw3()});addEventListener("pointerup",()=>q29d3=null);
+function q29draw3(){const W=q29c3.width,H=q29c3.height,x=q29x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q29r3,.4,W/2,H*.62,24);
+ Q29A.forEach((r,i)=>{const z=(i-3)*.9;[[r[1],"#ff6b6b",-.15],[r[2],"#7ee2a8",.15]].forEach(([v,c,dz])=>{x.strokeStyle=c;x.lineWidth=2.5;x.shadowColor=c;x.shadowBlur=6;x.beginPath();v.forEach((a,k)=>{const q=P([(k-1.5)*2.2,(Math.log10(a)+7.5)*1.1,z+dz]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0});
+  const q=P([3.8,(Math.log10(r[2][3])+7.5)*1.1,z]);x.fillStyle="#f1e8f2";x.font="9px monospace";x.fillText(r[0],q[0],q[1])});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("red jumps where the rounded anchor crosses an edge",6,14)}
+q29draw3();document.getElementById("q29o3").textContent="verdict   order own   order fixed\n"+Q29G.map(r=>`${r[0].padEnd(8)}  ${r[1].toFixed(2).padStart(6)}     ${r[2].toFixed(2)}`).join("\n");
+(function(){const c=document.getElementById("q29c4"),x=c.getContext("2d"),W=c.width,H=c.height,A=[0,256,128,192,160,176,168,172,170];
+ function go(){const k=+document.getElementById("q29s4").value,b=512/Math.pow(2,k);document.getElementById("q29v4").textContent="k = "+k;x.clearRect(0,0,W,H);const X=i=>20+i*(W-40)/8,Y=v=>H-15-v/280*(H-30);
+  x.fillStyle="rgba(126,226,168,.15)";x.fillRect(X(k),Y(A[k]+b),W-20-X(k),Y(A[k]-b)-Y(A[k]+b));x.strokeStyle="#7ee2a8";x.strokeRect(X(k),Y(A[k]+b),W-20-X(k),Y(A[k]-b)-Y(A[k]+b));
+  x.strokeStyle="#7aa2ff";x.lineWidth=2;x.beginPath();A.forEach((v,i)=>i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v)));x.stroke();A.forEach((v,i)=>{x.fillStyle=i>=k?"#ffd38a":"#7aa2ff";x.beginPath();x.arc(X(i),Y(v),3.5,0,7);x.fill()});
+  const worst=Math.max(...A.slice(k).map(v=>Math.abs(v-A[k])));document.getElementById("q29o4").textContent=`band x(k) ± 2C/2^k = ${A[k]} ± ${b}\nlargest later distance ${worst} ≤ ${b} ✓ (every point after k stays inside)`}
+ document.getElementById("q29s4").oninput=go;go()})();
+const q29c5=document.getElementById("q29c5"),q29x5=q29c5.getContext("2d");let q29r5=.7,q29d5=null;
+q29c5.onpointerdown=e=>q29d5=e.clientX;addEventListener("pointermove",e=>{if(q29d5===null)return;q29r5+=(e.clientX-q29d5)*.01;q29d5=e.clientX;q29draw5()});addEventListener("pointerup",()=>q29d5=null);
+function q29draw5(){const W=q29c5.width,H=q29c5.height,x=q29x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q29r5,.4,W/2,H*.72,34),S=v=>(Math.log10(v)+3.4)*1.3,bar=S(1e-3);
+ const c=[[-3,bar,-1.5],[3,bar,-1.5],[3,bar,1.5],[-3,bar,1.5]].map(P);x.fillStyle="rgba(255,100,100,.12)";x.beginPath();c.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.fill();
+ Q29Z.forEach((r,i)=>{const X=(i-1.5)*1.8;[[r[1],-1,"Z2"],[r[2],-.6,"Z2"],[r[3],.6,"b"],[r[4],1,"b"]].forEach(([v,z,w])=>{const b=P([X,0,z]),t=P([X,S(v),z]),low=v<1e-3;x.strokeStyle=low?"#ff4466":(w==="b"?"#7ee2a8":"#c9d2e8");x.lineWidth=6;x.shadowColor=x.strokeStyle;x.shadowBlur=low?10:0;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0});
+  const q=P([X,-.4,0]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[0],q[0]-8,q[1]+12)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("grey Z2 (1e-6) · green Z2b (1e-5) · red: under the bar",6,14)}
+q29draw5();document.getElementById("q29o5").textContent="left out of W1–W4:\n· S5 and v0+5 S1 not measured with fixed anchors\n· 9 scorers not run by the known-bad check (≈ 80% of a full run's cost)\n· the finder only sees KNOWN-BAD written on the call's own line\n· P4's flat-peak reading is a guess, not measured";
+document.getElementById("asc29").textContent=
+`v0+29 NUMBERING: each line is numbered by the bar it was held to, written as a power of ten
+1e-3     Z2b ~~> 3.0e-2 · 3.9e-2 · 1.0e-2 · 1.0e-2 AT 1× 8× 16× 32× ~~> ≥ 10× THE BAR                        Z1 LIT
+1e-3     4ai: 24 KNOWN-BADS AT 1× AND 16× ~~> 24 HOLD (Z2 EXCEPTED BY NAME) ~~> GATE +5 m 46 s                Z2 Z3 Z4 LIT
+1e-3.1   fix: FIND KNOWN-BADS BY A TAG IN THE CALL, NOT BY WORDS ON ITS LINE
+0.8      FIXED ANCHORS ~~> A1 2.02 · A4 1.71 · A6 0.88 · S1 0.88 · S6 2.00 SETTLE; OWN ANCHORS ALL GROW         G1 G2 G3 LIT
+0.8.1    fix: ANCHOR AMPLITUDE WINDOWS AT A DECLARED POINT, NOT round(vertex, 3)
+0.8      P4 AT xatol 1e-7 ~~> ORDER −2.26                                                                     G4 DEAD ~~> 041
+0.8.2    fix: MEASURE P4's HEIGHT ERROR; CHECK THE POSITION MOVES AS ITS SQUARE ROOT
+2C       LEAN: |x(n) − x(k)|·2^k ≤ 2C, ANY SIGNS · KB30 2/2                                                   L107 L108 L109 LIT
+END: A WINDOW PINNED TO A ROUNDED POINT JUMPS WHEN THE POINT CROSSES AN EDGE; PIN IT TO THE SHEET`;
+</script>
 </body></html>

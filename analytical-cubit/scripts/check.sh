@@ -70,6 +70,8 @@ kbo28=$(LEAN_PATH=$PWD lean KnownBad28.lean 2>&1); kb28=$(grep -c ': error' <<<"
 echo "2ab known-bad v0+27 (a ratio under ½ means order ≥ 1): errors=$kb28 by-decide=$kd28 (must be 2 and 2)"; [ "$kb28" = 2 ] && [ "$kd28" = 2 ] || fail=1   # v0+27
 kbo29=$(LEAN_PATH=$PWD lean KnownBad29.lean 2>&1); kb29=$(grep -c ': error' <<<"$kbo29"); kd29=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo29")
 echo "2ac known-bad v0+28 (the pick stands if one match stands): errors=$kb29 by-decide=$kd29 (must be 2 and 2)"; [ "$kb29" = 2 ] && [ "$kd29" = 2 ] || fail=1   # v0+28
+kbo30=$(LEAN_PATH=$PWD lean KnownBad30.lean 2>&1); kb30=$(grep -c ': error' <<<"$kbo30"); kd30=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo30")
+echo "2ad known-bad v0+29 (a path that reverses doesn't converge): errors=$kb30 by-decide=$kd30 (must be 2 and 2)"; [ "$kb30" = 2 ] && [ "$kd30" = 2 ] || fail=1   # v0+29
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -134,5 +136,6 @@ echo "4ae machine harvest classifier (v0+23):"; mh=$(python3 ../scripts/machines
 echo "4af no harvested runner since the pin disagrees (v0+24):"; mc=$(python3 ../scripts/machines.py --check; python3 ../scripts/machines.py --self-test-check | tail -1); sed 's/^/   /' <<<"$mc"; grep -q "MACHINES CHECK: PASS" <<<"$mc" && grep -q "PASS (caught)" <<<"$mc" || fail=1   # v0+24
 echo "4ag re-score table classifier (v0+24):"; rt=$(python3 ../tests/rescore_table.py --self-test); echo "   $rt"; grep -q "PASS (all three classified)" <<<"$rt" || fail=1   # v0+24
 echo "4ah verdict-margin instrument and CI watcher (v0+25):"; mt=$(python3 ../tests/margins.py --self-test; python3 ../scripts/ci_watch.py --self-test); sed 's/^/   /' <<<"$mt"; grep -q "PASS (all four classified)" <<<"$mt" && grep -q "PASS (caught)" <<<"$mt" || fail=1   # v0+25
+echo "4ai every known-bad at 1x and 16x (v0+29):"; kb=$(python3 ../scripts/known_bad_steps.py --self-test; python3 ../scripts/known_bad_steps.py); sed 's/^/   /' <<<"$kb"; grep -q "PASS (flip and missing caught)" <<<"$kb" && grep -q "KNOWN-BAD STEPS: PASS" <<<"$kb" || fail=1   # v0+29
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

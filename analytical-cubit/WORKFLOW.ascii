@@ -360,3 +360,14 @@ T203 Z2        ~~> the probe's known-bad goes silent at 16× and 32×: one sprea
 T205 Lean      ~~> Tournament: pick_stands, played_same (induction), w2_pick, w2_played ~~> L104 L105 LIT; KnownBad29 2/2 L106 LIT
 SCOREBOARD v0+28: caught by a control 1 (Z2 silent at finer steps) · caught by a person 1 (the oscillating label) · retracted LIT 0
 The board cannot see: the 8 scorers not covered, and whether the optimizer explanation for the 8 non-converging rows is right.
+
+---- v0+29 · 2026-12-17 · appended ----
+T206 Z2b       ~~> the same window test with 10× the shift; Z2 left as it was ~~> spreads ≥ 1.0e-2 at 1×, 8×, 16×, 32× ~~> Z1 LIT
+T207 4ai       ~~> known_bad_steps.py: 24 known-bads, 17 scorers, at 1× and 16×; Z2 excepted by name ~~> Z2 Z3 Z4 LIT · gate +5 m 46 s
+T208 premise   ~~> 7 of the 8 growing verdicts have no tolerance: amplitudes fitted in a window at round(vertex, 3) [P: read the code before the run]
+T209 anchors   ~~> anchors held at 1× ~~> 5 of 5 measured settle (0.88–2.02); own anchors reproduce the growth ~~> G1 G2 G3 LIT
+T210 P4        ~~> xatol 1e-7 changes nothing: order −2.26 ~~> G4 DEAD ~~> 041; flat-peak conditioning (AMBER)
+[nobody asked] T211 ~~> the known-bad finder only sees "KNOWN-BAD" on the call's own line; 30 Lean known-bads are counted elsewhere
+T212 Lean      ~~> ShrinkPath: partial_bound, stays_inside (induction), alt (decide) ~~> L107 L108 LIT; KnownBad30 2/2 L109 LIT
+SCOREBOARD v0+29: caught by a control 1 (the anchor probe's own-anchor column reproduced the growth) · caught by a person 1 (the tolerance premise, from reading the code) · retracted LIT 0
+The board cannot see: S5 and v0+5 S1 with fixed anchors, the 9 scorers the known-bad check doesn't run, and whether P4 is flat-peak conditioning.

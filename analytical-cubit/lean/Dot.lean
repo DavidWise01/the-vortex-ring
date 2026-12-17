@@ -1149,3 +1149,50 @@ def w2 (h c : Nat) : Bool := (h == 0 && c == 1) || (h == 1 && c == 2)
 theorem w2_pick : pick w2 0 [1, 2, 3] = 2 := by decide
 theorem w2_played : played w2 0 [1, 2, 3] = [(0, 1), (1, 2), (2, 3)] := by decide
 end Tournament
+
+/-! v0+29 · a reversing path can still converge (L107, L108). If every move satisfies |x(j+1) − x(j)| · 2^j ≤ C (moves shrink at least
+geometrically, any signs), then every later point stays within 2C/2^k of x(k): an interval that halves each step. Nothing here needs the
+path to go one way. The step: |x(k+m) − x(k)| · 2^(k+m) + 2C ≤ 2C · 2^m, by induction on m with the triangle inequality. -/
+namespace ShrinkPath
+/-- the triangle inequality in the form used below -/
+theorem tri (a b c : Int) : (a - c).natAbs ≤ (a - b).natAbs + (b - c).natAbs := by omega
+
+/-- the key step: after m more moves, |x(k+m) − x(k)| · 2^(k+m) ≤ 2C·(2^m − 1) -/
+theorem partial_bound (x : Nat → Int) (C : Nat) (h : ∀ j, (x (j + 1) - x j).natAbs * 2 ^ j ≤ C) (k : Nat) :
+    ∀ m, (x (k + m) - x k).natAbs * 2 ^ (k + m) + 2 * C ≤ 2 * C * 2 ^ m := by
+  intro m; induction m with
+  | zero => simp
+  | succ m ih =>
+    have hd := h (k + m)
+    have ht := tri (x (k + m + 1)) (x (k + m)) (x k)
+    have e1 : 2 ^ (k + m + 1) = 2 * 2 ^ (k + m) := by rw [Nat.pow_succ, Nat.mul_comm]
+    have e2 : 2 ^ (m + 1) = 2 * 2 ^ m := by rw [Nat.pow_succ, Nat.mul_comm]
+    rw [← Nat.add_assoc, e1, e2]
+    have hm := Nat.mul_le_mul_right (2 * 2 ^ (k + m)) ht
+    rw [Nat.add_mul] at hm
+    generalize (x (k + m + 1) - x k).natAbs = A at hm ⊢
+    generalize (x (k + m + 1) - x (k + m)).natAbs = B at hm hd
+    generalize (x (k + m) - x k).natAbs = D at hm ih
+    generalize 2 ^ (k + m) = Q at hm hd ih
+    generalize 2 ^ m = M at ih ⊢
+    have : A * (2 * Q) = 2 * (A * Q) := by rw [Nat.mul_left_comm]
+    have : B * (2 * Q) = 2 * (B * Q) := by rw [Nat.mul_left_comm]
+    have : D * (2 * Q) = 2 * (D * Q) := by rw [Nat.mul_left_comm]
+    have : 2 * C * (2 * M) = 2 * (2 * C * M) := by rw [Nat.mul_left_comm]
+    omega
+
+/-- L107: every later point stays inside the shrinking interval: |x(n) − x(k)| · 2^k ≤ 2C for all n ≥ k -/
+theorem stays_inside (x : Nat → Int) (C : Nat) (h : ∀ j, (x (j + 1) - x j).natAbs * 2 ^ j ≤ C) (k n : Nat) (hkn : k ≤ n) :
+    (x n - x k).natAbs * 2 ^ k ≤ 2 * C := by
+  obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hkn
+  have hp := partial_bound x C h k m
+  rw [Nat.pow_add] at hp
+  have hpos : 0 < 2 ^ m := Nat.two_pow_pos m
+  have : (x (k + m) - x k).natAbs * 2 ^ k * 2 ^ m ≤ 2 * C * 2 ^ m := by rw [Nat.mul_assoc]; omega
+  exact Nat.le_of_mul_le_mul_right this hpos
+
+/-- L108: a path that reverses at EVERY step (+256, −128, +64, −32, …) has C = 256 and stays inside 2C/2^k = 512/2^k for every k ≤ n ≤ 8 -/
+def alt : Nat → Int := fun j => [0, 256, 128, 192, 160, 176, 168, 172, 170].getD j 170
+theorem alt_moves : ∀ j < 8, (alt (j + 1) - alt j).natAbs * 2 ^ j ≤ 256 := by decide
+theorem alt_inside : ∀ k < 9, ∀ n < 9, k ≤ n → (alt n - alt k).natAbs * 2 ^ k ≤ 512 := by decide
+end ShrinkPath
