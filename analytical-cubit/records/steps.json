@@ -312,6 +312,24 @@
    "nper": "v0+21b default",
    "scorer": "scripts/kernel_spreads.py --compare",
    "status": "built once from two CI job logs"
+  },
+  "kernel-variants-v0p36.json": {
+   "step": "v0+21b kernel probe at its default step, three parent envs",
+   "nper": "v0+21b default",
+   "scorer": "scripts/kernel_variants.py --write",
+   "status": "built once; gate line 4ap reruns it and prints"
+  },
+  "drift-inputs-v0p36.json": {
+   "step": "1x records (v0+25 \u2026 v0+33); run times at 1x",
+   "nper": "each scorer's default",
+   "scorer": "scripts/drift_screen.py --build",
+   "status": "built once"
+  },
+  "drift-screen-v0p36.json": {
+   "step": "derived from drift-inputs-v0p36.json",
+   "nper": "n/a",
+   "scorer": "scripts/drift_screen.py",
+   "status": "checked by gate line 4an"
   }
  }
 }

@@ -354,6 +354,24 @@
    "path": ".",
    "class": "exact",
    "why": "v0+35: two CI CPUs' printed spreads, compared once"
+  },
+  {
+   "file": "kernel-variants-v0p36\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+36: S2/S3 operands under three parent envs, built once on one CPU"
+  },
+  {
+   "file": "drift-inputs-v0p36\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+36: screen inputs"
+  },
+  {
+   "file": "drift-screen-v0p36\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+36: screen table, checked by gate line 4an"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

@@ -1323,3 +1323,16 @@ theorem max_attained : ∀ l : List (Nat × Nat), l ≠ [] → ∃ p ∈ l, p.1 
     · exact ⟨p, by simp, by simp only [maxD] at *; omega⟩
     · exact ⟨r, by simp [hr], by simp only [maxD] at *; omega⟩
 end CoverMax
+
+/-! v0+36 · when "the change is under 1% of the bar" is safe (L128, L129). A clearance of the form |c| < bar/100 keeps a verdict on its
+side of the bar only if the verdict already had slack ≥ bar/100. Scaled by 100 so everything stays in ℤ. -/
+namespace SameSide
+/-- L128: above the bar with slack ≥ 1% of it; a change that moves TOWARD the bar by less than 1% of it stays above.
+(Only the downward size is needed: the first draft also assumed 100·c < bar, and the linter found it unused. A change away from the
+bar can't flip anything.) -/
+theorem stays_above (v bar c : Int) (hs : 100 * (v - bar) ≥ bar) (hc : -bar < 100 * c) : v + c > bar := by omega
+/-- L129: under the bar (the zero checks), slack ≥ 1% of it; a change that moves UP by less than 1% of it stays under -/
+theorem stays_below (v bar c : Int) (hs : 100 * (bar - v) ≥ bar) (hc : 100 * c < bar) : v + c < bar := by omega
+/-- the slack condition is tight: slack exactly 1% of the bar, a change just under 1% of it, still lands on the bar's side -/
+theorem tight : (100 * ((1010 : Int) - 1000) ≥ 1000) ∧ (100 * (-9 : Int) > -1000) ∧ ((1010 : Int) + -9 > 1000) := by decide
+end SameSide

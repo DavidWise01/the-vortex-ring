@@ -435,3 +435,14 @@ T251 Lean      ~~> CoverMax.covers_max (induction, omega), max_attained ~~> L125
 T252 [nobody asked] A5_tpm and A6 keep ~2e-16 at 40 digits: quadrature error of the 60-node rule, not round-off; under 1% of bar either way
 SCOREBOARD v0+35: caught by a control 1 (writing the calls caught v9's wrong label before any run) · caught by a person 0 · retracted LIT 0
 The board cannot see: whether two CI CPUs are different enough to be a real second way for S2 and S3. Same vendor, same BLAS build, different model is a weak test.
+
+v0+36 (2026-12-17) · a real second way · nine measured drifts · same side of the bar
+T253 premise   ~~> rec 1 (unset OPENBLAS_CORETYPE) ~~> run_calls_v21b pops it per child ~~> a no-op ~~> [control] caught in the calls, before any run ~~> 050
+T254 V1        ~~> parent CORETYPE unset ~~> S2 S3 bit-identical ~~> K1 LIT
+T255 V2        ~~> NPY_ENABLE_CPU_FEATURES unset (AVX-512 here) ~~> S2 moves 2.66e-15 vs 3.2e-16 (8.3×) ~~> NOT cleared; S3 6.7e-16 vs 1.6e-14 cleared ~~> K2 DEAD for S2
+T256 retract   ~~> v0+35b C3 LIT for S2 RETRACTED ~~> S2 reopened by name ~~> 051 ~~> [control] the variant tool caught it
+T257 k         ~~> measured 2 → 9 (v0 ladder ×4, v9, S2/S3 under V2) ~~> k = 10, each covered alone, largest ratio 0.144 (v5 S1) ~~> D1 D2 LIT; D3 KB LIT
+T258 G1        ~~> [nobody asked] every cleared verdict has slack ≥ 1% of its bar ~~> 0 fail ~~> L128/L129 apply to each
+T259 Lean      ~~> SameSide.stays_above / stays_below (omega) ~~> the linter found the two-sided change bound half-unused ~~> one-sided, stronger ~~> L128 L129; KnownBad37 2/2 ~~> L130
+SCOREBOARD v0+36: caught by a control 2 (the calls caught rec 1's premise; the variant tool caught S2) · caught by a person 0 · retracted LIT 1 (v0+35b C3, S2)
+The board cannot see: whether S2's 8.3× move matters. Its verdict held and its margin grew, but the 1% rule can't tell a harmless move from a harmful one. Only the verdict-under-variant test can.

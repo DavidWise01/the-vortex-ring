@@ -3133,4 +3133,73 @@ function q35draw5(){const W=q35c5.width,H=q35c5.height,x=q35x5;x.clearRect(0,0,W
 q35draw5();document.getElementById("q35o5").textContent="open: "+Q35F.filter(r=>!r[2]&&!r[3]).map(r=>r[0]+" "+r[1]).join(", ")+"\nleft out of W1–W4:\n· k = 10 is a uniform bound over just TWO measured drifts. L125 makes it cover their max, not cases nobody has measured\n· two CI CPUs share a vendor and a BLAS build, so it is a weak second way\n· A5_tpm and A6 keep ~2e-16 at 40 digits: the 60-node quadrature's own error, not round-off";
 document.getElementById("asc35").textContent="v0+35 NUMBERING: each line is numbered by its share of the eight (n/8), the open ones last\n8/8   THE EIGHT FROM v0+34 ~~> EACH GETS ITS OWN SECOND WAY, NOT THE STEPPER'S SWITCH\n5/8   v0 A1 A2 A4 A5 A6 ~~> 40 DIGITS, SAME DRAWS ~~> LARGEST CHANGE 1.8e-15 vs 1e-12 ~~> CLEARED        C1 LIT\n1/8   v9 ~~> IT WAS ON THE STEPPER (v0+34 WAS WRONG) ~~> LONG DOUBLE 0 → 3.2e-12, 0.32% OF BAR             C2 LIT ~~> 049\n2/8   v21b S2 S3 ~~> CHIP ROUNDING, SO A SECOND CHIP ~~> GATE 4ao PRINTS FULL DIGITS ~~> WAIT FOR CI      C3 —\n1/8   (A5 ALSO) EXACT BY CONSTRUCTION ~~> WITH F5 T1, 3 LEAVE THE FLAGS ~~> 18 → 15                         E1 LIT\n0/8   LEAN: EACH COVERED ⇒ MAX COVERED; AVERAGE COVERED ⇏ EACH ~~> KB36 2/2                               L125–127\nEND: A BOUND IS SAFE ONLY IF ITS k COVERS EVERY MEASURED CASE ON ITS OWN, NOT THE AVERAGE";
 </script>
+
+<!-- ===================== v0+36 · 2026-12-17 · appended (v0 to v0+35b above untouched) ===================== -->
+<header><h1>v0+36 · <b>a second way that can disagree</b>: one clearance taken back, nine measured drifts behind k</h1>
+<div class="sub">rec 1's premise was false (v0+21b forces its own kernels) · numpy SIMD unpinned: S2 moves 8.3× its 1% rule (verdict holds, margin grew) → reopened · S3 cleared · k = 10 covers 9 measured drifts one by one (max 0.144) · G1: every cleared verdict has slack ≥ 1% of bar · Lean: only the change toward the bar needs a bound</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+36</h2>
+<p><b>The test that couldn't fail.</b> Last time two different computers gave exactly the same numbers, so we called two answers safe. Then we read the code more carefully. It tells every computer to do the arithmetic the same way, so of course they matched. That's like checking a riddle by asking two friends who read the answer off the same card.</p>
+<p><b>The change you asked for did nothing.</b> We turned off the setting you suggested. Nothing changed, not even one digit, because the program already overrides it. We'd predicted that before running it.</p>
+<p><b>The change that matters.</b> There's another setting, the computer's own fast-math shortcuts, that does reach the arithmetic. We turned that off, and one answer moved eight times more than our clearing rule allows. It still passes (it even got further from its line), but our rule says "cleared" means "barely moved", so it goes back on the open list.</p>
+<p><b>The safety factor.</b> Our rounding check uses a multiplier of 10. It's now been checked against nine real measurements, not two, and covers each one on its own. Honest catch: seven of the nine were nowhere near the limit, so they don't really test it. Only one case is close.</p>
+<p><b>The proof checker</b> shows that if an answer has at least 1% of room from its line, a change of less than 1% toward the line can't push it over. It also found something we hadn't noticed: a change away from the line doesn't need any limit at all. It rejects "1% is always safe": an answer only a hair from its line falls over.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+36</h3><div class="k">scripts/kernel_variants.py · drift_screen.py (VER v0p36) · records/kernel-variants-v0p36.json</div>
+<table>
+<tr><td>V1 (rec 1 as asked)</td><td>bit-identical · no-op</td></tr>
+<tr><td>V2 (numpy SIMD)</td><td>S2 <b>8.3×</b> rule · S3 0.04×</td></tr>
+<tr><td>S2's verdict under V2</td><td>holds · slack 9.2e-15 → 1.07e-14</td></tr>
+<tr><td>measured drifts behind k</td><td>2 → <b>9</b> · k = 10</td></tr>
+<tr><td>largest drift / bound</td><td>0.144 (v5 S1)</td></tr>
+<tr><td>open</td><td><b>v21b S2</b> (reopened)</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+36</b><div>runs: kernel variants ×2 (5.5 s each) · screen rebuild (arithmetic) · full gate 1 · Lean 3 · CI 1</div><div>reused: every 1× record; v0+35's ladder and v9 measurements as drifts</div><div>wasted: the smoke picture's first render (every strand on one path, breath on the wrong sheet)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: k's nine cases aren't nine tests. Only v5 S1 sits near ratio 1. <i>Recorded, not resolved.</i></div><div>W3 dissents: the 1% rule reopened a verdict whose margin grew. For round-off-measuring verdicts the rule is the wrong instrument. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+36</h3><div class="k">calls before runs, scores after</div><table id="calls36"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace SameSide</b><div>stays_above: 100(v − bar) ≥ bar, −bar &lt; 100c ⇒ v + c &gt; bar</div><div>stays_below: 100(bar − v) ≥ bar, 100c &lt; bar ⇒ v + c &lt; bar</div><div>tight: slack exactly 1%, change −0.9% stays above</div><div>KnownBad37: 1% always safe ✗ · small change ⇒ big slack ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"a second way"</b> → a test with <b>independent failure modes</b>. Two runs that share every input that matters are <b>common-mode</b>: their agreement is not independent evidence.</div>
+<div><b>"the pin"</b> → two different mechanisms: <b>BLAS kernel selection</b> (OPENBLAS_CORETYPE) and <b>numpy runtime SIMD dispatch</b> (NPY_ENABLE_CPU_FEATURES). Only the second reached the children.</div>
+<div><b>"change under 1% of the bar"</b> → a <b>relative tolerance</b>. It is sound only with a <b>margin condition</b> (slack ≥ the tolerance), and only in the <b>direction toward the bar</b> (L128).</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · each variant's move ÷ its 1% rule</h3><div class="k">post height = log10(move / rule) + 3 · over the red plane: not cleared · drag</div>
+<canvas id="q36c3" width="420" height="300"></canvas><div class="out" id="q36o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · same side of the bar (L128)</h3><div class="k">bar = 1000 · slide the value and the change toward the bar</div>
+value <input id="q36a4" type="range" min="1001" max="1040" step="1" value="1001"> change toward bar <input id="q36b4" type="range" min="0" max="20" step="1" value="5">
+<canvas id="q36c4" width="420" height="160"></canvas><div class="out" id="q36o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · the nine measured drifts against k, and what's left out</h3><div class="k">post height = drift / bound at k = 10 · the gold ring is 1 · drag</div>
+<canvas id="q36c5" width="420" height="260"></canvas><div class="out" id="q36o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc36"></pre>
+<script>
+"use strict";
+const Q36V=[["V1", "S2", 0.0, 3.2196e-14], ["V1", "S3", 0.0, 1.6267e-12], ["V2", "S2", 2.6645352591003757e-15, 3.2196e-14], ["V2", "S3", 6.661338147750939e-16, 1.6267e-12]];
+const Q36R=[["v5", "S1", 0.1438626126126126], ["v7", "P1", 1.7535392535392534e-05], ["v0", "A1", 1.6003214769371625e-06], ["v0", "A2", 8.001607384685812e-07], ["v0", "A4", 6.40128590774865e-06], ["v0", "A6", 1.9740713232435403e-07], ["v9", "instrument", 0.00013430604953248803], ["v21b", "S2", 1.6003214769371625e-06], ["v21b", "S3", 4.000803692342906e-07]];
+const CC36=[["K1", "parent CORETYPE unset: bit-identical (no-op)", "LIT", "0 change"], ["K2", "numpy SIMD unset: all < 1% of bar", "DEAD", "S2 8.3×"], ["K3", "CI A and B agree with here", "—", "pending CI"], ["K4", "KB: planted 2% not cleared", "LIT", "caught"], ["D1", "9 measured drifts, k stays 10", "LIT", "k = 10"], ["D2", "every ratio ≤ 1, max is v5 S1", "LIT", "0.144"], ["D3", "KB: average-covered set refused", "LIT", "k ≠ 1"], ["G1", "cleared ⇒ slack ≥ 1% of bar", "LIT", "0 fail"], ["L128", "stays above (one-sided)", "LIT*", "omega"], ["L129", "stays below (one-sided)", "LIT*", "omega"], ["L130", "KB37: 1% always safe ✗ · small change ⇒ big slack ✗", "LIT", "2 / 2"]];
+document.getElementById("calls36").innerHTML=CC36.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2].replace('*','')}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q36c3=document.getElementById("q36c3"),q36x3=q36c3.getContext("2d");let q36r3=.5,q36d3=null;
+q36c3.onpointerdown=e=>q36d3=e.clientX;addEventListener("pointermove",e=>{if(q36d3===null)return;q36r3+=(e.clientX-q36d3)*.01;q36d3=e.clientX;q36draw3()});addEventListener("pointerup",()=>q36d3=null);
+function q36draw3(){const W=q36c3.width,H=q36c3.height,x=q36x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q36r3,.3,W/2,H*.8,70),Y=v=>Math.max(0,(Math.log10(Math.max(v,1e-6))+3))/1.5;
+ const pl=[[-1,Y(1),-.6],[1,Y(1),-.6],[1,Y(1),.6],[-1,Y(1),.6]].map(P);x.fillStyle="rgba(255,90,90,.18)";x.beginPath();pl.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.closePath();x.fill();x.strokeStyle="rgba(255,90,90,.6)";x.stroke();
+ Q36V.forEach((r,i)=>{const px=(i-1.5)*.5,rat=r[2]/(.01*r[3]),a=P([px,0,0]),b=P([px,Y(rat),0]);x.strokeStyle=rat>=1?"#ff6b6b":"#7ee2a8";x.lineWidth=9;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.lineWidth=1;x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[0]+" "+r[1],a[0]-18,a[1]+14)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("V1 posts are 0 (bit-identical): drawn flat",6,14)}
+q36draw3();document.getElementById("q36o3").textContent=Q36V.map(r=>`${r[0]} ${r[1]}: move ${r[2].toExponential(2)} · rule ${(.01*r[3]).toExponential(1)} · ${(r[2]/(.01*r[3])).toFixed(2)}× ${r[2]<.01*r[3]?"cleared":"NOT cleared"}`).join("\n")+"\nS2 under V2: verdict holds, slack 9.2e-15 → 1.07e-14";
+(function(){const c=document.getElementById("q36c4"),x=c.getContext("2d"),W=c.width,H=c.height,g=id=>+document.getElementById(id).value;
+ function go(){const v=g("q36a4"),ch=g("q36b4"),bar=1000,X=u=>20+(u-975)/(1045-975)*(W-40);x.clearRect(0,0,W,H);
+  x.strokeStyle="#ff6b6b";x.beginPath();x.moveTo(X(bar),10);x.lineTo(X(bar),H-10);x.stroke();x.fillStyle="#ff6b6b";x.font="10px monospace";x.fillText("bar 1000",X(bar)+3,20);
+  x.fillStyle="rgba(232,192,112,.25)";x.fillRect(X(bar),30,X(bar+10)-X(bar),H-50);x.fillStyle="#e8c070";x.fillText("1% of bar",X(bar)+2,44);
+  x.fillStyle="#9a93a8";x.beginPath();x.arc(X(v),70,6,0,7);x.fill();const w=v-ch;x.fillStyle=w>bar?"#7ee2a8":"#ff6b6b";x.beginPath();x.arc(X(w),110,7,0,7);x.fill();
+  x.strokeStyle="#aa9cae";x.beginPath();x.moveTo(X(v),70);x.lineTo(X(w),110);x.stroke();
+  const slackOK=100*(v-bar)>=bar,chOK=100*ch<bar;document.getElementById("q36o4").textContent=`slack ${v-bar} ${slackOK?"≥":"<"} 10 (1% of bar) · change ${ch} ${chOK?"<":"≥"} 10\nlands at ${w}: ${w>bar?"same side":"CROSSED"} · ${slackOK&&chOK?"L128 guarantees this":(chOK&&!slackOK?"change under 1% but slack under 1% too: KnownBad37's first claim":"outside L128's hypotheses")}`}
+ ["q36a4","q36b4"].forEach(id=>document.getElementById(id).oninput=go);go()})();
+const q36c5=document.getElementById("q36c5"),q36x5=q36c5.getContext("2d");let q36r5=.6,q36d5=null;
+q36c5.onpointerdown=e=>q36d5=e.clientX;addEventListener("pointermove",e=>{if(q36d5===null)return;q36r5+=(e.clientX-q36d5)*.01;q36d5=e.clientX;q36draw5()});addEventListener("pointerup",()=>q36d5=null);
+function q36draw5(){const W=q36c5.width,H=q36c5.height,x=q36x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q36r5,.35,W/2,H*.82,90);
+ x.strokeStyle="rgba(232,192,112,.8)";x.beginPath();for(let a=0;a<=64;a++){const t=a/64*Math.PI*2,q=P([Math.cos(t)*.95,1.4,Math.sin(t)*.95]);a?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();
+ Q36R.forEach((r,i)=>{const t=i/Q36R.length*Math.PI*2,px=Math.cos(t)*.75,pz=Math.sin(t)*.75,a=P([px,0,pz]),b=P([px,1.4*r[2],pz]);x.strokeStyle=r[2]>.01?"#ff9a5c":"#5f8cff";x.shadowColor=x.strokeStyle;x.shadowBlur=6;x.lineWidth=6;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.shadowBlur=0;x.lineWidth=1;x.fillStyle="#f1e8f2";x.font="9px monospace";x.fillText(r[0]+" "+r[1],a[0]+5,a[1]+10)});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("ring = ratio 1 (k just covers it)",6,14)}
+q36draw5();document.getElementById("q36o5").textContent=Q36R.map(r=>`${r[0]} ${r[1]}: ${r[2].toExponential(1)}`).join(" · ")+"\nleft out of W1–W4:\n· only v5 S1 is near the ring; the other eight barely test k\n· S2's reopening says nothing about whether S2 is wrong: its verdict held\n· V2 was run on one AVX-512 CPU; the CI CPUs are pending (K3)";
+document.getElementById("asc36").textContent="v0+36 NUMBERING: each line is numbered by the parent-env variable it touches (0 = none)\nCORETYPE      REC 1 AS ASKED ~~> v21b POPS IT PER CHILD ~~> NO-OP, BIT FOR BIT                            K1 LIT ~~> 050\nCORETYPE.1    fix: READ THE SCORER THAT SPAWNS THE WORK, NOT THE WORKFLOW'S ENV BLOCK\nNPY_FEATURES  THE PIN THAT REACHES THE CHILDREN ~~> UNSET ~~> S2 MOVES 8.3× THE RULE, S3 0.04×            K2 DEAD (S2)\nNPY_FEATURES  v0+35b'S S2 CLEARANCE RETRACTED ~~> S2 OPEN BY NAME; ITS VERDICT HELD, MARGIN GREW            051\nNPY.1         fix: FOR VERDICTS THAT MEASURE ROUND-OFF, TEST THE VERDICT UNDER THE VARIANT, NOT THE 1% RULE\n0             k = 10 OVER 9 MEASURED DRIFTS, EACH ALONE ~~> MAX 0.144 (v5 S1); 7 OF 9 NEAR 0               D1 D2 D3 LIT\n0.1           fix: k NEEDS CASES NEAR RATIO 1, NOT MORE CASES NEAR 0\n0             EVERY CLEARED VERDICT HAS SLACK ≥ 1% OF BAR                                                  G1 LIT\n0             LEAN: ONLY THE CHANGE TOWARD THE BAR NEEDS A BOUND (THE LINTER SAID SO) ~~> KB37 2/2          L128–130\nEND: A TEST THAT CAN'T DISAGREE ISN'T A SECOND WAY";
+</script>
 </body></html>
