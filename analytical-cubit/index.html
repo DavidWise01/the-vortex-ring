@@ -2682,4 +2682,84 @@ document.getElementById("asc29").textContent=
 2C       LEAN: |x(n) − x(k)|·2^k ≤ 2C, ANY SIGNS · KB30 2/2                                                   L107 L108 L109 LIT
 END: A WINDOW PINNED TO A ROUNDED POINT JUMPS WHEN THE POINT CROSSES AN EDGE; PIN IT TO THE SHEET`;
 </script>
+
+<!-- ===================== v0+30 · 2026-12-17 · appended (v0 to v0+29b above untouched) ===================== -->
+<header><h1>v0+30 · <b>windows at stated points: all six settle</b> · P4's peak is flat to the last digit</h1>
+<div class="sub">full gate PASS · 228 verdict lines (222 + six stated-window verdicts) · new scorer run_calls_v30 (v0+14, v0+15 untouched) · orders 0.88–4.39, S5 included · P4: curvature 6.3e-6, so Brent can't resolve below √(ε/c) ≈ 6e-6; a parabola settles at order 2 · v0+5 S1 drifts one way ∝ the step count · Lean: rounding has no convergence order</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+30</h2>
+<p><b>Rulers that stay put.</b> We wrote six measurements again, this time with each ruler's starting point written down once instead of worked out fresh each run. We kept the old ones exactly as they were. At the normal step the new ones give the same answers. And as the steps get finer, all six now settle down, including one we hadn't tested before.</p>
+<p><b>A hilltop too flat to find by walking.</b> P4 asks where a peak is. That peak is so flat that moving along it a hundred-thousandth changes the height by less than the last digit the computer keeps. A search that walks uphill can't tell where the top is, so it wandered. Fitting a curve across the whole peak found the middle, and it settles perfectly as the steps get finer.</p>
+<p><b>A slow drift.</b> One measurement, v0+5 S1, moves a tiny bit more each time we make the steps finer, and always in the same direction. More steps means more tiny rounding, so that's our guess, though we haven't proved it.</p>
+<p><b>The proof checker</b> shows that rounding can jump a whole grid step when the number moves by the tiniest amount. So once you round something, it can stop settling down even if the thing you rounded was settling fine. It rejects "numbers close together round close together".</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+30</h3><div class="k">tests/run_calls_v30.py · tests/p4_peak_v0p30.py · REFINE 1/8/16/32/64</div>
+<table>
+<tr><td>verdict lines</td><td>228 (222 + 6) <span class="st LIT">LIT</span></td></tr>
+<tr><td>stated windows: settled</td><td><b>6 / 6</b> (0.88–4.39)</td></tr>
+<tr><td>answers changed 1×→32×</td><td>0</td></tr>
+<tr><td>P4 curvature c</td><td>6.3e-6</td></tr>
+<tr><td>Brent's floor √(ε/c)</td><td>≈ 5.9e-6</td></tr>
+<tr><td>P4 parabola position</td><td>order 2.02, 1.87</td></tr>
+<tr><td>v5 S1 per halving</td><td>×3.07, ×2.25, one way</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+30</b><div>runs: v30 at 1/8/16/32× (≈ 2 min) · P4 probe at 5 steps (≈ 1 min) · v0+5 at 64× (343 s) · full gate 1 (≈ 16 min, +v30 and its 4ai pair) · Lean 2 · CI 1</div><div>reused: v0+28 records for v0+5 at 1/8/16/32×</div><div>wasted: the picture's first render (walker started on flat ground)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W4: the √ rule was right in form with ε = machine epsilon, wrong with ε = the step's height error. <i>Recorded.</i></div><div>W5: v0+11 P1–P3 read peak positions by the same search. <i>Recorded, not checked.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+30</h3><div class="k">calls before runs, scores after</div><table id="calls30"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace RoundJump</b><div>rnd m x = ⌊(x + m)/(2m)⌋·2m</div><div>below / above: 2mk + m − 1 ↦ 2mk, 2mk + m ↦ 2m(k+1)</div><div>jump: 1 unit apart, 2m apart after rounding · no_order: for every N</div><div>vertex_case: 13.0885 ↦ 13.089, 13.0884 ↦ 13.088 (decide)</div><div>KnownBad31: close ⇒ close ✗ · shrinking survives ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"flat top"</b> → the measured limit is the <b>resolution of a comparison-based optimizer</b>: near a maximum with curvature c, values within ε are indistinguishable over a width √(ε/c). With ε = machine epsilon this is the <b>floating-point floor of a line search</b>.</div>
+<div><b>"stated point"</b> → a <b>fixed design</b> (fixed abscissae), as opposed to a <b>data-dependent window</b>.</div>
+<div><b>v5 S1's drift</b> → <b>accumulated round-off</b>; growth ∝ N one way suggests a <b>biased</b> (not random-walk) error per step.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · six verdicts at stated windows</h3><div class="k">height: log move · along: 1→8, 8→16, 16→32 · all fall · drag</div>
+<canvas id="q30c3" width="420" height="300"></canvas><div class="out" id="q30o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · P4's peak, at the last digit</h3><div class="k">P − height across ±0.05 (32×) · band: one floating-point unit · slide the step to see where each method puts the peak</div>
+<input id="q30s4" type="range" min="0" max="4" step="1" value="3"> <span id="q30v4"></span>
+<canvas id="q30c4" width="420" height="200"></canvas><div class="out" id="q30o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · rounding as a staircase, and what's left out</h3><div class="k">a smooth path (blue) and its rounding (orange) near an edge · drag</div>
+<canvas id="q30c5" width="420" height="260"></canvas><div class="out" id="q30o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc30"></pre>
+<script>
+"use strict";
+const Q30S=[["A1s", [0.4769110391506306, 0.010708985144010086, 0.002642604111197766], 2.0187895510264493], ["A4s", [0.00013610553138481004, 7.650067831800394e-06, 2.338323544838223e-06], 1.7099979761372015], ["A6s", [2.5274903607671803e-07, 6.1358549481302165e-09, 2.2272582834919155e-09], 1.4619955082484635], ["S1s", [5.48989390987841e-07, 1.073674489354527e-10, 5.846074257291408e-11], 0.87701661177558], ["S5s", [0.41591786252600293, 0.001540444555457654, 7.339123343519383e-05], 4.391595203007545], ["S6s", [1.097978781975682e-06, 1.6752117128347955e-09, 4.20130464947583e-10], 1.9954341255598946]];
+const Q30P=[[1, 25.415388067906463, 25.415388266523667], [8, 25.415384292235885, 25.415384876087813], [16, 25.415384247057524, 25.415395120631977], [32, 25.41538423588959, 25.415376608779905], [64, 25.415384232843998, 25.41538356550278]];
+const Q30F=[[25.3654, -1.5754293980485556e-08], [25.3704, -1.2759847400900526e-08], [25.375400000000003, -1.0080764445419277e-08], [25.3804, -7.717037231458335e-09], [25.3854, -5.668650771006867e-09], [25.390400000000003, -3.9355998460166575e-09], [25.395400000000002, -2.5178729101682507e-09], [25.4004, -1.415460526565937e-09], [25.4054, -6.283497056003284e-10], [25.410400000000003, -1.5653356388867223e-10], [25.4154, -1.1102230246251565e-16], [25.4204, -1.5874124237313936e-10], [25.425400000000003, -6.327443013987022e-10], [25.430400000000002, -1.4220006283593989e-09], [25.4354, -2.526498787958076e-09], [25.4404, -3.946230231477443e-09], [25.445400000000003, -5.681183856687255e-09], [25.450400000000002, -7.731349116468778e-09], [25.4554, -1.0096716573926301e-08], [25.460400000000003, -1.2777276570119511e-08], [25.465400000000002, -1.5773018113840465e-08]];
+const CC30=[["W1", "1×: new verdicts = originals", "LIT", "6 / 6"], ["W2", "stated windows: all 6 settle", "LIT", "0.88–4.39"], ["W3", "no answer changes at 8/16/32×", "LIT", "0 change"], ["W4", "v5 S1 grows again at 64× (≥ 1.4×)", "LIT", "×2.25"], ["W5", "KB A4s found by 4ai, holds at 16×", "LIT", "PASS"], ["F1", "parabola position settles", "LIT", "2.02, 1.87"], ["F2", "√(ΔH/c) over-predicts ≥ 10×", "LIT", "≥ 1900×"], ["F3", "slope rule predicts Brent ≤ 3×", "DEAD", "off 200–2000×"], ["L110", "1 unit moves the rounding 2m", "LIT", "Nat lemmas"], ["L111", "any N: 1/(2N) apart, full step after", "LIT", "from L110"], ["L112", "KB31: close stays close ✗ · shrink survives ✗", "LIT", "2 errors"]];
+document.getElementById("calls30").innerHTML=CC30.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q30c3=document.getElementById("q30c3"),q30x3=q30c3.getContext("2d");let q30r3=.6,q30d3=null;
+q30c3.onpointerdown=e=>q30d3=e.clientX;addEventListener("pointermove",e=>{if(q30d3===null)return;q30r3+=(e.clientX-q30d3)*.01;q30d3=e.clientX;q30draw3()});addEventListener("pointerup",()=>q30d3=null);
+function q30draw3(){const W=q30c3.width,H=q30c3.height,x=q30x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q30r3,.4,W/2,H*.6,24);
+ Q30S.forEach((r,i)=>{const z=(i-2.5)*1;x.strokeStyle="#7ee2a8";x.lineWidth=3;x.shadowColor="#7ee2a8";x.shadowBlur=8;x.beginPath();r[1].forEach((m,k)=>{const q=P([(k-1)*3,(Math.log10(m)+11)*.45,z]);k?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0;
+  const q=P([3.4,(Math.log10(r[1][2])+11)*.45,z]);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(r[0],q[0],q[1])});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("every line falls: settled",6,14)}
+q30draw3();document.getElementById("q30o3").textContent=Q30S.map(r=>`${r[0].padEnd(4)} order ${r[2].toFixed(2)}`).join("\n");
+(function(){const c=document.getElementById("q30c4"),x=c.getContext("2d"),W=c.width,H=c.height,S=[1,8,16,32,64];
+ function go(){const k=+document.getElementById("q30s4").value;document.getElementById("q30v4").textContent=S[k]+"×";x.clearRect(0,0,W,H);
+  const X=f=>20+(f-25.3654)/.1*(W-40),Y=v=>30+(-v)/1.7e-8*(H-60);
+  x.fillStyle="rgba(255,100,100,.18)";x.fillRect(20,Y(0)-2,W-40,Y(-2.2e-16)-Y(0)+4);
+  x.strokeStyle="#7aa2ff";x.lineWidth=2;x.beginPath();Q30F.forEach(([f,v],i)=>i?x.lineTo(X(f),Y(v)):x.moveTo(X(f),Y(v)));x.stroke();
+  const [_,pp,bb]=Q30P[k];x.fillStyle="#7ee2a8";x.fillRect(X(pp)-1,20,3,H-40);x.fillStyle="#ff9a5c";x.fillRect(X(bb)-1,20,3,H-40);
+  x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green: parabola · orange: Brent · red band: 1 ulp",24,14);
+  document.getElementById("q30o4").textContent=`${S[k]}×  parabola ${pp.toFixed(9)}  Brent ${bb.toFixed(9)}\nthey differ by ${Math.abs(pp-bb).toExponential(1)}; over ±1e-5, P changes by 6e-16 (≈ 1 ulp)`}
+ document.getElementById("q30s4").oninput=go;go()})();
+const q30c5=document.getElementById("q30c5"),q30x5=q30c5.getContext("2d");let q30r5=.6,q30d5=null;
+q30c5.onpointerdown=e=>q30d5=e.clientX;addEventListener("pointermove",e=>{if(q30d5===null)return;q30r5+=(e.clientX-q30d5)*.01;q30d5=e.clientX;q30draw5()});addEventListener("pointerup",()=>q30d5=null);
+function q30draw5(){const W=q30c5.width,H=q30c5.height,x=q30x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q30r5,.45,W/2,H*.6,30);
+ const path=[];for(let i=0;i<=60;i++){const t=i/60*4;path.push([t-2,13.0885+.0012*Math.sin(t*2.3)*Math.exp(-t*.5)])}
+ [[v=>v,"#7aa2ff"],[v=>Math.round(v*1000)/1000,"#ff9a5c"]].forEach(([g,c],k)=>{x.strokeStyle=c;x.lineWidth=2.5;x.shadowColor=c;x.shadowBlur=6;x.beginPath();path.forEach(([t,v],i)=>{const q=P([t*1.5,(g(v)-13.0885)*2000,k?.6:-.6]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])});x.stroke();x.shadowBlur=0});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("blue settles toward 13.0885; orange jumps 13.088 ↔ 13.089 each crossing",6,14)}
+q30draw5();document.getElementById("q30o5").textContent="left out of W1–W4:\n· v0+11 P1–P3 also read peak positions by search\n· v0+5 S1's drift: the cause is a guess (biased round-off)\n· the 9 expensive scorers, still not at 16×/32×\n· v0+14/15's own verdicts still use round(vertex, 3); only the new scorer is pinned";
+document.getElementById("asc30").textContent=
+`v0+30 NUMBERING: each line is numbered by the headline number it reports
+6/6      STATED WINDOWS ~~> A1s 2.02 · A4s 1.71 · A6s 1.46 · S1s 0.88 · S5s 4.39 · S6s 2.00 ~~> SETTLED        W1 W2 W3 LIT
+6/6.1    fix: v0+14/15 KEEP round(vertex, 3); RETIRE THEIR AMPLITUDE VERDICTS IN FAVOUR OF THE s-VERSIONS
+1        P4: c = 6.3e-6 ~~> P FLAT TO 1 ULP OVER ±1e-5 ~~> BRENT'S FLOOR ≈ 6e-6                             F1 F2 LIT · F3 DEAD ~~> 042
+1.1      fix: READ PEAK POSITIONS BY A PARABOLA AT A STATED WINDOW (P1–P4)
+2.25     v5 S1: ×3.07, ×2.25 PER HALVING, ONE WAY ~~> DRIFT ∝ STEPS                                       W4 LIT (cause AMBER)
+2.25.1   fix: RUN v5 S1 IN EXTENDED PRECISION AT 32× TO SEE IF THE DRIFT VANISHES
+2m       LEAN: 1 UNIT ↦ A FULL GRID STEP AFTER ROUNDING, FOR EVERY GRID · KB31 2/2                         L110 L111 L112 LIT
+END: A SEARCH CAN'T FIND A TOP FLATTER THAN ITS LAST DIGIT, AND A ROUNDED NUMBER HAS NO ORDER`;
+</script>
 </body></html>

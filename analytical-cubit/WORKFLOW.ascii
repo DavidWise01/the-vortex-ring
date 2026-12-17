@@ -371,3 +371,13 @@ T210 P4        ~~> xatol 1e-7 changes nothing: order −2.26 ~~> G4 DEAD ~~> 041
 T212 Lean      ~~> ShrinkPath: partial_bound, stays_inside (induction), alt (decide) ~~> L107 L108 LIT; KnownBad30 2/2 L109 LIT
 SCOREBOARD v0+29: caught by a control 1 (the anchor probe's own-anchor column reproduced the growth) · caught by a person 1 (the tolerance premise, from reading the code) · retracted LIT 0
 The board cannot see: S5 and v0+5 S1 with fixed anchors, the 9 scorers the known-bad check doesn't run, and whether P4 is flat-peak conditioning.
+
+---- v0+30 · 2026-12-17 · appended ----
+T213 stated    ~~> run_calls_v30.py: A1s A4s A6s S1s S5s S6s with windows at stated points; v0+14 and v0+15 untouched ~~> same answers at 1× ~~> W1 LIT
+T214 orders    ~~> all 6 settle at 8×→16×→32× (0.88–4.39), S5 included; no answer changes at any step ~~> W2 W3 LIT
+T215 v5 S1     ~~> moves grow ×3.07 then ×2.25 per halving, always the same way: a steady drift ∝ the step count (AMBER: systematic round-off) ~~> W4 LIT
+T216 P4        ~~> curvature 6.3e-6: P is flat to one floating-point unit across ±1e-5; Brent can't resolve below √(ε/c) ≈ 6e-6 [C: the probe] ~~> F1 F2 LIT · F3 DEAD ~~> 042
+[nobody asked] T217 ~~> the same flat-peak limit applies to any verdict that reads a peak POSITION by search (v0+11 P1–P3 too)
+T218 Lean      ~~> RoundJump: below, above, jump, no_order (Nat lemmas), vertex_case (decide) ~~> L110 L111 LIT; KnownBad31 2/2 L112 LIT
+SCOREBOARD v0+30: caught by a control 1 (the probe's parabola fit next to Brent showed the gap) · caught by a person 0 · retracted LIT 0
+The board cannot see: v0+11 P1–P3 re-read by a parabola fit, or what the per-step drift in v0+5 actually is.

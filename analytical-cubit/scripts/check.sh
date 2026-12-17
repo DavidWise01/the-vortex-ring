@@ -72,6 +72,8 @@ kbo29=$(LEAN_PATH=$PWD lean KnownBad29.lean 2>&1); kb29=$(grep -c ': error' <<<"
 echo "2ac known-bad v0+28 (the pick stands if one match stands): errors=$kb29 by-decide=$kd29 (must be 2 and 2)"; [ "$kb29" = 2 ] && [ "$kd29" = 2 ] || fail=1   # v0+28
 kbo30=$(LEAN_PATH=$PWD lean KnownBad30.lean 2>&1); kb30=$(grep -c ': error' <<<"$kbo30"); kd30=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo30")
 echo "2ad known-bad v0+29 (a path that reverses doesn't converge): errors=$kb30 by-decide=$kd30 (must be 2 and 2)"; [ "$kb30" = 2 ] && [ "$kd30" = 2 ] || fail=1   # v0+29
+kbo31=$(LEAN_PATH=$PWD lean KnownBad31.lean 2>&1); kb31=$(grep -c ': error' <<<"$kbo31"); kd31=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo31")
+echo "2ae known-bad v0+30 (a quantity that converges still converges after rounding): errors=$kb31 by-decide=$kd31 (must be 2 and 2)"; [ "$kb31" = 2 ] && [ "$kd31" = 2 ] || fail=1   # v0+30
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -120,6 +122,7 @@ echo "4y simulator calls v0+19 (why 2π/Δ; A1 on envelopes):"; sim19=$(python3 
 echo "4z simulator calls v0+20 (line heights from the ramp; the step-size artifact):"; sim20=$(python3 ../tests/run_calls_v20.py); rc20=$?; sed 's/^/   /' <<<"$sim20"; [ $rc20 = 0 ] || fail=1   # v0+20
 echo "4aa simulator calls v0+21 (operating point at a converged step; step-halving accuracy check):"; sim21=$(python3 ../tests/run_calls_v21.py); rc21=$?; sed 's/^/   /' <<<"$sim21"; [ $rc21 = 0 ] || fail=1   # v0+21
 echo "4ab kernel probe v0+21 (the 0.93x leaf across forced kernels):"; sim21b=$(python3 ../tests/run_calls_v21b.py); rc21b=$?; sed 's/^/   /' <<<"$sim21b"; [ $rc21b = 0 ] || fail=1   # v0+21
+echo "4aj stated amplitude windows v0+30:"; sim30=$(python3 ../tests/run_calls_v30.py); rc30=$?; sed 's/^/   /' <<<"$sim30"; [ $rc30 = 0 ] || fail=1   # v0+30
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "

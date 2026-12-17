@@ -1196,3 +1196,29 @@ def alt : Nat → Int := fun j => [0, 256, 128, 192, 160, 176, 168, 172, 170].ge
 theorem alt_moves : ∀ j < 8, (alt (j + 1) - alt j).natAbs * 2 ^ j ≤ 256 := by decide
 theorem alt_inside : ∀ k < 9, ∀ n < 9, k ≤ n → (alt n - alt k).natAbs * 2 ^ k ≤ 512 := by decide
 end ShrinkPath
+
+/-! v0+30 · rounding has no convergence order (L110, L111). Rounding to a grid of 2m units is a step function: two points one unit
+apart, on either side of a half-grid edge, round a whole grid step apart. However small one unit is relative to the grid (1/(2m)), the jump
+stays 2m. So a quantity that converges can stop converging once rounded; v0+29 saw exactly this with round(vertex, 3). -/
+namespace RoundJump
+/-- round to a grid of 2m units: ⌊(x + m)/(2m)⌋ · 2m (round half up) -/
+def rnd (m x : Nat) : Nat := (x + m) / (2 * m) * (2 * m)
+theorem below (m k : Nat) (hm : 0 < m) : rnd m (2 * m * k + m - 1) = 2 * m * k := by
+  unfold rnd
+  have h : 2 * m * k + m - 1 + m = 2 * m * k + (2 * m - 1) := by omega
+  rw [h, Nat.mul_add_div (by omega), Nat.div_eq_of_lt (by omega), Nat.add_zero, Nat.mul_comm]
+theorem above (m k : Nat) (hm : 0 < m) : rnd m (2 * m * k + m) = 2 * m * (k + 1) := by
+  unfold rnd
+  have h : 2 * m * k + m + m = 2 * m * (k + 1) := by rw [Nat.mul_succ]; omega
+  rw [h, Nat.mul_div_cancel_left _ (by omega), Nat.mul_comm]
+/-- L110: one unit apart (1/(2m) of the grid), a whole grid step apart after rounding -/
+theorem jump (m k : Nat) (hm : 0 < m) :
+    (2 * m * k + m) - (2 * m * k + m - 1) = 1 ∧ rnd m (2 * m * k + m) - rnd m (2 * m * k + m - 1) = 2 * m := by
+  refine ⟨by omega, ?_⟩; rw [above m k hm, below m k hm, Nat.mul_succ]; omega
+/-- L111: for every N ≥ 1 there are two points 1/(2N) of a grid step apart whose roundings differ by a full grid step -/
+theorem no_order (N : Nat) (hN : 0 < N) : ∃ x y, y - x = 1 ∧ x < y ∧ rnd N y - rnd N x = 2 * N :=
+  ⟨2 * N * 0 + N - 1, 2 * N * 0 + N, by omega, by omega, (jump N 0 hN).2⟩
+end RoundJump
+
+/-- the v0+29 case: grid 1e-3 in units of 1e-4 (m = 5): 13.0885 rounds to 13.089, 13.0884 to 13.088 -/
+theorem vertex_case : RoundJump.rnd 5 130885 = 130890 ∧ RoundJump.rnd 5 130884 = 130880 := by decide
