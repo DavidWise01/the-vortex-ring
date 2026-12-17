@@ -186,6 +186,12 @@
    "nper": "1000 and 8000 (five-level dt 1e-3 and 1.25e-4)",
    "scorer": "/tmp/rescore_all.sh + tests/rescore_table.py",
    "status": "this file"
+  },
+  "results-v0p25.json": {
+   "step": "every stepped propagator at default and 8x finer (CUBIT_REFINE 1 vs 8), instrumented",
+   "nper": "1000 and 8000",
+   "scorer": "scripts/margins_all.sh + tests/margins.py",
+   "status": "this file"
   }
  }
 }

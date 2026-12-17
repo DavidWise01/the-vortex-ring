@@ -1,0 +1,1868 @@
+{
+ "about": "v0+25: every verdict's own comparison operands, recorded by tests/margins.py at CUBIT_REFINE 1 and 8; margin theorem per verdict",
+ "printed": 221,
+ "reached": 213,
+ "unreached": [
+  [
+   "precision_probe",
+   "Z2"
+  ],
+  [
+   "run_calls_v1",
+   "B4"
+  ],
+  [
+   "run_calls_v1",
+   "B4b"
+  ],
+  [
+   "run_calls_v1",
+   "B4c"
+  ],
+  [
+   "run_calls_v1",
+   "B4d"
+  ],
+  [
+   "run_calls_v4b",
+   "M6"
+  ],
+  [
+   "run_calls_v6b",
+   "H1b"
+  ],
+  [
+   "run_calls_v6b",
+   "H2b"
+  ]
+ ],
+ "counts": {
+  "certified": 161,
+  "exact-match": 3,
+  "unconditional-or-opaque": 20,
+  "categorical": 16,
+  "held-uncertified": 10,
+  "held-subcomparison-changed": 1,
+  "flipped": 2
+ },
+ "named": [
+  {
+   "scorer": "run_calls",
+   "tag": "A3",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E7",
+   "status": "held-uncertified",
+   "slack": 1.4683182091747985e-06,
+   "shift": 1.2090357419299498e-06
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B7b",
+   "status": "held-uncertified",
+   "slack": 1e-09,
+   "shift": 1.274125820405203e-06
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E4",
+   "status": "held-subcomparison-changed",
+   "slack": 3.909439422576993e-08,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A1",
+   "status": "held-uncertified",
+   "slack": 1.623739026054471,
+   "shift": 0.827222880583173
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H3",
+   "status": "held-uncertified",
+   "slack": 1.9063690054393706e-06,
+   "shift": 4.816779753902267e-05
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W3",
+   "status": "held-uncertified",
+   "slack": 1.0291003008706738,
+   "shift": 2.243984802208317
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A2",
+   "status": "held-uncertified",
+   "slack": 0.19320475723549463,
+   "shift": 0.15066806070980387
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S3",
+   "status": "held-uncertified",
+   "slack": 1.4246936963502321e-12,
+   "shift": 3.0171420917213254e-12
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S4",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W0",
+   "status": "flipped",
+   "slack": 1.6269079372002152e-06,
+   "shift": 2.517416259806282e-05
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D2",
+   "status": "held-uncertified",
+   "slack": 1.276626111593004,
+   "shift": 5.952447388967849
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S2",
+   "status": "held-uncertified",
+   "slack": 9.2148511043888e-15,
+   "shift": 1.528888127211303e-11
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D5",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W1",
+   "status": "held-uncertified",
+   "slack": 2.5252105222837494e-08,
+   "shift": 4.601424521048489e-07
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S0",
+   "status": "flipped",
+   "slack": 1.6269079372002152e-06,
+   "shift": null
+  }
+ ],
+ "rows": [
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 6.0069852327495425,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.7048413286217796,
+   "shift": 0.04265445042560667
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A3",
+   "cls": "exact-match",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.29999816544190167,
+   "shift": 0.007046179285062237
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.594531473788507,
+   "shift": 0.014050591235754695
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.007502463168842732,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 7.819846129419883e-05,
+   "shift": 4.9977514359200725e-06
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H-instrument",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.991326382620117e-16,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "D1-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00045091622603044164,
+   "shift": 1.9486879572623594e-05
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0007785919873776621,
+   "shift": 4.477757836360632e-06
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0974937343474124,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1e-12,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C8",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00033242185278281513,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.008645043084294847,
+   "shift": 6.714950229191885e-08
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0072499999999999535,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.004380384310961993,
+   "shift": 4.9992420350086775e-06
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A6",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.9955591079015e-13,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.8994066961161833,
+   "shift": 3.3904358538450197e-06
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.4000100212296148,
+   "shift": 1.1883059503059457e-05
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E3",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.004089731140023821,
+   "shift": 4.616655535638614e-08
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.99866855977416e-13,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E7",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.4683182091747985e-06,
+   "shift": 1.2090357419299498e-06
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 13.888547518506819,
+   "shift": 6.41466638029442e-07
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 2.917320643099604e-06,
+   "shift": 3.0981373391733386e-07
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B7b",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1e-09,
+   "shift": 1.274125820405203e-06
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.29999795660948897,
+   "shift": 0.07382136935639494
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.8946354873633937,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.014013776940046779,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "D3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.008336302226670075,
+   "shift": 9.086927388324284e-08
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F3",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H8",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 4.335750606106177e-07,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.999986122212193e-11,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 22646953898907.277,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0011248130907212132,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.30252601312256644,
+   "shift": 0.09090535045403936
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E4",
+   "cls": "numeric",
+   "status": "held-subcomparison-changed",
+   "slack": 3.909439422576993e-08,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 16.50035608934211,
+   "shift": 3.748426742333777e-07
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 3.5655385688130004,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C9",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S3",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0009359543533569159,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 3.93147064728927e-05,
+   "shift": 1.9272222762101165e-06
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00023756445382904374,
+   "shift": 3.8831629973402865e-05
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.301368554058707,
+   "shift": 9.373519880284675e-07
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.8103898596826351,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.1,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00018871662275408106,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.006407467771088471,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.29999953223484715,
+   "shift": 0.001817994307597104
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "K1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0005484673960001185,
+   "shift": 1.3686251255640158e-06
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "C-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.04966236748058478,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.05731833480203635,
+   "shift": 5.836847517426413e-06
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A1",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.623739026054471,
+   "shift": 0.827222880583173
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.045388266523665524,
+   "shift": 3.3904358538450197e-06
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00010082314226793259,
+   "shift": 1.3165734967404523e-08
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.27394669153348544,
+   "shift": 9.743439786311786e-05
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 3.596336923216783,
+   "shift": 1.2663436674387185e-05
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.9493046935177893,
+   "shift": 4.3044905337907835e-06
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N6",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H9",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.2561756822558503,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.199347515715028,
+   "shift": 2.4435877998829625e-07
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.999999999999998e-13,
+   "shift": 1.0563390498591854e-26
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.2624471626446958,
+   "shift": 1.2643753777297206e-07
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E8",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.9762322281887783,
+   "shift": 0.0698786068468813
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00015163018660784938,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F-instrument-2",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.991118215802999e-13,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A8",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 6.010089878741127e-07,
+   "shift": 6.248808951188343e-08
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0002922756199064125,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.4049113194716526,
+   "shift": 4.709036092065411e-06
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 3.027710652152458,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H10",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.29111012243126655,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H3",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.9063690054393706e-06,
+   "shift": 4.816779753902267e-05
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.6909830056250534,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 10.376199062647657,
+   "shift": 1.2124224671339334e-05
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00018878724229364567,
+   "shift": 3.8831629973402865e-05
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 6.892168020438189e-05,
+   "shift": 2.9246818396009575e-05
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.028695031430056,
+   "shift": 4.887175599765925e-07
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.015095343787672855,
+   "shift": 1.242142328394813e-05
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.001085786010688981,
+   "shift": 4.997721699373514e-06
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M8",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 12.625870042304303,
+   "shift": 1.2124224671339334e-05
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "D2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.028750000000000026,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.010732408696873506,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B6b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0009999999953282926,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.016630451694842657,
+   "shift": 2.321514973480099e-06
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.10939109554237714,
+   "shift": 8.589335450892577e-06
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "P1-instrument",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.024670443928431762,
+   "shift": 9.506866822661664e-07
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.007859989573091376,
+   "shift": 9.255799027219069e-08
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F1b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00030010711946204527,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.049352547356734666,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.07529768701626088,
+   "shift": 1.1564869950575485e-08
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E2",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.9220339288010067,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 4.084505698040724,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.49370657262263606,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 32.84624796413624,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.3980579697857383e-05,
+   "shift": 3.2947379046192974e-06
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W3",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.0291003008706738,
+   "shift": 2.243984802208317
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E6",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A2",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 0.19320475723549463,
+   "shift": 0.15066806070980387
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.03685641526119916,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "K2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.04461544807814344,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N5-instrument",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.04663045169484266,
+   "shift": 2.321514973480099e-06
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.16790881890293163,
+   "shift": 0.03209118109706832
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F2b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 8.752415750147211,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S3",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.4246936963502321e-12,
+   "shift": 3.0171420917213254e-12
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.008182005692402896,
+   "shift": 0.001817994307597104
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "T1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0002443875241292526,
+   "shift": 5.480785647593578e-05
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S1-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K4",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "P1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.019670443928431758,
+   "shift": 9.506866822661664e-07
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "X3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.49796717600329643,
+   "shift": 4.362134120583505e-08
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.2630192297688431,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.8704907502505012,
+   "shift": 9.768585655933748e-07
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0028529329964635435,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N6-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C1",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G0b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.2788236714461256,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S4",
+   "cls": "exact-match",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1e-12,
+   "shift": 2.880092767938714e-37
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0008972413482127291,
+   "shift": 1.2166688637901563e-06
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B4b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0014297602574377954,
+   "shift": 4.5095840787157115e-06
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0014984368583035538,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "K3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.03790534513149779,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M5b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 5.415381270498333,
+   "shift": 1.0272218570861469e-05
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.39988811321899176,
+   "shift": 7.722671711341e-06
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.35674400205495693,
+   "shift": 0.019507800409889198
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "G3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00019923043106568461,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0040000000000000036,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "F3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0017589842674388123,
+   "shift": 2.4069613670629764e-05
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 4.464241861284952e-09,
+   "shift": 1.528888127211303e-12
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.015624289234276112,
+   "shift": 3.953599144956854e-06
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M5b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.004995155778353628,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T1",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 13.014746280939292,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "O-instrument",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.005179085229026206,
+   "shift": 1.1567191326999904e-07
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0011351023738000315,
+   "shift": 3.576683924280612e-05
+  },
+  {
+   "scorer": "run_calls_v7",
+   "tag": "E0",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.999999997224442e-07,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0009802392372777386,
+   "shift": 8.616968591355823e-07
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.29034884185689797,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C10",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.009284033908632944,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.003526916187688991,
+   "shift": 1.2684822407165591e-06
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "G3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.9427754431272426,
+   "shift": 8.927180061846229e-07
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "A-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.1096742293419718,
+   "shift": 0.014507988116226334
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v17",
+   "tag": "K1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.001,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "H3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0008907469650107586,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 3.7718301593676222,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.99928945726424e-11,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0006430812637614764,
+   "shift": 0.00011835081535210964
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "B-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B-instrument",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.005580375001017934,
+   "shift": 4.9992420350086775e-06
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "K4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 2.1958328138579062e-05,
+   "shift": 2.752861154363493e-10
+  },
+  {
+   "scorer": "run_calls_v20",
+   "tag": "H7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.655701259525051,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N3-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "X2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F1",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 2.0053777637030406,
+   "shift": 4.186416916240887e-06
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "A3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 2.0132047572354947,
+   "shift": 0.15066806070980387
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.4097961178184564,
+   "shift": 9.809733292343026e-07
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.06049549261759013,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W0",
+   "cls": "numeric",
+   "status": "flipped",
+   "slack": 1.6269079372002152e-06,
+   "shift": 2.517416259806282e-05
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "N7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1e-12,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v8",
+   "tag": "B4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0009607583119799479,
+   "shift": 4.755982321746899e-06
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "T3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 7.16882745198555e-05,
+   "shift": 1.512203266617739e-08
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.1790148798405227,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v19",
+   "tag": "D2",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 1.276626111593004,
+   "shift": 5.952447388967849
+  },
+  {
+   "scorer": "run_calls_v21b",
+   "tag": "S2",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 9.2148511043888e-15,
+   "shift": 1.528888127211303e-11
+  },
+  {
+   "scorer": "run_calls_v5",
+   "tag": "S2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 12.560635938610863,
+   "shift": 3.78849381377222e-05
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M1",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls",
+   "tag": "A4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.99982236431606e-11,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "T2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.4940790186593366,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.005722779505682868,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C3",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v11",
+   "tag": "P2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.055659783264825,
+   "shift": 1.851683350651001e-05
+  },
+  {
+   "scorer": "run_calls_v1",
+   "tag": "B6",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.3587939176195373,
+   "shift": 7.1951800628689e-09
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "A2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 8.507040390210762e-06,
+   "shift": 8.056641715486638e-08
+  },
+  {
+   "scorer": "run_calls_v3",
+   "tag": "R1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0975453176981862,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M4-instrument",
+   "cls": "unconditional-or-opaque",
+   "status": "unconditional-or-opaque",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "M2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 11.832808031899003,
+   "shift": 3.250721047898253e-07
+  },
+  {
+   "scorer": "run_calls_v9",
+   "tag": "T3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0865213596839291,
+   "shift": 4.616655535638614e-08
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "F5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v10",
+   "tag": "T5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00037444364269634267,
+   "shift": 1.8690976897328682e-06
+  },
+  {
+   "scorer": "run_calls_v18",
+   "tag": "E1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.050992160170071715,
+   "shift": 0.016972833149956346
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.8892080194232044,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v14",
+   "tag": "F2",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v4",
+   "tag": "M2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.018091947569926825,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D4",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.13316211206426e-05,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q7",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 4.0009090346475385e-06,
+   "shift": 7.623857511095885e-08
+  },
+  {
+   "scorer": "run_calls_v13",
+   "tag": "Q5",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 9.999999915747385e-08,
+   "shift": 1.4404706248890702e-17
+  },
+  {
+   "scorer": "run_calls_v2",
+   "tag": "D1",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.001077134528271231,
+   "shift": 9.086927388324284e-08
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D5",
+   "cls": "exact-match",
+   "status": "exact-match",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v16",
+   "tag": "W1",
+   "cls": "numeric",
+   "status": "held-uncertified",
+   "slack": 2.5252105222837494e-08,
+   "shift": 4.601424521048489e-07
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "R4b",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.0499999999984297,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v12",
+   "tag": "D3",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 1.2987763742927607e-05,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v6",
+   "tag": "H2",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.03397939169500641,
+   "shift": 5.821534565519926e-07
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S7",
+   "cls": "categorical",
+   "status": "categorical",
+   "slack": null,
+   "shift": null
+  },
+  {
+   "scorer": "run_calls_v21",
+   "tag": "C11",
+   "cls": "numeric",
+   "status": "certified",
+   "slack": 0.00033242185278281513,
+   "shift": 0.0
+  },
+  {
+   "scorer": "run_calls_v15",
+   "tag": "S0",
+   "cls": "numeric",
+   "status": "flipped",
+   "slack": 1.6269079372002152e-06,
+   "shift": null
+  }
+ ]
+}

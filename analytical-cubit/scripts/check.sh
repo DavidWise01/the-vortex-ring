@@ -62,6 +62,8 @@ kbo24=$(LEAN_PATH=$PWD lean KnownBad24.lean 2>&1); kb24=$(grep -c ': error' <<<"
 echo "2x known-bad v0+23 (a verdict survives any input change): errors=$kb24 by-decide=$kd24 (must be 2 and 2)"; [ "$kb24" = 2 ] && [ "$kd24" = 2 ] || fail=1   # v0+23
 kbo25=$(LEAN_PATH=$PWD lean KnownBad25.lean 2>&1); kb25=$(grep -c ': error' <<<"$kbo25"); kd25=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo25")
 echo "2y known-bad v0+24 (two identical copies prove it can be made again): errors=$kb25 by-decide=$kd25 (must be 2 and 2)"; [ "$kb25" = 2 ] && [ "$kd25" = 2 ] || fail=1   # v0+24
+kbo26=$(LEAN_PATH=$PWD lean KnownBad26.lean 2>&1); kb26=$(grep -c ': error' <<<"$kbo26"); kd26=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo26")
+echo "2z known-bad v0+25 (machines agree on all features): errors=$kb26 by-decide=$kd26 (must be 2 and 2)"; [ "$kb26" = 2 ] && [ "$kd26" = 2 ] || fail=1   # v0+25
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -125,5 +127,6 @@ A,B=dict(leaves(a)),dict(leaves(b)); sys.exit(0 if A.keys()==B.keys() and all(ab
 echo "4ae machine harvest classifier (v0+23):"; mh=$(python3 ../scripts/machines.py --self-test); echo "   $mh"; grep -q "PASS (caught)" <<<"$mh" || fail=1   # v0+23 (v0+24b: CLEAN FAIL also counts)
 echo "4af no harvested runner since the pin disagrees (v0+24):"; mc=$(python3 ../scripts/machines.py --check; python3 ../scripts/machines.py --self-test-check | tail -1); sed 's/^/   /' <<<"$mc"; grep -q "MACHINES CHECK: PASS" <<<"$mc" && grep -q "PASS (caught)" <<<"$mc" || fail=1   # v0+24
 echo "4ag re-score table classifier (v0+24):"; rt=$(python3 ../tests/rescore_table.py --self-test); echo "   $rt"; grep -q "PASS (all three classified)" <<<"$rt" || fail=1   # v0+24
+echo "4ah verdict-margin instrument and CI watcher (v0+25):"; mt=$(python3 ../tests/margins.py --self-test; python3 ../scripts/ci_watch.py --self-test); sed 's/^/   /' <<<"$mt"; grep -q "PASS (all four classified)" <<<"$mt" && grep -q "PASS (caught)" <<<"$mt" || fail=1   # v0+25
 echo "4m the fast gate is a true subset and covers every known-bad:"; fg=$(bash ../scripts/check_fast.sh --coverage-only); rcf=$?; sed 's/^/   /' <<<"$fg"; [ $rcf = 0 ] || fail=1   # v0+8
 rm -f /tmp/ax_$$.lean Dot.olean Dot.ilean; [ $fail = 0 ] && echo "GATE: PASS" || { echo "GATE: FAIL"; exit 1; }

@@ -320,3 +320,12 @@ SCOREBOARD v0+24 (amended): caught by a control 2 (CI job A; the fixed harvest) 
 T181 CI        ~~> run 49919863781: AMD 9V45 (AVX-512) + AMD 7763 (no AVX-512), both pins, 0 rewritten at 1e-14 ~~> N2 N3 LIT [C: CI]
 SCOREBOARD v0+24 (final): caught by a control 2 · caught by a person 2 · retracted LIT 2 · machines under both pins 2 (one without AVX-512)
 The board cannot see: Intel runners without AVX-512, and the 162 verdicts whose thresholds are only in code.
+
+---- v0+25 · 2026-12-17 · appended ----
+T182 instrument ~~> tests/margins.py rewrites each scorer's syntax tree at load time to record every verdict comparison's operands; scorers unchanged ~~> D1 LIT
+T183 re-score  ~~> REFINE 1 vs 8, instrumented (≈ 8 and 55 min, one-off; survived a worker restart): 193 of 221 with value + threshold ~~> D2 LIT
+T184 margins   ~~> 174 numeric: 161 certified, 10 named uncertified, 2 instrument flips, 1 sub-comparison change (E4, first misread as a flip) ~~> D3 D4 LIT
+T185 ci_watch  ~~> every run since the last checked, loud on unacknowledged failures; the 2 old failures acknowledged with causes ~~> W1 W2 LIT
+T186 Lean      ~~> Pinned: agree_when_pinned, at_level_3; KnownBad26 2/2
+SCOREBOARD v0+25: caught by a control 1 (ci_watch on its first run) · caught by a person 1 (E4 flip vs sub-comparison) · retracted LIT 0
+The board cannot see: the tie rule's margins (categorical here) and the 8 unreached verdicts.

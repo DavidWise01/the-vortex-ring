@@ -1031,3 +1031,19 @@ theorem changed (p : Nat → Nat) (i o : Nat) (h : p i ≠ o) : regen ⟨some p,
 theorem blind : fileCheck ⟨none, 1, 42⟩ ⟨none, 1, 42⟩ = true ∧ regen ⟨none, 1, 42⟩ = false := by decide
 
 end Regen
+
+/-! ## v0+25 · Pinned: two machines that agree on a shared set of feature levels give equal outputs when pinned to one of them. -/
+namespace Pinned
+
+/-- L95: agreement on every input at every level of S → equal outputs at any pinned level in S -/
+theorem agree_when_pinned (f g : Nat → Nat → Nat) (S : Nat → Prop) (h : ∀ x, S x → ∀ i, f x i = g x i)
+    (L : Nat) (hL : S L) (i : Nat) : f L i = g L i := h L hL i
+
+/-- two model machines: identical below level 4; at level 4 (the AVX-512 one) the second rounds differently -/
+def m1 (x i : Nat) : Nat := 10 * i + x
+def m2 (x i : Nat) : Nat := if x = 4 then 10 * i + x + 1 else 10 * i + x
+
+/-- L96: pinned to level 3, they agree on every input below 20 -/
+theorem at_level_3 : ∀ i < 20, m1 3 i = m2 3 i := by decide
+
+end Pinned
