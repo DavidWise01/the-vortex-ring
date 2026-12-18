@@ -523,3 +523,18 @@ T306 Lean      ~~> Biased.sum_ge / sum_le / exact ~~> KB42 2/2                  
 SCOREBOARD v0+41: caught by a control 4 (fixed, plus and phase runs killed three ideas; the known input caught the all-+1 pattern)
            · caught by me 0 · retracted LIT 0 · DEAD calls 4 (F1–F4) + two working hypotheses (060's reason, 061)
 The board cannot see: why S1's per-step error is 200–600× rounding size (the eigen-gap read is unrun), and v20, v10, v6b at 32x.
+
+v0+42 (2026-12-18) · eigen-gap · 40-digit referee · mode named per verdict · tilt ≤ η/gap in Lean
+T307 flag      ~~> the 1/gap rotation acts where the propagator is nearly a multiple of I ~~> 1/gap cancels (derived, before any run)
+T308 caught    ~~> raw min gap = 0 in both scorers (exact degeneracies, every v7 step) ~~> smallest gap above 1e-12·‖H‖   064
+T309 gap       ~~> nonzero gap/‖H‖ v5 1.12e-12, v7 3.02e-12 ~~> ratio 2.68, not 200–600 ~~> hypothesis dead             G1 G2 LIT ~~> 062
+T310 hollow    ~~> G3 simplifies to min(gΔt,2)/(gΔt) ≤ 1: could not fail ~~> scored hollow, not held                     063
+T311 referee   ~~> [nobody asked] 40 digits on the biggest v5 leap ~~> double 0.30 units, long double 0.0017 ~~> per-step SIZE is right  R1 R2 LIT
+T312 retract   ~~> T304's "the per-step SIZE is wrong" (an inference, never stamped LIT) ~~> retracted in 062: the miss is in ACCUMULATION
+T313 policy    ~~> direct → random 33/33 · law → fixed 6/6 · exact/variant → none 6/6 · jumpers → random ladder 19/19   M2 LIT · M1 broke (S1 cleared by calibration)
+T314 flag      ~~> [nobody asked] fixed is not conservative per verdict: 23/33 on the direct class
+T315 Lean      ~~> Tilt.tilt_le (g·T ≤ η·S) · instance η 4 g 6 ~~> KB43 2/2                                             L146–L148
+T316 skipped   ~~> Rec 1's gap-scaled recalibration: conditional on 200–600, got 2.68 ~~> not run (≈ 3× at most, not worth a 32× sweep)
+SCOREBOARD v0+42: caught by a control 3 (the zero gap from its own first run; the referee self-test caught its too-small plant; the referee killed 061's inference)
+           · caught by me 1 (G3's tautology, while writing the logger) · retracted LIT 0 · DEAD/hollow calls 1 (G3) · broken calls 1 (M1's exception)
+The board cannot see: why S1's drift grows faster than N per halving. The referee scored one step, the largest; S1 is the sum of 356,040 steps.

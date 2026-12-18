@@ -3549,4 +3549,74 @@ function q41draw5(){const W=q41c5.width,H=q41c5.height,x=q41x5;x.clearRect(0,0,W
 q41draw5();document.getElementById("q41o5").textContent="left out of W1–W4:\n· the eigen-gap read for S1 is a hypothesis; nothing measured it yet\n· every mode's k = 1000 hangs on S1 alone\n· v20, v10, v6b still not run at 32×";
 document.getElementById("asc41").textContent="v0+41 NUMBERING: each line is numbered by the real ÷ simulated ratio for v5 S1 it reports (0 = not about S1)\n585     RANDOM SIGNS (v0+40) ~~> ERRORS CANCEL, √N                                              the starting miss\n223     FIXED SIGNS: EACH ELEMENT LEANS EVERY STEP ~~> CLOSER, NOT CLOSE                        F1 F2 DEAD ~~> 059\n600     PLUS: ALL +1 ~~> NOT BLIND AFTER ALL (THE NORM WEIGHTING VARIES ALONG THE SWEEP)        F3 DEAD ~~> 060\n254     PHASE: A CONSTANT FREQUENCY ERROR ~~> STILL FAR                                         061\n254.1   fix: FOUR SHAPES MISS ALIKE ~~> IT'S THE SIZE ~~> LOG THE SMALLEST EIGEN-GAP PER STEP (ε·‖H‖/gap)\n0       FIXED SIGNS COVER ONLY 23 OF 33 JUMPY VERDICTS; RANDOM COVERED 33 ~~> NO ONE MODE        F4 DEAD\n0.1     fix: KEEP BOTH: RANDOM FOR JUMPS, FIXED AS THE BOUND ON SMOOTH CASES\n0       v17 K1 FLIPS IN (300, 500], STAKE LINEAR ~~> EDGE ≈ 317 · W1 NEVER FLIPS (0.83)            E1 E2 LIT\n0       LEAN: SAME-WAY ERRORS SUM TO AT LEAST N·e ~~> KB42 2/2                                    L143–L145\nEND: WHEN EVERY SHAPE OF ERROR MISSES BY THE SAME FACTOR, THE SHAPE WAS NEVER THE QUESTION";
 </script>
+<!-- ===================== v0+42 · 2026-12-18 · appended (v0 to v0+41b above untouched) ===================== -->
+<style>.st.HOLLOW{color:#9a8fa0;border-style:dashed}</style>
+<header><h1>v0+42 · <b>the gap is innocent</b>: v5's smallest gap is 2.7× v7's, not 300×, and one step's error is the right size</h1>
+<div class="sub">eigen-gap logged on 764,142 dot5 steps · 40-digit referee on the biggest v5 leap: double 0.30·ε·(1+‖H‖Δt), long double 0.0017 · each verdict's simulator mode named · tilt ≤ η/gap proved · the miss is in how errors add up, not how big each one is</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+42</h2>
+<p><b>The suspect.</b> One answer comes out hundreds of times wobblier than our pretend-mistake machine predicts. Last time's suspect was "two energy levels that almost touch". When two levels nearly touch, the computer gets confused about which one is which, and small mistakes get magnified.</p>
+<p><b>We checked the suspect's alibi.</b> We measured how close the levels ever got, in every one of about 760,000 steps. The wobbly answer's closest touch is only 2.7 times closer than a calm answer's. To explain the wobble it would have to be 200 to 600 times closer. So the suspect didn't do it.</p>
+<p><b>We also checked with a giant magnifying glass.</b> We redid the single biggest step with 40 digits instead of 16. The normal computer's mistake on that step is small, exactly the size our pretend machine assumes. So each step's mistake is the right size. The wobble must come from how the mistakes <i>pile up</i> over 356,000 steps, all leaning the same way.</p>
+<p><b>One of my own predictions was a cheat.</b> Written out, it said "this number is at most 1", and that number can never be bigger than 1. I marked it hollow instead of counting it as a win.</p>
+<p><b>The proof checker</b> shows that when two levels are mixed by a small amount η and sit a distance g apart, the arrow pointing at a level tips by at most η ÷ g. A small g gives a big tip. It rejects "the arrow's mistake is never bigger than the matrix's mistake": with g = 0, the arrow can point anywhere.</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+42</h3><div class="k">sim/norm_site (CUBIT_GAPLOG, CUBIT_CAPTURE) · tests/referee_v0p42.py · scripts/mode_policy.py · records/mode-policy-v0p42.json</div>
+<table>
+<tr><td>smallest nonzero gap/‖H‖</td><td>v5 1.12e-12 · v7 3.02e-12</td></tr>
+<tr><td>ratio v7/v5</td><td><b>2.68</b> (needed 200–600)</td></tr>
+<tr><td>degenerate steps</td><td>v5 141,468 / 356,040 · v7 all</td></tr>
+<tr><td>referee, v5 leap</td><td>double 0.30 · LD 0.0017 units</td></tr>
+<tr><td>modes named</td><td>33 random · 6 fixed · 6 none · 19 ladder</td></tr>
+<tr><td>open</td><td>S1's growth faster than N</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+42</b><div>runs: gap log v5 + v7 at 1×, twice (24 s each; the first logger read 0) · referee 3 runs (one failed on my real-vs-complex build) · mode policy build 1 · Lean 2 files, first try · full gate 1 · not run: the gap-scaled 32× recalibration (its condition failed), worth ≈ 8 min of CPU</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W2 dissents: the policy's "6/6 law cleared" is calibration, since k = 1000 was fit to S1. <i>Recorded, not resolved.</i></div><div>W3 dissents: 0.30 units is one step, the biggest. S1 is a sum of 356,040 steps, and the referee never saw their sum.</div><div>W5 dissents: v0+41's tombstone said the SIZE was wrong; this turn says it isn't. 061's inference is retracted in 062.</div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+42</h3><div class="k">calls before runs, scores after</div><table id="calls42"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Tilt</b><div>tilt_le: η·T² + g·T·S = η·S², S &gt; 0 ⇒ g·T ≤ η·S</div><div>instance_4_6: 4 + 12 = 16 ∧ 6 ≤ 8</div><div>KB43: zero gap, tilt 1, matrix error 0 · size 12 in place of gap 6</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"how far the arrow tips"</b> → the <b>eigenvector perturbation</b>, measured as the <b>angle</b> between the true and computed eigenvectors. For a 2×2 it's tan 2θ = 2η/g exactly, and the general form is the <b>Davis–Kahan sin θ theorem</b>: sin θ ≤ ‖E‖ / gap.</div>
+<div><b>"levels that touch exactly"</b> → a <b>degenerate</b> eigenvalue. There the eigenvectors aren't unique at all, so no error bound on them exists. Only the <b>eigenprojector</b> onto the whole degenerate subspace is well-defined.</div>
+<div><b>"a prediction that can't lose"</b> → a <b>tautology</b>, or an <b>unfalsifiable</b> call. In a test suite it's a test with no failing input.</div>
+<div><b>"errors piling up the same way"</b> → <b>coherent</b> (correlated) <b>error accumulation</b>. Linear-in-N growth is the coherent limit; faster than N means each step's error itself grows as the step shrinks.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · where v5's gap would have had to be</h3><div class="k">post height = −log₁₀(gap/‖H‖) · red band = where v5 needed to sit (200–600× below v7) · drag</div>
+<canvas id="q42c3" width="420" height="300"></canvas><div class="out" id="q42o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the two-level tilt</h3><div class="k">slide the coupling η and the gap g · green = true tilt · gold = η/g bound (L146) · red = η/‖H‖ (KB43's wrong bound)</div>
+η <input id="q42a4" type="range" min="0.01" max="2" step="0.01" value="0.4"> g <input id="q42b4" type="range" min="0" max="6" step="0.01" value="1.5">
+<canvas id="q42c4" width="420" height="160"></canvas><div class="out" id="q42o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · an avoided crossing, and what's left out</h3><div class="k">λ± = ±√(x² + η²) for η = 0, 0.15, 0.4, 0.8 · the gap is 2η at x = 0 · drag</div>
+<canvas id="q42c5" width="420" height="260"></canvas><div class="out" id="q42o5"></div>
+<div class="orn">ORNAMENT: the glow</div></div>
+</div>
+<pre class="ascii" id="asc42"></pre>
+<script>
+"use strict";
+const Q42G=[["v5", 1.1246006054908146e-12, 356040, 141468], ["v7", 3.0158928229350712e-12, 408102, 408102]];
+const CC42=[["G1", "gap logged per step, v5 and v7", "LIT", "356,040 + 408,102 steps"], ["G2", "v7/v5 gap ratio outside [200, 600]", "LIT", "2.68"], ["G3", "felt amplification ≤ 1", "HOLLOW", "algebra: min(gΔt,2)/(gΔt)"], ["R1", "double ≤ 10 units on the v5 leap", "LIT", "0.30"], ["R2", "long double closer than double there", "LIT", "0.0017"], ["M1", "policy clears all but v5 S1", "DEAD", "S1 cleared too: k was calibrated on it"], ["M2", "KB: planted past-k verdicts not cleared", "LIT", "2/2"], ["L146", "g·T ≤ η·S (tilt ≤ η/gap)", "LIT", "0 warnings"], ["L147", "instance η 4, g 6", "LIT", "decide"], ["L148", "KB43", "LIT", "2/2"]];
+document.getElementById("calls42").innerHTML=CC42.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2]}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q42c3=document.getElementById("q42c3"),q42x3=q42c3.getContext("2d");let q42r3=.5,q42d3=null;
+q42c3.onpointerdown=e=>q42d3=e.clientX;addEventListener("pointermove",e=>{if(q42d3===null)return;q42r3+=(e.clientX-q42d3)*.01;q42d3=e.clientX;q42draw3()});addEventListener("pointerup",()=>q42d3=null);
+function q42draw3(){const W=q42c3.width,H=q42c3.height,x=q42x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q42r3,.25,W/2,H*.9,125),S=v=>(-Math.log10(v)-10.5)/2.6;
+ const lo=S(Q42G[1][1]/200),hi=S(Q42G[1][1]/600),bx=-.45;x.fillStyle="rgba(255,107,107,.45)";x.beginPath();[[bx-.25,lo,0],[bx+.25,lo,0],[bx+.25,hi,0],[bx-.25,hi,0]].map(P).forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.fill();
+ x.strokeStyle="rgba(232,192,112,.5)";for(let k=10;k<=15;k++){const a=P([-.9,S(10**-k),0]),b=P([.9,S(10**-k),0]);x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();x.fillStyle="#aa9cae";x.font="9px monospace";x.fillText("1e-"+k,b[0]+3,b[1]+3)}
+ Q42G.forEach((r,i)=>{const px=i?.45:-.45,b=P([px,0,0]),t=P([px,S(r[1]),0]),c=i?"#5fd0ff":"#ffb84d";x.strokeStyle=c;x.shadowColor=c;x.shadowBlur=10;x.lineWidth=9;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0;
+  x.fillStyle="#f1e8f2";x.font="11px monospace";x.textAlign=i?"left":"right";x.fillText(r[0]+" "+r[1].toExponential(2),t[0]+(i?10:-10),t[1]+4);x.textAlign="left"});
+ x.lineWidth=1;x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("amber v5 · blue v7 · red band: v5 needed to be here",6,14)}
+q42draw3();document.getElementById("q42o3").textContent=Q42G.map(r=>`${r[0]}: smallest nonzero gap/‖H‖ ${r[1].toExponential(3)} over ${r[2].toLocaleString()} steps (${r[3].toLocaleString()} exactly degenerate)`).join("\n")+`\nratio v7/v5 = ${(Q42G[1][1]/Q42G[0][1]).toFixed(2)}; the gap hypothesis needed 200–600`;
+(function(){const c=document.getElementById("q42c4"),x=c.getContext("2d"),W=c.width,H=c.height;
+ function go(){const e=+document.getElementById("q42a4").value,g=+document.getElementById("q42b4").value,nh=Math.abs(g)/2+Math.hypot(g/2,e)+e;
+  const t=g>0?(-g+Math.sqrt(g*g+4*e*e))/(2*e):1,bd=g>0?e/g:Infinity,bs=e/nh;x.clearRect(0,0,W,H);
+  const bar=(v,y,col,lab)=>{const w=Math.min(v,2)/2*(W-150);x.fillStyle=col;x.fillRect(120,y,w,22);x.fillStyle="#f1e8f2";x.font="10px monospace";x.fillText(lab,6,y+15);x.fillText(isFinite(v)?v.toFixed(3):"∞ (no bound)",126+w,y+15)};
+  bar(t,20,"#7ee2a8","true tilt t");bar(bd,62,"#e8c070","η/g (L146)");bar(bs,104,"#ff6b6b","η/‖H‖ (KB43)");
+  document.getElementById("q42o4").textContent=`t solves η t² + g t − η = 0: t = ${t.toFixed(4)} · η/g = ${isFinite(bd)?bd.toFixed(4):"∞"} ${t<=bd+1e-12?"≥ t ✓":"< t ✗"} · η/‖H‖ = ${bs.toFixed(4)} ${t<=bs+1e-12?"≥ t":"< t: the wrong bound FAILS here"}${g===0?"\ng = 0: the levels are degenerate, the tilt is set by the coupling's direction alone, and L146 gives no bound":""}`}
+ ["q42a4","q42b4"].forEach(id=>document.getElementById(id).oninput=go);go()})();
+const q42c5=document.getElementById("q42c5"),q42x5=q42c5.getContext("2d");let q42r5=.7,q42d5=null;
+q42c5.onpointerdown=e=>q42d5=e.clientX;addEventListener("pointermove",e=>{if(q42d5===null)return;q42r5+=(e.clientX-q42d5)*.01;q42d5=e.clientX;q42draw5()});addEventListener("pointerup",()=>q42d5=null);
+function q42draw5(){const W=q42c5.width,H=q42c5.height,x=q42x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q42r5,.3,W/2,H*.55,80),C=["#ff6b6b","#ffb84d","#7ee2a8","#5fd0ff"];
+ [0,.15,.4,.8].forEach((eta,k)=>{const z=(k-1.5)*.35;[1,-1].forEach(sg=>{x.strokeStyle=C[k];x.shadowColor=C[k];x.shadowBlur=6;x.lineWidth=2;x.beginPath();
+  for(let i=0;i<=60;i++){const X=-1+i/30,q=P([X,sg*Math.hypot(X,eta)*.8,z]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();x.shadowBlur=0})});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("red η = 0: the levels cross · then 0.15, 0.4, 0.8",6,14)}
+q42draw5();document.getElementById("q42o5").textContent="left out of W1–W4:\n· the referee scored one step; S1 is a sum of 356,040\n· why S1's drift grows ×2.25–3.07 per halving, faster than N\n· on v7's leap long double was the worse one, unexplained\n· law-class clearance is calibration, not an independent test\n· v20, v10, v6b still not run at 32×";
+document.getElementById("asc42").textContent="v0+42 NUMBERING: each line is numbered by how many dot5 steps (in thousands) its evidence covers; 0 = algebra or Lean, 1 = one step\n0       THE 1/GAP CANCELS: A ROTATION INSIDE A NEAR PAIR MEETS A PROPAGATOR THAT IS NEARLY A MULTIPLE OF I\n0.1     make it a Lean lemma beside Tilt.tilt_le, so the cancellation is checked, not argued\n0       TILT ≤ η / GAP IN LEAN · KB43 REJECTS \"EIGENVECTOR ERROR ≤ MATRIX ERROR\"\n  ~~>\n1       ONE LEAP (‖H‖Δt 6.3e5), 40 DIGITS: DOUBLE 0.30 UNITS · LONG DOUBLE 0.0017 ~~> PER-STEP SIZE IS RIGHT\n1.1     one leap is the biggest, not a sample: referee a few hundred v5 steps along S1's own path\n1.2     on v7's leap long double was the worse one (1.4e-3 vs 3e-6): find out why before trusting it as a ruler there\n  ~~>\n356     V5: SMALLEST NONZERO GAP 1.12e-12 OF ‖H‖ · 141,468 STEPS EXACTLY DEGENERATE\n408     V7: 3.02e-12 · EVERY STEP DEGENERATE ~~> RATIO 2.68, NEEDED 200–600 ~~> GAP HYPOTHESIS DEAD (062)\n408.1   skip the gap-scaled recalibration: it could move S1 about 3×, not 300×\n  ~~>\n764     MODES NAMED: DIRECT → RANDOM 33/33 · LAW → FIXED 6/6 · EXACT → NONE 6/6 · JUMPERS → RANDOM LADDER 19/19\n764.1   law clearance is calibration (k was fit to S1): hold out one law case and refit to get a real test\n764.2   fixed clears 23/33 direct: \"conservative\" only on the law cases, so say so on the screen\n  ~~>\n???     WHY S1 GROWS ×2.25–3.07 PER HALVING (FASTER THAN N): THE BOARD CAN'T SEE IT YET\n???.1   measure S1's drift at 1×, 2×, 4×, 8×, 16×, 32× with the per-step error floor ε held apart from ε‖H‖Δt\n";
+</script>
 </body></html>

@@ -414,6 +414,12 @@
    "nper": "each scorer's default (x 32 where R = 32)",
    "scorer": "scripts/sign_modes.py --build (sim/nudge_site)",
    "status": "built once; gate line 4au prints it"
+  },
+  "mode-policy-v0p42.json": {
+   "step": "1x gap log of v0+5 and v0+7; policy from the v0+39..v0+41 records",
+   "nper": "each scorer's default",
+   "scorer": "scripts/mode_policy.py --build (sim/norm_site with CUBIT_GAPLOG=1; tests/referee_v0p42.py)",
+   "status": "built once; gate line 4av prints it"
   }
  }
 }

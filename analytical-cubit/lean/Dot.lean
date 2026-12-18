@@ -1416,3 +1416,16 @@ theorem sum_le : ∀ (l : List Nat) (e : Nat), (∀ x ∈ l, x ≤ e) → l.sum 
 theorem exact (l : List Nat) (e : Nat) (h : ∀ x ∈ l, x = e) : l.sum = l.length * e :=
   Nat.le_antisymm (sum_le l e (fun x hx => Nat.le_of_eq (h x hx))) (sum_ge l e (fun x hx => Nat.le_of_eq (h x hx).symm))
 end Biased
+
+/-! v0+42 · an eigenvector tilts by at most the coupling over the gap (L146, L147). For [[λ₁, η], [η, λ₂]] with gap g = λ₁ − λ₂ > 0,
+an eigenvector (1, t) satisfies η·t² + g·t = η (from the two rows: λ₁ + η t = λ and η + λ₂ t = λ t). With t = T/S, T, S ≥ 0, that is
+η·T² + g·T·S = η·S², and then g·T ≤ η·S: the tilt t is at most η/g. So the eigenvector's error is the coupling DIVIDED BY THE GAP:
+a small gap amplifies it, and a zero gap leaves it unbounded with no coupling at all (KnownBad43). In ℕ. -/
+namespace Tilt
+/-- L146: η·T² + g·T·S = η·S², S > 0 ⇒ g·T ≤ η·S (tilt T/S ≤ η/g) -/
+theorem tilt_le (η g T S : Nat) (hS : 0 < S) (h : η * T * T + g * T * S = η * S * S) : g * T ≤ η * S := by
+  have h1 : g * T * S ≤ η * S * S := h ▸ Nat.le_add_left (g * T * S) (η * T * T)
+  exact Nat.le_of_mul_le_mul_right h1 hS
+/-- L147: a worked instance, η 4, g 6, tilt 1/2: the equation holds and 1/2 ≤ η/g = 2/3 -/
+theorem instance_4_6 : 4 * 1 * 1 + 6 * 1 * 2 = 4 * 2 * 2 ∧ 6 * 1 ≤ 4 * 2 := by decide
+end Tilt
