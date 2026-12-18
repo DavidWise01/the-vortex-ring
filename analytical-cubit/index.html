@@ -3479,4 +3479,74 @@ function q40draw5(){const W=q40c5.width,H=q40c5.height,x=q40x5;x.clearRect(0,0,W
 q40draw5();document.getElementById("q40o5").textContent=Q40L.filter(r=>r[4]>0).map(r=>`${r[0]}:${r[1]} R${r[2]} real/sim ${(r[3]/r[4]).toPrecision(3)}`).join(" · ")+"\nleft out of W1–W4:\n· six law cases the simulator can't reach (v0's closed forms; v21b S2, S3 never run)\n· correlated rounding: the simulator's random signs give √N, not N\n· v20, v10, v6b still not run at 32×";
 document.getElementById("asc40").textContent="v0+40 NUMBERING: each line is numbered by log10 of the push (in units of rounding) it's about\n0       NO JUMPING VERDICT FLIPS AT ROUNDING SIZE (c = 1)                                           J3 LIT\n1       NONE AT 10×; CLOSEST v16 W1 MOVES 0.44 TOWARD ITS BAR                                       J2 LIT\n2       NONE AT 100×; W1 AT 0.83 ~~> 19 OF 19 SAFE BY THE RULE                                     J2 LIT\n3       FIRST FLIP: v17 K1, SOMEWHERE BETWEEN 100× AND 1000×\n3.1     fix: FILL THE LADDER BETWEEN 100 AND 1000 FOR K1 AND W1 (THEIR EDGES ARE THE CLOSEST)\n0       THE SHAPE RULE CALLED E1 AND C5 SAFE: THEY SIT IN THE JUMPY REGIME AT c = 1 ~~> DEAD           057\n0.1     fix: JUDGE THE VERDICT, NOT THE CURVE\n2.77    v5 S1 DRIFTS 585× ITS SIMULATION ~~> k_sim = 1000 ~~> RANDOM SIGNS GIVE √N, S1 LEANS (N)    S2 DEAD ~~> 058\n2.77.1  fix: A SAME-SIGN SIMULATOR MODE; READ THE GRAVEYARD BEFORE BUILDING\n2       k = 100 ALREADY COVERS ALL 33 OUTSIDE-LAW VERDICTS                                          S3 LIT\nEND: FOR A SWITCH THE QUESTION IS HOW HARD TO PUSH; FOR A SIMULATOR, WHICH WAY THE ERRORS LEAN";
 </script>
+
+<!-- ===================== v0+41 · 2026-12-18 · appended (v0 to v0+40b above untouched) ===================== -->
+<header><h1>v0+41 · <b>four shapes, one miss</b>: no sign pattern brings v5 S1 within 200× of its simulation, so the size is wrong</h1>
+<div class="sub">simulator modes random · fixed · plus · phase, each ε·(1 + ‖H‖·Δt) per step · v5 S1 real ÷ simulated: 585 · 223 · 600 · 254 · fixed signs cover only 23 of 33 jumpy verdicts (random covered 33) · v17 K1 flips in (300, 500] with a linear stake, edge ≈ 317 · W1 never flips · next suspect: the eigen-gap (untested) · Lean: biased errors add to at least N·e</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+41</h2>
+<p><b>Faking a mistake.</b> We have a machine that fakes rounding mistakes so we can predict how wrong our answers might be. For one answer it keeps guessing far too small: the real mistake is hundreds of times bigger.</p>
+<p><b>We tried four kinds of fake mistake.</b> Random ones (like coin flips), ones that always lean the same way, ones that push everything up, and ones that twist instead of stretch. Every kind fell short by a similar amount, 200 to 600 times.</p>
+<p><b>That's the clue.</b> If you keep tripping on the same stair in new shoes, new socks and walking slower, the problem isn't your shoes. Each fake mistake was the right kind but the wrong size. Our next guess is why the size is wrong: this answer sits where two energy levels nearly touch, and the maths gets touchy there. We haven't tested that yet.</p>
+<p><b>A switch, found.</b> One answer we'd been watching flips when you push it somewhere between 300 and 500 times as hard as rounding does, and its movement is a straight line, so the edge is near 317.</p>
+<p><b>The proof checker</b> shows that mistakes leaning the same way add up all the way: N of them, each at least e, give at least N·e. It rejects "random-style limits hold for mistakes that lean."</p>
+</section>
+<div class="row">
+<div class="w w1"><h3>W1 · source · v0+41</h3><div class="k">sim/nudge_site (CUBIT_NUDGE_SIGN) · scripts/sign_modes.py · records/sign-modes-v0p41.json</div>
+<table>
+<tr><td>v5 S1 real ÷ sim</td><td>585 · 223 · 600 · 254</td></tr>
+<tr><td>calibrated k, every mode</td><td><b>1000</b></td></tr>
+<tr><td>cover the 33 at k = 1000</td><td>random 33 · fixed 23</td></tr>
+<tr><td>v17 K1 flip</td><td>(300, 500] · edge ≈ 317</td></tr>
+<tr><td>v16 W1</td><td>never flips · max 0.83</td></tr>
+<tr><td>open</td><td>v21b S3 · precision_probe Z2</td></tr>
+</table>
+<div class="board"><b style="color:var(--earth)">LEDGER v0+41</b><div>runs: fixed mode on 5 law scorers (v3 v4 v7 v5 at 32×, 128–263 s; v9 at 1×) · plus on v5 at 32× (251 s) · phase on v5, v7 at 32× (225, 255 s) · ladder fill 3 × 2 scorers · fixed direct sweep (16 scorers) · full gate 1 · Lean 3 · CI 1</div><div>reused: v0+40's double 32× baselines, its random-sign law runs and ladder</div><div>wasted: the oscilloscope's first two renders (the story's trace didn't leave the screen on every draw)</div></div>
+<div class="board"><b style="color:var(--earth)">FEEDBACK BOARD ↑</b><div>W5 dissents: k_sim = 1000 for every mode rests on S1 alone; drop S1 and random gives 10. <i>Recorded, not resolved.</i></div><div>W4 dissents: K1 was classed "jumping" in v0+39 but is linear here. Classification depends on the nudge's shape. <i>Recorded.</i></div></div></div>
+<div class="w w2"><h3>W2 · contributions · v0+41</h3><div class="k">calls before runs, scores after</div><table id="calls41"></table>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">LEAN · namespace Biased</b><div>sum_ge: ∀ x ∈ l, e ≤ x ⇒ |l|·e ≤ Σ l</div><div>sum_le: ∀ x ∈ l, x ≤ e ⇒ Σ l ≤ |l|·e</div><div>exact: all equal to e ⇒ Σ l = |l|·e</div><div>KnownBad42: √N bounds bias ✗ · sum ≤ max ✗</div></div>
+<div class="board" style="border-color:var(--wood2)"><b style="color:var(--wood)">STOP · FLAG · INFORM</b>
+<div><b>"errors that lean"</b> → <b>systematic</b> (biased) error, as opposed to <b>random</b> error. A sum of biased errors grows like N; of independent zero-mean ones, like √N.</div>
+<div><b>"twisting instead of stretching"</b> → a <b>phase error</b> (here a constant one: a <b>frequency error</b>) versus an <b>amplitude error</b>. Unitary evolution's rounding shows up as both.</div>
+<div><b>"where two levels nearly touch"</b> → an <b>avoided crossing</b>. Near one, the eigenvectors are <b>ill-conditioned</b>: their error scales like ε·‖H‖ / gap (a <b>Davis–Kahan</b> type bound). Named, not yet measured.</div></div></div>
+<div class="w w3"><h3>W3 · 1D → 3D · real ÷ simulated, four modes, every law case</h3><div class="k">four rings (random, fixed, plus, phase) · post = log10(real ÷ sim) · above the gold ring the simulator undershoots · drag</div>
+<canvas id="q41c3" width="420" height="300"></canvas><div class="out" id="q41o3"></div></div>
+<div class="w w4"><h3>W4 · 2D · the ladder fill: K1 and W1</h3><div class="k">stake toward the bar against c (log) · red = flipped · slide c to read off the line</div>
+log₁₀ c <input id="q41a4" type="range" min="2" max="3" step="0.01" value="2.5">
+<canvas id="q41c4" width="420" height="160"></canvas><div class="out" id="q41o4"></div></div>
+<div class="w w5"><h3>W5 · 3D · √N against N, and what's left out</h3><div class="k">two walks of the same kicks, one leaning by a tenth · regenerated on each drag · drag</div>
+<canvas id="q41c5" width="420" height="260"></canvas><div class="out" id="q41o5"></div>
+<div class="orn">ORNAMENT: the glow; the walks are random on every draw</div></div>
+</div>
+<pre class="ascii" id="asc41"></pre>
+<script>
+"use strict";
+const Q41L=[["v5", "S1", 1.533e-08, 2.6184387991179392e-11, 6.872546975955629e-11, 2.5545787707415002e-11, 6.037703670358496e-11], ["v7", "P1", 2.18e-12, 3.802513859341161e-13, 6.507782090992009e-10, null, 4.527600516723851e-12], ["v9", "instrument", 3.205213872092827e-12, 1.6494295929092573e-09, 2.786383790365221e-09, null, null], ["v3", "R2", 2.03e-15, 4.539771336631304e-15, 8.43314133802675e-14, null, null], ["v3", "R4", 1.554e-14, 1.3883338922937583e-13, 1.2159717677207027e-12, null, null], ["v4", "F4", 7.39e-16, 5.996586690745764e-16, 2.4060443087626495e-15, null, null]];
+const Q41F={"v17:K1": [[100, 0.3145220997708975, false], [200, 0.6291727336780184, false], [300, 0.943951973157553, false], [500, 1.5738965915375047, true], [1000, 3.151014280122766, true]], "v16:W1": [[100, 0.8341168509145637, false], [200, 0.0, false], [300, 0.32509325828404334, false], [500, 0.0, false], [1000, 0.8061284259686284, false]]};
+const CC41=[["F1", "fixed signs bring v5 S1 under 10", "DEAD", "223"], ["F2", "fixed k_sim ≤ 10", "DEAD", "1000"], ["F3", "plus moves S1 < 1/10 of fixed", "DEAD", "0.37"], ["F4", "fixed covers the 33 at its k", "DEAD", "23 of 33"], ["F5", "KB: fixed reproducible; modes differ; phase keeps norm", "LIT", "caught"], ["E1", "K1 bracketed to ≤ 2×", "LIT", "(300, 500]"], ["E2", "W1 never flips, stake < 1", "LIT", "max 0.83"], ["—", "phase (frequency) hypothesis", "DEAD", "254 · 061"], ["L143", "sum_ge: each ≥ e ⇒ sum ≥ N·e", "LIT*", "induction"], ["L144", "sum_le + exact", "LIT*", "induction"], ["L145", "KB42: √N bounds bias ✗ · sum ≤ max ✗", "LIT*", "2 / 2"]];
+document.getElementById("calls41").innerHTML=CC41.map(c=>`<tr><td>${c[0]}</td><td>${c[1]}</td><td><span class="st ${c[2].replace('*','')}">${c[2]}</span> ${c[3]}</td></tr>`).join("");
+const q41c3=document.getElementById("q41c3"),q41x3=q41c3.getContext("2d");let q41r3=.4,q41d3=null;
+q41c3.onpointerdown=e=>q41d3=e.clientX;addEventListener("pointermove",e=>{if(q41d3===null)return;q41r3+=(e.clientX-q41d3)*.01;q41d3=e.clientX;q41draw3()});addEventListener("pointerup",()=>q41d3=null);
+function q41draw3(){const W=q41c3.width,H=q41c3.height,x=q41x3;x.clearRect(0,0,W,H);const P=p=>proj(p,q41r3,.3,W/2,H*.6,70),M=["#7ee2a8","#ffb84d","#c49aff","#5fd0ff"];
+ for(let m=0;m<4;m++){const R=.5+m*.25;x.strokeStyle="rgba(232,192,112,.35)";x.beginPath();for(let a=0;a<=48;a++){const t=a/48*Math.PI*2,q=P([Math.cos(t)*R,0,Math.sin(t)*R]);a?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();
+  Q41L.forEach((r,i)=>{const v=r[3+m];if(!v)return;const a=i/Q41L.length*Math.PI*2,h=Math.log10(r[2]/v)/2.2,b=P([Math.cos(a)*R,0,Math.sin(a)*R]),t=P([Math.cos(a)*R,h,Math.sin(a)*R]);
+   x.strokeStyle=M[m];x.shadowColor=M[m];x.shadowBlur=r[0]==="v5"?10:0;x.lineWidth=r[0]==="v5"?5:3;x.beginPath();x.moveTo(b[0],b[1]);x.lineTo(t[0],t[1]);x.stroke();x.shadowBlur=0})}
+ x.lineWidth=1;x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green random · amber fixed · violet plus · blue phase · glow = v5 S1",6,14)}
+q41draw3();document.getElementById("q41o3").textContent=Q41L.map(r=>`${r[0]}:${r[1]} `+["random","fixed","plus","phase"].map((m,k)=>r[3+k]?`${m} ${(r[2]/r[3+k]).toPrecision(3)}`:"").filter(Boolean).join(" · ")).join("\n");
+(function(){const c=document.getElementById("q41c4"),x=c.getContext("2d"),W=c.width,H=c.height;
+ function go(){const lc=+document.getElementById("q41a4").value,cc=10**lc,X=v=>30+(Math.log10(v)-2)*(W-60),Y=s=>H-20-Math.min(s,3.5)/3.5*(H-40);x.clearRect(0,0,W,H);
+  x.strokeStyle="rgba(255,107,107,.6)";x.setLineDash([4,3]);x.beginPath();x.moveTo(30,Y(1));x.lineTo(W-30,Y(1));x.stroke();x.setLineDash([]);x.fillStyle="#ff6b6b";x.font="10px monospace";x.fillText("stake 1: the bar",W-110,Y(1)-4);
+  [["v17:K1","#ffb84d"],["v16:W1","#5fd0ff"]].forEach(([k,col])=>{const F=Q41F[k];x.strokeStyle=col;x.lineWidth=2;x.beginPath();F.forEach((f,i)=>i?x.lineTo(X(f[0]),Y(f[1])):x.moveTo(X(f[0]),Y(f[1])));x.stroke();
+   F.forEach(f=>{x.fillStyle=f[2]?"#ff6b6b":col;x.beginPath();x.arc(X(f[0]),Y(f[1]),4,0,7);x.fill()});x.fillStyle=col;x.fillText(k,X(F[F.length-1][0])-40,Y(F[F.length-1][1])-8)});
+  x.strokeStyle="#aa9cae";x.beginPath();x.moveTo(X(cc),12);x.lineTo(X(cc),H-20);x.stroke();
+  const lin=0.00315*cc;document.getElementById("q41o4").textContent=`c = ${cc.toFixed(0)} · K1's linear fit (stake ≈ 0.00315·c): ${lin.toFixed(2)} → ${lin>=1?"past its bar":"held"}\nK1's measured bracket: held at 300, flipped at 500 · W1 never flips`}
+ document.getElementById("q41a4").oninput=go;go()})();
+const q41c5=document.getElementById("q41c5"),q41x5=q41c5.getContext("2d");let q41r5=.6,q41d5=null;
+q41c5.onpointerdown=e=>q41d5=e.clientX;addEventListener("pointermove",e=>{if(q41d5===null)return;q41r5+=(e.clientX-q41d5)*.01;q41d5=e.clientX;q41draw5()});addEventListener("pointerup",()=>q41d5=null);
+function q41draw5(){const W=q41c5.width,H=q41c5.height,x=q41x5;x.clearRect(0,0,W,H);const P=p=>proj(p,q41r5,.35,W/2,H*.6,70),N=2000;
+ [[0,"#7ee2a8"],[.1,"#ffb84d"]].forEach(([lean,col],w)=>{let y=0;x.strokeStyle=col;x.shadowColor=col;x.shadowBlur=6;x.lineWidth=1.6;x.beginPath();
+  for(let i=0;i<N;i++){y+=(Math.random()<.5?-1:1)+lean;const q=P([i/N*2-1,y/140,(w-.5)*.4]);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke();x.shadowBlur=0});
+ x.fillStyle="#aa9cae";x.font="10px monospace";x.fillText("green: random kicks (√N ≈ 45) · amber: same kicks + 0.1 lean (N·0.1 = 200)",6,14)}
+q41draw5();document.getElementById("q41o5").textContent="left out of W1–W4:\n· the eigen-gap read for S1 is a hypothesis; nothing measured it yet\n· every mode's k = 1000 hangs on S1 alone\n· v20, v10, v6b still not run at 32×";
+document.getElementById("asc41").textContent="v0+41 NUMBERING: each line is numbered by the real ÷ simulated ratio for v5 S1 it reports (0 = not about S1)\n585     RANDOM SIGNS (v0+40) ~~> ERRORS CANCEL, √N                                              the starting miss\n223     FIXED SIGNS: EACH ELEMENT LEANS EVERY STEP ~~> CLOSER, NOT CLOSE                        F1 F2 DEAD ~~> 059\n600     PLUS: ALL +1 ~~> NOT BLIND AFTER ALL (THE NORM WEIGHTING VARIES ALONG THE SWEEP)        F3 DEAD ~~> 060\n254     PHASE: A CONSTANT FREQUENCY ERROR ~~> STILL FAR                                         061\n254.1   fix: FOUR SHAPES MISS ALIKE ~~> IT'S THE SIZE ~~> LOG THE SMALLEST EIGEN-GAP PER STEP (ε·‖H‖/gap)\n0       FIXED SIGNS COVER ONLY 23 OF 33 JUMPY VERDICTS; RANDOM COVERED 33 ~~> NO ONE MODE        F4 DEAD\n0.1     fix: KEEP BOTH: RANDOM FOR JUMPS, FIXED AS THE BOUND ON SMOOTH CASES\n0       v17 K1 FLIPS IN (300, 500], STAKE LINEAR ~~> EDGE ≈ 317 · W1 NEVER FLIPS (0.83)            E1 E2 LIT\n0       LEAN: SAME-WAY ERRORS SUM TO AT LEAST N·e ~~> KB42 2/2                                    L143–L145\nEND: WHEN EVERY SHAPE OF ERROR MISSES BY THE SAME FACTOR, THE SHAPE WAS NEVER THE QUESTION";
+</script>
 </body></html>

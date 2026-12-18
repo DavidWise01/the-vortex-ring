@@ -6,12 +6,29 @@ import os
 if os.environ.get("CUBIT_NUDGE") is not None:
     import numpy as np, scipy.linalg as _sl
     _d = float(os.environ["CUBIT_NUDGE"]); _e = _sl.expm; _n = [0]; _NORM = os.environ.get("CUBIT_NUDGE_NORM") == "1"
+    # v0+41: CUBIT_NUDGE_SIGN = random (default; a fresh ± per call, errors add like √N) · fixed (one ± pattern per array shape,
+    # reused at every call: each element leans the same way, errors add like N) · plus (all +1: a pure rescale, blind to normalised readings)
+    _MODE = os.environ.get("CUBIT_NUDGE_SIGN", "random"); _fixed = {}
+    def _signs(shape, seed):
+        if _MODE == "plus": return np.ones(shape)
+        if _MODE == "fixed":
+            if shape not in _fixed:
+                f = np.random.default_rng(777 + len(shape) * 1000 + int(np.prod(shape) if shape else 1)).integers(0, 2, size=shape) * 2 - 1
+                if f.size > 1 and abs(f.sum()) == f.size: f.flat[-1] = -f.flat[-1]   # never all one sign: that would be "plus", a pure rescale
+                _fixed[shape] = f
+            return _fixed[shape]
+        return np.random.default_rng(seed).integers(0, 2, size=shape) * 2 - 1
+    # v0+41: CUBIT_NUDGE_SIGN=phase uses the fixed pattern as a PHASE: out · exp(i·δ·s). A constant rounding error in an eigenvalue makes
+    # the same phase error every step (a frequency error), which a magnitude nudge (1 + δ·s) cannot produce.
+    _PHASE = _MODE == "phase"
+    if _PHASE: _MODE = "fixed"
+    def _apply(x, d, s): return x * np.exp(1j * d * s) if _PHASE else x * (1 + d * s)
     def expm_nudged(A, *a, **k):
         E = _e(A, *a, **k)
         if _d == 0.0: return E
-        _n[0] += 1; s = np.random.default_rng(_n[0]).integers(0, 2, size=np.shape(E)) * 2 - 1
+        _n[0] += 1; s = _signs(np.shape(E), _n[0])
         d = _d * (1.0 + float(np.max(np.sum(np.abs(np.asarray(A)), axis=-2)))) if _NORM else _d   # v0+39: CUBIT_NUDGE_NORM=1 → δ·(1 + ‖A‖₁) per call
-        return E * (1 + d * s)
+        return _apply(E, d, s)
     _sl.expm = expm_nudged
     try:
         import scipy.linalg._matfuncs as _mf; _mf.expm = expm_nudged
@@ -27,9 +44,9 @@ if os.environ.get("CUBIT_NUDGE") is not None:
             def step_nudged(H, psi, dt, _s=_s):
                 out = _s(H, psi, dt)
                 if _d == 0.0: return out
-                _m5[0] += 1; s = np.random.default_rng(10**9 + _m5[0]).integers(0, 2, size=np.shape(out)) * 2 - 1
+                _m5[0] += 1; s = _signs(np.shape(out), 10**9 + _m5[0])
                 d = _d * (1.0 + float(np.max(np.sum(np.abs(np.asarray(H)), axis=-2))) * abs(dt)) if _NORM else _d
-                return out * (1 + d * s)
+                return _apply(out, d, s)
             m.step = step_nudged; m._nudged = True
         return m
     _bi.__import__ = _hook

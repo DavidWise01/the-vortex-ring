@@ -408,6 +408,12 @@
    "nper": "each scorer's default (x 32 where R = 32)",
    "scorer": "scripts/jump_sim.py --build (sim/nudge_site)",
    "status": "built once; gate line 4at prints it"
+  },
+  "sign-modes-v0p41.json": {
+   "step": "law cases at their own R (1 or 32); direct sweep at 1x; ladder fill at 1x",
+   "nper": "each scorer's default (x 32 where R = 32)",
+   "scorer": "scripts/sign_modes.py --build (sim/nudge_site)",
+   "status": "built once; gate line 4au prints it"
   }
  }
 }

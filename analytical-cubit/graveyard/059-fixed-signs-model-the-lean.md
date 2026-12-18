@@ -1,0 +1,6 @@
+# 059 · "a fixed-sign simulator (each element leans the same way every step) models v0+5 S1 and brings k_sim to ≤ 10" (v0+41 calls F1, F2, F4)
+WHAT IT WAS: The fix proposed in v0+40 for the simulator's 585× miss on S1. Random signs add like √N, S1's real rounding leans one way and adds like N, so make the signs fixed.
+KILLED BY: v0+41's runs. Fixed signs bring S1 only to 223× (k_sim still 1000), and fixed-sign simulation covers just 23 of the 33 outside-law direct verdicts at k = 1000 (v0+18 E1: 4.6e6×), where random signs had covered all 33 at k = 100.
+CAUSE: The √N-versus-N diagnosis was about the SUM of errors. But no magnitude nudge of size ε·(1 + ‖H‖·Δt) reaches S1 in any sign arrangement (random 585, plus 600, fixed 223); the per-step error itself is too small. And a fixed pattern repeats the same kick every call, so it can't shake a jumpy reading across its jump.
+REPLACED BY: both modes kept, each where it works (random for the jumpy expm family, fixed as a conservative bound for smooth law cases), and the gap hypothesis named for S1.
+WHY IT'S KEPT: The diagnosis (correlation) was right in Lean (L143) and wrong as the explanation of this case. A true theorem can still be the wrong cause.

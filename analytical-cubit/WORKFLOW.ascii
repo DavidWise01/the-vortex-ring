@@ -510,3 +510,16 @@ SCOREBOARD v0+40: caught by a control 3 (the ladder killed the shape rule; S1 ki
            · caught by me 1 (the simulator couldn't reach the law class: flagged before calibrating) · retracted LIT 0 · DEAD calls 2 (S1, S2) + one definition (057)
 The board cannot see: correlated rounding anywhere the simulator was used (random signs give √N), the six law cases it can't reach,
 and v20, v10, v6b at 32x.
+
+v0+41 (2026-12-18) · sign modes · K1 bracketed · biased errors in Lean
+T299 flag      ~~> "same way" read two ways: plus (a rescale) and fixed (a ± pattern reused every step) ~~> fixed decides
+T300 caught    ~~> the seeded pattern for a 2-element state came out all +1 = plus ~~> forced mixed signs, before any run
+T301 fixed     ~~> v5 S1 585 → 223 ~~> k_sim still 1000 ~~> covers only 23 of 33 at k = 1000                          F1 F2 F4 DEAD ~~> 059
+T302 plus      ~~> moves S1 0.37 of fixed: not blind (the norm weighting varies along the sweep)                        F3 DEAD ~~> 060
+T303 phase     ~~> [nobody asked] frequency-error hypothesis ~~> S1 254 ~~> dead the same turn                         061
+T304 size      ~~> four shapes of nudge, all 200–600× short ~~> the per-step SIZE is wrong for S1 ~~> next: eigen-gap (AMBER)
+T305 fill      ~~> K1 flips in (300, 500] (1.67×), linear stake, edge ≈ 317 · W1 never flips (max 0.83)                   E1 E2 LIT
+T306 Lean      ~~> Biased.sum_ge / sum_le / exact ~~> KB42 2/2                                                         L143–L145
+SCOREBOARD v0+41: caught by a control 4 (fixed, plus and phase runs killed three ideas; the known input caught the all-+1 pattern)
+           · caught by me 0 · retracted LIT 0 · DEAD calls 4 (F1–F4) + two working hypotheses (060's reason, 061)
+The board cannot see: why S1's per-step error is 200–600× rounding size (the eigen-gap read is unrun), and v20, v10, v6b at 32x.

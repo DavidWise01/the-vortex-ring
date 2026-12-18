@@ -1392,3 +1392,27 @@ theorem gt_below (x t c d : Int) (hd : d = t - x) (hc : c < d) : ¬ (x + c > t) 
 /-- the bound is tight: a change exactly the distance lands on the threshold, and [x ≥ t] flips there -/
 theorem tight : ¬ ((10 : Int) ≥ 12) ∧ ((10 : Int) + 2 ≥ 12) := by decide
 end Jump
+
+/-! v0+41 · biased errors add linearly (L143, L144). If every one of N step errors is at least e in the same direction, their sum is
+at least N·e: no cancellation is available. The matching upper bound holds for any signs: each at most e in size gives a sum at
+most N·e. So N·e is both the ceiling for any errors and the floor for biased ones, and a √N bound can only describe errors whose signs
+cancel (KnownBad42). Errors here are natural numbers (one sign) for the floor, integers for the ceiling. -/
+namespace Biased
+/-- L143: each error ≥ e ⇒ the sum ≥ N·e (N = the list's length) -/
+theorem sum_ge : ∀ (l : List Nat) (e : Nat), (∀ x ∈ l, e ≤ x) → l.length * e ≤ l.sum
+  | [], _, _ => by simp
+  | x :: xs, e, h => by
+    have hx : e ≤ x := h x (by simp)
+    have ih := sum_ge xs e (fun y hy => h y (by simp [hy]))
+    simp only [List.length_cons, List.sum_cons, Nat.succ_mul]; omega
+/-- L144: each error ≤ e in size ⇒ |sum| ≤ N·e, for any signs (stated on the natural-number sizes) -/
+theorem sum_le : ∀ (l : List Nat) (e : Nat), (∀ x ∈ l, x ≤ e) → l.sum ≤ l.length * e
+  | [], _, _ => by simp
+  | x :: xs, e, h => by
+    have hx : x ≤ e := h x (by simp)
+    have ih := sum_le xs e (fun y hy => h y (by simp [hy]))
+    simp only [List.length_cons, List.sum_cons, Nat.succ_mul]; omega
+/-- so for biased errors of exactly e, the sum is exactly N·e: both bounds meet -/
+theorem exact (l : List Nat) (e : Nat) (h : ∀ x ∈ l, x = e) : l.sum = l.length * e :=
+  Nat.le_antisymm (sum_le l e (fun x hx => Nat.le_of_eq (h x hx))) (sum_ge l e (fun x hx => Nat.le_of_eq (h x hx).symm))
+end Biased
