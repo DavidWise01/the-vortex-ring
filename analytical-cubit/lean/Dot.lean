@@ -1377,3 +1377,18 @@ theorem compose (κ₁ κ₂ e dP d₁ d₂ : Nat) (hP : dP ≤ e) (h₁ : d₁ 
 /-- and a reading with κ = 1 changes nothing: the bound on P is the bound on the answer -/
 theorem kappa_one (e dP dOp : Nat) (hP : dP ≤ e) (hOp : dOp ≤ 1 * dP) : dOp ≤ e := by omega
 end Conditioning
+
+/-! v0+40 · a threshold reading is safe when its distance to the threshold exceeds the nudge (L140, L141). A reading that jumps
+(a window start, a rounding, a pass/fail) has no slope to bound; what bounds it is how far the input sits from the jump. If that
+distance is larger than any nudge, the reading can't change. A reading that didn't move under a small nudge says nothing about a
+bigger one (KnownBad41). In ℤ. -/
+namespace Jump
+/-- L140: r(x) = [x ≥ t]. With d the distance from x to t, a change toward the threshold smaller than d keeps the reading -/
+theorem ge_above (x t c d : Int) (hd : d = x - t) (hc : -d < c) : x + c ≥ t := by omega
+theorem ge_below (x t c d : Int) (hd : d = t - x) (hc : c < d) : ¬ (x + c ≥ t) := by omega
+/-- L141: the strict reading r(x) = [x > t], same guarantee (the first draft concluded a tautology; the linter caught it) -/
+theorem gt_above (x t c d : Int) (hd : d = x - t) (hc : -d < c) : x + c > t := by omega
+theorem gt_below (x t c d : Int) (hd : d = t - x) (hc : c < d) : ¬ (x + c > t) := by omega
+/-- the bound is tight: a change exactly the distance lands on the threshold, and [x ≥ t] flips there -/
+theorem tight : ¬ ((10 : Int) ≥ 12) ∧ ((10 : Int) + 2 ≥ 12) := by decide
+end Jump

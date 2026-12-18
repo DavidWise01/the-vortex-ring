@@ -444,6 +444,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+39: screen table, checked by gate line 4an"
+  },
+  {
+   "file": "jump-sim-v0p40\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+40: the jump ladder and the simulator's law-class calibration, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

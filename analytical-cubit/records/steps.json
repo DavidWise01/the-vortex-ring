@@ -402,6 +402,12 @@
    "nper": "n/a",
    "scorer": "scripts/drift_screen.py",
    "status": "checked by gate line 4an"
+  },
+  "jump-sim-v0p40.json": {
+   "step": "1x ladder (c = 1 \u2026 1e5); law cases at their own R (1 or 32)",
+   "nper": "each scorer's default (x 32 where R = 32)",
+   "scorer": "scripts/jump_sim.py --build (sim/nudge_site)",
+   "status": "built once; gate line 4at prints it"
   }
  }
 }

@@ -92,6 +92,8 @@ kbo39=$(LEAN_PATH=$PWD lean KnownBad39.lean 2>&1); kb39=$(grep -c ': error' <<<"
 echo "2am known-bad v0+38 (a bound on steps alone covers one long leap): errors=$kb39 by-decide=$kd39 (must be 2 and 2)"; [ "$kb39" = 2 ] && [ "$kd39" = 2 ] || fail=1   # v0+38
 kbo40=$(LEAN_PATH=$PWD lean KnownBad40.lean 2>&1); kb40=$(grep -c ': error' <<<"$kbo40"); kd40=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo40")
 echo "2an known-bad v0+39 (a small error in P means a small error in every answer): errors=$kb40 by-decide=$kd40 (must be 2 and 2)"; [ "$kb40" = 2 ] && [ "$kd40" = 2 ] || fail=1   # v0+39
+kbo41=$(LEAN_PATH=$PWD lean KnownBad41.lean 2>&1); kb41=$(grep -c ': error' <<<"$kbo41"); kd41=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo41")
+echo "2ao known-bad v0+40 (a reading that held under a small nudge holds under a bigger one): errors=$kb41 by-decide=$kd41 (must be 2 and 2)"; [ "$kb41" = 2 ] && [ "$kd41" = 2 ] || fail=1   # v0+40
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -150,6 +152,7 @@ echo "4ap numpy SIMD dispatch as a second way for v0+21b S2/S3 (v0+36):"; kv=$(p
 echo "4aq variant-verdict rule and the long-double sweep (v0+37):"; vv=$(python3 ../scripts/variant_verdict.py --self-test; python3 ../scripts/variant_verdict.py; python3 ../scripts/ldx_sweep.py --self-test; python3 ../scripts/ldx_sweep.py); sed 's/^/   /' <<<"$vv"; grep -q "VARIANT VERDICT SELF-TEST.*PASS" <<<"$vv" && grep -q "LDX SWEEP SELF-TEST.*PASS" <<<"$vv" && grep -q "LDX SWEEP 1x: .* flipped 0 " <<<"$vv" || fail=1   # v0+37
 echo "4ar leap norms and the 32x long-double sweep (v0+38):"; nr=$(python3 ../scripts/norms.py --self-test; python3 ../scripts/norms.py; LDX_OUT=ldx-sweep-v0p38.json python3 ../scripts/ldx_sweep.py); sed 's/^/   /' <<<"$nr"; grep -q "NORMS SELF-TEST.*PASS" <<<"$nr" && grep -q "LDX SWEEP 32x: .* flipped 0 " <<<"$nr" || fail=1   # v0+38
 echo "4as operand sensitivity κ and simulated round-off (v0+39):"; kp=$(python3 ../scripts/kappa_sweep.py --self-test; python3 ../scripts/kappa_sweep.py; LDX_OUT=ldx-sweep-v0p39.json python3 ../scripts/ldx_sweep.py); sed 's/^/   /' <<<"$kp"; grep -q "KAPPA SELF-TEST.*PASS" <<<"$kp" && grep -q "κ-bound covers 33 " <<<"$kp" && grep -q "LDX SWEEP 32x: .* flipped 0 " <<<"$kp" || fail=1   # v0+39
+echo "4at jump distances and the calibrated simulator (v0+40):"; js=$(python3 ../scripts/jump_sim.py --self-test; python3 ../scripts/jump_sim.py); sed 's/^/   /' <<<"$js"; grep -q "JUMP/SIM SELF-TEST.*PASS" <<<"$js" && grep -q "flipped at c = 1: none" <<<"$js" && grep -q "covers 33 of 33" <<<"$js" || fail=1   # v0+40
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "

@@ -496,3 +496,17 @@ SCOREBOARD v0+39: caught by a control 3 (the nudge's δ = 0 identity; the refine
            · caught by me 1 (the picture's exponent slip was 3 rows, not 1) · retracted LIT 0 · DEAD calls 1 (K1) + one flag (056)
 The board cannot see: κ for the 25 direct verdicts the nudge didn't move (κ = 0 says "insensitive to expm", not "insensitive"),
 the 23% of κ that isn't linear (a jump is not a slope), and v20, v10, v6b at 32x.
+
+v0+40 (2026-12-18) · jump distances · the simulator calibrated · threshold Lean
+T291 flag      ~~> the simulator nudged only expm; the law class steps through dot5 ~~> dot5.step nudged too (δ = 0 still bit-identical)
+T292 ladder    ~~> c·ε·(1 + ‖A‖) for c = 1 … 1e5 on the 10 scorers holding the 19 jumping verdicts
+T293 rule      ~~> the shape rule called E1, C5 "never crossed" though they sit in the jumpy regime at c = 1 ~~> DEAD ~~> 057 ~~> verdict-level c_flip
+T294 jumps     ~~> 19 of 19 safe: earliest flip at c = 1000 (v17 K1) ~~> closest: v16 W1 0.83 toward at c = 100                 J1–J4 LIT
+T295 calibrate ~~> law cases at their own R: 6 of 12 reached (v0 closed forms and v21b S2/S3 not) ~~> S1 call DEAD
+T296 k_sim     ~~> v5 S1 585× its simulation ~~> k_sim = 1000 ~~> S2 DEAD ~~> 058 ~~> random signs give √N, S1 leans one way (N)
+T297 cover     ~~> k_sim covers 33 of 33; k = 100 covers 33 too                                                           S3 LIT
+T298 Lean      ~~> Jump.ge/gt_above/below (distance d named) ~~> the linter caught a tautology in gt_above ~~> KB41 2/2           L140–L142
+SCOREBOARD v0+40: caught by a control 3 (the ladder killed the shape rule; S1 killed k ≤ 100; the linter caught a tautological theorem)
+           · caught by me 1 (the simulator couldn't reach the law class: flagged before calibrating) · retracted LIT 0 · DEAD calls 2 (S1, S2) + one definition (057)
+The board cannot see: correlated rounding anywhere the simulator was used (random signs give √N), the six law cases it can't reach,
+and v20, v10, v6b at 32x.
