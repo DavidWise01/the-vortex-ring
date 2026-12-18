@@ -1,0 +1,6 @@
+# 054 · "the law class is the small-step family" (v0+37 tombstone 052's CAUSE line; ad #536: "all twelve came from programs that take many small steps")
+WHAT IT WAS: The explanation for why k = 10 held on 12 measured drifts and failed on the expm family. The law-class scorers take small steps, so ε·N fits them; the expm scorers take one big leap, so it doesn't.
+KILLED BY: v0+38's norm log (sim/norm_site, one instrumented 1x run per scorer). dot5's single-step leap ‖H‖·Δt reaches 2.6e6 in v0+8, v0+9 and v0+10 and 6.3e5 in v0+5, the scorer whose S1 pins k. The expm family's leaps (1e7 to 4e7) are only about 4 to 16 times larger.
+CAUSE: The story was inferred from the code's shape (dot5 "steps", the others call expm) and not measured. Big leaps exist on both sides of the line.
+REPLACED BY: the measured norms (records/norms-v0p38.json) in a two-term bound, and the finding that even with them the direct class stays outside by up to 1.25e6×. What separates the classes is how strongly each OPERAND amplifies a small error in P, not leap size.
+WHY IT'S KEPT: It went out in an advertisement. A false explanation for a true result gets repeated more than a false result does, because nothing downstream checks it.

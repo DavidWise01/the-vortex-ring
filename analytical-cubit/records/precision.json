@@ -396,6 +396,30 @@
    "path": ".",
    "class": "exact",
    "why": "v0+37: screen table, checked by gate line 4an"
+  },
+  {
+   "file": "norms-v0p38\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+38: largest leap norm per scorer, one instrumented run each"
+  },
+  {
+   "file": "ldx-sweep-v0p38\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+38: the direct class at 32x, double vs long double"
+  },
+  {
+   "file": "drift-inputs-v0p38\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+38: screen inputs"
+  },
+  {
+   "file": "drift-screen-v0p38\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+38: screen table, checked by gate line 4an"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

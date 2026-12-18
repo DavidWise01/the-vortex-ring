@@ -8,11 +8,13 @@
   --self-test   an uncovered measured drift must FAIL the calibration; a planted at-risk row must be flagged"""
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records")
-VER = "v0p37"   # v0+37: the direct (long-double) class, the variant-verdict rule, v0+32's free gaps; v0+36's files stay as they were
+VER = "v0p38"   # v0+38: the two-term bound k·ε·(N + ‖A‖)·scale (norms-v0p38.json); v0+37's files stay as they were
 T_STEP, EPS, EPS_LD = 2e-6, 1.11e-16, 1.08e-19
 def bound(row, R, k):
+    """v0+38: two error laws. ε·N for N steps (N from run time) plus ε·‖A‖ for the largest single leap (row["norm"], measured once at 1x and
+    used unchanged at every R: refinement can only shrink a leap, so this overstates B at 32x, which errs toward covering, not flagging)."""
     N = R * row["t1"] / T_STEP; e = EPS_LD if row.get("long_double") else EPS
-    return k * e * N * max(abs(row["value"]), abs(row["bar"]), 1.0)
+    return k * e * (N + row.get("norm", 0.0)) * max(abs(row["value"]), abs(row["bar"]), 1.0)
 def exact(row):
     """v0+35: exact by construction. Slack exactly 0 (an input or integer on its bar), both value and bar integers, or a value that is an
     integer to within 4 ulp with a bar within 1e-6 of that integer (a check against 1 or 0 from the other side). Listed, not flagged."""
@@ -33,7 +35,7 @@ def screen(inp):
         b1, b32 = bound(r, 1, k), bound(r, 32, k); zero = abs(r["value"]) <= r["bar"] <= 1e-6; ex = exact(r)
         if r["scorer"] in DS:   # v0+37: the bound law does not apply (norm-scaled expm error); the verdict is measured instead
             d1, d32 = D.get((r["scorer"], r["tag"], 1)), D.get((r["scorer"], r["tag"], 32))
-            ok = lambda d: d is not None and not d["flipped"] and d["stake"] < STAKE_MAX
+            ok = lambda d: d is not None and not d["flipped"] and d.get("stake_toward", d["stake"]) < STAKE_MAX   # v0+38: toward the bar only
             out.append(dict(scorer=r["scorer"], tag=r["tag"], value=r["value"], bar=r["bar"], slack=r["slack"], B1=b1, B32=b32, risk1=False, risk32=False, zero_check=zero, exact=ex,
                             cleared_by=None, direct=True, d1=d1, d32=d32, direct_ok1=ex or ok(d1), direct_ok32=ex or ok(d32), outside_law=bool(d1 and d1["drift"] > b1)))
             continue
@@ -108,6 +110,9 @@ if __name__ == "__main__":
         # v0+37: v0+32's survey (tests/ld_gap_v0p32.py, long double at 32x) left three nonzero gaps the screen never used; two new families
         measured += [dict(scorer="run_calls_v3", tag="R2", R=32, drift=2.030e-15), dict(scorer="run_calls_v3", tag="R4", R=32, drift=1.554e-14), dict(scorer="run_calls_v4", tag="F4", R=32, drift=7.390e-16)]
         direct = json.load(open(os.path.join(REC, "ldx-sweep-v0p37.json")))["rows"]
+        NRM = json.load(open(os.path.join(REC, "norms-v0p38.json")))["scorers"]
+        for r in rows + extra: r["norm"] = NRM.get(r["scorer"], {}).get("norm", 0.0)
+        if os.path.exists(os.path.join(REC, "ldx-sweep-v0p38.json")): direct = direct + json.load(open(os.path.join(REC, "ldx-sweep-v0p38.json")))["rows"]
         json.dump(dict(rows=rows, direct=direct, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared, reopened=reopened),
                   open(os.path.join(REC, f"drift-inputs-{VER}.json"), "w"), indent=1)
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I)
@@ -123,6 +128,11 @@ if __name__ == "__main__":
         r2 = dict(r, tag="u"); b1 = bound(r, 32, 1); b2 = bound(r2, 32, 1)
         ok = ok and calibrate([r, r2], [dict(scorer="x", tag="t", R=32, drift=0.1 * b1), dict(scorer="x", tag="u", R=32, drift=1.9 * b2)]) == 10
         # v0+36 G1: a cleared row whose slack is 0.5% of its bar must be caught
+        # v0+38 N6 / KnownBad39 in code: a drift of 0.5·ε·‖A‖ from one leap (A = 1e6) over a 1-step run is NOT covered by the step term alone, and IS
+        # covered once the leap term is in; and a planted law-class drift above the two-term bound makes calibration refuse every k up to 1000
+        lr = dict(r, scorer="x", tag="leap", t1=T_STEP, value=0.0, bar=1.0, slack=1.0, norm=0.0); d = 0.5 * EPS * 1e6
+        ok = ok and bound(lr, 1, 1) < d and bound(dict(lr, norm=1e6), 1, 1) >= d
+        ok = ok and calibrate([dict(lr, norm=1e6)], [dict(scorer="x", tag="leap", R=1, drift=1e4 * bound(dict(lr, norm=1e6), 1, 1))]) is None
         # v0+37: a directly measured verdict with stake 0.2 must stay open; one at 0.01 is cleared; a flip is reported
         dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=[dict(scorer="x", tag="t", R=32, drift=0.0)], measured_rows=[r], cleared={},
                                   direct=[dict(scorer="y", tag="d", R=1, drift=0.1, stake=0.2, flipped=False)]))
@@ -133,7 +143,7 @@ if __name__ == "__main__":
         ok = ok and g1([dict(scorer="x", tag="t", slack=0.005, bar=1.0, cleared_by="planted", exact=False)]) == ["x:t"] and g1([dict(scorer="x", tag="t", slack=0.02, bar=1.0, cleared_by="ok", exact=False)]) == []
         ok = ok and not exact(dict(value=1.0, bar=0.9, slack=0.1)) and exact(dict(value=1.0, bar=1 - 1e-12, slack=1e-12)) and exact(dict(value=6.0, bar=6.0, slack=0.0))   # v0+35 E3
         ok = ok and not exact(dict(value=4.4e-16, bar=1e-12, slack=1e-12))   # a zero check is not exact
-        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--check"]:
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I); S = summary(k, out, ratios, I.get("reopened"))
         stored = json.load(open(os.path.join(REC, f"drift-screen-{VER}.json")))

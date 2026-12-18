@@ -1,0 +1,237 @@
+{
+ "note": "v0+38: largest single-leap norm per scorer, one instrumented 1x run each (sim/norm_site, scripts/norm_sweep.sh). expm: 1-norm of the argument; dot5: \u2016H\u2016\u2081\u00b7|dt|. Closed-form phases (exp(\u2212i\u03c9t) written out) are not captured.",
+ "scorers": {
+  "precision_probe": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 68190,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls": {
+   "norm": 0.0,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v1": {
+   "norm": 628540.6748648665,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628540.6748648665,
+   "dot5_n": 711988,
+   "procs": 1
+  },
+  "run_calls_v10": {
+   "norm": 2514162.699459466,
+   "expm_max": 6.291658438020934,
+   "expm_n": 37278,
+   "dot5_max": 2514162.699459466,
+   "dot5_n": 1476287,
+   "procs": 1
+  },
+  "run_calls_v11": {
+   "norm": 6.291658438020934,
+   "expm_max": 6.291658438020934,
+   "expm_n": 55633,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v12": {
+   "norm": 2434134.415188219,
+   "expm_max": 2434134.415188219,
+   "expm_n": 144652,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v13": {
+   "norm": 10085987.896502096,
+   "expm_max": 10085987.896502096,
+   "expm_n": 330667,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v14": {
+   "norm": 19805308.223528415,
+   "expm_max": 19805308.223528415,
+   "expm_n": 151687,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v15": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 89201,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v16": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 113370,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v17": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 75580,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v18": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 353370,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v19": {
+   "norm": 20235087.21641656,
+   "expm_max": 20235087.21641656,
+   "expm_n": 286760,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v2": {
+   "norm": 628583.8788458238,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628583.8788458238,
+   "dot5_n": 377527,
+   "procs": 1
+  },
+  "run_calls_v20": {
+   "norm": 40469280.19939124,
+   "expm_max": 40469280.19939124,
+   "expm_n": 1087260,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v21": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 1102760,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v21b": {
+   "norm": 9861968.097512223,
+   "expm_max": 9861968.097512223,
+   "expm_n": 96152,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 5
+  },
+  "run_calls_v3": {
+   "norm": 7.410116473038809,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 7.410116473038809,
+   "dot5_n": 143496,
+   "procs": 1
+  },
+  "run_calls_v30": {
+   "norm": 10117990.724929221,
+   "expm_max": 10117990.724929221,
+   "expm_n": 152686,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v31": {
+   "norm": 6.291658438020934,
+   "expm_max": 6.291658438020934,
+   "expm_n": 54345,
+   "dot5_max": 0.0,
+   "dot5_n": 0,
+   "procs": 1
+  },
+  "run_calls_v33": {
+   "norm": 628572.0907914025,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628572.0907914025,
+   "dot5_n": 143048,
+   "procs": 1
+  },
+  "run_calls_v4": {
+   "norm": 8.002701020393438,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 8.002701020393438,
+   "dot5_n": 411510,
+   "procs": 1
+  },
+  "run_calls_v4b": {
+   "norm": 200.0701806115784,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 200.0701806115784,
+   "dot5_n": 818928,
+   "procs": 1
+  },
+  "run_calls_v5": {
+   "norm": 628572.0907914025,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628572.0907914025,
+   "dot5_n": 356040,
+   "procs": 1
+  },
+  "run_calls_v6": {
+   "norm": 628543.8164575202,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628543.8164575202,
+   "dot5_n": 2179157,
+   "procs": 1
+  },
+  "run_calls_v6b": {
+   "norm": 628540.6748648665,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628540.6748648665,
+   "dot5_n": 4813203,
+   "procs": 1
+  },
+  "run_calls_v7": {
+   "norm": 628540.6748648665,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 628540.6748648665,
+   "dot5_n": 408102,
+   "procs": 1
+  },
+  "run_calls_v8": {
+   "norm": 2514508.3313071234,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 2514508.3313071234,
+   "dot5_n": 4320875,
+   "procs": 1
+  },
+  "run_calls_v9": {
+   "norm": 2629213.02451636,
+   "expm_max": 0.0,
+   "expm_n": 0,
+   "dot5_max": 2629213.02451636,
+   "dot5_n": 2304448,
+   "procs": 1
+  }
+ }
+}

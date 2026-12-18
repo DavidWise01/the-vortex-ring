@@ -7,7 +7,7 @@ step matrix gives scipy double expm a 3.6e-10 error against 40-digit mpmath), no
   ldx_sweep.py --build R DIR_D DIR_LDX [DIR_LDX ...]   (R = the refine the runs used)
   ldx_sweep.py --self-test                            KB: a planted flip and a planted stake ≥ 1 must be reported"""
 import os, sys, json, glob
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records"); OUT = os.path.join(REC, "ldx-sweep-v0p37.json")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records"); OUT = os.path.join(REC, os.environ.get("LDX_OUT", "ldx-sweep-v0p37.json"))   # v0+38: LDX_OUT names a new file so v0+37's stays frozen
 def compare(D, L, s):
     rows = []
     for t in D:
@@ -15,15 +15,19 @@ def compare(D, L, s):
         flips = [x.get("result") != y.get("result") for x, y in zip(D[t], L.get(t, []))]
         if not ops: continue
         st = [abs((y["a"] - y["b"]) - (x["a"] - x["b"])) / abs(x["a"] - x["b"]) for x, y in ops if x["a"] != x["b"]]
-        rows.append(dict(scorer=s, tag=t, drift=max(max(abs(x["a"] - y["a"]), abs(x["b"] - y["b"])) for x, y in ops), stake=max(st, default=0.0), flipped=any(flips)))
+        # v0+38: only the part of the change that moves (a − b) TOWARD zero can flip a comparison (Lean L128/L131); movement away is reported, not counted
+        tw = [max(0.0, -((y["a"] - y["b"]) - (x["a"] - x["b"])) * (1 if x["a"] > x["b"] else -1)) / abs(x["a"] - x["b"]) for x, y in ops if x["a"] != x["b"]]
+        rows.append(dict(scorer=s, tag=t, drift=max(max(abs(x["a"] - y["a"]), abs(x["b"] - y["b"])) for x, y in ops), stake=max(st, default=0.0), stake_toward=max(tw, default=0.0), flipped=any(flips)))
     return rows
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--self-test"]:
         D = {"T": [dict(op="Lt", a=1.0, b=2.0, numeric=True, result=True)]}
         f = compare(D, {"T": [dict(op="Lt", a=2.5, b=2.0, numeric=True, result=False)]}, "x")[0]
-        ok = f["flipped"] and f["stake"] >= 1 and not compare(D, D, "x")[0]["flipped"] and compare(D, D, "x")[0]["stake"] == 0
-        print("LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; identical run clean):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        ok = f["flipped"] and f["stake"] >= 1 and f["stake_toward"] >= 1 and not compare(D, D, "x")[0]["flipped"] and compare(D, D, "x")[0]["stake"] == 0
+        away = compare(D, {"T": [dict(op="Lt", a=0.0, b=2.0, numeric=True, result=True)]}, "x")[0]   # moved AWAY from the bar by the whole gap
+        ok = ok and away["stake"] >= 1 and away["stake_toward"] == 0 and not away["flipped"]
+        print("LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         R, dd, ldirs = int(a[1]), a[2], a[3:]; rows = []
         for d in ldirs:
@@ -35,5 +39,5 @@ if __name__ == "__main__":
         sys.exit(0)
     S = json.load(open(OUT))["rows"]
     for R in sorted({r["R"] for r in S}):
-        rr = [r for r in S if r["R"] == R]; top = max(rr, key=lambda r: r["stake"])
-        print(f"LDX SWEEP {R}x: {len(rr)} verdicts in {len({r['scorer'] for r in rr})} scorers · flipped {sum(r['flipped'] for r in rr)} · largest stake {top['stake']:.3e} ({top['scorer']}:{top['tag']})")
+        rr = [r for r in S if r["R"] == R]; top = max(rr, key=lambda r: r.get("stake_toward", r["stake"]))
+        print(f"LDX SWEEP {R}x: {len(rr)} verdicts in {len({r['scorer'] for r in rr})} scorers · flipped {sum(r['flipped'] for r in rr)} · largest stake toward the bar {top.get('stake_toward', top['stake']):.3e} ({top['scorer']}:{top['tag']}) · largest either way {max(r['stake'] for r in rr):.3e}")

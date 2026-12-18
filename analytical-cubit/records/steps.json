@@ -354,6 +354,30 @@
    "nper": "n/a",
    "scorer": "scripts/drift_screen.py",
    "status": "checked by gate line 4an"
+  },
+  "norms-v0p38.json": {
+   "step": "each scorer's default at 1x",
+   "nper": "each scorer's default",
+   "scorer": "scripts/norm_sweep.sh + sim/norm_site",
+   "status": "built once; gate line 4ar prints it"
+  },
+  "ldx-sweep-v0p38.json": {
+   "step": "CUBIT_REFINE=32",
+   "nper": "each scorer's default x 32",
+   "scorer": "scripts/ldx_sweep.py --build (LDX_OUT)",
+   "status": "built once from margins records; gate line 4ar prints it"
+  },
+  "drift-inputs-v0p38.json": {
+   "step": "1x records (v0+25 \u2026 v0+33); run times at 1x",
+   "nper": "each scorer's default",
+   "scorer": "scripts/drift_screen.py --build",
+   "status": "built once"
+  },
+  "drift-screen-v0p38.json": {
+   "step": "derived from drift-inputs-v0p38.json",
+   "nper": "n/a",
+   "scorer": "scripts/drift_screen.py",
+   "status": "checked by gate line 4an"
   }
  }
 }

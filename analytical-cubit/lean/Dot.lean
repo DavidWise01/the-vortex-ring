@@ -1348,3 +1348,18 @@ theorem carries_below (bar s v' c : Int) (hv : bar - v' ≥ s) (hc : c < s) : v'
 /-- the general form: whatever the variant's own slack s', it is safe under changes smaller than min(s, s'); s' ≥ s is what makes min = s -/
 theorem safe_under_min (bar s s' v' c : Int) (hv : v' - bar ≥ s') (hc : -(min s s') < c) : v' + c > bar := by omega
 end VariantVerdict
+
+/-! v0+38 · two error laws in one bound (L134, L135). Round-off has a step part (about ε per step, N steps) and a leap part (about ε·‖A‖
+for one long evolution). If one factor k covers each part on its own, it covers their sum against the two-term bound k·(N + A). And the
+two-term bound never undercuts either one-term bound, so adding the term can only un-flag, never hide, a covered case. A bound on steps
+alone says nothing about a long leap (KnownBad39). Units: multiples of ε, in ℕ. -/
+namespace TwoLaws
+/-- L134: each part covered ⇒ the sum is covered by the two-term bound -/
+theorem covers_sum (k N A d₁ d₂ : Nat) (h₁ : d₁ ≤ k * N) (h₂ : d₂ ≤ k * A) : d₁ + d₂ ≤ k * (N + A) := by
+  rw [Nat.mul_add]; omega
+/-- L135: the two-term bound dominates each one-term bound -/
+theorem dominates (k N A : Nat) : k * N ≤ k * (N + A) ∧ k * A ≤ k * (N + A) :=
+  ⟨Nat.mul_le_mul_left k (Nat.le_add_right N A), Nat.mul_le_mul_left k (Nat.le_add_left A N)⟩
+/-- and the leap part alone can dwarf the step part: one leap of size A ≫ N needs the A term -/
+theorem leap_needs_its_term : ¬ (500 ≤ 10 * 1) ∧ 500 ≤ 10 * (1 + 1000) := by decide
+end TwoLaws

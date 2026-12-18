@@ -464,3 +464,20 @@ SCOREBOARD v0+37: caught by a control 3 (the calls caught S3's recorded false; t
            margins_some.sh comment swallowing the copy) · retracted LIT 0 · DEAD calls 1 (K1)
 The board cannot see: the 32x behaviour of 105 direct-class verdicts (only v18 was run at 32x), and whether dot5's scorers also call
 scipy expm with a large norm somewhere outside the stepper. The LD switch and the LDX patch were never run together on them.
+
+v0+38 (2026-12-17) · leap norms · the two-term bound · the direct class at 32x
+T271 flag      ~~> rec 1 half right: for v18, ε·N ≈ ε·‖A‖, so the norm term can't close a 10⁵ miss ~~> predicted in the calls
+T272 norms     ~~> one instrumented 1x run per scorer (expm 1-norm; dot5 ‖H‖·Δt) ~~> 29 logged ~~> v20 4e7 … v11 6.3   N1 LIT
+T273 dot5      ~~> dot5 leaps reach 2.6e6 (v8 v9 v10), 6.3e5 (v5, which pins k) ~~> "small-step family" was never measured ~~> N2 DEAD ~~> 054, 052 corrected
+T274 refit     ~~> k·ε·(N + ‖A‖)·scale ~~> law class k = 10 ~~> 2 of 35 back inside ~~> one law for all needs k = 10⁷   N3 N4 N5 LIT ~~> 055
+T275 κ         ~~> what's left is the operand: v18 E5 turns 1.3e-9 in P into 1.75e-3 ~~> next: measure κ per verdict
+T276 32x       ~~> cheapest first, paired double/long double ~~> 10 scorers, 65 verdicts, 0 flips                 T1 LIT
+T277 toward    ~~> Z2's 32x stake 2.43 moved AWAY from its bar ~~> stake_toward (L128's rule, in code, with a KB) ~~> live max 0.067
+T278 S5        ~~> retired v15 S5 moves 0.771 toward its bar at 32x; its replacement v30 S5s 0.000 ~~> T2 DEAD on S5; v0+30's retirement gains a precision reason
+T279 cost      ~~> measured: 40–141 s of long double per 1x-second at 32x ~~> v6b ~1–3.6 h ~~> not run                  T3 LIT
+T280 Lean      ~~> TwoLaws.covers_sum / dominates / leap_needs_its_term ~~> KB39 2/2                                L134–L136
+T281 [nobody asked] my cost estimate doubled five ranges ~~> corrected in an appended line
+SCOREBOARD v0+38: caught by a control 3 (the norm log killed "small steps"; the refit killed the rejoin hope; the 32x sweep found S5)
+           · caught by me 3 (the hollow "logger off" known-bad; Z2's direction; my doubled cost ranges) · retracted LIT 0 · DEAD calls 2 (N2, T2)
+The board cannot see: 55 direct-class verdicts at 32x (v12 v13 v21 v20 v10 v6b not run), closed-form phases (exp(−iωt) written out, not logged),
+and κ: the operand amplification that actually separates the classes is inferred from one verdict, not measured across them.
