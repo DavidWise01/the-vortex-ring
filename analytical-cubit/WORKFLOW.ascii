@@ -538,3 +538,16 @@ T316 skipped   ~~> Rec 1's gap-scaled recalibration: conditional on 200–600, g
 SCOREBOARD v0+42: caught by a control 3 (the zero gap from its own first run; the referee self-test caught its too-small plant; the referee killed 061's inference)
            · caught by me 1 (G3's tautology, while writing the logger) · retracted LIT 0 · DEAD/hollow calls 1 (G3) · broken calls 1 (M1's exception)
 The board cannot see: why S1's drift grows faster than N per halving. The referee scored one step, the largest; S1 is the sum of 356,040 steps.
+
+v0+43 (2026-12-18) · the blind nudge · path at 40 digits · 1–32× sweep · gap cancels in Lean
+T317 flag      ~~> [nobody asked] reading the nudge code: it scales each element by (1 ± δ); S1 reads elements of size ~1e-3 ~~> blind (before any run)
+T318 path      ~~> 300 of 27,759 S1 steps at 40 digits ~~> per-step 2.8 units · blind 663× on the leak components                  C1 LIT
+T319 align     ~~> whole vector 0.011 (coin flips 0.006) · leak components 0.114 (coin flips 0.018)                            C2 LIT ~~> 065
+T320 sweep     ~~> real drift 1× → 32×: p 0.98 · relative fixed 223 · random 586 · floor 153 · normwise 70–80 (p 0.50)       P1 P2 LIT · N1 N2 DEAD ~~> 066
+T321 eig       ~~> [nobody asked] eigenvalue nudge, calls appended before the run ~~> 1,040× short, p 0.61                    E1 E2 DEAD ~~> 067
+T322 closure   ~~> measured leak error through the slope fit ≤ 9.5e-10 · real 1× 5.0e-10 (0.53 of the bound)                AMBER (1 run of 8)
+T323 loo       ~~> leave-one-out: 5/6, the miss is S1; without S1, fixed needs k = 1                                         K1 LIT
+T324 Lean      ~~> Cancel.tilt_times_split (T·P ≤ η·S·D, no g) · instance g 1 and g 50 ~~> KB44 2/2                           L149–L151
+SCOREBOARD v0+43: caught by a control 3 (the sweep killed the normwise fix; the eigenvalue run killed its own call; the path check killed 065)
+           · caught by me 1 (the blind nudge, read from the code before any run) · retracted LIT 0 · DEAD calls 4 (N1 N2 E1 E2)
+The board cannot see: the other seven S1 runs' leak errors (the closure is one run of eight), and a simulator that reproduces S1 at all.

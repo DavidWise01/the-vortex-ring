@@ -462,6 +462,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+42: mode named per verdict, eigen-gap log and 40-digit referee, built once"
+  },
+  {
+   "file": "blind-v0p43\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+43: path check, 1-32x S1 sweep, simulator modes, leave-one-out, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

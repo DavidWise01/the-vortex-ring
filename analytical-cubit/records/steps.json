@@ -420,6 +420,12 @@
    "nper": "each scorer's default",
    "scorer": "scripts/mode_policy.py --build (sim/norm_site with CUBIT_GAPLOG=1; tests/referee_v0p42.py)",
    "status": "built once; gate line 4av prints it"
+  },
+  "blind-v0p43.json": {
+   "step": "S1 alone at 1, 2, 4, 8, 16, 32x; path check at 1x (300 of 27,759 steps at 40 digits)",
+   "nper": "v0+5's S1 defaults (dt 0.002 A, 0.001 C) / refine",
+   "scorer": "scripts/blind_sweep.py --build (tests/s1_only_v0p43.py, tests/path_referee_v0p43.py, sim/nudge_site)",
+   "status": "built once; gate line 4aw prints it"
   }
  }
 }

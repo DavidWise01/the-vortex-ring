@@ -98,6 +98,8 @@ kbo42=$(LEAN_PATH=$PWD lean KnownBad42.lean 2>&1); kb42=$(grep -c ': error' <<<"
 echo "2ap known-bad v0+41 (random signs bound biased rounding): errors=$kb42 by-decide=$kd42 (must be 2 and 2)"; [ "$kb42" = 2 ] && [ "$kd42" = 2 ] || fail=1   # v0+41
 kbo43=$(LEAN_PATH=$PWD lean KnownBad43.lean 2>&1); kb43=$(grep -c ': error' <<<"$kbo43"); kd43=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo43")
 echo "2aq known-bad v0+42 (an eigenvector's error is at most the matrix's error): errors=$kb43 by-decide=$kd43 (must be 2 and 2)"; [ "$kb43" = 2 ] && [ "$kd43" = 2 ] || fail=1   # v0+42
+kbo44=$(LEAN_PATH=$PWD lean KnownBad44.lean 2>&1); kb44=$(grep -c ': error' <<<"$kbo44"); kd44=$(grep -c 'Tactic `decide` proved that the proposition' <<<"$kbo44")
+echo "2ar known-bad v0+43 (a small gap makes the propagator's error large): errors=$kb44 by-decide=$kd44 (must be 2 and 2)"; [ "$kb44" = 2 ] && [ "$kd44" = 2 ] || fail=1   # v0+43
 src_ax=$(grep -cE '^\s*(private\s+|protected\s+)?axiom\b' Dot.lean); echo "3a axiom lines in source: $src_ax (must be 0)"; [ "$src_ax" = 0 ] || fail=1
 cat > /tmp/ax_$$.lean <<'LEAN'
 import Lean
@@ -159,6 +161,7 @@ echo "4as operand sensitivity κ and simulated round-off (v0+39):"; kp=$(python3
 echo "4at jump distances and the calibrated simulator (v0+40):"; js=$(python3 ../scripts/jump_sim.py --self-test; python3 ../scripts/jump_sim.py); sed 's/^/   /' <<<"$js"; grep -q "JUMP/SIM SELF-TEST.*PASS" <<<"$js" && grep -q "flipped at c = 1: none" <<<"$js" && grep -q "covers 33 of 33" <<<"$js" || fail=1   # v0+40
 echo "4au simulator sign modes and the ladder fill (v0+41):"; sm=$(python3 ../scripts/sign_modes.py --self-test; python3 ../scripts/sign_modes.py); sed 's/^/   /' <<<"$sm"; grep -q "SIGN MODES SELF-TEST.*PASS" <<<"$sm" && grep -q "flips in (300, 500\]" <<<"$sm" || fail=1   # v0+41
 echo "4av which simulator mode clears which verdict; eigen-gap; referee (v0+42):"; mp=$(python3 ../scripts/mode_policy.py --self-test; python3 ../scripts/mode_policy.py); sed 's/^/   /' <<<"$mp"; grep -q "MODE POLICY SELF-TEST.*PASS" <<<"$mp" && grep -q "not cleared by their named mode: none" <<<"$mp" || fail=1   # v0+42
+echo "4aw the blind nudge: S1 path at 40 digits, 1-32x sweep, leave-one-out (v0+43):"; bs=$(python3 ../scripts/blind_sweep.py --self-test; python3 ../scripts/blind_sweep.py); sed 's/^/   /' <<<"$bs"; grep -q "BLIND SWEEP SELF-TEST.*PASS" <<<"$bs" && grep -q "leave-one-out (fixed): covered 5/6 · missed: v5 S1" <<<"$bs" || fail=1   # v0+43
 echo "4ac every results file carries its ramp step (v0+22):"; lab=$(python3 ../scripts/check_clean.py --labels; python3 ../scripts/check_clean.py --self-test-labels | tail -1); rcl=$?; sed 's/^/   /' <<<"$lab"; grep -q "LABELS: PASS" <<<"$lab" && grep -q "PASS (caught)" <<<"$lab" || fail=1   # v0+22
 echo "4ad the five-level producer is in the repo and reproduces the committed records exactly (v0+23):"
 for c5 in tr9:results-v0p14-five9 gentle:results-v0p15-five-gentle p3:results-v0p16-five; do cs=${c5%%:*}; rf=${c5#*:}; python3 ../tests/five_level.py $cs /tmp/f5_$$.json > /dev/null; if python3 -c "

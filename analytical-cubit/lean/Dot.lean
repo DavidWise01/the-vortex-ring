@@ -1429,3 +1429,17 @@ theorem tilt_le (η g T S : Nat) (hS : 0 < S) (h : η * T * T + g * T * S = η *
 /-- L147: a worked instance, η 4, g 6, tilt 1/2: the equation holds and 1/2 ≤ η/g = 2/3 -/
 theorem instance_4_6 : 4 * 1 * 1 + 6 * 1 * 2 = 4 * 2 * 2 ∧ 6 * 1 ≤ 4 * 2 := by decide
 end Tilt
+
+/-! v0+43 · the gap cancels in the propagator (L149, L150). A near pair with coupling η and gap g: the eigenvector tilts by at most
+η/g (Tilt.tilt_le: g·T ≤ η·S, tilt T/S), and the two levels' phases over one step split by at most g·Δt (P ≤ g·D, split P, step D).
+The propagator's error from the tilt is tilt × split, and the product is bounded by η·S·D, with NO g left: a small gap makes the arrow
+tip more but the two phases differ less, by exactly the same factor. In ℕ. -/
+namespace Cancel
+/-- L149: g·T ≤ η·S and P ≤ g·D ⇒ T·P ≤ η·S·D -/
+theorem tilt_times_split (η g T S P D : Nat) (h1 : g * T ≤ η * S) (h2 : P ≤ g * D) : T * P ≤ η * S * D :=
+  calc T * P ≤ T * (g * D) := Nat.mul_le_mul_left T h2
+    _ = g * T * D := by rw [← Nat.mul_assoc, Nat.mul_comm T g]
+    _ ≤ η * S * D := Nat.mul_le_mul_right D h1
+/-- L150: a tiny gap (g 1: tilt 3, split 1) and a big one (g 50: tilt 0, split 50) both land under the same η·S·D = 3·1·1 -/
+theorem small_and_big_gap : (1 * 3 ≤ 3 * 1 ∧ 1 ≤ 1 * 1 ∧ 3 * 1 ≤ 3 * 1 * 1) ∧ (50 * 0 ≤ 3 * 1 ∧ 50 ≤ 50 * 1 ∧ 0 * 50 ≤ 3 * 1 * 1) := by decide
+end Cancel

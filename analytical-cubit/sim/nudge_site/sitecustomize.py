@@ -22,7 +22,12 @@ if os.environ.get("CUBIT_NUDGE") is not None:
     # the same phase error every step (a frequency error), which a magnitude nudge (1 + δ·s) cannot produce.
     _PHASE = _MODE == "phase"
     if _PHASE: _MODE = "fixed"
-    def _apply(x, d, s): return x * np.exp(1j * d * s) if _PHASE else x * (1 + d * s)
+    # v0+43: CUBIT_NUDGE_ABS=1 makes the nudge NORMWISE: x + δ·‖x‖·s, the same absolute size in every element, as rounding in V·(…·V†ψ)
+    # produces. The relative form x·(1 + δ·s) is blind to small elements (a leak amplitude of 5e-4 gets 5e-4 of the error).
+    _ABS = os.environ.get("CUBIT_NUDGE_ABS") == "1"; _EIG = os.environ.get("CUBIT_NUDGE_EIG") == "1"
+    def _apply(x, d, s):
+        if _ABS: return x + d * float(np.linalg.norm(x)) * s
+        return x * np.exp(1j * d * s) if _PHASE else x * (1 + d * s)
     def expm_nudged(A, *a, **k):
         E = _e(A, *a, **k)
         if _d == 0.0: return E
@@ -42,6 +47,9 @@ if os.environ.get("CUBIT_NUDGE") is not None:
         if name == "dot5" and not getattr(m, "_nudged", False) and hasattr(m, "step"):
             _s = m.step
             def step_nudged(H, psi, dt, _s=_s):
+                if _EIG and _d != 0.0:   # v0+43: CUBIT_NUDGE_EIG=1 — the error goes into the eigenvalues: w + δ·‖H‖₁·s (s fixed per size)
+                    w, V = np.linalg.eigh(H); w = w + _d * float(np.max(np.sum(np.abs(np.asarray(H)), axis=-2))) * _signs(np.shape(w), 0)
+                    return V @ (np.exp(-1j * w * dt) * (V.conj().T @ psi))
                 out = _s(H, psi, dt)
                 if _d == 0.0: return out
                 _m5[0] += 1; s = _signs(np.shape(out), 10**9 + _m5[0])
