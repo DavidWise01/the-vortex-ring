@@ -1,3 +1,4 @@
 tests/.timing/
 tests/__pycache__/
 sim/__pycache__/
+__pycache__/
