@@ -63,3 +63,24 @@ On the leak components the real errors add 0.114 of fully in line (coin flips: 0
 
 ## Gate
 GATE v0+43: PASS · Dot.lean 0 errors 0 warnings · 2ar KB44 2/2 · 4aw self-test PASS, leave-one-out 5/6 (S1) · 233 verdicts identical · no number moved · 71 labelled · L149 L150 L151 LIT* → LIT
+
+## v0+43b · CI: the gate had been failing in CI since v0+35, and no job said so
+Found while recording this turn's CI run (50339300595, both jobs "success"). The previous run, 50327748393 (860f213), had failed both
+jobs, and reading its log showed a second, larger problem:
+- **Every CI run from v0+35 (b5ec8ad) through v0+43 (e0b336a) ends its gate in `GATE: FAIL`.** That's 17 runs. The cause in each is gate line
+  4ao (v0+35's precision ladder), which imports mpmath, and the workflow never installed it: `ModuleNotFoundError` twice per job. I diffed
+  every FAIL/Traceback line of CI's gate against the local gate (50339300595): **4ao is the only difference.** The verdict and value checks
+  (233 verdicts identical; no number moved) ran and passed in every one of those runs.
+- **Why no job failed:** the step ran `bash check.sh | tee /tmp/gate.log` with no pipefail, so the step's status was tee's (0). Only the
+  later check_clean steps could fail a job, and they did fail run 50327748393: four __pycache__ files I committed in 860f213 were rewritten
+  by the gate (byte compare). Already untracked in b9f6f12; acknowledged in ci_seen.json with that reason.
+- **Retracted:** every "CI … PASS" line in calls-v0p35 through calls-v0p42 (the v0+35b … v0+42b sections) and the CI line in v0+43's ad
+  ("CI 1"). What those runs did show: the jobs passed, the verdicts were identical, and no recorded number moved on 7 CPU models. What they did
+  not show: a passing gate. Line 4ao never ran in CI.
+- **Fixed (workflow):** mpmath==1.3.0 pinned in the install step; the gate step runs under `set -o pipefail`, with a known-bad (`false | tee`
+  must fail) and an explicit check that the log's last line is exactly `GATE: PASS`.
+- **Fixed (machines.py):** run 50327748393 had been logged as a CPU disagreement (AMD EPYC 9V74), which would have failed gate line 4af on a
+  false reason. A CLEAN failure that lists only __pycache__ files is now recorded as CACHE, neither a reproduction nor a disagreement.
+  Known-bad: one real record listed among cache files is still a disagreement. Self-test PASS; machines check 0 disagreements.
+- Scoreboard: caught by a person (me, reading a log for another reason), not by a control. The control that should have caught it was
+  the job status, and it was blind for the same reason the simulator was: it looked at the wrong number.

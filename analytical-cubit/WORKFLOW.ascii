@@ -551,3 +551,11 @@ T324 Lean      ~~> Cancel.tilt_times_split (T·P ≤ η·S·D, no g) · instance
 SCOREBOARD v0+43: caught by a control 3 (the sweep killed the normwise fix; the eigenvalue run killed its own call; the path check killed 065)
            · caught by me 1 (the blind nudge, read from the code before any run) · retracted LIT 0 · DEAD calls 4 (N1 N2 E1 E2)
 The board cannot see: the other seven S1 runs' leak errors (the closure is one run of eight), and a simulator that reproduces S1 at all.
+v0+43b · CI's gate had been failing since v0+35
+T325 caught    ~~> [nobody asked] reading the failed run 50327748393 (stray .pyc, CLEAN byte compare) ~~> its log says GATE: FAIL
+T326 history   ~~> 17 runs v0+35 → v0+43 end in GATE: FAIL · cause: 4ao imports mpmath, never installed · jobs "success": | tee, no pipefail
+T327 retract   ~~> RETRACTED: "CI PASS" in v0+35b … v0+42b and ad 542's "CI 1" ~~> what stands: verdicts identical, no number moved, 7 CPUs   068
+T328 fixed     ~~> mpmath pinned · pipefail + known-bad (false | tee must fail) · last line must be GATE: PASS
+T329 fixed     ~~> machines.py logged the .pyc failure as a CPU disagreement (would fail 4af) ~~> cache-only = CACHE · KB: one real record still counts
+SCOREBOARD v0+43b: caught by a control 0 · caught by me 1 (the 17 failing gates, by reading a log) · retracted LIT: 9 CI PASS lines (v0+35b … v0+42b, ad 542)
+The board cannot see: whether any other gate line is skipped or crashes in CI without setting fail. That's checkable only once CI prints GATE: PASS.

@@ -9,6 +9,11 @@ def classify(log):
     cpu = re.search(r"FINGERPRINT cpu: ([^·\n]+)", log); clean = re.search(r"CLEAN: (PASS|FAIL)[^\n]*?(\d+) tracked file\(s\) rewritten", log)
     rew = int(clean.group(2)) if clean else None
     if not clean and "CLEAN: FAIL" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement
+        # v0+43: unless every file it lists is compiled-Python cache (run 50327748393: four .pyc files committed by mistake). Those
+        # say nothing about the machine's arithmetic; recorded as clean="CACHE", neither a reproduction nor a disagreement.
+        listed = re.findall(r"(\S+): changed \(", log.split("CLEAN: FAIL", 1)[1].split("##[", 1)[0])
+        if listed and all("__pycache__/" in f for f in listed):
+            return dict(cpu=cpu.group(1).strip() if cpu else None, clean="CACHE", rewritten=None, pinned=True, reproduced=False, files=listed)
         return dict(cpu=re.search(r"FINGERPRINT cpu: ([^·\n]+)", log).group(1).strip() if cpu else None, clean="FAIL", rewritten=None,
                     pinned="NPY_ENABLE_CPU_FEATURES=X86_V3" in log and "OPENBLAS_CORETYPE=Haswell" in log, reproduced=False)
     pinned = "NPY_ENABLE_CPU_FEATURES=X86_V3" in log and "OPENBLAS_CORETYPE=Haswell" in log   # v0+24b: both pins
@@ -26,7 +31,11 @@ if "--self-test" in sys.argv:
     good = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: PASS (0 tracked file(s) rewritten, all equal by value)")
     bad = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: PASS (1 tracked file(s) rewritten, all equal by value)")
     fail = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: FAIL, the gate changed tracked records:")
-    ok = good["reproduced"] and not bad["reproduced"] and fail["clean"] == "FAIL" and not fail["reproduced"]; print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    H = "FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: FAIL, the gate changed tracked records:\n"
+    cache = classify(H + "   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)")
+    mixed = classify(H + "   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\n   analytical-cubit/records/results-v0p7.json: changed (value)")   # v0+43 KB: one real record among cache files is still a disagreement
+    ok = good["reproduced"] and not bad["reproduced"] and fail["clean"] == "FAIL" and not fail["reproduced"] and cache["clean"] == "CACHE" and mixed["clean"] == "FAIL"
+    print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
 gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True, cwd=ROOT).stdout
 after = set(subprocess.run(["git", "rev-list", f"{PIN}^..HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.split())
 runs = json.loads(gh("run", "list", "--workflow", "analytical-cubit-gate.yml", "--limit", "60", "--json", "databaseId,headSha,conclusion,event,createdAt") or "[]")
@@ -40,7 +49,7 @@ for r in runs:
 models = sorted({x["cpu"] for x in rows if x["reproduced"]})
 pinned = [x for x in rows if x["pinned"]]; hist = [x for x in rows if not x["pinned"]]
 out = dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
-           runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x["clean"] and not x["reproduced"]],
+           runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x["clean"] and x["clean"] != "CACHE" and not x["reproduced"]],
            history=dict(note="before the numpy X86_V3 pin: AVX-512 runners agreed bit-for-bit; an AMD EPYC 9V74 without AVX-512 (run 49912866339) moved records by up to 1e-13",
                         runs=hist, reproduced_by=sorted({x["cpu"] for x in hist if x["clean"] == "PASS" and x["rewritten"] == 0}), disagreed=[x for x in hist if x["clean"] and not (x["clean"] == "PASS" and x["rewritten"] == 0)]))
 json.dump(out, open(os.path.join(ROOT, "records", "machines.json"), "w"), indent=1)

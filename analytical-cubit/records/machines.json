@@ -2,6 +2,54 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50339300595,
+   "job": "gate (B)",
+   "commit": "e0b336a",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50339300595,
+   "job": "gate (A)",
+   "commit": "e0b336a",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50331115986,
+   "job": "gate (B)",
+   "commit": "147faf6",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50331115986,
+   "job": "gate (A)",
+   "commit": "147faf6",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50327794630,
    "job": "gate (A)",
    "commit": "b9f6f12",
@@ -24,6 +72,42 @@
    "rewritten": 0,
    "pinned": true,
    "reproduced": true
+  },
+  {
+   "run": 50327748393,
+   "job": "gate (B)",
+   "commit": "860f213",
+   "event": "push",
+   "conclusion": "failure",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "CACHE",
+   "rewritten": null,
+   "pinned": true,
+   "reproduced": false,
+   "files": [
+    "analytical-cubit/scripts/__pycache__/kernel_spreads.cpython-313.pyc",
+    "analytical-cubit/scripts/__pycache__/superseded.cpython-313.pyc",
+    "analytical-cubit/sim/norm_site/__pycache__/sitecustomize.cpython-313.pyc",
+    "analytical-cubit/sim/nudge_site/__pycache__/sitecustomize.cpython-313.pyc"
+   ]
+  },
+  {
+   "run": 50327748393,
+   "job": "gate (A)",
+   "commit": "860f213",
+   "event": "push",
+   "conclusion": "failure",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "CACHE",
+   "rewritten": null,
+   "pinned": true,
+   "reproduced": false,
+   "files": [
+    "analytical-cubit/scripts/__pycache__/kernel_spreads.cpython-313.pyc",
+    "analytical-cubit/scripts/__pycache__/superseded.cpython-313.pyc",
+    "analytical-cubit/sim/norm_site/__pycache__/sitecustomize.cpython-313.pyc",
+    "analytical-cubit/sim/nudge_site/__pycache__/sitecustomize.cpython-313.pyc"
+   ]
   },
   {
    "run": 50321294360,
@@ -927,30 +1011,6 @@
  "history": {
   "note": "before the numpy X86_V3 pin: AVX-512 runners agreed bit-for-bit; an AMD EPYC 9V74 without AVX-512 (run 49912866339) moved records by up to 1e-13",
   "runs": [
-   {
-    "run": 50327748393,
-    "job": "gate (B)",
-    "commit": "860f213",
-    "event": "push",
-    "conclusion": "",
-    "cpu": null,
-    "clean": null,
-    "rewritten": null,
-    "pinned": false,
-    "reproduced": false
-   },
-   {
-    "run": 50327748393,
-    "job": "gate (A)",
-    "commit": "860f213",
-    "event": "push",
-    "conclusion": "",
-    "cpu": null,
-    "clean": null,
-    "rewritten": null,
-    "pinned": false,
-    "reproduced": false
-   },
    {
     "run": 49912866339,
     "job": "gate (A)",
