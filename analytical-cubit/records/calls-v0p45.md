@@ -68,3 +68,9 @@ check_clean.py was edited (the extended compare) after its site was computed; th
   They are covered, if at all, by rebuilding a record (check_clean's value compare) or by CI's own step.
 
 GATE (local, v0+45): PASS · 2at errors 2 by-decide 2 · 4at holds with the reached cases pinned · 4az MUTATE GATE 2nd CAUGHT 4 · NO SITE 3 · SILENT 6 · VISIBLE 3 · verdict compare 283 (282 + the new 4az line, reviewed) · labels 73 · report: no number moved
+
+## v0+45b · CI (appended)
+CI run 50407882825 on 1fd074a: success, both jobs. Both landed on AMD EPYC (no Intel this run).
+Each job: GATE: PASS · 2at errors 2 by-decide 2 · MUTATE GATE (v0+44) 16 of 16 · MUTATE GATE 2nd (v0+45) CAUGHT 4 · NO SITE 3 · SILENT 6 · VISIBLE 3 of 16 ·
+VERDICTS: PASS (283) · the S1-flip self-test caught.
+ci_watch: PASS · machines: 104 jobs since the pin, 7 CPU models, 0 disagreements · machines --check: PASS.
