@@ -420,6 +420,30 @@
    "path": ".",
    "class": "exact",
    "why": "v0+38: screen table, checked by gate line 4an"
+  },
+  {
+   "file": "kappa-v0p39\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+39: \u03ba, simulated round-off and coverage per direct verdict, built once"
+  },
+  {
+   "file": "ldx-sweep-v0p39\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+39: v0+12, v0+13 at 32x, double vs long double"
+  },
+  {
+   "file": "drift-inputs-v0p39\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+39: screen inputs"
+  },
+  {
+   "file": "drift-screen-v0p39\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+39: screen table, checked by gate line 4an"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

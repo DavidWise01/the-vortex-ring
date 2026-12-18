@@ -8,7 +8,7 @@
   --self-test   an uncovered measured drift must FAIL the calibration; a planted at-risk row must be flagged"""
 import json, math, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records")
-VER = "v0p38"   # v0+38: the two-term bound k·ε·(N + ‖A‖)·scale (norms-v0p38.json); v0+37's files stay as they were
+VER = "v0p39"   # v0+39: the κ term (kappa-v0p39.json) for the direct class; v0+38's files stay as they were
 T_STEP, EPS, EPS_LD = 2e-6, 1.11e-16, 1.08e-19
 def bound(row, R, k):
     """v0+38: two error laws. ε·N for N steps (N from run time) plus ε·‖A‖ for the largest single leap (row["norm"], measured once at 1x and
@@ -30,6 +30,7 @@ STAKE_MAX = 0.1   # v0+37: a directly measured verdict is cleared when every ope
 def screen(inp):
     rows, measured = inp["rows"], inp["measured"]; k = calibrate(rows + inp.get("measured_rows", []), measured)
     D = {(d["scorer"], d["tag"], d["R"]): d for d in inp.get("direct", [])}; DS = {d["scorer"] for d in inp.get("direct", [])}
+    KC = {(x["scorer"], x["tag"]): x["cov"] for x in inp.get("kappa", [])}   # v0+39: covered by 10·κ·ε·(1 + ‖A‖)
     out = []
     for r in rows:
         b1, b32 = bound(r, 1, k), bound(r, 32, k); zero = abs(r["value"]) <= r["bar"] <= 1e-6; ex = exact(r)
@@ -37,7 +38,8 @@ def screen(inp):
             d1, d32 = D.get((r["scorer"], r["tag"], 1)), D.get((r["scorer"], r["tag"], 32))
             ok = lambda d: d is not None and not d["flipped"] and d.get("stake_toward", d["stake"]) < STAKE_MAX   # v0+38: toward the bar only
             out.append(dict(scorer=r["scorer"], tag=r["tag"], value=r["value"], bar=r["bar"], slack=r["slack"], B1=b1, B32=b32, risk1=False, risk32=False, zero_check=zero, exact=ex,
-                            cleared_by=None, direct=True, d1=d1, d32=d32, direct_ok1=ex or ok(d1), direct_ok32=ex or ok(d32), outside_law=bool(d1 and d1["drift"] > b1)))
+                            cleared_by=None, direct=True, d1=d1, d32=d32, direct_ok1=ex or ok(d1), direct_ok32=ex or ok(d32), outside_law=bool(d1 and d1["drift"] > b1),
+                            kappa_cov=KC.get((r["scorer"], r["tag"]))))
             continue
         out.append(dict(scorer=r["scorer"], tag=r["tag"], value=r["value"], bar=r["bar"], slack=r["slack"], B1=b1, B32=b32, risk1=(not ex) and b1 >= r["slack"], risk32=(not ex) and b32 >= r["slack"],
                         zero_check=zero, exact=ex, cleared_by=inp["cleared"].get(f"{r['scorer']}:{r['tag']}"), direct=False))
@@ -55,7 +57,8 @@ def summary(k, out, ratios=(), reopened=None):
                 g1_fail=g1(out), reopened=sorted(reopened or {}),
                 direct=sum(o["direct"] for o in out), direct_open1=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and not o["direct_ok1"]],
                 direct_measured32=sum(o["direct"] and o["d32"] is not None for o in out), direct_unscreened32=sum(o["direct"] and not o["direct_ok32"] for o in out),
-                outside_law=sum(o["direct"] and o["outside_law"] for o in out), direct_flipped=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and o["d1"] and o["d1"]["flipped"]])
+                outside_law=sum(o["direct"] and o["outside_law"] for o in out),
+                outside_after_kappa=sum(o["direct"] and o["outside_law"] and not o.get("kappa_cov") for o in out), direct_flipped=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and o["d1"] and o["d1"]["flipped"]])
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--build"]:
@@ -113,7 +116,9 @@ if __name__ == "__main__":
         NRM = json.load(open(os.path.join(REC, "norms-v0p38.json")))["scorers"]
         for r in rows + extra: r["norm"] = NRM.get(r["scorer"], {}).get("norm", 0.0)
         if os.path.exists(os.path.join(REC, "ldx-sweep-v0p38.json")): direct = direct + json.load(open(os.path.join(REC, "ldx-sweep-v0p38.json")))["rows"]
-        json.dump(dict(rows=rows, direct=direct, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared, reopened=reopened),
+        if os.path.exists(os.path.join(REC, "ldx-sweep-v0p39.json")): direct = direct + json.load(open(os.path.join(REC, "ldx-sweep-v0p39.json")))["rows"]
+        KAP = {(r["scorer"], r["tag"]): r["kappa_cov"] for r in json.load(open(os.path.join(REC, "kappa-v0p39.json")))["rows"]} if os.path.exists(os.path.join(REC, "kappa-v0p39.json")) else {}
+        json.dump(dict(rows=rows, direct=direct, measured_rows=[r for r in extra if (r["scorer"], r["tag"]) in {(m["scorer"], m["tag"]) for m in measured}], measured=measured, cleared=cleared, reopened=reopened, kappa=[dict(scorer=s, tag=tg, cov=c) for (s, tg), c in sorted(KAP.items())]),
                   open(os.path.join(REC, f"drift-inputs-{VER}.json"), "w"), indent=1)
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I)
         json.dump(dict(summary=summary(k, out, ratios, I.get("reopened")), rows=out, ratios=ratios), open(os.path.join(REC, f"drift-screen-{VER}.json"), "w"), indent=1)
@@ -150,7 +155,7 @@ if __name__ == "__main__":
         same = stored["summary"] == S and len(stored["rows"]) == len(out) and all(
             x["scorer"] == y["scorer"] and x["tag"] == y["tag"] and x["risk1"] == y["risk1"] and x["risk32"] == y["risk32"] and math.isclose(x["B1"], y["B1"], rel_tol=1e-12) for x, y in zip(stored["rows"], out))
         same = same and not S["g1_fail"] and S["max_ratio"] is not None and S["max_ratio"] <= 1
-        print(f"DRIFT SCREEN direct class (v0+37, long double, the bound law does not apply): {S['direct']} verdicts · flipped: {', '.join(S['direct_flipped']) or 'none'} · open at 1x (stake ≥ {STAKE_MAX}): {', '.join(S['direct_open1']) or 'none'} · measured at 32x: {S['direct_measured32']} · unscreened at 32x: {S['direct_unscreened32']} · drift above k's bound: {S['outside_law']}")
+        print(f"DRIFT SCREEN direct class (v0+37, long double, the bound law does not apply): {S['direct']} verdicts · flipped: {', '.join(S['direct_flipped']) or 'none'} · open at 1x (stake ≥ {STAKE_MAX}): {', '.join(S['direct_open1']) or 'none'} · measured at 32x: {S['direct_measured32']} · unscreened at 32x: {S['direct_unscreened32']} · drift above k's bound: {S['outside_law']} · still above once κ is in: {S.get('outside_after_kappa')}")
         same = same and not S["direct_flipped"]
         print(f"DRIFT SCREEN k: covers each of {S['measured']} measured drifts one by one (largest drift/bound {S['max_ratio']:.3f}, {S['max_ratio_by']}); G1 slack ≥ 1% of bar on every cleared verdict: {'yes' if not S['g1_fail'] else 'NO: ' + ', '.join(S['g1_fail'])}; reopened: {', '.join(S['reopened']) or 'none'}")
         print(f"DRIFT SCREEN: {'PASS' if same and k else 'FAIL'} (k = {k}; {S['verdicts']} live numeric verdicts; exact by construction: {', '.join(S['exact']) or 'none'}; at risk at 1x: {S['risk1']} ({S['risk1_zero']} zero checks, {S['risk1_cleared']} cleared by measurement, open: {', '.join(S['risk1_open']) or 'none'}); at risk at 32x: {S['risk32']})")

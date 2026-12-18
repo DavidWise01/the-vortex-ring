@@ -481,3 +481,18 @@ SCOREBOARD v0+38: caught by a control 3 (the norm log killed "small steps"; the 
            · caught by me 3 (the hollow "logger off" known-bad; Z2's direction; my doubled cost ranges) · retracted LIT 0 · DEAD calls 2 (N2, T2)
 The board cannot see: 55 direct-class verdicts at 32x (v12 v13 v21 v20 v10 v6b not run), closed-form phases (exp(−iωt) written out, not logged),
 and κ: the operand amplification that actually separates the classes is inferred from one verdict, not measured across them.
+
+v0+39 (2026-12-17) · κ per verdict · simulated round-off · v12 v13 at 32x
+T282 flag      ~~> nudging every expm already sums the steps ~~> bound k·κ·ε·(1 + ‖A‖), rec form reported beside it
+T283 hook      ~~> sim/nudge_site: ±δ per element, counter-seeded ~~> δ = 0 bit-identical (K0 LIT)
+T284 κ         ~~> δ = 1e-9 and 1e-8 over 16 scorers ~~> 84 of 109 move ~~> 65 linear (77%) ~~> K1 DEAD; the rest jump (thresholds, windows)
+T285 rejoin    ~~> 10·κ·ε·(1 + ‖A‖) covers 33 of 33 ~~> worst 0.29 of its bound, median 3.4e-3                 K2 K3 K5 LIT
+T286 rec form  ~~> also 33 of 33, only ~2× looser: ‖A‖ ≫ N here ~~> my "tests nothing" was wrong                  056
+T287 simulate  ~~> δᵢ = ε·(1 + ‖Aᵢ‖) ~~> predicts LD within 0.09–640× ~~> 10·D_sim misses only v18 E5 (by 10%)
+T288 32x       ~~> v12 (5 min) v13 (9 min) long double ~~> 27 verdicts, 0 flips, max toward 8.3e-7                 W1 W2 LIT
+T289 refine    ~~> [nobody asked] every 32x record checked against 1x ~~> only v21 ignores CUBIT_REFINE ~~> earlier 32x claims stand
+T290 Lean      ~~> Conditioning.bound_through / compose / kappa_one ~~> KB40 2/2                                 L137–L139
+SCOREBOARD v0+39: caught by a control 3 (the nudge's δ = 0 identity; the refine audit that caught v21; the tightness numbers that killed my flag)
+           · caught by me 1 (the picture's exponent slip was 3 rows, not 1) · retracted LIT 0 · DEAD calls 1 (K1) + one flag (056)
+The board cannot see: κ for the 25 direct verdicts the nudge didn't move (κ = 0 says "insensitive to expm", not "insensitive"),
+the 23% of κ that isn't linear (a jump is not a slope), and v20, v10, v6b at 32x.

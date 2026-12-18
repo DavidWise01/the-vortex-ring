@@ -1363,3 +1363,17 @@ theorem dominates (k N A : Nat) : k * N ≤ k * (N + A) ∧ k * A ≤ k * (N + A
 /-- and the leap part alone can dwarf the step part: one leap of size A ≫ N needs the A term -/
 theorem leap_needs_its_term : ¬ (500 ≤ 10 * 1) ∧ 500 ≤ 10 * (1 + 1000) := by decide
 end TwoLaws
+
+/-! v0+39 · conditioning composes (L137, L138). An answer read from computed data P moves at most κ times as much as P does. So a bound
+e on P's error becomes κ·e on the answer, and two readings in a row multiply: κ₁·κ₂·e. A small error in P says nothing about an answer
+with a large κ (KnownBad40). Units: multiples of a smallest step, in ℕ. -/
+namespace Conditioning
+/-- L137: |ΔP| ≤ e and |Δop| ≤ κ·|ΔP| ⇒ |Δop| ≤ κ·e -/
+theorem bound_through (κ e dP dOp : Nat) (hP : dP ≤ e) (hOp : dOp ≤ κ * dP) : dOp ≤ κ * e :=
+  Nat.le_trans hOp (Nat.mul_le_mul_left κ hP)
+/-- L138: two readings compose: κ₁ then κ₂ gives κ₂·κ₁·e -/
+theorem compose (κ₁ κ₂ e dP d₁ d₂ : Nat) (hP : dP ≤ e) (h₁ : d₁ ≤ κ₁ * dP) (h₂ : d₂ ≤ κ₂ * d₁) : d₂ ≤ κ₂ * (κ₁ * e) :=
+  Nat.le_trans h₂ (Nat.mul_le_mul_left κ₂ (bound_through κ₁ e dP d₁ hP h₁))
+/-- and a reading with κ = 1 changes nothing: the bound on P is the bound on the answer -/
+theorem kappa_one (e dP dOp : Nat) (hP : dP ≤ e) (hOp : dOp ≤ 1 * dP) : dOp ≤ e := by omega
+end Conditioning
