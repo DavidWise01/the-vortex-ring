@@ -42,3 +42,6 @@
 4. **The fixed-sign generator could produce "plus".** For a 2-element state the seeded pattern came out [+1, +1], so "fixed" was silently identical to the blind mode. Caught on the known input before any run; the generator now flips one sign whenever a pattern is all one sign.
 
 GATE v0+41: PASS (233 verdict lines unchanged; 3b: 579 theorems, 0 axioms outside the basics; 2ap 2/2; 4au: sign-mode self-test PASS, K1 in (300, 500]). L143–L145 LIT* → LIT.
+
+## v0+41b · after CI 50314980914 (dot-gate PASS, jobs A and B)
+CPUs: AMD EPYC 7763 64-Core Processor ;Intel(R) Xeon(R) 6975P-C ; Gate line 4au reprinted the sign-mode record (v5 S1: 585 · 223 · 600 · 254) and K1's bracket on both jobs; the sign-mode known-bad (it runs the hook on a known state) passed there too. The simulator runs themselves ran only on this machine.
