@@ -71,3 +71,6 @@ The rule skipped bare str operands but not a list of str, so kernel_variants.py 
 
 ## Gate
 GATE v0+44: PASS · Dot.lean 0 errors 0 warnings · 2as KB45 2/2 · 4ax MUTATE GATE CAUGHT 16 of 16, self-test PASS · 4ay PASS · 4aq with outcomes PASS · 233 verdicts identical · no number moved · 72 labelled · L152 L153 L154 LIT* → LIT
+
+## v0+44b · CI
+CI 50395205558 (d5b4927): gate (A) AMD EPYC 7763, gate (B) Intel Xeon 6975P-C. Both logs end `GATE: PASS`, show `MUTATE GATE (v0+44): CAUGHT 16 of 16`, and the pipe known-bad prints PASS. ci_watch PASS · machines: 7 CPU models, 0 disagreements.
