@@ -559,3 +559,16 @@ T328 fixed     ~~> mpmath pinned · pipefail + known-bad (false | tee must fail)
 T329 fixed     ~~> machines.py logged the .pyc failure as a CPU disagreement (would fail 4af) ~~> cache-only = CACHE · KB: one real record still counts
 SCOREBOARD v0+43b: caught by a control 0 · caught by me 1 (the 17 failing gates, by reading a log) · retracted LIT: 9 CI PASS lines (v0+35b … v0+42b, ad 542)
 The board cannot see: whether any other gate line is skipped or crashes in CI without setting fail. That's checkable only once CI prints GATE: PASS.
+
+v0+44 (2026-12-18) · the gate's own blind spots, found by planting faults (mutation testing) · the fuel cut in Lean · a real 2³²+3 length
+T330 rule      ~~> one fault per gate script, fixed before running: flip the first numeric comparison · amended once before any run   070
+T331 first     ~~> 16 scripts: CAUGHT 11 · SILENT 1 (check_clean) · VISIBLE 1 (variant_verdict) · NO SITE 3                       M2 M3 LIT · M1 broke
+T332 blind 1   ~~> check_clean:33 flipped: a record losing its last entries compares unchanged; 5 self-tests never saw it            → 4ay
+T333 vacuous   ~~> the first fix passed on a dirty tree for the wrong reason (check() fails on any change) ~~> diffs() directly         069
+T334 blind 2   ~~> variant_verdict:16 flipped: S1 → NOT cleared, gate green, verdict compare green                                     → 4aq requires outcomes ~~> 071
+T335 after     ~~> fixes + rule 2 for the 3 NO SITE scripts: CAUGHT 16 of 16                                                          LIT
+T336 rust      ~~> [nobody asked] Vec<()> of a real 2³²+3 length: cast → 3, patch → refuses, below the line kept · 3/3                R1 LIT
+T337 lean      ~~> Fuel.cut_undercharges, shortfall_at_wrap (= 2³²) · KnownBad45 2/2                                                 L152–L154
+SCOREBOARD v0+44: caught by a control 3 (the harness found blind spots 1 and 2, and caught 069) · caught by me 1 (070, reading the NO SITE rows)
+           · retracted LIT: 0 · broken calls: M1
+The board cannot see: faults that change a script's behaviour without touching its first comparison. One fault per script measures the gate's reach at one point, not its coverage.

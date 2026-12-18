@@ -426,6 +426,12 @@
    "nper": "v0+5's S1 defaults (dt 0.002 A, 0.001 C) / refine",
    "scorer": "scripts/blind_sweep.py --build (tests/s1_only_v0p43.py, tests/path_referee_v0p43.py, sim/nudge_site)",
    "status": "built once; gate line 4aw prints it"
+  },
+  "mutants-v0p44.json": {
+   "step": "each gate script's first numeric comparison flipped; its gate lines run on a scratch copy",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build",
+   "status": "built once; gate line 4ax prints it"
   }
  }
 }

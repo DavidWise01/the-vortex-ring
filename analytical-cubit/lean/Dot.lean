@@ -1443,3 +1443,13 @@ theorem tilt_times_split (η g T S P D : Nat) (h1 : g * T ≤ η * S) (h2 : P �
 /-- L150: a tiny gap (g 1: tilt 3, split 1) and a big one (g 50: tilt 0, split 50) both land under the same η·S·D = 3·1·1 -/
 theorem small_and_big_gap : (1 * 3 ≤ 3 * 1 ∧ 1 ≤ 1 * 1 ∧ 3 * 1 ≤ 3 * 1 * 1) ∧ (50 * 0 ≤ 3 * 1 ∧ 50 ≤ 50 * 1 ∧ 0 * 50 ≤ 3 * 1 * 1) := by decide
 end Cancel
+
+/-! v0+44 · a charge cut to 32 bits undercharges (L152, L153). A step budget charged `len as u32` for work of size n pays n mod 2³².
+Past 2³² that is strictly less than the work done, and at n = 2³² + 3 the shortfall is exactly 2³². In ℕ. -/
+namespace Fuel
+/-- L152: n ≥ 2³² ⇒ n mod 2³² < n: the cut charge is strictly less than the work -/
+theorem cut_undercharges (n : Nat) (h : 2^32 ≤ n) : n % 2^32 < n :=
+  Nat.lt_of_lt_of_le (Nat.mod_lt n (by decide)) h
+/-- L153: at 2³² + 3 the charge is 3 and the shortfall is exactly 2³² -/
+theorem shortfall_at_wrap : (2^32 + 3) % 2^32 = 3 ∧ (2^32 + 3) - (2^32 + 3) % 2^32 = 2^32 := by decide
+end Fuel

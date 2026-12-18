@@ -72,6 +72,13 @@ def check():
         else: bad.append(f"{p}: changed (byte compare)")
     if bad: print("CLEAN: FAIL, the gate changed tracked records:"); [print("   " + b) for b in bad]; return 1
     print(f"CLEAN: PASS ({len(changed)} tracked file(s) rewritten, all equal by value)"); return 0
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mutation run flipped `len(a) != len(b)` and no self-test noticed
+    # v0+44b: compare the record with itself minus one entry through diffs() directly. The first version called check(), which
+    # returns 1 whenever ANY tracked file differs from HEAD, so on a dirty tree it passed vacuously under the mutant too (tombstone 069).
+    load_prec(); a = json.load(open(os.path.join(ROOT, "records", "results-v0.json"))); b = json.loads(json.dumps(a)); b["A5"]["st0"] = b["A5"]["st0"][:-1]
+    same = diffs(a, json.loads(json.dumps(a)), "results-v0.json", ""); out = diffs(a, b, "results-v0.json", "")
+    ok = same == [] and any("st0" in x and "length" in x for x in out)
+    print("SELF-TEST (a record list loses its last entry):", "PASS (caught)" if ok else f"FAIL (missed: {out[:2]}; self-compare {same[:2]})"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-fold":
     f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()
     try:

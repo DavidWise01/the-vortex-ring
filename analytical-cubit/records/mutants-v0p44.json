@@ -1,0 +1,322 @@
+{
+ "rule": "first numeric comparison flipped",
+ "rows": [
+  {
+   "script": "blind_sweep.py",
+   "gate_lines": [
+    "4aw"
+   ],
+   "line": 24,
+   "op": "< \u2192 >=",
+   "code": "x = [1.0, 1e-4]; dl = 1e-6; rel = abs(x[1] * dl); nrm = dl * math.hypot(*x); t1 = abs(rel / nrm - 1e-4) < 1e-8",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.0
+  },
+  {
+   "script": "ci_watch.py",
+   "gate_lines": [
+    "4ah"
+   ],
+   "line": 20,
+   "op": "== \u2192 !=",
+   "code": "bad2, _, _ = judge(runs, {\"acknowledged\": {\"1\": \"known\"}}); ok = ok and bad2 == []",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "drift_screen.py",
+   "gate_lines": [
+    "4an"
+   ],
+   "line": 23,
+   "op": "!= \u2192 ==",
+   "code": "return n != 0 and abs(v - n) <= 4 * 2.22e-16 * abs(n) and abs(b - n) <= 1e-6",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "jump_sim.py",
+   "gate_lines": [
+    "4at"
+   ],
+   "line": 19,
+   "op": "== \u2192 !=",
+   "code": "if top == 0: return None",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.0
+  },
+  {
+   "script": "kappa_sweep.py",
+   "gate_lines": [
+    "4as"
+   ],
+   "line": 27,
+   "op": "== \u2192 !=",
+   "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "kernel_spreads.py",
+   "gate_lines": [
+    "4ao"
+   ],
+   "line": 24,
+   "op": "< \u2192 >=",
+   "code": "ch = max(abs(x - y) for x, y in zip(a[t], b[t])); out[t] = dict(change=ch, bar=BAR[t], cleared=ch < 0.01 * BAR[t])",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 1.3,
+   "mut_s": 0.7
+  },
+  {
+   "script": "known_bad_steps.py",
+   "gate_lines": [
+    "4ai"
+   ],
+   "line": 30,
+   "op": "!= \u2192 ==",
+   "code": "if r[2] is None or r[3] is None or r[2] != r[3]: bad.append(r)",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 362.8,
+   "mut_s": 345.6
+  },
+  {
+   "script": "machines.py",
+   "gate_lines": [
+    "4ae",
+    "4af"
+   ],
+   "line": 21,
+   "op": "== \u2192 !=",
+   "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "mode_policy.py",
+   "gate_lines": [
+    "4av"
+   ],
+   "line": 12,
+   "op": "<= \u2192 >",
+   "code": "def clears(meas, sim): return sim is not None and meas <= K * sim",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "sign_modes.py",
+   "gate_lines": [
+    "4au"
+   ],
+   "line": 21,
+   "op": "== \u2192 !=",
+   "code": "ok = f1 == f2 and r[0] != f1[0] and p[0] != f1[0] and abs(ph[1]) < 1e-11 and abs(f1[1]) > 1e-8",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 1.5,
+   "mut_s": 1.2
+  },
+  {
+   "script": "superseded.py",
+   "gate_lines": [
+    "4al"
+   ],
+   "line": 22,
+   "op": "!= \u2192 ==",
+   "code": "if len(set(olds)) != len(olds): bad.append(\"an old tag is listed twice\")",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.0
+  },
+  {
+   "script": "variant_verdict.py",
+   "gate_lines": [
+    "4aq"
+   ],
+   "line": 16,
+   "op": "<= \u2192 >",
+   "code": "return {\"S1\": (s1 <= bound, abs(bound - s1)),",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "check_clean.py",
+   "gate_lines": [
+    "4ay",
+    "4ac"
+   ],
+   "line": 33,
+   "op": "!= \u2192 ==",
+   "code": "if len(a) != len(b): out.append(f\"{path}: length {len(a)} vs {len(b)}\")",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "kernel_variants.py",
+   "gate_lines": [
+    "4ap"
+   ],
+   "line": 32,
+   "op": "== \u2192 !=",
+   "code": "c = compare(V[\"V0\"], V[n]); same = V[n] == V[\"V0\"]; out[n] = dict(c, identical=same)",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 5.5,
+   "mut_s": 5.2,
+   "rule": "RULE2 (dict-key subscripts allowed)"
+  },
+  {
+   "script": "ldx_sweep.py",
+   "gate_lines": [
+    "4aq",
+    "4ar",
+    "4as"
+   ],
+   "line": 17,
+   "op": "!= \u2192 ==",
+   "code": "st = [abs((y[\"a\"] - y[\"b\"]) - (x[\"a\"] - x[\"b\"])) / abs(x[\"a\"] - x[\"b\"]) for x, y in ops if x[\"a\"] != x[\"b\"]]",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.7,
+   "mut_s": 0.6,
+   "rule": "RULE2 (dict-key subscripts allowed)"
+  },
+  {
+   "script": "norms.py",
+   "gate_lines": [
+    "4ar"
+   ],
+   "line": 16,
+   "op": "< \u2192 >=",
+   "code": "ok = abs(v[\"expm_max\"] - 3.0) < 1e-12 and abs(v[\"dot5_max\"] - 0.5) < 1e-12 and v[\"expm_n\"] == 1 and v[\"dot5_n\"] == 1 and",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.4,
+   "mut_s": 0.5,
+   "rule": "RULE2 (dict-key subscripts allowed)"
+  }
+ ],
+ "first_run": [
+  {
+   "script": "blind_sweep.py",
+   "outcome": "CAUGHT",
+   "line": 24,
+   "op": "< \u2192 >="
+  },
+  {
+   "script": "check_clean.py",
+   "outcome": "SILENT",
+   "line": 33,
+   "op": "!= \u2192 =="
+  },
+  {
+   "script": "ci_watch.py",
+   "outcome": "CAUGHT",
+   "line": 20,
+   "op": "== \u2192 !="
+  },
+  {
+   "script": "drift_screen.py",
+   "outcome": "CAUGHT",
+   "line": 23,
+   "op": "!= \u2192 =="
+  },
+  {
+   "script": "jump_sim.py",
+   "outcome": "CAUGHT",
+   "line": 19,
+   "op": "== \u2192 !="
+  },
+  {
+   "script": "kappa_sweep.py",
+   "outcome": "CAUGHT",
+   "line": 27,
+   "op": "== \u2192 !="
+  },
+  {
+   "script": "kernel_spreads.py",
+   "outcome": "CAUGHT",
+   "line": 24,
+   "op": "< \u2192 >="
+  },
+  {
+   "script": "kernel_variants.py",
+   "outcome": "NO SITE",
+   "line": null,
+   "op": null
+  },
+  {
+   "script": "known_bad_steps.py",
+   "outcome": "CAUGHT",
+   "line": 30,
+   "op": "!= \u2192 =="
+  },
+  {
+   "script": "ldx_sweep.py",
+   "outcome": "NO SITE",
+   "line": null,
+   "op": null
+  },
+  {
+   "script": "machines.py",
+   "outcome": "CAUGHT",
+   "line": 21,
+   "op": "== \u2192 !="
+  },
+  {
+   "script": "mode_policy.py",
+   "outcome": "CAUGHT",
+   "line": 12,
+   "op": "<= \u2192 >"
+  },
+  {
+   "script": "norms.py",
+   "outcome": "NO SITE",
+   "line": null,
+   "op": null
+  },
+  {
+   "script": "sign_modes.py",
+   "outcome": "CAUGHT",
+   "line": 21,
+   "op": "== \u2192 !="
+  },
+  {
+   "script": "superseded.py",
+   "outcome": "CAUGHT",
+   "line": 22,
+   "op": "!= \u2192 =="
+  },
+  {
+   "script": "variant_verdict.py",
+   "outcome": "VISIBLE",
+   "line": 16,
+   "op": "<= \u2192 >"
+  }
+ ],
+ "fixes": [
+  "4aq now requires S1 cleared, S2 cleared, S3 NOT cleared (the variant_verdict mutant was VISIBLE: S1 flipped, the gate passed)",
+  "4ay + check_clean --self-test-shorter: a record list that loses its last entry (the check_clean mutant was SILENT); first version vacuous on a dirty tree, tombstone 069"
+ ]
+}

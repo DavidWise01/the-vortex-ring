@@ -468,6 +468,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+43: path check, 1-32x S1 sweep, simulator modes, leave-one-out, built once"
+  },
+  {
+   "file": "mutants-v0p44\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+44: one planted fault per gate script and which gate line saw it, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""v0+44: plant one fault in each script the gate calls, and score which gate line sees it (mutation testing of the gate itself).
+Fault rule, fixed before any run: in each script, the FIRST numeric comparison in source order (ast.Compare with <, <=, >, >=, ==, !=,
+no str operand, no sys.argv operand) is flipped to its negation. Each mutant runs only the gate lines that name its script
+(extracted from scripts/check.sh, run in a scratch copy with the gate's env and cwd, scored by their own `|| fail=1`), and those lines'
+output is diffed against an unmutated baseline.
+  CAUGHT   a gate line set fail=1 (crashes count only if the line fails on them)
+  VISIBLE  the gate passed, the output differs from baseline (only a verdict compare could catch it)
+  SILENT   the gate passed, the output is identical: a blind spot
+  mutate_gate.py --build     (writes records/mutants-v0p44.json; minutes per script)
+  mutate_gate.py             print (gate line 4ax)
+  mutate_gate.py --self-test KB: a toy script + a toy gate line: a flipped comparison on the path the line greps is CAUGHT; one in a
+                             function nobody calls is SILENT"""
+import ast, os, re, sys, json, shutil, subprocess, tempfile, time
+HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REPO = os.path.dirname(ROOT); OUT = os.path.join(ROOT, "records", "mutants-v0p44.json")
+RULE2 = os.environ.get("MUT_RULE2") == "1"
+FLIP = {ast.Lt: ast.GtE, ast.LtE: ast.Gt, ast.Gt: ast.LtE, ast.GtE: ast.Lt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
+SYM = {ast.Lt: "<", ast.LtE: "<=", ast.Gt: ">", ast.GtE: ">=", ast.Eq: "==", ast.NotEq: "!="}
+def first_compare(src):
+    """(line, col, op) of the first numeric comparison under the rule, in source order."""
+    best = None
+    for n in ast.walk(ast.parse(src)):
+        if not isinstance(n, ast.Compare) or len(n.ops) != 1 or type(n.ops[0]) not in FLIP: continue
+        seg = ast.get_source_segment(src, n) or ""
+        def strs(x):   # str constants in an operand; under RULE2 (v0+44, for the 3 scripts the amendment left with no site) dict-key subscripts don't count
+            keys = {id(s.slice) for s in ast.walk(x) if isinstance(s, ast.Subscript)} if RULE2 else set()
+            return any(isinstance(y, ast.Constant) and isinstance(y.value, str) and id(y) not in keys for y in ast.walk(x))
+        if "argv" in seg or any(strs(x) for x in [n.left] + n.comparators): continue   # v0+44 amendment: a str in an operand (e.g. ["--self-test"]) is argument parsing
+        k = (n.lineno, n.col_offset)
+        if best is None or k < best[0]: best = (k, n)
+    if best is None: return None
+    n = best[1]; return n.lineno, n.col_offset, n.end_lineno, n.end_col_offset, type(n.ops[0])
+def mutate(src, site):
+    """flip the operator of the comparison at `site` by rewriting just that source span"""
+    ln, col, eln, ecol, op = site; L = src.split("\n")
+    if ln != eln: return None
+    seg = L[ln - 1][col:ecol]; s = SYM[op]; t = SYM[FLIP[op]]
+    m = re.search(r"\s" + re.escape(s) + r"\s", seg)
+    if not m: return None
+    L[ln - 1] = L[ln - 1][:col] + seg[:m.start()] + " " + t + " " + seg[m.end():] + L[ln - 1][ecol:]
+    return "\n".join(L)
+def gate_lines(script, check):
+    return [l for l in open(check).read().split("\n") if f"scripts/{script}" in l and "|| fail=1" in l]
+ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OPENBLAS_CORETYPE="Haswell", NPY_ENABLE_CPU_FEATURES="X86_V3", PATH=os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"])
+def run_lines(root, lines, timeout=1500):
+    sh = "set -u; cd lean; fail=0\n" + "\n".join(lines) + '\necho "__FAIL=$fail"\n'
+    t0 = time.time()
+    try: p = subprocess.run(["bash", "-c", sh], cwd=root, capture_output=True, text=True, timeout=timeout, env=ENV); out = p.stdout + p.stderr
+    except subprocess.TimeoutExpired: return dict(fail=True, out="TIMEOUT", s=time.time() - t0)
+    return dict(fail="__FAIL=1" in out, out=out.replace("__FAIL=0", "").replace("__FAIL=1", ""), s=time.time() - t0)
+def score(base, mut):
+    if mut["fail"] and not base["fail"]: return "CAUGHT"
+    return "VISIBLE" if mut["out"] != base["out"] else "SILENT"
+if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
+        toy = 'import sys\ndef unused(x):\n    return x > 3\ndef main():\n    v = 7\n    print("TOY: PASS" if v >= 5 else "TOY: FAIL")\nmain()\n'
+        # first comparison in source order is in unused(); the second is on the printed path
+        open(f"{d}/scripts/toy.py", "w").write(toy)
+        line = 'echo "9z toy"; t=$(python3 ../scripts/toy.py); grep -q "TOY: PASS" <<<"$t" || fail=1'
+        base = run_lines(d, [line]); site = first_compare(toy)
+        silent = score(base, (open(f"{d}/scripts/toy.py", "w").write(mutate(toy, site)), run_lines(d, [line]))[1])
+        tree = ast.parse(toy); cmps = [n for n in ast.walk(tree) if isinstance(n, ast.Compare)]; cmps.sort(key=lambda n: (n.lineno, n.col_offset))
+        c2 = cmps[1]; site2 = (c2.lineno, c2.col_offset, c2.end_lineno, c2.end_col_offset, type(c2.ops[0]))
+        caught = score(base, (open(f"{d}/scripts/toy.py", "w").write(mutate(toy, site2)), run_lines(d, [line]))[1])
+        shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT"
+        print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught})" if ok else f"FAIL ({silent}, {caught})"); sys.exit(0 if ok else 1)
+    if "--build" in sys.argv:
+        only = [a for a in sys.argv[2:] if a.endswith(".py")]
+        scripts = only or sorted({m for m in re.findall(r"scripts/([a-z_0-9]+\.py)", open(os.path.join(ROOT, "scripts", "check.sh")).read())} - {"mutate_gate.py"})
+        work = tempfile.mkdtemp(prefix="mut44_"); dst = os.path.join(work, "analytical-cubit")
+        shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".lake")); os.symlink(os.path.join(REPO, ".git"), os.path.join(work, ".git"))
+        rows = json.load(open(OUT))["rows"] if os.path.exists(OUT) and only else []
+        rows = [r for r in rows if r["script"] not in scripts]
+        for s in scripts:
+            path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
+            site = first_compare(src); r = dict(script=s, gate_lines=[re.match(r'echo "(\S+)', l).group(1) if re.match(r'echo "(\S+)', l) else "?" for l in lines])
+            if not lines: r.update(outcome="NO LINE"); rows.append(r); print(s, "NO LINE", flush=True); continue
+            if site is None: r.update(outcome="NO SITE"); rows.append(r); print(s, "NO SITE", flush=True); continue
+            mt = mutate(src, site)
+            if mt is None: r.update(outcome="NO SITE", why="multi-line comparison"); rows.append(r); continue
+            base = run_lines(dst, lines); open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+            r.update(line=site[0], op=SYM[site[4]] + " → " + SYM[FLIP[site[4]]], code=src.split("\n")[site[0] - 1].strip()[:120], base_fail=base["fail"],
+                     outcome=score(base, mut), base_s=round(base["s"], 1), mut_s=round(mut["s"], 1))
+            rows.append(r); print(s, r["outcome"], r["line"], r["op"], f'{r["base_s"]}s/{r["mut_s"]}s', flush=True)
+            prev = json.load(open(OUT)) if os.path.exists(OUT) else {}
+        json.dump(dict(prev, rule="first numeric comparison flipped", rows=rows), open(OUT, "w"), indent=1)
+        shutil.rmtree(work, ignore_errors=True); sys.exit(0)
+    R = json.load(open(OUT))["rows"]; c = {}
+    for r in R: c[r["outcome"]] = c.get(r["outcome"], 0) + 1
+    print("MUTATE GATE (v0+44): " + " · ".join(f"{k} {v}" for k, v in sorted(c.items())) + f" of {len(R)} scripts")
+    for r in R:
+        if r["outcome"] in ("SILENT", "VISIBLE"): print(f"   {r['outcome']:8s} {r['script']}:{r.get('line')} {r.get('op')} · lines {','.join(r['gate_lines'])} · {r.get('code','')[:70]}")
