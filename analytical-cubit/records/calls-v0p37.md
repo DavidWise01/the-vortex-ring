@@ -46,3 +46,6 @@
 5. My own fault, caught by tracing: a comment added to margins_some.sh line 3 swallowed the folder copy. Fixed by moving the comment to its own line.
 
 GATE v0+37: PASS (233 verdict lines unchanged; 3b: 557 theorems, 0 axioms outside the basics; 2al 2/2; 4aq: variant rule and sweep self-tests PASS, 1x sweep flipped 0). L131–L133 LIT* → LIT.
+
+## v0+37b · after CI 50182977563 (dot-gate PASS, jobs A and B)
+Both jobs ran on AMD EPYC 7763 (Zen 3, no AVX-512): V2 identical to V0 there, so this CI run adds no new variant evidence for S1–S3. The recorded sweep (gate line 4aq) printed the same in both jobs: 120 verdicts, 0 flipped. The 1× long-double sweep itself ran only on this machine; CI reprints the record, it does not rerun the sweep.
