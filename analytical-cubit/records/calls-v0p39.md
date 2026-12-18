@@ -46,3 +46,6 @@
 3. **Only v0+21 ignores refinement.** Every other 32× run (12 scorers) differs from its 1× record, so v0+38's 32× claims stand. 32× unscreened now: v0+20, v0+10, v0+6b (29 verdicts), plus v0+21, which has no 32× to run.
 
 GATE v0+39: PASS (233 verdict lines unchanged; 3b: 565 theorems, 0 axioms outside the basics; 2an 2/2; 4as: κ self-test PASS, κ-bound covers 33, 32x flipped 0). L137–L139 LIT* → LIT.
+
+## v0+39b · after CI 50225493305 (dot-gate PASS, jobs A and B)
+CPUs: Intel(R) Xeon(R) 6973P-C ;AMD EPYC 7763 64-Core Processor ; Gate line 4as reprinted the κ record (κ-bound covers 33) and the v0+12/v0+13 32× sweep (0 flipped) on both jobs, with the κ known-bad passing. The nudge and long-double sweeps ran only on this machine.
