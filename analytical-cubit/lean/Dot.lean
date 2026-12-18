@@ -1453,3 +1453,19 @@ theorem cut_undercharges (n : Nat) (h : 2^32 ≤ n) : n % 2^32 < n :=
 /-- L153: at 2³² + 3 the charge is 3 and the shortfall is exactly 2³² -/
 theorem shortfall_at_wrap : (2^32 + 3) % 2^32 = 3 ∧ (2^32 + 3) - (2^32 + 3) % 2^32 = 2^32 := by decide
 end Fuel
+
+/-! v0+45 · the flip used by the gate's planted faults is an exact negation (L155, L156). For natural numbers, `a ≤ b` and `b < a`
+(written `a > b`) are opposites at EVERY input, so a flipped comparison changes its own answer everywhere. Whether the SCRIPT's printed
+answer changes is another matter: a changed comparison can be masked downstream, which is what a SILENT mutant is. In ℕ. -/
+namespace Flip
+/-- L155: decide (a ≤ b) = !decide (b < a), for every a, b -/
+theorem flip_exact (a b : Nat) : decide (a ≤ b) = !decide (b < a) := by
+  by_cases h : a ≤ b
+  · simp [h, Nat.not_lt.mpr h]
+  · simp [h, Nat.lt_of_not_le h]
+/-- L156: so the flipped comparison differs from the original at every input -/
+theorem flip_differs (a b : Nat) : decide (a ≤ b) ≠ decide (b < a) := by
+  rw [flip_exact]; cases decide (b < a) <;> simp
+/-- L156 instance: at (0, 0) the original says true and the flip says false -/
+theorem at_zero : decide (0 ≤ 0) = true ∧ decide (0 < 0) = false := by decide
+end Flip

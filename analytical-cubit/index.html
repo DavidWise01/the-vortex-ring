@@ -3698,4 +3698,11 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <p>The gate is a checklist that has to say "all good" before work is saved. To test the checklist, we broke one small thing in each of its 16 helper programs, one at a time.</p>
 <p>It complained 11 times. Once it said nothing: a saved list could lose its last items and still look unchanged. Once an answer flipped from "fine" to "not fine" and the checklist still said all good. We fixed both holes, and now it complains all 16 times. That's 16 spots checked, not every possible mistake.</p>
 <p>And the proof checker shows that cutting a big charge down to 32 bits always charges too little. At 4 billion and 3, it charges 3.</p></section>
+<!-- ===================== v0+45 · 2026-12-18 · appended (v0 to v0+44 above untouched) ===================== -->
+<header><h1>v0+45 · <b>a second fault per script</b>, in the code that prints its verdict · 4 of 13 caught · 5 silent ones never run by the gate · 1 swap hidden by a count, now caught</h1>
+<div class="sub">full ocho: <a href="v0p45-ocho.html" style="color:inherit">v0p45-ocho.html</a> · gate lines 4az, 2at · 4at pins the reached cases · script verdict words join the verdict compare (233 → 282) · tombstones 072–073</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+45</h2>
+<p>We broke the checklist's helpers again, this time near where each one prints its answer. The checklist noticed 4.</p>
+<p>Five of the misses are in parts of programs the checklist never runs, so it can't see them. One was hiding: 12 cases, 6 above zero and 6 at zero. The break picked the other 6, and the program still said "6 of 12". It names them now, and the checklist reads the names.</p>
+<p>The checklist also reads every helper's answer words now ("cleared", "NOT cleared"). That fixes last time's second hole for good.</p></section>
 </body></html>

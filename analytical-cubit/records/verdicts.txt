@@ -207,6 +207,56 @@ S5s SCORED LIT
 S6 SCORED LIT
 S6s SCORED LIT
 S7 SCORED LIT
+SV ALL CALLS :: PASS
+SV ALL CALLS v0+1 :: PASS
+SV ALL CALLS v0+10 (instrument) :: PASS
+SV ALL CALLS v0+11 (instrument) :: PASS
+SV ALL CALLS v0+12 (instrument) :: PASS
+SV ALL CALLS v0+13 (instrument) :: PASS
+SV ALL CALLS v0+14 (instrument) :: PASS
+SV ALL CALLS v0+15 (instrument) :: PASS
+SV ALL CALLS v0+16 (instrument) :: PASS
+SV ALL CALLS v0+17 (instrument) :: PASS
+SV ALL CALLS v0+18 (instrument) :: PASS
+SV ALL CALLS v0+19 (instrument) :: PASS
+SV ALL CALLS v0+2 (instrument) :: PASS
+SV ALL CALLS v0+20 (instrument) :: PASS
+SV ALL CALLS v0+21 (instrument) :: PASS
+SV ALL CALLS v0+21b (instrument) :: PASS
+SV ALL CALLS v0+3 (instrument) :: PASS
+SV ALL CALLS v0+3c (instrument) :: PASS
+SV ALL CALLS v0+4 (instrument) :: PASS
+SV ALL CALLS v0+4b (instrument) :: PASS
+SV ALL CALLS v0+5 (instrument) :: PASS
+SV ALL CALLS v0+6 (instrument) :: PASS
+SV ALL CALLS v0+6b (instrument) :: PASS
+SV ALL CALLS v0+7 (instrument) :: PASS
+SV ALL CALLS v0+8 (instrument) :: PASS
+SV ALL CALLS v0+9 (instrument) :: PASS
+SV BLIND SWEEP SELF-TEST :: PASS
+SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
+SV C9 SCORED LIT  verdicts at nper 8000 :: LIT LIT LIT
+SV DRIFT SCREEN :: PASS cleared
+SV DRIFT SCREEN k :: cleared
+SV F2 SCORED LIT  v0+11 H2 :: LIT
+SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
+SV FAST COVERAGE :: PASS
+SV KNOWN-BAD STEPS :: PASS
+SV LABELS :: PASS
+SV LADDER v0 :: PASS cleared
+SV MACHINES CHECK :: PASS
+SV MODE POLICY (k = 1000) :: cleared cleared cleared
+SV MODE POLICY SELF-TEST :: PASS NOT cleared
+SV MUTATE GATE 2nd :: CAUGHT NO SITE SILENT VISIBLE CAUGHT NO SITE SILENT VISIBLE
+SV MUTATE GATE :: CAUGHT
+SV MUTATE GATE SELF-TEST :: PASS SILENT CAUGHT
+SV SELF-TEST (a label removed) :: PASS caught
+SV SELF-TEST (a record list loses its last entry) :: PASS caught
+SV SELF-TEST (one injected disagreement) :: PASS caught
+SV SUPERSEDED :: PASS
+SV VARIANT VERDICT S1 :: kept kept cleared
+SV VARIANT VERDICT S2 :: kept kept cleared
+SV VARIANT VERDICT S3 :: kept kept NOT cleared
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

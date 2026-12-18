@@ -572,3 +572,14 @@ T337 lean      ~~> Fuel.cut_undercharges, shortfall_at_wrap (= 2³²) · KnownBa
 SCOREBOARD v0+44: caught by a control 3 (the harness found blind spots 1 and 2, and caught 069) · caught by me 1 (070, reading the NO SITE rows)
            · retracted LIT: 0 · broken calls: M1
 The board cannot see: faults that change a script's behaviour without touching its first comparison. One fault per script measures the gate's reach at one point, not its coverage.
+
+v0+45 (2026-12-18) · a second planted fault per script, in its verdict code · script verdict words join the verdict compare · the flip in Lean
+T338 rule      ~~> second site = last comparison before the last print, not fault 1's line · all 16 listed before any run
+T339 compare   ~~> script verdict lines: label + verdict words only · 49 lines · local = AMD CI = Intel CI · 233 → 282           V1 V2 LIT
+T340 second    ~~> CAUGHT 4 · VISIBLE 3 · SILENT 6 · NO SITE 3 · compare caught 0 more                                         S2 S4 LIT · S1 S3 broke ~~> 073
+T341 reach     ~~> [nobody asked] line-hit tracer: 5 SILENT never reached (build, record-update, CI-only code) · 1 reached and masked
+T342 masked    ~~> jump_sim:66: all 12 cases swap sides, the count stays 6 of 12 ~~> the line names its cases, 4at pins them   072 · CAUGHT
+T343 lean      ~~> Flip.flip_exact (a ≤ b ⇔ ¬ b < a at every input), flip_differs, at_zero · KnownBad46 2/2                      L155–L157
+SCOREBOARD v0+45: caught by a control 2 (the harness found the masked swap; the tracer split SILENT into unreached and masked)
+           · caught by me 1 (the stray cat that hung on stdin, stopped before it ran anything else) · retracted LIT 0 · broken calls S1, S3
+The board cannot see: faults in code the gate never runs. 5 of the 6 silent ones live there, by design.

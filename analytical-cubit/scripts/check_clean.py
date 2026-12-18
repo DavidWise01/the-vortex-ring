@@ -160,14 +160,34 @@ if len(sys.argv) > 2 and sys.argv[1] == "--against":
         a = json.load(open(os.path.join(ROOT, "records", p))); b = json.load(open(os.path.join(other, p))); dd = diffs(a, b, p); n += 1
         for d in dd: print(f"   {p}{d}"); bad += 1
     print(f"AGAINST {other}: {n} records, {bad} leaves outside their declared precision"); sys.exit(1 if bad else 0)
+
+# v0+45: a gate script's own verdict line (indented, "LABEL: …") enters the verdict compare as its label plus ONLY its verdict words,
+# never its numbers (which jitter in the last digits across CPUs). Lines naming a cpu are machine-specific by design and left out.
+SV_WORDS = r"NOT cleared|cleared|PASS|FAIL|GREEN|RED|CAUGHT|SILENT|VISIBLE|NO SITE|FLIPPED|kept|held|broke|caught|missed|LIT|DEAD|AMBER"
+def script_verdicts(lines):
+    import re
+    key = re.compile(r"^\s{3,}([A-Z][A-Z0-9][A-Za-z0-9 +()./=-]*?)(?::| —|\s\(v0)"); out = []
+    for l in lines:
+        m = key.match(l)
+        if not m or "cpu=" in m.group(1): continue
+        words = re.findall(SV_WORDS, l[m.end():])
+        if words: out.append(f"{m.group(1).strip()} :: {' '.join(words)}")
+    return out
 if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
     # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
     import re
     pat = re.compile(r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))")
-    got = sorted(m.group(1) for line in open(sys.argv[2]) for m in [pat.match(re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line))] if m)
+    raw = [re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line).rstrip("\n") for line in open(sys.argv[2])]
+    got = sorted([m.group(1) for line in raw for m in [pat.match(line)] if m] + ["SV " + x for x in script_verdicts(raw)])
     want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); want = [w for w in want if w]
     if got == want: print(f"VERDICTS: PASS ({len(got)} verdict lines identical to records/verdicts.txt)"); sys.exit(0)
     import difflib; print("VERDICTS: FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict-flip":   # v0+45: blind spot 2 of v0+44, as a log edit
+    import tempfile, re; txt = open(sys.argv[2]).read(); new = re.sub(r"(VARIANT VERDICT S1: .*?→ )cleared", r"\1NOT cleared", txt, count=1)
+    t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write(new); t.close()
+    rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode
+    ok = new != txt and rc == 1
+    print("SELF-TEST (S1 flipped to NOT cleared):", "PASS (caught)" if ok else ("FAIL (no S1 line to flip)" if new == txt else "FAIL (missed)")); sys.exit(0 if ok else 1)
 if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
     import tempfile; t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); txt = open(sys.argv[2]).read()
     t.write(txt.replace("SCORED LIT", "SCORED DEAD", 1)); t.close()

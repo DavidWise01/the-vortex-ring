@@ -432,6 +432,12 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build",
    "status": "built once; gate line 4ax prints it"
+  },
+  "mutants-v0p45.json": {
+   "step": "each gate script's last comparison before its last print flipped; gate lines + the extended verdict compare as observers; reach traced",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-second",
+   "status": "built once; gate line 4az prints it"
   }
  }
 }

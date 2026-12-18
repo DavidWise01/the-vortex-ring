@@ -51,6 +51,50 @@ def run_lines(root, lines, timeout=1500):
 def score(base, mut):
     if mut["fail"] and not base["fail"]: return "CAUGHT"
     return "VISIBLE" if mut["out"] != base["out"] else "SILENT"
+
+# ---- v0+45: a second fault per script, in its verdict code, and the extended verdict compare as a second observer ----
+def all_compares(src):
+    """every single-line numeric comparison under rule 2 (dict-key reads allowed; argv and other str operands skipped)"""
+    out = []
+    for n in ast.walk(ast.parse(src)):
+        if not isinstance(n, ast.Compare) or len(n.ops) != 1 or type(n.ops[0]) not in FLIP: continue
+        seg = ast.get_source_segment(src, n) or ""; keys = {id(s.slice) for s in ast.walk(n) if isinstance(s, ast.Subscript)}
+        if "argv" in seg or any(isinstance(y, ast.Constant) and isinstance(y.value, str) and id(y) not in keys for x in [n.left] + n.comparators for y in ast.walk(x)): continue
+        if n.lineno == n.end_lineno: out.append((n.lineno, n.col_offset, n.end_lineno, n.end_col_offset, type(n.ops[0])))
+    return sorted(out)
+def second_site(src, first_line):
+    """the last comparison at or before the last print( line, skipping fault 1's line (fixed in calls-v0p45.md before any run)"""
+    L = src.split("\n"); lastp = max(i + 1 for i, l in enumerate(L) if "print(" in l)
+    for x in reversed([c for c in all_compares(src) if c[0] <= lastp]):
+        if x[0] != first_line: return x
+    return None
+def sv_lines(out):
+    src = open(os.path.join(HERE, "check_clean.py")).read(); ns = {}
+    exec(src[src.index("SV_WORDS ="):src.index('if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":')], ns)
+    return ns["script_verdicts"](out.split("\n"))
+def score2(base, mut):
+    if mut["fail"] and not base["fail"]: return "CAUGHT"
+    b = sv_lines(base["out"]); m = sv_lines(mut["out"]); labels = {x.split(" :: ")[0] for x in b}
+    if [x for x in b] != [x for x in m if x.split(" :: ")[0] in labels] or len([x for x in m if x.split(" :: ")[0] in labels]) != len(b): return "CAUGHT-BY-COMPARE"
+    return "VISIBLE" if mut["out"] != base["out"] else "SILENT"
+OUT2 = os.path.join(ROOT, "records", "mutants-v0p45.json")
+def build_second():
+    first = {r["script"]: r.get("line") for r in json.load(open(OUT))["rows"]}
+    work = tempfile.mkdtemp(prefix="mut45_"); dst = os.path.join(work, "analytical-cubit")
+    shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".lake")); os.symlink(os.path.join(REPO, ".git"), os.path.join(work, ".git"))
+    rows = []
+    for s in sorted(first):
+        path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
+        site = second_site(src, first[s]); r = dict(script=s, first_line=first[s], gate_lines=[re.match(r'echo "(\S+)', l).group(1) if re.match(r'echo "(\S+)', l) else "?" for l in lines])
+        if site is None: r.update(outcome="NO SITE"); rows.append(r); print(s, "NO SITE", flush=True); continue
+        mt = mutate(src, site)
+        if mt is None: r.update(outcome="NO SITE", why="operator not found in the span"); rows.append(r); print(s, "NO SITE (span)", flush=True); continue
+        base = run_lines(dst, lines); open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+        r.update(line=site[0], op=SYM[site[4]] + " → " + SYM[FLIP[site[4]]], code=src.split("\n")[site[0] - 1].strip()[:120],
+                 outcome_lines_only=score(base, mut), outcome=score2(base, mut), base_s=round(base["s"], 1), mut_s=round(mut["s"], 1))
+        rows.append(r); print(s, r["outcome"], "(lines alone:", r["outcome_lines_only"] + ")", r["line"], r["op"], flush=True)
+        json.dump(dict(rule="second fault: last comparison before the last print, not fault 1's line", rows=rows), open(OUT2, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -65,6 +109,14 @@ if __name__ == "__main__":
         caught = score(base, (open(f"{d}/scripts/toy.py", "w").write(mutate(toy, site2)), run_lines(d, [line]))[1])
         shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT"
         print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught})" if ok else f"FAIL ({silent}, {caught})"); sys.exit(0 if ok else 1)
+    if "--build-second" in sys.argv: build_second(); sys.exit(0)
+    if "--second" in sys.argv:
+        R = json.load(open(OUT2))["rows"]; c = {}; c1 = {}
+        for r in R: c[r["outcome"]] = c.get(r["outcome"], 0) + 1; c1[r.get("outcome_lines_only", r["outcome"])] = c1.get(r.get("outcome_lines_only", r["outcome"]), 0) + 1
+        print("MUTATE GATE 2nd (v0+45): " + " · ".join(f"{k} {v}" for k, v in sorted(c.items())) + f" of {len(R)} · gate lines alone: " + " · ".join(f"{k} {v}" for k, v in sorted(c1.items())))
+        for r in R:
+            if r["outcome"] in ("SILENT", "VISIBLE"): print(f"   {r['outcome']:8s} {r['script']}:{r.get('line')} {r.get('op')} · {r.get('reach', '?')} ({r.get('reach_hits', '?')} hits)" + (f" · after fix: {r['after_fix']}" if r.get('after_fix') else "") + f" · lines {','.join(r['gate_lines'])}")
+        sys.exit(0)
     if "--build" in sys.argv:
         only = [a for a in sys.argv[2:] if a.endswith(".py")]
         scripts = only or sorted({m for m in re.findall(r"scripts/([a-z_0-9]+\.py)", open(os.path.join(ROOT, "scripts", "check.sh")).read())} - {"mutate_gate.py"})
