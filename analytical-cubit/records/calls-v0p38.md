@@ -50,3 +50,6 @@
 Correction to item 4 (appended): the rates above are already per 1×-second at 32×, so the estimates are t1 × (40 to 141) s: v0+12 ~4 to 14 min, v0+13 ~8 to 28, v0+21 ~9 to 33, v0+20 ~10 to 35, v0+10 ~19 to 66. I had doubled every range except v0+6b's (~1 to 3.6 h, which stands). Together, the five non-v0+6b scorers are ~50 min to ~3 h in long double, plus about a third of that in double.
 
 GATE v0+38: PASS (233 verdict lines unchanged; 3b: 561 theorems, 0 axioms outside the basics; 2am 2/2; 4ar: norms self-test PASS, 32x sweep 65 verdicts flipped 0). L134–L136 LIT* → LIT.
+
+## v0+38b · after CI 50215983473 (dot-gate PASS, jobs A and B)
+CPUs: AMD EPYC 7763 64-Core Processor ;AMD EPYC 7763 64-Core Processor ; Gate line 4ar reprinted the norm record and the 32× sweep (65 verdicts, 0 flipped) on both jobs; the norm logger's known-bad passed there too. The sweeps themselves ran only on this machine.
