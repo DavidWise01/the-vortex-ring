@@ -84,3 +84,8 @@ jobs, and reading its log showed a second, larger problem:
   Known-bad: one real record listed among cache files is still a disagreement. Self-test PASS; machines check 0 disagreements.
 - Scoreboard: caught by a person (me, reading a log for another reason), not by a control. The control that should have caught it was
   the job status, and it was blind for the same reason the simulator was: it looked at the wrong number.
+
+## v0+43c · CI with the fixed workflow
+CI 50345932087 (1c5aae3): gate (A) success on AMD EPYC 7763 · gate (B) success on Intel Xeon 6975P-C. Each job's gate log ends `GATE: PASS`,
+line 4ao prints `LADDER v0: PASS` (mpmath installed), and the pipe known-bad prints PASS. **This is the first CI run since v0+34 whose gate
+passed, rather than only its jobs.** ci_watch PASS · machines: 0 disagreements.
