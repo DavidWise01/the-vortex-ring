@@ -44,3 +44,6 @@
 3. **Style list 12 drawn** (list 11 finished at rubber-stamp print): oscilloscope phosphor trace, millefiori glass, Rorschach inkblot, illuminated initial, felt letter board, Spirograph hypotrochoid, Fair Isle knitting, aerial farmland patchwork.
 
 GATE v0+40: PASS (233 verdict lines unchanged; 3b: 574 theorems, 0 axioms outside the basics; 2ao 2/2; 4at: jump/sim self-test PASS, no flip at c = 1, k_sim covers 33). L140–L142 LIT* → LIT.
+
+## v0+40b · after CI 50305439542 (dot-gate PASS, jobs A and B)
+CPUs: AMD EPYC 9V45 96-Core Processor ;Intel(R) Xeon(R) 6975P-C ; Gate line 4at reprinted the jump ladder (no flip at c = 1) and the calibrated simulator (k_sim 1000, covers 33) on both jobs, with its known-bad passing. The ladder and calibration runs themselves ran only on this machine.
