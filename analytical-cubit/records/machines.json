@@ -2,6 +2,54 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50327794630,
+   "job": "gate (A)",
+   "commit": "b9f6f12",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50327794630,
+   "job": "gate (B)",
+   "commit": "b9f6f12",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50321294360,
+   "job": "gate (B)",
+   "commit": "d05caf0",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50321294360,
+   "job": "gate (A)",
+   "commit": "d05caf0",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50314980914,
    "job": "gate (A)",
    "commit": "c2b4bea",
@@ -196,6 +244,18 @@
   {
    "run": 50182977563,
    "job": "gate (B)",
+   "commit": "9108aea",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50182977563,
+   "job": "gate (A)",
    "commit": "9108aea",
    "event": "push",
    "conclusion": "success",
@@ -472,6 +532,18 @@
   {
    "run": 50082889849,
    "job": "gate (B)",
+   "commit": "27bfa19",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50082889849,
+   "job": "gate (A)",
    "commit": "27bfa19",
    "event": "push",
    "conclusion": "success",
@@ -856,11 +928,11 @@
   "note": "before the numpy X86_V3 pin: AVX-512 runners agreed bit-for-bit; an AMD EPYC 9V74 without AVX-512 (run 49912866339) moved records by up to 1e-13",
   "runs": [
    {
-    "run": 50182977563,
-    "job": "gate (A)",
-    "commit": "9108aea",
+    "run": 50327748393,
+    "job": "gate (B)",
+    "commit": "860f213",
     "event": "push",
-    "conclusion": "success",
+    "conclusion": "",
     "cpu": null,
     "clean": null,
     "rewritten": null,
@@ -868,11 +940,11 @@
     "reproduced": false
    },
    {
-    "run": 50082889849,
+    "run": 50327748393,
     "job": "gate (A)",
-    "commit": "27bfa19",
+    "commit": "860f213",
     "event": "push",
-    "conclusion": "success",
+    "conclusion": "",
     "cpu": null,
     "clean": null,
     "rewritten": null,

@@ -39,3 +39,6 @@
 
 ## Gate
 GATE v0+42: PASS · Dot.lean 0 errors 0 warnings · 2aq KB43 2/2 · 4av self-test PASS, not cleared: none · 233 verdicts identical · no number moved · 70 labelled · L146 L147 L148 LIT* → LIT
+
+## v0+42b · CI
+CI 50327794630 (b9f6f12): gate (A) success · gate (B) success · both on AMD EPYC 9V45 96-Core · machines: 7 CPU models, 0 disagreements · ci_watch PASS. Run 50327748393 (860f213: the same content plus four stray __pycache__ files, untracked in b9f6f12) was still pending when this was recorded, and ci_watch will check it next time.
