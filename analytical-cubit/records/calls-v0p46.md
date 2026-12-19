@@ -42,3 +42,9 @@
 
 GATE (local, v0+46): PASS · pins hold unmutated in 4ar, 4as, 4ai (P2 local half held) · 2au errors 2 by-decide 2 · 4ba fixture 283 → verdicts PASS, flip caught, exit code 0 ·
 4bb CAUGHT 13 · NO SITE 3 · reached 13 of 13 · verdict compare 286 (283 + 3 new lines, all three predicted: VERDICTS and the flip self-test from 4ba, the refix summary from 4bb; 0 dropped) · labels 74 · report: no number moved
+
+## v0+46b · CI (appended)
+CI run 50419702338 on 27573bb: success, both jobs, one on Intel Xeon 6975P-C, one on AMD EPYC 9V74.
+Each job: GATE: PASS · 2au errors 2 by-decide 2 · 4ba exit code 0 · 4bb CAUGHT 13 · NO SITE 3 of 16 · reached 13 of 13 · VERDICTS: PASS (286) · S1-flip self-test caught.
+P2 **held** (pins pass on both machines). v0+45's open item 4.1 closed: the extended verdict compare is equal on Intel too.
+ci_watch: PASS · machines: 108 jobs since the pin, 7 CPU models, 0 disagreements · machines --check: PASS.
