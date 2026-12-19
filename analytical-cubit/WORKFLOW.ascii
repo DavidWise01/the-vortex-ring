@@ -686,3 +686,6 @@ T398 untracked ~~> [nobody asked] 47 PASS lines no verdict rule tracks (45 older
 SCOREBOARD v0+51 (amended): caught by a control 4 (+ the post-gate verdict diff: a verdict gone with no replacement) · cost: one extra gate
 T399 multiset  ~~> [nobody asked] my rewrite of verdicts.txt used set(): 298 → 270; --verdicts failed at once ~~> rewritten as a multiset (094)
 SCOREBOARD v0+51 (final): caught by a control 5 (+ --verdicts on the record I'd shortened) · caught by me 0 · retracted LIT 0 · broken calls K1, K2
+T400 window    ~~> [nobody asked] machines reads --limit 60 runs; 65 since the pin: the 5 oldest fell out of the record, and "120 jobs since the pin" is capped
+The board cannot see (v0+51): 8 scripts not yet broken by kind; E10/E13 hold on this record only; the CI parser's window rests on step order;
+           47 PASS lines the verdict compare can't see; the machines record has been silently dropping its oldest runs.
