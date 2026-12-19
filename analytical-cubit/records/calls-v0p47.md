@@ -64,3 +64,8 @@ plain path, which only CI runs). A second sweep, declared here after seeing that
 
 GATE (local, v0+47): PASS · W1 **held**: the only EXIT line in the log is 4bd's intended known-bad, so known_bad_steps' main run exits 0 too · 2av errors 2 by-decide 2 ·
 4bc prints the three records as pinned · 4bd caught and cleared · verdict compare 288 (286 + 2 from 4bc: the two EXIT PATH summaries; 0 dropped) · report: no number moved
+
+## v0+47b · CI (appended)
+CI run 50433050934 on 30818b3: success, both jobs, one on Intel Xeon 6975P-C, one on AMD EPYC 9V74.
+Each job: GATE: PASS · the only EXIT line is 4bd's known-bad (EXIT 3), caught and cleared · 2av errors 2 by-decide 2 · 4bc 28 of 28 · VERDICTS: PASS (288).
+W1 holds on both machines too. ci_watch: PASS · machines: 112 jobs since the pin, 7 CPU models, 0 disagreements · machines --check: PASS.
