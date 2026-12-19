@@ -1660,3 +1660,25 @@ theorem both_flips_pass : gate (!false) (!false) = true := by decide
 theorem pass_needs_both : ∀ w e : Bool, gate w e = true → w = true ∧ e = true := by decide
 
 end Guard
+
+/-! v0+52 · the MC/DC half of the guarded pair. Modified condition/decision coverage asks, for each
+    condition, for two cases that differ only in that condition and give different decisions.
+    From (true, true) each single flip changes the gate, so each condition matters on its own.
+    And `and`, `or` agree at (true, true): a passing run alone can never tell them apart, which is
+    why `and → or` mutants survive until a (true, false) case is planted (E9, E17). -/
+namespace MCDC
+
+def gate (word exitOk : Bool) : Bool := word && exitOk
+
+theorem word_matters : gate true true ≠ gate (!true) true := by decide
+theorem exit_matters : gate true true ≠ gate true (!true) := by decide
+
+/-- both conditions are independent: for each, some pair differing only there flips the decision -/
+theorem each_condition_independent :
+    (∃ e, gate true e ≠ gate false e) ∧ (∃ w, gate w true ≠ gate w false) :=
+  ⟨⟨true, by decide⟩, ⟨true, by decide⟩⟩
+
+theorem and_or_agree_at_TT : (true && true) = (true || true) := by decide
+theorem and_or_differ_at_TF : (true && false) ≠ (true || false) := by decide
+
+end MCDC

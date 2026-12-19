@@ -20,9 +20,14 @@ def classify(log):
     return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,
                 reproduced=bool(pinned and cpu and clean and clean.group(1) == "PASS" and rew == 0))
 def check(d):
-    """v0+24 G1: the gate fails if any harvested runner since the pin disagreed"""
-    bad = d.get("disagreements", []); n = len(d.get("reproduced_by", []))
-    print(f"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)" + "".join(f"\n   disagreed: run {b.get('run')} {b.get('cpu')}" for b in bad)); return 1 if bad else 0
+    """v0+24 G1: the gate fails if any harvested runner since the pin disagreed. v0+52: or if the harvest's window didn't reach back past the pin"""
+    bad = d.get("disagreements", []); n = len(d.get("reproduced_by", [])); w = d.get("window", {}); full = w.get("reached_before_pin") is True
+    print(f"MACHINES CHECK: {'PASS' if not bad and full else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements" + (f", read {w['runs_since_pin']} of {w['runs_since_pin']} runs since the pin)" if full else ", the harvest window did not reach back past the pin)") + "".join(f"\n   disagreed: run {b.get('run')} {b.get('cpu')}" for b in bad)); return 1 if bad or not full else 0
+def window(runs, after, pin_time):
+    """v0+52: the runs since the pin that a listing holds, and whether that listing reached back past the pin (newest first, so then nothing since the pin is missing)"""
+    import datetime
+    t = lambda x: datetime.datetime.fromisoformat(x.replace("Z", "+00:00"))
+    return sum(r["headSha"] in after for r in runs), any(t(r["createdAt"]) < t(pin_time) for r in runs)
 if "--check" in sys.argv: sys.exit(check(json.load(open(os.path.join(ROOT, "records", "machines.json")))))
 if "--self-test-check" in sys.argv:
     d = json.load(open(os.path.join(ROOT, "records", "machines.json"))); d["disagreements"] = d["disagreements"] + [dict(run=0, cpu="INJECTED", clean="PASS", rewritten=1)]
@@ -30,6 +35,15 @@ if "--self-test-check" in sys.argv:
     with contextlib.redirect_stdout(buf): rc = check(d)
     named = "disagreed: run 0 INJECTED" in buf.getvalue()   # v0+51: the disagreement is named, not only counted
     print(buf.getvalue(), end=""); print("SELF-TEST (one injected disagreement counted and named):", "PASS (caught)" if rc == 1 and named else "FAIL (missed)"); sys.exit(0 if rc == 1 and named else 1)
+if "--self-test-window" in sys.argv:   # v0+52 known-bads: a listing cut off before the pin is not a full window; a record saying so fails --check
+    after = {"c3", "c2", "c1"}; pin = "2026-01-02T00:00:00Z"
+    full = [dict(headSha=s, createdAt=f"2026-01-0{i}T00:00:00Z") for i, s in ((5, "c3"), (4, "c2"), (3, "c1"))] + [dict(headSha="old", createdAt="2026-01-01T00:00:00Z")]
+    a = window(full, after, pin); b = window(full[:2], after, pin)   # the same listing, cut at 2
+    import io, contextlib
+    rec = json.load(open(os.path.join(ROOT, "records", "machines.json"))); rec["window"] = dict(rec.get("window", {}), reached_before_pin=False)
+    with contextlib.redirect_stdout(io.StringIO()): rc = check(rec)
+    ok = a == (3, True) and b == (2, False) and rc == 1
+    print("WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check):", "PASS (caught)" if ok else f"FAIL ({a}, {b}, rc {rc})"); sys.exit(0 if ok else 1)
 def summarize(pinned, models, hist):
     """v0+46: the record's shape, moved into a function so the self-test reaches the history split"""
     return dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
@@ -63,7 +77,12 @@ if "--self-test" in sys.argv:
     print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
 gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True, cwd=ROOT).stdout
 after = set(subprocess.run(["git", "rev-list", f"{PIN}^..HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.split())
-runs = json.loads(gh("run", "list", "--workflow", "analytical-cubit-gate.yml", "--limit", "60", "--json", "databaseId,headSha,conclusion,event,createdAt") or "[]")
+LIMIT = sys.argv[sys.argv.index("--limit") + 1] if "--limit" in sys.argv else "1000"   # v0+52: was a fixed 60, which had silently dropped the 5 oldest of 65 runs since the pin
+runs = json.loads(gh("run", "list", "--workflow", "analytical-cubit-gate.yml", "--limit", LIMIT, "--json", "databaseId,headSha,conclusion,event,createdAt") or "[]")
+pin_time = subprocess.run(["git", "show", "-s", "--format=%cI", PIN], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+since, reached = window(runs, after, pin_time)
+if not reached:
+    print(f"MACHINES: FAIL (window: the listing of {len(runs)} runs (--limit {LIMIT}) never reached back past the pin; read {since} of at least {since} runs since the pin; nothing written)"); sys.exit(1)
 rows = []
 for r in runs:
     if r["headSha"] not in after: continue
@@ -73,6 +92,6 @@ for r in runs:
         rows.append(dict(run=r["databaseId"], job=j["name"], commit=r["headSha"][:7], event=r["event"], conclusion=j["conclusion"], **c))
 models = sorted({x["cpu"] for x in rows if x["reproduced"]})
 pinned = [x for x in rows if x["pinned"]]; hist = [x for x in rows if not x["pinned"]]
-out = summarize(pinned, models, hist)
+out = summarize(pinned, models, hist); out["window"] = dict(runs_since_pin=since, reached_before_pin=True, limit=int(LIMIT))
 json.dump(out, open(os.path.join(ROOT, "records", "machines.json"), "w"), indent=1)
-print(f"MACHINES: {len(rows)} jobs since the pin · {len(models)} CPU models reproduced: " + "; ".join(models) + f" · disagreements: {len(out['disagreements'])}")
+print(f"MACHINES: read {since} of {since} runs since the pin, {len(rows)} jobs · {len(models)} CPU models reproduced: " + "; ".join(models) + f" · disagreements: {len(out['disagreements'])}")

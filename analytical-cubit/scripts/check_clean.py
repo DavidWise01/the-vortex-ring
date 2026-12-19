@@ -165,9 +165,16 @@ if len(sys.argv) > 2 and sys.argv[1] == "--against":
 # never its numbers (which jitter in the last digits across CPUs). Lines naming a cpu are machine-specific by design and left out.
 VPAT = r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))"   # the pattern verdict, shared by --verdicts and --fixture-log (v0+46)
 SV_WORDS = r"NOT cleared|cleared|PASS|FAIL|GREEN|RED|CAUGHT|SILENT|VISIBLE|NO SITE|FLIPPED|kept|held|broke|caught|missed|LIT|DEAD|AMBER"
+SV_KEY = r"^\s{3,}([A-Z][A-Z0-9][^:\n]*?)(?::| —|\s\(v0)"   # v0+52: a label is anything up to its colon (before: letters, digits, space, + ( ) . / = -, so a comma or a semicolon silently untracked the line, 093)
+def untracked_lines(raw):
+    """v0+52: lines that say PASS or FAIL but that neither the pattern verdict nor an SV label tracks (the gate's closing line excluded)"""
+    import re
+    body = [l.rstrip() for l in raw if l.strip()]
+    if body and body[-1] in ("GATE: PASS", "GATE: FAIL"): body = body[:-1]
+    return [l.strip() for l in body if re.search(r"\b(PASS|FAIL)\b", l) and not re.match(VPAT, l) and not re.match(SV_KEY, l)]
 def script_verdicts(lines):
     import re
-    key = re.compile(r"^\s{3,}([A-Z][A-Z0-9][A-Za-z0-9 +()./=-]*?)(?::| —|\s\(v0)"); out = []
+    key = re.compile(SV_KEY); out = []
     for l in lines:
         m = key.match(l)
         if not m or "cpu=" in m.group(1): continue
@@ -217,8 +224,35 @@ if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
     raw = read_log(sys.argv[2]); ff = frame_faults(raw)
     if ff: print("VERDICTS: FAIL (not a gate run: " + "; ".join(ff) + ")"); sys.exit(2)
     got, want = compare_verdicts(raw)
-    if got == want: print(f"VERDICTS: PASS ({len(got)} verdict lines identical to records/verdicts.txt)"); sys.exit(0)
-    import difflib; print("VERDICTS: FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+    if got != want: import difflib; print("VERDICTS: FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+    # v0+52: every line that says PASS or FAIL is tracked above, or named in records/untracked-verdicts.txt; a line that is neither, or a named line now absent, exits 3
+    import collections
+    un = collections.Counter(untracked_lines(raw)); named = collections.Counter(l for l in open(os.path.join(ROOT, "records", "untracked-verdicts.txt")).read().split("\n") if l)
+    if un != named:
+        print(f"VERDICTS: FAIL (PASS lines neither tracked nor named: {sum((un - named).values())} · named lines missing from the log: {sum((named - un).values())})")
+        [print("   new:     " + l[:120]) for l in list((un - named).elements())[:5]]; [print("   missing: " + l[:120]) for l in list((named - un).elements())[:5]]; sys.exit(3)
+    print(f"VERDICTS: PASS ({len(got)} verdict lines identical to records/verdicts.txt; {sum(un.values())} untracked PASS lines, each named in records/untracked-verdicts.txt)"); sys.exit(0)
+def synthetic_log(heads, summ):
+    """v0+51 (+ v0+52: the named untracked lines, so a control built from records alone passes all three checks)"""
+    named = ["   " + l for l in open(os.path.join(ROOT, "records", "untracked-verdicts.txt")).read().split("\n") if l]
+    return ["1 compile: errors=0 warnings=0"] + [h + " (synthetic header)" for h in heads] + summ + named + ["GATE: PASS"]
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
+    # v0+52: a control that must exit 0 and two known-bads that must exit 3 (a new untracked PASS line; a named line gone). With a path: the real log; without: synthetic.
+    import tempfile, re
+    fx = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log").name; subprocess.run([sys.executable, __file__, "--fixture-log", fx], capture_output=True)
+    summ = [l for l in open(fx).read().split("\n") if l]; os.unlink(fx)
+    heads = sorted(set(re.findall(r'^\s*echo "(\d+[a-z]*) ', open(os.path.join(ROOT, "scripts", "check.sh")).read(), re.M)))
+    if len(sys.argv) > 2: base = [l for l in read_log(sys.argv[2]) if l.strip()]; kind = "the real log " + os.path.basename(sys.argv[2])
+    else: base = synthetic_log(heads, summ); kind = "a synthetic framed log"
+    named = [l for l in open(os.path.join(ROOT, "records", "untracked-verdicts.txt")).read().split("\n") if l]
+    gone = next(i for i, l in enumerate(base) if l.strip() == named[-1])
+    cases = [("control", base, 0), ("a planted lowercase PASS line", base[:-1] + ["   planted row 1x PASS"] + base[-1:], 3), ("a named line removed", base[:gone] + base[gone + 1:], 3)]
+    out = []; ok = True
+    for name, body, want in cases:
+        t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
+        rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode; os.unlink(t.name)
+        ok &= rc == want; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
+    print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
     # v0+51: known-bads that must exit 2, each naming only its own frame part, around a control that must exit 0.
     # With a path: the control is that real gate log (post-gate, CI). Without: a synthetic framed log (inside the gate, whose own log isn't finished).
@@ -230,7 +264,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
     if len(sys.argv) > 2: base = [l for l in read_log(sys.argv[2]) if l.strip()]; kind = "the real log " + os.path.basename(sys.argv[2])
     else:
         heads = sorted(set(re.findall(r'^\s*echo "(\d+[a-z]*) ', open(os.path.join(ROOT, "scripts", "check.sh")).read(), re.M)))
-        base = ["1 compile: errors=0 warnings=0"] + [h + " (synthetic header)" for h in heads] + summ + ["GATE: PASS"]; kind = "a synthetic framed log"
+        base = synthetic_log(heads, summ); kind = "a synthetic framed log"
     cases = [("control", base, 0, ""), ("the fixture log", summ, 2, "first line|last line|under the floor"),
              ("first line dropped", base[1:], 2, "first line"), ("last line made GATE: FAIL", base[:-1] + ["GATE: FAIL"], 2, "last line"),
              ("verdicts only, inside the true frame", [base[0]] + summ + [base[-1]], 2, "under the floor")]

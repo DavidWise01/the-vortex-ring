@@ -689,3 +689,16 @@ SCOREBOARD v0+51 (final): caught by a control 5 (+ --verdicts on the record I'd 
 T400 window    ~~> [nobody asked] machines reads --limit 60 runs; 65 since the pin: the 5 oldest fell out of the record, and "120 jobs since the pin" is capped
 The board cannot see (v0+51): 8 scripts not yet broken by kind; E10/E13 hold on this record only; the CI parser's window rests on step order;
            47 PASS lines the verdict compare can't see; the machines record has been silently dropping its oldest runs.
+
+v0+52 (2026-12-19) · every PASS line tracked or named · the machines window reaches the pin · the MC/DC half
+T401 calls     ~~> [nobody asked] the calls for recs 1 and 2 were written after their runs; marked as records, not calls (095)
+T402 label     ~~> a label is anything up to its colon: 0 existing SV lines changed, 27 newly tracked, 27 untracked named      R1
+T403 exit 3    ~~> --verdicts: 2 frame, 1 compare, 3 untracked · a planted lowercase PASS line and a named line removed: both exit 3   R2
+T404 header    ~~> my own 4bk header says PASS: 28 untracked, not 27 ~~> named (096)                                                   G1 broke
+T405 window    ~~> machines reads --limit 1000 and must reach back past the pin: 66 of 66 runs, 130 jobs; at --limit 60 it refuses and writes nothing   R3 R4
+T406 record    ~~> the old record failed the new --check (no window); --self-test-window: a cut listing, a record that missed the pin   R5
+T407 lean      ~~> MCDC: each flip from (true, true) changes the gate; and/or agree at TT, differ at TF · KB53 2/2              L178–L180
+SCOREBOARD v0+52: caught by a control 1 (the untracked check: my own header) · caught by me 1 (the calls file written late, 095)
+           · retracted LIT 0 · broken calls G1
+The board cannot see: 8 scripts not yet broken by kind; machines.py's window code is not mutation-tested (its v0+51 record predates it);
+           the calls file's timing relative to the runs (everything lands in one commit).
