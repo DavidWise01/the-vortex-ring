@@ -55,3 +55,6 @@
 
 ## GATE
 GATE: PASS, twice. The first log was overwritten by my own `--fixture-log` call (090); its verdicts had already compared identical. Second run: 626 lines, VERDICTS PASS (293 identical, +2 reviewed: `SV EQUIV CHECK :: PASS` and its self-test). Whole-log diff against v0+49: every difference is new this turn (2ay, 4bg, 4bh, counts +4 verdicts, +1 label, +1 known-bad, the extended self-test text). 3b: theorems 654 → 659 = Floor's 3 + 2 that Lean generated from `by omega` (`out_of_band_pos._proof_1_1`, `_1_2`), all inside the basics. Round trip on a scratch path passes. `--verdicts` also passes the overwritten file of bare verdict lines: it can't tell a run from its summary (T387).
+
+## v0+50b · CI
+Run 50501853494 on a14bf5b: gate (A) and gate (B) both success. In each job's log: GATE: PASS, VERDICTS: PASS (293), EQUIV CHECK: PASS (11 of 11 reasons hold). The brute-force searches give the same zero counts on CI hardware. ci_watch: PASS. machines: 120 jobs since the pin, 7 CPU models, 0 disagreements; --check PASS.

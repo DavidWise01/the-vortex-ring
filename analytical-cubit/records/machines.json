@@ -2,6 +2,54 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50501853494,
+   "job": "gate (A)",
+   "commit": "a14bf5b",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50501853494,
+   "job": "gate (B)",
+   "commit": "a14bf5b",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50493734577,
+   "job": "gate (B)",
+   "commit": "c8e215e",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50493734577,
+   "job": "gate (A)",
+   "commit": "c8e215e",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50490598197,
    "job": "gate (A)",
    "commit": "c0100a4",
@@ -1418,46 +1466,9 @@
     "rewritten": 0,
     "pinned": false,
     "reproduced": false
-   },
-   {
-    "run": 49878875459,
-    "job": "gate (B)",
-    "commit": "07e7e55",
-    "event": "push",
-    "conclusion": "success",
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
-    "clean": "PASS",
-    "rewritten": 0,
-    "pinned": false,
-    "reproduced": false
-   },
-   {
-    "run": 49878875459,
-    "job": "gate (A)",
-    "commit": "07e7e55",
-    "event": "push",
-    "conclusion": "success",
-    "cpu": "AMD EPYC 9V45 96-Core Processor",
-    "clean": "PASS",
-    "rewritten": 0,
-    "pinned": false,
-    "reproduced": false
-   },
-   {
-    "run": 49874977280,
-    "job": "gate",
-    "commit": "81bbf32",
-    "event": "push",
-    "conclusion": "success",
-    "cpu": "Intel(R) Xeon(R) 6975P-C",
-    "clean": "PASS",
-    "rewritten": 0,
-    "pinned": false,
-    "reproduced": false
    }
   ],
   "reproduced_by": [
-   "AMD EPYC 9V45 96-Core Processor",
    "AMD EPYC 9V74 80-Core Processor",
    "INTEL(R) XEON(R) PLATINUM 8573C",
    "Intel(R) Xeon(R) 6975P-C"
