@@ -73,3 +73,8 @@ with explicit rewrites, checked with #print axioms (propext, Quot.sound), and th
 from v0+47's only by design or by timing: P1 **held**. The 12 split lines print what they printed, apart from the two self-tests' new counts.
 GATE (local, v0+48, re-run after the fix): PASS · 3b theorems=640 outside-the-basics=0 · 2aw errors 2 by-decide 2 · 4be as pinned · the only EXIT line is 4bd's
 known-bad · verdict compare 289 (288 + 1 from 4be: the SWAP FAULT summary; 0 dropped) · report: no number moved
+
+## v0+48b · CI (appended)
+CI run 50441152974 on 32e9e26: success, both jobs, both on Intel Xeon 6975P-C.
+Each job: GATE: PASS · 3b theorems=640 outside-the-basics=0 · 2aw errors 2 by-decide 2 · 4be SWAP FAULT … CAUGHT 15 · the only EXIT line is 4bd's known-bad · VERDICTS: PASS (289).
+ci_watch: PASS · machines: 116 jobs since the pin, 7 CPU models, 0 disagreements · machines --check: PASS.
