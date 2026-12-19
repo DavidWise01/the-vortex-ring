@@ -37,3 +37,7 @@
 
 ## GATE
 GATE: PASS, 650 lines. Verdicts, as a multiset: +29, −0, each reviewed. Some of the newly tracked parses are odd but deterministic: `SILENT   jump_sim.py :: CAUGHT` is a table row whose first word is an outcome; `M5 SCORED DEAD  KNOWN-BAD … :: SILENT` reads a pattern verdict's tail. On the real log: VERDICTS PASS (327 identical, 28 untracked each named), S1 flip and one-verdict flip caught (exit 1), FRAME SELF-TEST and UNTRACKED SELF-TEST both PASS with the real log as control, round trip through a scratch path. Whole-log diff against v0+51: every difference is this turn's. 3b: 663 → 668, the five MCDC theorems.
+
+## v0+52b · CI
+Run 50549761652 on 7e9fb75: gate (A) on Intel Xeon Platinum 8573C and gate (B) on AMD EPYC 9V45, both success. In each job's log: GATE: PASS; VERDICTS: PASS (327 identical; 28 untracked PASS lines, each named); FRAME SELF-TEST and **UNTRACKED SELF-TEST on the real log gate.log: PASS**. **G3 held.** MACHINES CHECK in CI: read 66 of 66 runs since the pin. Harvested afterwards here: see the line below.
+Harvest after CI: MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 67 of 67 runs since the pin)

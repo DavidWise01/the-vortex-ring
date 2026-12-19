@@ -2,6 +2,30 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50549761652,
+   "job": "gate (B)",
+   "commit": "7e9fb75",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50549761652,
+   "job": "gate (A)",
+   "commit": "7e9fb75",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50542710912,
    "job": "gate (A)",
    "commit": "eb7ae31",
@@ -1622,7 +1646,7 @@
   ]
  },
  "window": {
-  "runs_since_pin": 66,
+  "runs_since_pin": 67,
   "reached_before_pin": true,
   "limit": 1000
  }
