@@ -480,6 +480,12 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-kinds2 SCRIPT first_run|after_fix",
    "status": "built once; gate line 4bf prints it"
+  },
+  "mutants-v0p50-marks.json": {
+   "step": "one traced base run per script (sys.monitoring INSTRUCTION); marks recomputed, no mutant re-run",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --remark SCRIPT",
+   "status": "built once; gate line 4bh prints it"
   }
  }
 }

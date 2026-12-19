@@ -1612,3 +1612,28 @@ theorem or_after_pass_none_evaluated (l : List Bool) : evaluated false true l = 
   | nil => rfl
   | cons x xs ih => simp [evaluated, ih]
 end Checks
+
+/-! v0+50 · the floor that never binds (L172, L173). variant_verdict's S2 slack, for the values outside the band, is
+max(max(s1/10 − o, o − 10·s1), 0). Over integers (a band [lo, hi] after scaling by a common positive denominator, which keeps order):
+outside the band one of the two terms is positive, so a floor of 0 or of −1 gives the same answer, and the `0 → −1` mutant can't change
+anything. The same claim in floats is brute-forced by scripts/equiv_check.py E6. Inside the band the floor does bind (a positive control:
+the floor is not dead code everywhere, only where the code applies it). -/
+namespace Floor
+/-- L172: outside the band, the larger term is positive -/
+theorem out_of_band_pos (lo hi o : Int) (h : o < lo ∨ hi < o) : 0 < max (lo - o) (o - hi) := by
+  cases h with
+  | inl h =>
+    have h1 : 0 < lo - o := by omega
+    exact Int.lt_of_lt_of_le h1 (Int.le_max_left (lo - o) (o - hi))
+  | inr h =>
+    have h1 : 0 < o - hi := by omega
+    exact Int.lt_of_lt_of_le h1 (Int.le_max_right (lo - o) (o - hi))
+/-- L173: so the floor never binds there: 0 and −1 give the same max -/
+theorem floor_never_binds (lo hi o : Int) (h : o < lo ∨ hi < o) :
+    max (max (lo - o) (o - hi)) 0 = max (max (lo - o) (o - hi)) (-1) := by
+  have hp := out_of_band_pos lo hi o h
+  have h2 : (-1 : Int) ≤ max (lo - o) (o - hi) := Int.le_of_lt (Int.lt_trans (by decide) hp)
+  rw [Int.max_eq_left (Int.le_of_lt hp), Int.max_eq_left h2]
+/-- L173 control: inside the band [1, 10], at o = 5, the floor binds (0 ≠ −1) -/
+theorem floor_binds_in_band : max (max ((1 : Int) - 5) (5 - 10)) 0 ≠ max (max ((1 : Int) - 5) (5 - 10)) (-1) := by decide
+end Floor

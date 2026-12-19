@@ -648,3 +648,21 @@ SCOREBOARD v0+49: caught by a control 4 (#print axioms, run before the gate afte
            old-version compare run from /tmp, a second 084; two sloppy checks: a convoluted row count and a tautology; the classifier reading
            140-character code instead of the full line) · retracted LIT 0 · broken calls A1, A2, D1, F1
 The board cannot see: equivalence arguments are mine and unchecked by a second party; 12 scripts not broken by kind; expression-level branches inside a reached line.
+
+v0+50 (2026-12-19) · marks by executed instruction · every equivalence reason measured · the floor that never binds
+T378 marks     ~~> sys.monitoring INSTRUCTION + co_positions: reached iff an executed instruction lies inside the mutated expression
+T379 folding   ~~> [nobody asked] `4 * 2.22e-16` is one instruction: a node with none inside it is marked by the smallest container
+T380 re-mark   ~~> v0+49's rows re-marked, no mutant re-run: 8 moved code → N (6 E-gate, 2 W), 0 moved N → code       B1 B2 B4 LIT · B3 broke ~~> 089
+T381 brute     ~~> equiv_check.py E1–E9: 134 million float comparisons, real inputs, a tampered record · 11 of 11 hold    E1–E8 LIT · E9 added
+T382 vacuity   ~~> [nobody asked] E4 showed exactly 0 change ~~> EPS ×1.001 moves B1 1e-3: the patch path is live, now a planted reason
+T383 pair      ~~> the guarded pair: PASS word flipped → exit 1; exit flipped → prints FAIL; the gate sees a failure either way   E9 LIT
+T384 lean      ~~> Floor: out_of_band_pos, floor_never_binds, floor_binds_in_band (control) · KB51 2/2 · two omega forms failed   L172–L174
+T385 known-bad ~~> the harness self-test: `else 1` must mark N, the `0` code, a folded `4` through its product
+SCOREBOARD v0+50: caught by a control 3 (the E4 ×1.001 run: a 0.0 result was checked for vacuity; the equiv self-test's planted reasons; #print axioms
+           before the gate) · caught by me 1 (B3's expectation, measured wrong) · retracted LIT 0 · AMBER moved to LIT: v0+49 "equivalence
+           arguments unchecked" ~~> E1–E9 + Floor (088) · broken calls B3
+The board cannot see: 12 scripts not yet broken by kind; the brute-force windows are finite (64 ulps, |n| ≤ 2^16, 10^6 random pairs).
+T386 overwrite ~~> [nobody asked] `--fixture-log` given the gate log as its OUTPUT: the 606-line log became 289 verdict lines ~~> second gate (090)
+T387 gap       ~~> [nobody asked] the overwritten file still passed --verdicts: a summary can stand in for the run it summarises
+SCOREBOARD v0+50 (amended): caught by me 2 (B3; the overwrite, seen because the whole-log diff flagged every line, so the diff acted as a control
+           I hadn't planned) · cost: one extra full gate

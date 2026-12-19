@@ -283,18 +283,18 @@ def kind_mutants(src):
     for n in ast.walk(T):
         if isinstance(n, ast.BinOp) and type(n.op) in ARITH:
             a, b = seg(n.left)[1], seg(n.right)[0]; m = re.search(ARITH[type(n.op)][0], src[a:b])
-            if m: out.append((a + m.start(), a + m.end(), ARITH[type(n.op)][1], "arithmetic", n.lineno, f"{m.group(0)} → {ARITH[type(n.op)][1]}"))
+            if m: out.append((a + m.start(), a + m.end(), ARITH[type(n.op)][1], "arithmetic", n.lineno, f"{m.group(0)} → {ARITH[type(n.op)][1]}", seg(n)))
         elif isinstance(n, ast.Constant) and type(n.value) is int:
             a, b = seg(n)
-            for d in (1, -1): out.append((a, b, str(n.value + d), "constant", n.lineno, f"{src[a:b]} → {n.value + d}"))
+            for d in (1, -1): out.append((a, b, str(n.value + d), "constant", n.lineno, f"{src[a:b]} → {n.value + d}", (a, b)))
         elif isinstance(n, ast.BoolOp):
             w, nw = ("and", "or") if isinstance(n.op, ast.And) else ("or", "and"); edits = []
             for x, y in zip(n.values, n.values[1:]):
                 a, b = seg(x)[1], seg(y)[0]; m = re.search(r"\b" + w + r"\b", src[a:b])
                 if m: edits.append((a + m.start(), a + m.end()))
-            if edits: out.append((edits, None, nw, "logic", n.lineno, f"{w} → {nw} ({len(edits)} ×)"))
+            if edits: out.append((edits, None, nw, "logic", n.lineno, f"{w} → {nw} ({len(edits)} ×)", seg(n)))
         elif isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
-            a, b = seg(n); c, d = seg(n.operand); out.append((a, b, "(" + src[c:d] + ")", "logic", n.lineno, "drop not"))
+            a, b = seg(n); c, d = seg(n.operand); out.append((a, b, "(" + src[c:d] + ")", "logic", n.lineno, "drop not", (a, b)))
     return sorted(out, key=lambda x: (x[4], str(x[0])))
 def apply_kind(src, m):
     a, b, nw = m[0], m[1], m[2]
@@ -337,7 +337,7 @@ def float_mutants(src):
         if isinstance(n, ast.Constant) and type(n.value) is float:
             a, b = absoff(src, n.lineno, n.col_offset), absoff(src, n.end_lineno, n.end_col_offset); c = n.value
             for tag, v in (("×10", c * 10), ("/10", c / 10), ("next up", math.nextafter(c, math.inf)), ("next down", math.nextafter(c, -math.inf))):
-                if v != c: out.append((a, b, repr(v), "float", n.lineno, f"{src[a:b]} → {repr(v)} ({tag})"))
+                if v != c: out.append((a, b, repr(v), "float", n.lineno, f"{src[a:b]} → {repr(v)} ({tag})", (a, b)))
     return out
 def self_test_range(src):
     """the body of the if whose whole test is a comparison with the constant "--self-test" (the swap rule's test)"""
@@ -369,6 +369,56 @@ def build_kinds2(s, tag):
     e[tag] = rows; json.dump(rec, open(OUT9, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
     c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
     print(s, tag, "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
+# ---- v0+50: marks by executed instruction (finer than branch coverage), re-applied to v0+49's rows without re-running any mutant ----
+OUT10 = os.path.join(ROOT, "records", "mutants-v0p50-marks.json")
+TRACER_INS = """import os, sys, atexit
+_f, _o = os.environ.get("MUT_TRACE_SCRIPT"), os.environ.get("MUT_TRACE_OUT")
+if _f and _o:
+    _m = sys.monitoring; _T = 3; _hit = set()
+    _m.use_tool_id(_T, "mutcov")
+    def _ins(code, off):
+        if not code.co_filename.endswith("/" + _f): return _m.DISABLE
+        _hit.add((code, off)); return _m.DISABLE
+    _m.register_callback(_T, _m.events.INSTRUCTION, _ins); _m.set_events(_T, _m.events.INSTRUCTION)
+    def _dump():
+        out = set()
+        for code, off in _hit:
+            pos = list(code.co_positions())[off // 2]
+            if None not in pos: out.add(pos)
+        open(_o, "a").write("\\n".join(" ".join(map(str, p)) for p in sorted(out)) + "\\n")
+    atexit.register(_dump)
+"""
+def spans(src, positions):
+    return {(absoff(src, a, c), absoff(src, b, d)) for a, b, c, d in positions}
+def static_positions(src, path):
+    def walk(co):
+        yield co
+        for c in co.co_consts:
+            if hasattr(c, "co_code"): yield from walk(c)
+    return {p for co in walk(compile(src, path, "exec")) for p in co.co_positions() if None not in p}
+def ins_mark(node, static, executed):
+    """reached iff an executed instruction lies inside the node; if the compiler emitted none inside it (folding), use the smallest instruction that contains it"""
+    a, b = node; inside = [s for s in static if a <= s[0] and s[1] <= b and s[1] > s[0]]
+    if inside: return "code" if any(s in executed for s in inside) else "N"
+    cont = [s for s in static if s[0] <= a and b <= s[1]]
+    if not cont: return None
+    w = min(s[1] - s[0] for s in cont); return "code" if any(s in executed for s in cont if s[1] - s[0] == w) else "N"
+def remark(s):
+    work, dst, tdir = workdir("mut50m_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
+    path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
+    ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+    for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+    executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}); static = spans(src, static_positions(src, path))
+    rows = json.load(open(OUT9))["scripts"][s]["after_fix"]; muts = kind_mutants(src) + float_mutants(src)
+    assert len(rows) == len(muts) and all(r["kind"] == m[3] and r["line"] == m[4] and r["change"] == m[5] for r, m in zip(rows, muts)), "v0+49 rows no longer match the source"
+    out = []
+    for r, m in zip(rows, muts):
+        bm = r["mark"] if r["mark"] == "T" else (ins_mark(m[6], static, executed) or r["mark"])
+        out.append(dict(kind=r["kind"], line=r["line"], change=r["change"], outcome=r["outcome"], line_mark=r["mark"], branch_mark=bm, v49_class=r.get("class")))
+    rec = json.load(open(OUT10)) if os.path.exists(OUT10) else dict(rule="a mutant is reached iff an instruction executed by the script's gate lines (sys.monitoring INSTRUCTION, co_positions) lies inside the mutated expression; if the compiler emitted none inside it, the smallest instruction containing it decides; T marks kept", scripts={})
+    rec["scripts"][s] = dict(base_fail=base["fail"], executed=len(executed), static=len(static), rows=out); json.dump(rec, open(OUT10, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
+    moved = collections.Counter((r["line_mark"], r["branch_mark"]) for r in out); print(s, "line → branch marks", dict(moved), flush=True)
 def build_full(s):
     work, dst, tdir = workdir("mut47f_"); path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
     base = run_lines(dst, lines); rows = []
@@ -393,8 +443,19 @@ if __name__ == "__main__":
         caught = score(base, (open(f"{d}/scripts/toy.py", "w").write(mutate(toy, site2)), run_lines(d, [line]))[1])
         u = 'x = 1\nprint(f"·· {x > 0} ·· {x > 5}")\n'; uc = all_compares(u); um = mutate(u, uc[0])   # v0+46 KB: two-byte characters before the site
         utf = um == 'x = 1\nprint(f"·· {x <= 0} ·· {x > 5}")\n'
-        shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT" and utf
-        print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught}, the intended site flipped after two-byte characters)" if ok else f"FAIL ({silent}, {caught}, utf {utf})"); sys.exit(0 if ok else 1)
+        # v0+50 KB: instruction marks. In `0 if ok else 1` with ok True, the 1 never runs (N) and the 0 does (code); in the folded `4 * 2.5`, the lone 4 has
+        # no instruction of its own and must be marked through the product's instruction (code)
+        ib = 'import sys\nok = len(sys.argv) < 5\nv = 4 * 2.5\nprint(0 if ok else 1, v)\n'; idir = tempfile.mkdtemp(); ip = os.path.join(idir, "insb.py"); open(ip, "w").write(ib)
+        td = os.path.join(idir, "tr"); os.makedirs(td); open(os.path.join(td, "sitecustomize.py"), "w").write(TRACER_INS); itf = os.path.join(idir, "ins.txt")
+        subprocess.run([sys.executable, ip], env=dict(os.environ, MUT_TRACE_SCRIPT="insb.py", MUT_TRACE_OUT=itf, PYTHONPATH=td), capture_output=True)
+        iex = spans(ib, {tuple(map(int, l.split())) for l in open(itf) if l.strip()}); ist = spans(ib, static_positions(ib, ip)); L4 = ib.split("\n")[3]; L3 = ib.split("\n")[2]
+        o4 = sum(len(x) + 1 for x in ib.split("\n")[:3]); o3 = sum(len(x) + 1 for x in ib.split("\n")[:2])
+        mk = lambda off, line, tok: ins_mark((off + line.index(tok), off + line.index(tok) + len(tok.split()[0]) if " " in tok else off + line.index(tok) + len(tok)), ist, iex)
+        ins = mk(o4, L4, "1,") is not None and ins_mark((o4 + L4.index("else 1") + 5, o4 + L4.index("else 1") + 6), ist, iex) == "N" and ins_mark((o4 + L4.index("(0") + 1, o4 + L4.index("(0") + 2), ist, iex) == "code" \
+              and ins_mark((o3 + L3.index("4"), o3 + L3.index("4") + 1), ist, iex) == "code"
+        shutil.rmtree(idir, ignore_errors=True)
+        shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT" and utf and ins
+        print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught}, the intended site flipped after two-byte characters, the else-branch 1 marked N and the folded 4 marked by its product)" if ok else f"FAIL ({silent}, {caught}, utf {utf}, ins {ins})"); sys.exit(0 if ok else 1)
     if "--build-second" in sys.argv: build_second(); sys.exit(0)
     if "--build-refix" in sys.argv: build_refix(); sys.exit(0)
     if "--build-exit" in sys.argv: build_exit(); sys.exit(0)
@@ -410,6 +471,13 @@ if __name__ == "__main__":
                 print(f"KINDS {s} {k}: first run {sum(r['outcome'] == 'CAUGHT' for r in f)} of {len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)} of {len(a) - len(eq)} non-equivalent ({len(eq)} equivalent) · code under test")
         sys.exit(0)
     if "--build-kinds" in sys.argv: build_kinds(sys.argv[sys.argv.index("--build-kinds") + 1]); sys.exit(0)
+    if "--marks" in sys.argv:   # v0+50: gate line 4bh prints the instruction-level marks and what backs each remaining survivor
+        for s, v in sorted(json.load(open(OUT10))["scripts"].items()):
+            rr = v["rows"]; mv = sum(1 for r in rr if r["line_mark"] != r["branch_mark"]); code = [r for r in rr if r["branch_mark"] == "code"]
+            sv = [r for r in code if r["outcome"] != "CAUGHT"]; ch = collections.Counter(r.get("check") for r in sv)
+            print(f"MARKS {s}: {mv} moved line → instruction · code under test {sum(r['outcome'] == 'CAUGHT' for r in code)}/{len(code)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{k} {n}" for k, n in sorted(ch.items(), key=str)) or "none"))
+        sys.exit(0)
+    if "--remark" in sys.argv: remark(sys.argv[sys.argv.index("--remark") + 1]); sys.exit(0)
     if "--kinds2" in sys.argv:   # v0+49: gate line 4bf prints the four-kind record with its automatic marks and hand classes
         for s, v in sorted(json.load(open(OUT9))["scripts"].items()):
             f, a = v["first_run"], v["after_fix"]; cf = [r for r in f if r["mark"] == "code"]; ca = [r for r in a if r["mark"] == "code"]
