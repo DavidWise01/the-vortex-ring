@@ -504,6 +504,18 @@
    "path": ".",
    "class": "exact",
    "why": "v0+47: every comparison operator in two scripts, before and after fixes, built once"
+  },
+  {
+   "file": "mutants-v0p48-swap\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+48: the argument-swap fault in 15 pooled scripts, v0+47 vs v0+48 gate, built once"
+  },
+  {
+   "file": "mutants-v0p48-kinds\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+48: arithmetic, constant and logic mutants in two scripts, first run and after fixes, survivors classified, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

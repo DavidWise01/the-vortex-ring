@@ -462,6 +462,18 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-full SCRIPT",
    "status": "built once; gate line 4bc prints it"
+  },
+  "mutants-v0p48-swap.json": {
+   "step": "planted faults, scored by the script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-swap",
+   "status": "built once; gate line 4be prints it"
+  },
+  "mutants-v0p48-kinds.json": {
+   "step": "planted faults, scored by the script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-kinds SCRIPT",
+   "status": "built once; gate line 4be prints it"
   }
  }
 }

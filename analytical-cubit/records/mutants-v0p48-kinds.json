@@ -1,0 +1,2396 @@
+{
+ "rule": "arithmetic (+ \u2194 -, * \u2194 /), int constants c \u2192 c\u00b11 (bools and floats excluded), logic (and \u2194 or per node, drop not); killed = the script's gate lines fail",
+ "scripts": {
+  "superseded.py": {
+   "gate_lines": [
+    "4al"
+   ],
+   "floats_skipped": 3,
+   "self_test_lines": [
+    26,
+    39
+   ],
+   "first_run": [
+    {
+     "kind": "arithmetic",
+     "line": 10,
+     "change": "+ \u2192 -",
+     "code": "p = os.path.join(ROOT, \"tests\", scorer + \".py\")",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 11,
+     "change": "+ \u2192 -",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 11,
+     "change": "+ \u2192 -",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 17,
+     "change": "drop not",
+     "code": "if not prints(s, t): bad.append(f\"{e[side]} is not a verdict its scorer prints\")",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "drop not",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 26,
+     "change": "1 \u2192 2",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 26,
+     "change": "1 \u2192 0",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "drop not",
+     "code": "E = load(); ok = not problems(E)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 28,
+     "change": "+ \u2192 -",
+     "code": "ok = ok and problems(E + [{\"old\": \"run_calls_v14:A1\", \"new\": \"run_calls_v30:NOPE\"}]) != []",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 28,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and problems(E + [{\"old\": \"run_calls_v14:A1\", \"new\": \"run_calls_v30:NOPE\"}]) != []",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 29,
+     "change": "+ \u2192 -",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 29,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 31,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and all(problems([dict(base, **x)]) != [] for x in ({\"kind\": \"round-off\", \"stake\": 0.05}, {\"kind\": \"round-off\"}, {}))",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 32,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and problems([dict(base, kind=\"round-off\", stake=42.3)]) == []",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 1",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", \"PASS (both caught)\" if ok else \"FAIL\"); sys.exit(0 if ok el",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", \"PASS (both caught)\" if ok else \"FAIL\"); sys.exit(0 if ok el",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", \"PASS (both caught)\" if ok else \"FAIL\"); sys.exit(0 if ok el",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", \"PASS (both caught)\" if ok else \"FAIL\"); sys.exit(0 if ok el",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 36,
+     "change": "+ \u2192 -",
+     "code": "for b in bad: print(\"   \" + b)",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "drop not",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "- \u2192 +",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "- \u2192 +",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "0 \u2192 1",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "0 \u2192 -1",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 39,
+     "change": "drop not",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 2",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 0",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "SILENT",
+     "scope": "code"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "arithmetic",
+     "line": 10,
+     "change": "+ \u2192 -",
+     "code": "p = os.path.join(ROOT, \"tests\", scorer + \".py\")",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 11,
+     "change": "+ \u2192 -",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 11,
+     "change": "+ \u2192 -",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 17,
+     "change": "drop not",
+     "code": "if not prints(s, t): bad.append(f\"{e[side]} is not a verdict its scorer prints\")",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "drop not",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 26,
+     "change": "1 \u2192 2",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 26,
+     "change": "1 \u2192 0",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 31,
+     "change": "drop not",
+     "code": "checks = [not problems(E),",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 32,
+     "change": "+ \u2192 -",
+     "code": "has(problems(E + [{\"old\": \"run_calls_v14:A1\", \"new\": \"run_calls_v30:NOPE\", \"kind\": \"method\"}]), \"run_calls_v30:NOPE is not a verdict its sco",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "has(problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]), \"which is itself superseded (a chain)\"),",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "E-input",
+     "why": "E[:1] \u2192 E[:2]: the chain case still contains the first entry, and the extra entry is valid"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "has(problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]), \"which is itself superseded (a chain)\"),",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 33,
+     "change": "+ \u2192 -",
+     "code": "has(problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]), \"which is itself superseded (a chain)\"),",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 39,
+     "change": "+ \u2192 -",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", (\"PASS (both caught)\" if ok else \"FAIL\") + f\" \u00b7 {sum(checks)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "0 \u2192 1",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", (\"PASS (both caught)\" if ok else \"FAIL\") + f\" \u00b7 {sum(checks)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", (\"PASS (both caught)\" if ok else \"FAIL\") + f\" \u00b7 {sum(checks)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 2",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", (\"PASS (both caught)\" if ok else \"FAIL\") + f\" \u00b7 {sum(checks)",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle, not the code under test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 0",
+     "code": "print(\"SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):\", (\"PASS (both caught)\" if ok else \"FAIL\") + f\" \u00b7 {sum(checks)",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle, not the code under test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "+ \u2192 -",
+     "code": "for b in bad: print(\"   \" + b)",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "E-gate",
+     "why": "prints the failure list; only runs when bad is non-empty, which already prints FAIL (a crash there fails the gate too)"
+    },
+    {
+     "kind": "logic",
+     "line": 44,
+     "change": "drop not",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 44,
+     "change": "- \u2192 +",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 44,
+     "change": "- \u2192 +",
+     "code": "print(f\"SUPERSEDED: {'PASS' if not bad else 'FAIL'} ({len(E)} retired: {len(E) - nr} method, {nr} round-off with stake > {STAKE_MIN} \u00b7 lines",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 1",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 -1",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 45,
+     "change": "drop not",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 2",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "E-gate",
+     "why": "a failure-branch exit code: when that branch runs, the script also prints FAIL, which the gate rejects by itself"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 0",
+     "code": "sys.exit(0 if not bad else 1)",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "E-gate",
+     "why": "a failure-branch exit code: when that branch runs, the script also prints FAIL, which the gate rejects by itself"
+    }
+   ],
+   "self_test_lines_first_run": [
+    26,
+    33
+   ]
+  },
+  "variant_verdict.py": {
+   "gate_lines": [
+    "4aq"
+   ],
+   "floats_skipped": 54,
+   "self_test_lines": [
+    29,
+    47
+   ],
+   "first_run": [
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "0 \u2192 1",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "0 \u2192 -1",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "1 \u2192 2",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "1 \u2192 0",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 16,
+     "change": "- \u2192 +",
+     "code": "return {\"S1\": (s1 <= bound, abs(bound - s1)),",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "0 \u2192 1",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "0 \u2192 -1",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 17,
+     "change": "drop not",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 3",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 1",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "* \u2192 /",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 3",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 1",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "* \u2192 /",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "VISIBLE",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "a = sys.argv[1:]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "a = sys.argv[1:]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 31,
+     "change": "drop not",
+     "code": "ok = (not rule(rec, base, {\"v\": {\"X\": (True, 0.9)}})[\"X\"][\"cleared\"]) and (not rule(rec, base, {\"v\": {\"X\": (False, 2.0)}})[\"X\"][\"cleared\"]) ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 31,
+     "change": "drop not",
+     "code": "ok = (not rule(rec, base, {\"v\": {\"X\": (True, 0.9)}})[\"X\"][\"cleared\"]) and (not rule(rec, base, {\"v\": {\"X\": (False, 2.0)}})[\"X\"][\"cleared\"]) ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 31,
+     "change": "and \u2192 or (4 \u00d7)",
+     "code": "ok = (not rule(rec, base, {\"v\": {\"X\": (True, 0.9)}})[\"X\"][\"cleared\"]) and (not rule(rec, base, {\"v\": {\"X\": (False, 2.0)}})[\"X\"][\"cleared\"]) ",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 33,
+     "change": "drop not",
+     "code": "and not rule(rec, base, {\"v\": {\"X\": (True, 1.5)}, \"w\": {\"X\": (True, 0.5)}})[\"X\"][\"cleared\"] \\",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 2",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 0",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "3 \u2192 4",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "3 \u2192 2",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 2",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 0",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 1",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 -1",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band)",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 2",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band)",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 0",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band)",
+     "outcome": "SILENT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "+ \u2192 -",
+     "code": "print(f\"VARIANT VERDICT {t}: recorded {o['recorded']} \u00b7 slack {o['slack0']:.3e} \u00b7 \" + \" \u00b7 \".join(f\"{x['variant']} {'kept' if x['kept'] else ",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "+ \u2192 -",
+     "code": "print(f\"VARIANT VERDICT {t}: recorded {o['recorded']} \u00b7 slack {o['slack0']:.3e} \u00b7 \" + \" \u00b7 \".join(f\"{x['variant']} {'kept' if x['kept'] else ",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 2",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "SILENT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 0",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "SILENT",
+     "scope": "code"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "0 \u2192 1",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "0 \u2192 -1",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "1 \u2192 2",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 15,
+     "change": "1 \u2192 0",
+     "code": "s1, others = op[\"S2\"][0], op[\"S2\"][1:]; m4, m16 = op[\"S3\"]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 16,
+     "change": "- \u2192 +",
+     "code": "return {\"S1\": (s1 <= bound, abs(bound - s1)),",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "- \u2192 +",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "0 \u2192 1",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "0 \u2192 -1",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "E-proof",
+     "why": "the out-of-band max(\u2026, 0): only out-of-band values reach it, where one other term is > 0, so a floor of 0 or \u22121 never binds"
+    },
+    {
+     "kind": "logic",
+     "line": 17,
+     "change": "drop not",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "/ \u2192 *",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 17,
+     "change": "* \u2192 /",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 11",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "10 \u2192 9",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 3",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 1",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "* \u2192 /",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 3",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 18,
+     "change": "2 \u2192 1",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "* \u2192 /",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "a = sys.argv[1:]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "a = sys.argv[1:]",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "E-arg",
+     "why": "a[:1] \u2192 a[:2]: the gate always passes one argument, so both slices are equal"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 32,
+     "change": "drop not",
+     "code": "checks = [not rule(rec, base, {\"v\": {\"X\": (True, 0.9)}})[\"X\"][\"cleared\"], not rule(rec, base, {\"v\": {\"X\": (False, 2.0)}})[\"X\"][\"cleared\"],",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 32,
+     "change": "drop not",
+     "code": "checks = [not rule(rec, base, {\"v\": {\"X\": (True, 0.9)}})[\"X\"][\"cleared\"], not rule(rec, base, {\"v\": {\"X\": (False, 2.0)}})[\"X\"][\"cleared\"],",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "logic",
+     "line": 34,
+     "change": "drop not",
+     "code": "not rule(rec, base, {\"v\": {\"X\": (True, 1.5)}, \"w\": {\"X\": (True, 0.5)}})[\"X\"][\"cleared\"],",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "3 \u2192 4",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "3 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)},   # v0+47: one value out",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 36,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 10.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                # v0+48: the top edge is inside, slack 0 (one edge per",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 36,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 10.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                # v0+48: the top edge is inside, slack 0 (one edge per",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 36,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 10.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                # v0+48: the top edge is inside, slack 0 (one edge per",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 36,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 10.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                # v0+48: the top edge is inside, slack 0 (one edge per",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 0.1], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                 # the bottom edge is inside, slack 0",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 0.1], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                 # the bottom edge is inside, slack 0",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 0.1], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                 # the bottom edge is inside, slack 0",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 0.1], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, 0.0),                 # the bottom edge is inside, slack 0",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "* \u2192 /",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 10.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 39,
+     "change": "/ \u2192 *",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 39,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 39,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 0.095], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 40,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 40,
+     "change": "* \u2192 /",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 40,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 10.5, 9.5], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "/ \u2192 *",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 0.095, 0.105], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "/ \u2192 *",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "* \u2192 /",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "/ \u2192 *",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "* \u2192 /",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 11",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "10 \u2192 9",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "- \u2192 +",
+     "code": "verdicts({\"S2\": [1.0, 2.0, 5.0], \"S3\": (1, 2)}, 0.5)[\"S2\"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),  ",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "0 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "0 \u2192 -1",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 2)}, 0.5)[\"S3\"] == (True, 0),                       # S3 at its boundary: 2 \u2265 2\u00b71",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 1.5)}, 0.5)[\"S3\"] == (False, 0.5),                  # just under it",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (1, 1.5)}, 0.5)[\"S3\"] == (False, 0.5),                  # just under it",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "2 \u2192 3",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "2 \u2192 1",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "3 \u2192 4",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "3 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 2",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 0",
+     "code": "verdicts({\"S2\": [1.0, 2.0], \"S3\": (2, 3)}, 0.5)[\"S3\"] == (False, 1)]                      # 3 < 2\u00b72",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 47,
+     "change": "+ \u2192 -",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band;",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band;",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band;",
+     "outcome": "CAUGHT",
+     "scope": "test"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 2",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band;",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 0",
+     "code": "print(\"VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band;",
+     "outcome": "SILENT",
+     "scope": "test",
+     "class": "T",
+     "why": "a change inside the self-test's own inputs or oracle"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 53,
+     "change": "+ \u2192 -",
+     "code": "print(f\"VARIANT VERDICT {t}: recorded {o['recorded']} \u00b7 slack {o['slack0']:.3e} \u00b7 \" + \" \u00b7 \".join(f\"{x['variant']} {'kept' if x['kept'] else ",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 53,
+     "change": "+ \u2192 -",
+     "code": "print(f\"VARIANT VERDICT {t}: recorded {o['recorded']} \u00b7 slack {o['slack0']:.3e} \u00b7 \" + \" \u00b7 \".join(f\"{x['variant']} {'kept' if x['kept'] else ",
+     "outcome": "CAUGHT",
+     "scope": "code"
+    },
+    {
+     "kind": "constant",
+     "line": 54,
+     "change": "1 \u2192 2",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "W",
+     "why": "JSON indent under --write: the gate never writes; check_clean compares records by value"
+    },
+    {
+     "kind": "constant",
+     "line": 54,
+     "change": "1 \u2192 0",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "SILENT",
+     "scope": "code",
+     "class": "W",
+     "why": "JSON indent under --write: the gate never writes; check_clean compares records by value"
+    }
+   ],
+   "self_test_lines_first_run": [
+    29,
+    35
+   ]
+  }
+ },
+ "classes": {
+  "U": "real gap in the code under test",
+  "E-gate": "equivalent as far as the gate can observe (failure branch)",
+  "E-arg": "equivalent for the one-argument calls the gate makes",
+  "E-input": "equivalent test input (argued)",
+  "W": "write mode the gate never runs; value-equal anyway",
+  "T": "a change in the self-test's own inputs or oracle",
+  "E-proof": "equivalent, by an argument written in the record"
+ }
+}

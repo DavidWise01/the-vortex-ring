@@ -3718,4 +3718,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+47</h2>
 <p>Every helper program prints words and also gives a quiet "I'm fine" or "I failed" signal. The checklist used to read only the words. Now every line listens for the signal too.</p>
 <p>We broke the signal in every helper. The old checklist missed every one it ran; the new one caught all 28. Then we broke every comparison in two small programs, one at a time: the checklist caught most, we fixed the reasons it missed the rest, and now it catches them all.</p></section>
+<!-- ===================== v0+48 · 2026-12-19 · appended (v0 to v0+47 above untouched) ===================== -->
+<header><h1>v0+48 · <b>each self-test in its own capture</b> · the argument swap caught in 15 of 15 (was 5) · arithmetic, constants and logic scored, then fixed · Python's exit rule measured and proved</h1>
+<div class="sub">full ocho: <a href="v0p48-ocho.html" style="color:inherit">v0p48-ocho.html</a> · gate_lib jn / stpin on 12 lines · gate lines 4be, 2aw · pins in 4al, 4aq · tombstones 080–083</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+48</h2>
+<p>Each helper runs twice, once to test itself and once to do the job. The checklist used to read both answers as one, so if they swapped jobs it couldn't tell. Now each run has its own bucket: we made all fifteen swap, and the checklist caught all fifteen.</p>
+<p>We also broke two small programs in new ways (plus to minus, numbers nudged by one, "and" to "or"). Each miss showed us a test we hadn't written. Now every break that changes anything there is caught.</p></section>
 </body></html>

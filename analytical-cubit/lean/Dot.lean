@@ -1506,3 +1506,66 @@ theorem keeps_iff_half (l : List Bool) : ones (l.map not) = ones l ↔ 2 * ones 
 theorem odd_always_moves (l : List Bool) (h : l.length % 2 = 1) : ones (l.map not) ≠ ones l := by
   intro e; have := keeps_only_if_half l e; omega
 end Count
+
+/-! v0+48 · the exit flip, `sys.exit(E)` → `sys.exit(int(not E))` (L164–L166). Two models.
+(1) The rec's model: status 0 when E is 0 or None, else 1. There the flip always changes the status.
+(2) Python's own rule, measured with real processes before writing this: None → 0; an int n (bools included) → n mod 256; anything else
+(a str, a float, a list) → printed, status 1, however falsy. There the flip is a no-op EXACTLY for nonzero ints ≡ 0 mod 256 and for falsy
+non-ints ("", 0.0, []). Every exit in the 16 gate scripts is the int 0 or 1, where it always changes the status. -/
+namespace ExitFlip
+/-- an exit argument: None, an int, or anything else, which carries only its truthiness -/
+inductive Arg where
+  | none
+  | int (n : Int)
+  | other (truthy : Bool)
+deriving DecidableEq
+def truthy : Arg → Bool
+  | .none => false
+  | .int n => n != 0
+  | .other t => t
+/-- the planted change: int(not E) -/
+def flip (a : Arg) : Arg := .int (if truthy a then 0 else 1)
+/-- (1) the rec's model -/
+def statusRec (a : Arg) : Nat := if truthy a then 1 else 0
+/-- (2) Python's rule -/
+def status : Arg → Nat
+  | .none => 0
+  | .int n => (n % 256).toNat
+  | .other _ => 1
+/-- L164: in the rec's model the flip always changes the status -/
+theorem rec_flip_moves (a : Arg) : statusRec (flip a) ≠ statusRec a := by
+  cases a with
+  | none => decide
+  | int n => by_cases h : n = 0 <;> simp [statusRec, flip, truthy, h]
+  | other t => cases t <;> decide
+/-- L165: in Python's rule, the flip is a no-op on 256 and on a falsy non-int ("", 0.0, []) -/
+theorem py_noop_256 : status (flip (.int 256)) = status (.int 256) := by decide
+theorem py_noop_falsy : status (flip (.other false)) = status (.other false) := by decide
+/-- L165: and on None, on every int that is 0 or not ≡ 0 mod 256, and on every truthy non-int, it moves -/
+theorem py_flip_moves (a : Arg) (h : a ≠ .other false) (h2 : ∀ n : Int, a = .int n → n ≠ 0 → n % 256 ≠ 0) :
+    status (flip a) ≠ status a := by
+  cases a with
+  | none => decide
+  | other t => cases t with
+    | false => exact absurd rfl h
+    | true => decide
+  | int n =>
+    by_cases hz : n = 0
+    · subst hz; decide
+    · have hm := h2 n rfl hz
+      have ht : truthy (Arg.int n) = true := by simp [truthy, hz]
+      -- v0+48 fix: the earlier `simp only [flip, this, status]; … simpa` pulled in Classical.choice (the gate's 3b axiom check failed);
+      -- explicit rewrites keep it on propext and Quot.sound
+      have hf : ExitFlip.flip (Arg.int n) = Arg.int 0 := by unfold ExitFlip.flip; rw [ht]; rfl
+      rw [hf]
+      show (0 % 256 : Int).toNat ≠ (n % 256).toNat
+      intro e
+      have h0 : (n % 256).toNat = 0 := e.symm
+      omega
+/-- L165: the no-op holds for EVERY nonzero int ≡ 0 mod 256 (with py_flip_moves and py_noop_falsy, that is exactly the no-op set) -/
+theorem py_noop_int (n : Int) (hz : n ≠ 0) (hm : n % 256 = 0) : status (flip (.int n)) = status (.int n) := by
+  have : truthy (.int n) = true := by simp [truthy, hz]
+  simp only [flip, this, status, hm]; decide
+/-- L166: the gate scripts' exits are the ints 0 and 1; both move -/
+theorem gate_exits_move : status (flip (.int 0)) ≠ status (.int 0) ∧ status (flip (.int 1)) ≠ status (.int 1) := by decide
+end ExitFlip

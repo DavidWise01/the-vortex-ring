@@ -247,6 +247,74 @@ def build_exits():
         print(s, "exits", len(calls), "reached", sum(1 for r in rows if r["script"] == s and r["hits"]), flush=True)
         json.dump(dict(rule="every sys.exit call reached by the script's own gate lines (traced), E → int(not (E)), v0+47 gate; declared after the last-sys.exit run", rows=rows), open(OUT6, "w"), indent=1)
     shutil.rmtree(work, ignore_errors=True)
+# ---- v0+48: (a) the argument-swap fault in each pooled script, v0+47 gate vs v0+48 gate; (b) arithmetic, constant and logic mutants ----
+OUT7 = os.path.join(ROOT, "records", "mutants-v0p48-swap.json"); OUT8 = os.path.join(ROOT, "records", "mutants-v0p48-kinds.json"); V47 = "a891c8f"
+SWAP = ["scripts/drift_screen.py", "tests/ladder_v0p35.py", "scripts/kernel_spreads.py", "scripts/kernel_variants.py", "scripts/ldx_sweep.py", "scripts/norms.py",
+        "scripts/kappa_sweep.py", "scripts/jump_sim.py", "scripts/sign_modes.py", "scripts/mode_policy.py", "scripts/blind_sweep.py", "scripts/mutate_gate.py",
+        "scripts/known_bad_steps.py", "scripts/superseded.py", "scripts/variant_verdict.py"]   # the 13 unpinned pairs, then the 2 pinned controls
+def lines_for(rel, check):
+    return [l for l in open(check).read().split("\n") if rel in l and "|| fail=1" in l]
+def swap_site(src):
+    """the first comparison (source order) that is an if statement's whole test and has a string constant equal to "--self-test" (calls-v0p48.md, amended twice before the swap run)"""
+    for a, b, o, nw, ln in op_mutants(src):
+        n = [i.test for i in ast.walk(ast.parse(src)) if isinstance(i, ast.If) and isinstance(i.test, ast.Compare) and absoff(src, i.test.lineno, i.test.col_offset) <= a < absoff(src, i.test.end_lineno, i.test.end_col_offset)]
+        if n and any(isinstance(y, ast.Constant) and y.value == "--self-test" for y in ast.walk(n[0])): return a, b, o, nw, ln   # amended twice before the swap run: an if's own test, with a real "--self-test" constant
+    return None
+def build_swap():
+    only = [a for a in sys.argv[2:] if a.endswith(".py")]; todo = [r for r in SWAP if not only or r in only]
+    keep = [r for r in json.load(open(OUT7))["rows"] if r["script"] not in todo] if only and os.path.exists(OUT7) else []
+    work, dst, tdir = workdir("mut48s_"); old_check = os.path.join(work, "check_v47.sh"); rows = []
+    open(old_check, "w").write(subprocess.run(["git", "show", f"{V47}:analytical-cubit/scripts/check.sh"], cwd=ROOT, capture_output=True, text=True).stdout)
+    for rel in todo:
+        path = os.path.join(dst, rel); src = open(path).read(); st = swap_site(src); r = dict(script=rel)
+        if st is None: r["outcome_old"] = r["outcome_new"] = "NO SITE"; rows.append(r); print(rel, "NO SITE", flush=True); continue
+        a, b, o, nw, ln = st; mt = src[:a] + nw + src[b:]; r.update(line=ln, op=f"{o} → {nw}", code=src.split("\n")[ln - 1].strip()[:100])
+        for tag, chk in (("old", old_check), ("new", os.path.join(dst, "scripts", "check.sh"))):
+            lines = lines_for(rel, chk); base = run_lines(dst, lines); open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+            r.update({f"outcome_{tag}": score(base, mut), f"base_fail_{tag}": base["fail"], f"s_{tag}": round(base["s"] + mut["s"], 1),
+                      f"lines_{tag}": [re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)]})
+        rows.append(r); print(rel, "old", r["outcome_old"], "new", r["outcome_new"], flush=True)
+        json.dump(dict(rule="argument swap: the first comparison that is an if statement's whole test with a string constant \"--self-test\", negated; v0+47 gate vs v0+48 gate (split + stpin)", rows=sorted(keep + rows, key=lambda x: SWAP.index(x["script"]))), open(OUT7, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
+ARITH = {ast.Add: (r"\+", "-"), ast.Sub: (r"(?<![eE])-", "+"), ast.Mult: (r"(?<!\*)\*(?!\*)", "/"), ast.Div: (r"(?<!/)/(?!/)", "*")}
+def kind_mutants(src):
+    """(start, end, new text, kind, line, description): arithmetic + ↔ -, * ↔ /; int constants c → c±1 (bools and floats excluded); and ↔ or; drop not"""
+    out = []; T = ast.parse(src); seg = lambda n: (absoff(src, n.lineno, n.col_offset), absoff(src, n.end_lineno, n.end_col_offset))
+    for n in ast.walk(T):
+        if isinstance(n, ast.BinOp) and type(n.op) in ARITH:
+            a, b = seg(n.left)[1], seg(n.right)[0]; m = re.search(ARITH[type(n.op)][0], src[a:b])
+            if m: out.append((a + m.start(), a + m.end(), ARITH[type(n.op)][1], "arithmetic", n.lineno, f"{m.group(0)} → {ARITH[type(n.op)][1]}"))
+        elif isinstance(n, ast.Constant) and type(n.value) is int:
+            a, b = seg(n)
+            for d in (1, -1): out.append((a, b, str(n.value + d), "constant", n.lineno, f"{src[a:b]} → {n.value + d}"))
+        elif isinstance(n, ast.BoolOp):
+            w, nw = ("and", "or") if isinstance(n.op, ast.And) else ("or", "and"); edits = []
+            for x, y in zip(n.values, n.values[1:]):
+                a, b = seg(x)[1], seg(y)[0]; m = re.search(r"\b" + w + r"\b", src[a:b])
+                if m: edits.append((a + m.start(), a + m.end()))
+            if edits: out.append((edits, None, nw, "logic", n.lineno, f"{w} → {nw} ({len(edits)} ×)"))
+        elif isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Not):
+            a, b = seg(n); c, d = seg(n.operand); out.append((a, b, "(" + src[c:d] + ")", "logic", n.lineno, "drop not"))
+    return sorted(out, key=lambda x: (x[4], str(x[0])))
+def apply_kind(src, m):
+    a, b, nw = m[0], m[1], m[2]
+    if isinstance(a, list):
+        for s, e in sorted(a, reverse=True): src = src[:s] + nw + src[e:]
+        return src
+    return src[:a] + nw + src[b:]
+def build_kinds(s):
+    work, dst, tdir = workdir("mut48k_"); path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
+    base = run_lines(dst, lines); rows = []
+    for m in kind_mutants(src):
+        mt = apply_kind(src, m)
+        try: ast.parse(mt)
+        except SyntaxError: rows.append(dict(kind=m[3], line=m[4], change=m[5], outcome="NOT VALID")); continue
+        open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+        rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], outcome=score(base, mut))); print(s, m[3], m[4], m[5], rows[-1]["outcome"], flush=True)
+    rec = json.load(open(OUT8)) if os.path.exists(OUT8) else dict(rule="arithmetic (+ ↔ -, * ↔ /), int constants c → c±1 (bools and floats excluded), logic (and ↔ or per node, drop not); killed = the script's gate lines fail", scripts={})
+    nf = sum(1 for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Constant) and type(n.value) is float)
+    rec["scripts"][s] = dict(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], floats_skipped=nf, first_run=rows)
+    json.dump(rec, open(OUT8, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
 def build_full(s):
     work, dst, tdir = workdir("mut47f_"); path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
     base = run_lines(dst, lines); rows = []
@@ -277,6 +345,17 @@ if __name__ == "__main__":
     if "--build-refix" in sys.argv: build_refix(); sys.exit(0)
     if "--build-exit" in sys.argv: build_exit(); sys.exit(0)
     if "--build-exits" in sys.argv: build_exits(); sys.exit(0)
+    if "--build-swap" in sys.argv: build_swap(); sys.exit(0)
+    if "--kinds" in sys.argv:   # v0+48: gate line 4be prints the swap and kinds records
+        S = json.load(open(OUT7))["rows"]; c = lambda k: " · ".join(f"{o} {sum(1 for r in S if r[k] == o)}" for o in ("CAUGHT", "VISIBLE", "SILENT") if any(r[k] == o for r in S))
+        print(f"SWAP FAULT (v0+48): {len(S)} pooled scripts · v0+47 gate: {c('outcome_old')} · v0+48 gate: {c('outcome_new')}")
+        for s, v in sorted(json.load(open(OUT8))["scripts"].items()):
+            for k in ("arithmetic", "constant", "logic"):
+                f = [r for r in v["first_run"] if r["kind"] == k and r["scope"] == "code"]; a = [r for r in v["after_fix"] if r["kind"] == k and r["scope"] == "code"]
+                eq = [r for r in a if r.get("class", "").startswith(("E", "W"))]
+                print(f"KINDS {s} {k}: first run {sum(r['outcome'] == 'CAUGHT' for r in f)} of {len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)} of {len(a) - len(eq)} non-equivalent ({len(eq)} equivalent) · code under test")
+        sys.exit(0)
+    if "--build-kinds" in sys.argv: build_kinds(sys.argv[sys.argv.index("--build-kinds") + 1]); sys.exit(0)
     if "--exit" in sys.argv:   # v0+47: gate line 4bc prints the three exit-path and mutation-score records
         A = json.load(open(OUT4))["rows"]; reached = [r for r in A if r.get("hits_new")]
         c = lambda rows, k: " · ".join(f"{o} {sum(1 for r in rows if r.get(k) == o)}" for o in ("CAUGHT", "SILENT", "VISIBLE", "NO SITE") if any(r.get(k) == o for r in rows))

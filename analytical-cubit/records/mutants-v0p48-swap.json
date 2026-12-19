@@ -1,0 +1,285 @@
+{
+ "rule": "argument swap: the first comparison that is an if statement's whole test with a string constant \"--self-test\", negated; v0+47 gate vs v0+48 gate (split + stpin)",
+ "rows": [
+  {
+   "script": "scripts/drift_screen.py",
+   "line": 126,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "CAUGHT",
+   "base_fail_old": false,
+   "s_old": 0.1,
+   "lines_old": [
+    "4an"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.1,
+   "lines_new": [
+    "4an"
+   ]
+  },
+  {
+   "script": "tests/ladder_v0p35.py",
+   "line": 11,
+   "op": "== \u2192 !=",
+   "code": "if sys.argv[1:] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 1.6,
+   "lines_old": [
+    "4ao"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 1.6,
+   "lines_new": [
+    "4ao"
+   ]
+  },
+  {
+   "script": "scripts/kernel_spreads.py",
+   "line": 28,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 1.7,
+   "lines_old": [
+    "4ao"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 1.7,
+   "lines_new": [
+    "4ao"
+   ]
+  },
+  {
+   "script": "scripts/kernel_variants.py",
+   "line": 26,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 12.0,
+   "lines_old": [
+    "4ap"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 12.5,
+   "lines_new": [
+    "4ap"
+   ]
+  },
+  {
+   "script": "scripts/ldx_sweep.py",
+   "line": 24,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "CAUGHT",
+   "base_fail_old": false,
+   "s_old": 1.4,
+   "lines_old": [
+    "4aq",
+    "4ar",
+    "4as"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 1.5,
+   "lines_new": [
+    "4aq",
+    "4ar",
+    "4as"
+   ]
+  },
+  {
+   "script": "scripts/norms.py",
+   "line": 10,
+   "op": "== \u2192 !=",
+   "code": "if sys.argv[1:2] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 1.3,
+   "lines_old": [
+    "4ar"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 1.2,
+   "lines_new": [
+    "4ar"
+   ]
+  },
+  {
+   "script": "scripts/kappa_sweep.py",
+   "line": 24,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 0.2,
+   "lines_old": [
+    "4as"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.2,
+   "lines_new": [
+    "4as"
+   ]
+  },
+  {
+   "script": "scripts/jump_sim.py",
+   "line": 36,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 0.1,
+   "lines_old": [
+    "4at"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.1,
+   "lines_new": [
+    "4at"
+   ]
+  },
+  {
+   "script": "scripts/sign_modes.py",
+   "line": 26,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 2.5,
+   "lines_old": [
+    "4au"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 2.6,
+   "lines_new": [
+    "4au"
+   ]
+  },
+  {
+   "script": "scripts/mode_policy.py",
+   "line": 20,
+   "op": "in \u2192 not in",
+   "code": "if \"--self-test\" in sys.argv:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 0.1,
+   "lines_old": [
+    "4av"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.2,
+   "lines_new": [
+    "4av"
+   ]
+  },
+  {
+   "script": "scripts/blind_sweep.py",
+   "line": 34,
+   "op": "in \u2192 not in",
+   "code": "if \"--self-test\" in sys.argv:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 0.1,
+   "lines_old": [
+    "4aw"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.1,
+   "lines_new": [
+    "4aw"
+   ]
+  },
+  {
+   "script": "scripts/mutate_gate.py",
+   "line": 329,
+   "op": "in \u2192 not in",
+   "code": "if \"--self-test\" in sys.argv:",
+   "outcome_old": "CAUGHT",
+   "base_fail_old": false,
+   "s_old": 0.8,
+   "lines_old": [
+    "4ax",
+    "4az",
+    "4bb",
+    "4bc"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.8,
+   "lines_new": [
+    "4ax",
+    "4az",
+    "4bb",
+    "4bc"
+   ]
+  },
+  {
+   "script": "scripts/known_bad_steps.py",
+   "line": 44,
+   "op": "== \u2192 !=",
+   "code": "if sys.argv[1:] == [\"--self-test\"]:",
+   "outcome_old": "VISIBLE",
+   "base_fail_old": false,
+   "s_old": 764.3,
+   "lines_old": [
+    "4ai"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 742.8,
+   "lines_new": [
+    "4ai"
+   ]
+  },
+  {
+   "script": "scripts/superseded.py",
+   "line": 26,
+   "op": "== \u2192 !=",
+   "code": "if sys.argv[1:] == [\"--self-test\"]:",
+   "outcome_old": "CAUGHT",
+   "base_fail_old": false,
+   "s_old": 0.1,
+   "lines_old": [
+    "4al"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.1,
+   "lines_new": [
+    "4al"
+   ]
+  },
+  {
+   "script": "scripts/variant_verdict.py",
+   "line": 29,
+   "op": "== \u2192 !=",
+   "code": "if a[:1] == [\"--self-test\"]:",
+   "outcome_old": "CAUGHT",
+   "base_fail_old": false,
+   "s_old": 0.2,
+   "lines_old": [
+    "4aq"
+   ],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "s_new": 0.2,
+   "lines_new": [
+    "4aq"
+   ]
+  }
+ ]
+}

@@ -28,11 +28,23 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--self-test"]:
         rec = {"X": True}; base = {"X": (True, 1.0)}
-        ok = (not rule(rec, base, {"v": {"X": (True, 0.9)}})["X"]["cleared"]) and (not rule(rec, base, {"v": {"X": (False, 2.0)}})["X"]["cleared"]) \
-             and rule(rec, base, {"v": {"X": (True, 1.0)}, "w": {"X": (True, 1.5)}})["X"]["cleared"] \
-             and not rule(rec, base, {"v": {"X": (True, 1.5)}, "w": {"X": (True, 0.5)}})["X"]["cleared"] \
-             and verdicts({"S2": [1.0, 20.0, 0.5], "S3": (1, 3)}, 2.0) == {"S1": (True, 1.0), "S2": (False, 10.0), "S3": (True, 1)}   # v0+47 KB: one value out of band (20) and one in (0.5); the real data never leaves the band
-        print("VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        # v0+48: a counted list (an `and` chain flipped to `or` dropped checks silently), plus known inputs at the edges the real data never touches
+        checks = [not rule(rec, base, {"v": {"X": (True, 0.9)}})["X"]["cleared"], not rule(rec, base, {"v": {"X": (False, 2.0)}})["X"]["cleared"],
+                  rule(rec, base, {"v": {"X": (True, 1.0)}, "w": {"X": (True, 1.5)}})["X"]["cleared"],
+                  not rule(rec, base, {"v": {"X": (True, 1.5)}, "w": {"X": (True, 0.5)}})["X"]["cleared"],
+                  verdicts({"S2": [1.0, 20.0, 0.5], "S3": (1, 3)}, 2.0) == {"S1": (True, 1.0), "S2": (False, 10.0), "S3": (True, 1)},   # v0+47: one value out of band
+                  verdicts({"S2": [1.0, 10.0], "S3": (1, 2)}, 0.5)["S2"] == (True, 0.0),                # v0+48: the top edge is inside, slack 0 (one edge per case)
+                  verdicts({"S2": [1.0, 0.1], "S3": (1, 2)}, 0.5)["S2"] == (True, 0.0),                 # the bottom edge is inside, slack 0
+                  verdicts({"S2": [1.0, 10.5], "S3": (1, 2)}, 0.5)["S2"] == (False, 10.5 - 1.0 * 10),   # just above the top edge: out, by 0.5
+                  verdicts({"S2": [1.0, 0.095], "S3": (1, 2)}, 0.5)["S2"] == (False, 1.0 / 10 - 0.095), # just below the bottom edge: out, by 0.005
+                  verdicts({"S2": [1.0, 10.5, 9.5], "S3": (1, 2)}, 0.5)["S2"] == (False, 10.5 - 1.0 * 10),   # an in-band 9.5 beside an out one must not count (filter edge)
+                  verdicts({"S2": [1.0, 0.095, 0.105], "S3": (1, 2)}, 0.5)["S2"] == (False, 1.0 / 10 - 0.095),  # an in-band 0.105 beside an out one must not count
+                  verdicts({"S2": [1.0, 2.0, 5.0], "S3": (1, 2)}, 0.5)["S2"] == (True, min(2.0 - 1.0 / 10, 1.0 * 10 - 2.0, 5.0 - 1.0 / 10, 1.0 * 10 - 5.0)),   # s1 itself is not an "other"
+                  verdicts({"S2": [1.0, 2.0], "S3": (1, 2)}, 0.5)["S3"] == (True, 0),                       # S3 at its boundary: 2 ≥ 2·1
+                  verdicts({"S2": [1.0, 2.0], "S3": (1, 1.5)}, 0.5)["S3"] == (False, 0.5),                  # just under it
+                  verdicts({"S2": [1.0, 2.0], "S3": (2, 3)}, 0.5)["S3"] == (False, 1)]                      # 3 < 2·2
+        ok = all(checks)
+        print("VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band; band edges; S3 boundary):", ("PASS" if ok else "FAIL") + f" · {sum(checks)} of {len(checks)} checks"); sys.exit(0 if ok else 1)
     R = json.load(open(os.path.join(REC, "results-v0p21b.json"))); bound = R["bound"]["-16000"]
     K = json.load(open(os.path.join(REC, "kernel-variants-v0p36.json")))["values"]
     recorded = {t: bool(R[t]) for t in ("S1", "S2", "S3")}

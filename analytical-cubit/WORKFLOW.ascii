@@ -615,3 +615,20 @@ SCOREBOARD v0+47: caught by a control 2 (the full mutation found 7 survivors; th
            · caught by me 3 (the "3 of 22" count, before building on it; shared track and clipped labels on the
            transit map, by eye) · retracted LIT 1 (above) · broken calls T1, M2
 The board cannot see: 19 sys.exit calls the gate never reaches, and the other `$(a --self-test; a)` lines' order.
+
+v0+48 (2026-12-19) · each pooled self-test split from its plain run · the argument swap planted in 15 · three more kinds of break · the exit flip in Python's own rule
+T359 split     ~~> 12 lines, 13 unpinned pairs (not 11 lines): one capture per command, rebuilt by jn, pinned by stpin · 11 fast lines byte-identical
+T360 rule      ~~> swap site: the first comparison containing "--self-test" ~~> matched itself, twice ~~> an if's whole test with that constant  080
+T361 race      ~~> [nobody asked] the swap run loaded the once-amended rule 1 s before the second amendment ~~> mutate_gate re-run alone       081
+T362 swap      ~~> v0+47 gate: CAUGHT 5 · VISIBLE 10 · v0+48 gate: CAUGHT 15                                                         P2 broke · P3 LIT
+T363 kinds     ~~> arithmetic 6/8, 13/20 · constants 7/12, 18/46 · logic 7/12, 6/7 (first run, whole file)                            K1 K3 broke · K2 K4 LIT
+T364 tests     ~~> [nobody asked] `ok = ok and X` drops checks under and→or; the bogus-tag case tripped two rules ~~> counted lists      082
+T365 edges     ~~> band edges, filter edges, S3 boundary, the s1 slice: known inputs ~~> code under test 100% per kind, equivalents named
+T366 exit      ~~> measured: Python's status is None→0, int→n mod 256, else 1 · the flip is a no-op on 256, "", 0.0, [] · ours are all 0/1
+T367 lean      ~~> ExitFlip: rec_flip_moves, py_noop_256/falsy/int, py_flip_moves, gate_exits_move · KnownBad49 2/2                   L164–L167
+T368 axioms    ~~> the full gate FAILED: py_flip_moves leaned on Classical.choice (3b) ~~> explicit rewrites, #print axioms clean         083
+SCOREBOARD v0+48: caught by a control 5 (the full gate's axiom check: 083; the swap-site preview, twice: 080; the kinds run's survivors; the live pin's planted off-by-one; the
+           fast local self-test loop that found line 17's last two survivors) · caught by me 3 (Python's real exit rule, measured before
+           proving the rec's model; the race, by reproducing the SILENT by hand: 081; my first-run scope numbers, read against the wrong
+           file's line range) · retracted LIT 0 · broken calls P2, K1, K3
+The board cannot see: mutants in the other 14 scripts' arithmetic, constants and logic, and float constants anywhere (16 skipped here).

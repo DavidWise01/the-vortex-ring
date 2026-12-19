@@ -24,13 +24,19 @@ def problems(E):
 def superseded_keys(): return {tuple(e["old"].split(":")) for e in load()}
 if __name__ == "__main__":
     if sys.argv[1:] == ["--self-test"]:
-        E = load(); ok = not problems(E)
-        ok = ok and problems(E + [{"old": "run_calls_v14:A1", "new": "run_calls_v30:NOPE"}]) != []
-        ok = ok and problems(E[:1] + [{"old": "run_calls_v30:A1s", "new": "run_calls_v30:A4s", "kind": "method"}]) != []
+        # v0+48: each case asserts ITS OWN message (the bogus tag used to trip the no-kind rule too, which masked the tag check), and the
+        # checks are a counted list: an `ok = ok and …` chain could lose a check silently (and → or kept it True); now a lost check changes the count
+        E = load(); has = lambda bad, s: any(s in b for b in bad)
         base = {"old": "run_calls_v5:S1", "new": "run_calls_v33:S1x"}   # v0+34 R2: low stake, no stake, no kind must each fail
-        ok = ok and all(problems([dict(base, **x)]) != [] for x in ({"kind": "round-off", "stake": 0.05}, {"kind": "round-off"}, {}))
-        ok = ok and problems([dict(base, kind="round-off", stake=42.3)]) == []
-        print("SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):", "PASS (both caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        checks = [not problems(E),
+                  has(problems(E + [{"old": "run_calls_v14:A1", "new": "run_calls_v30:NOPE", "kind": "method"}]), "run_calls_v30:NOPE is not a verdict its scorer prints"),
+                  has(problems(E[:1] + [{"old": "run_calls_v30:A1s", "new": "run_calls_v30:A4s", "kind": "method"}]), "which is itself superseded (a chain)"),
+                  has(problems([dict(base, kind="round-off", stake=0.05)]), "without a stake"),
+                  has(problems([dict(base, kind="round-off")]), "without a stake"),
+                  has(problems([dict(base)]), "has no kind"),
+                  problems([dict(base, kind="round-off", stake=42.3)]) == []]
+        ok = all(checks)
+        print("SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):", ("PASS (both caught)" if ok else "FAIL") + f" · {sum(checks)} of {len(checks)} checks"); sys.exit(0 if ok else 1)
     E = load(); bad = problems(E)
     n = len([w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w])
     for b in bad: print("   " + b)

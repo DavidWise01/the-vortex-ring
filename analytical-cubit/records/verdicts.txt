@@ -258,6 +258,7 @@ SV SELF-TEST (a record list loses its last entry) :: PASS caught
 SV SELF-TEST (one injected disagreement) :: PASS caught
 SV SELF-TEST (one verdict flipped) :: PASS caught
 SV SUPERSEDED :: PASS
+SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
 SV VARIANT VERDICT S1 :: kept kept cleared
 SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
