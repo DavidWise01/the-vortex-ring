@@ -429,6 +429,36 @@ def build_full(s):
     rec = json.load(open(OUT5)) if os.path.exists(OUT5) else dict(rule="every comparison operator occurrence negated one at a time (chains: one per operator; argv and str operands included); killed = the script's gate lines fail", scripts={})
     rec["scripts"][s] = dict(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], rows=rows)
     json.dump(rec, open(OUT5, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+# ---- v0+51: the four kinds on four more scripts, marked by executed instruction from the first run (no line marks) ----
+OUT11 = os.path.join(ROOT, "records", "mutants-v0p51-kinds.json")
+def build_kinds3(s, tag):
+    work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
+    path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
+    ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+    for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+    executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}) if os.path.exists(tf) else set(); static = spans(src, static_positions(src, path))
+    st = self_test_range(src); rows = []
+    for m in kind_mutants(src) + float_mutants(src):
+        mt = apply_kind(src, m)
+        try: ast.parse(mt)
+        except SyntaxError: rows.append(dict(kind=m[3], line=m[4], change=m[5], outcome="NOT VALID", mark="-")); continue
+        mark = "T" if st and st[0] <= m[4] <= st[1] else (ins_mark(m[6], static, executed) or "N")
+        open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+        rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut)))
+    rec = json.load(open(OUT11)) if os.path.exists(OUT11) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
+    e = rec["scripts"].setdefault(s, {}); e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))
+    e[tag] = rows; json.dump(rec, open(OUT11, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+    c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
+    print(s, tag, f"executed {len(executed)}/{len(static)}", "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
+def check51(s, r):
+    """which measured reason (scripts/equiv_check.py) backs a v0+51 survivor; None = a real gap"""
+    L, c = r["line"], r["change"]
+    if s == "kappa_sweep.py":
+        if L == 16: return "E11" if "2e-6" in c else "E10"
+        return {20: "E10", 18: "E11", 29: "E11", 24: "E12", 46: "E13", 48: "E13"}.get(L)
+    if s == "mode_policy.py": return {11: "E14", 50: "E13"}.get(L) if not (L == 11 and "1000" in c) else None
+    if s == "machines.py": return {14: "E15", 28: "E16", 32: "E17"}.get(L)
+    return None
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -484,6 +514,18 @@ if __name__ == "__main__":
             m = collections.Counter(r["mark"] for r in a); eq = [r for r in ca if r["outcome"] != "CAUGHT" and r.get("class", "U") != "U"]
             print(f"KINDS2 {s}: marks T {m['T']} · N {m['N']} · code {m['code']} · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in cf)}/{len(cf)} (real gaps {sum(r.get('class') == 'U' for r in cf)}) · after fixes {sum(r['outcome'] == 'CAUGHT' for r in ca)}/{len(ca)} · equivalent {len(eq)} · real gaps {sum(r.get('class') == 'U' for r in ca)}")
         sys.exit(0)
+    if "--self-test-kinds3" in sys.argv:   # v0+51 KB: a survivor at a line no rule covers (machines L11, logic) must count as a real gap; one with a rule must not
+        fake = dict(line=11, change="and → or (1 ×)", kind="logic", mark="code", outcome="SILENT"); known = dict(line=14, change="1 → 2", kind="constant", mark="code", outcome="SILENT")
+        ok = check51("machines.py", fake) is None and check51("machines.py", known) == "E15" and check51("mode_policy.py", dict(line=11, change="1000 → 1001")) is None
+        print("KINDS3 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds3" in sys.argv:   # v0+51: gate line 4bj prints the four scripts' record and the check (scripts/equiv_check.py E10–E17) backing each survivor; a survivor with none fails
+        R = json.load(open(OUT11))["scripts"]; bad = 0
+        for s, v in sorted(R.items()):
+            f, a = [r for r in v["first_run"] if r["mark"] == "code"], [r for r in v["after_fix"] if r["mark"] == "code"]
+            sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check51(s, r) for r in sv); bad += ch.get(None, 0)
+            print(f"KINDS3 {s}: executed {v['executed']}/{v['static']} instructions · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in f)}/{len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{k} {n}" for k, n in sorted(ch.items(), key=str)) or "none"))
+        print(f"KINDS3: {'PASS' if bad == 0 else 'FAIL'} ({bad} survivors without a check)"); sys.exit(0 if bad == 0 else 1)
+    if "--build-kinds3" in sys.argv: i = sys.argv.index("--build-kinds3"); build_kinds3(sys.argv[i + 1], sys.argv[i + 2] if len(sys.argv) > i + 2 else "first_run"); sys.exit(0)
     if "--build-kinds2" in sys.argv: i = sys.argv.index("--build-kinds2"); build_kinds2(sys.argv[i + 1], sys.argv[i + 2] if len(sys.argv) > i + 2 else "first_run"); sys.exit(0)
     if "--exit" in sys.argv:   # v0+47: gate line 4bc prints the three exit-path and mutation-score records
         A = json.load(open(OUT4))["rows"]; reached = [r for r in A if r.get("hits_new")]

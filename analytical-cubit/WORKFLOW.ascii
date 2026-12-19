@@ -666,3 +666,23 @@ T386 overwrite ~~> [nobody asked] `--fixture-log` given the gate log as its OUTP
 T387 gap       ~~> [nobody asked] the overwritten file still passed --verdicts: a summary can stand in for the run it summarises
 SCOREBOARD v0+50 (amended): caught by me 2 (B3; the overwrite, seen because the whole-log diff flagged every line, so the diff acted as a control
            I hadn't planned) · cost: one extra full gate
+
+v0+51 (2026-12-19) · a gate run, not its summary · four more scripts broken by kind · the guarded pair in Lean
+T388 frame     ~~> --verdicts: first line 1 compile, last line GATE: PASS, floor = lines to carry the verdicts + headers · exit 2 = not a run   F1–F5 LIT
+T389 floor     ~~> [nobody asked] the first floor (verdicts + headers = 406) was 4 too high; the synthetic control exited 2 ~~> 402 (091)
+T390 split     ~~> --verdicts-lines for fixtures; every flip self-test now needs exit 1 exactly, so the frame can't pass for the compare
+T391 kinds     ~~> ci_watch, machines, mode_policy, kappa_sweep · 350 mutants · instruction marks from the first run · 47% caught      K1 K2 broke
+T392 gaps      ~~> one real gap per script: verdicts tested, the fields behind them not ~~> fixes, pins in 4as/4av ~~> 77%              K3 LIT
+T393 reasons   ~~> E10–E17: 31 survivors, each measured · six planted false reasons refuted · KINDS3 KB: an uncovered survivor fails  K4 LIT
+T394 clean     ~~> [nobody asked] "CLEAN: FAIL printed once" was false (5× in a passing log); holds by bash -e and step order (092)
+T395 margin    ~~> [nobody asked] the sim bound's margin on the record is 1.14×: K = 8 would flip a verdict
+T396 lean      ~~> Guard: one_flip_fails, one_flip_fails_all, both_flips_pass (control), pass_needs_both · no axioms · KB52 2/2      L175–L177
+SCOREBOARD v0+51: caught by a control 3 (the synthetic frame control: the floor; the real CI job log: the CLEAN: FAIL count; the both-flips
+           planted reason, which shows E17's single-flip result isn't silence) · caught by me 0 · retracted LIT 0 · broken calls K1, K2
+The board cannot see: 8 scripts not yet broken by kind (known_bad_steps costs ~5 h); E10 and E13 hold on this record only — a new record
+           with thinner margins could make a formula mutant visible; the classifier's window depends on CI step order.
+T397 comma     ~~> [nobody asked] a comma in my new label dropped a tracked verdict from the record (093) ~~> relabelled, gate run twice
+T398 untracked ~~> [nobody asked] 47 PASS lines no verdict rule tracks (45 older): guarded by their own lines, invisible to the compare
+SCOREBOARD v0+51 (amended): caught by a control 4 (+ the post-gate verdict diff: a verdict gone with no replacement) · cost: one extra gate
+T399 multiset  ~~> [nobody asked] my rewrite of verdicts.txt used set(): 298 → 270; --verdicts failed at once ~~> rewritten as a multiset (094)
+SCOREBOARD v0+51 (final): caught by a control 5 (+ --verdicts on the record I'd shortened) · caught by me 0 · retracted LIT 0 · broken calls K1, K2

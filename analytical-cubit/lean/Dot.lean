@@ -1637,3 +1637,26 @@ theorem floor_never_binds (lo hi o : Int) (h : o < lo ∨ hi < o) :
 /-- L173 control: inside the band [1, 10], at o = 5, the floor binds (0 ≠ −1) -/
 theorem floor_binds_in_band : max (max ((1 : Int) - 5) (5 - 10)) 0 ≠ max (max ((1 : Int) - 5) (5 - 10)) (-1) := by decide
 end Floor
+
+/-! v0+51 · the guarded pair. The gate passes only if the PASS word prints AND the exit code is 0
+    (drift_screen L193/L194, E9 of v0+50). From a failing state where both are false, flipping
+    either one alone leaves the gate failing; it takes both. -/
+namespace Guard
+
+def gate (word exitOk : Bool) : Bool := word && exitOk
+
+/-- either single flip from (false, false) still fails -/
+theorem one_flip_fails : gate (!false) false = false ∧ gate false (!false) = false := by decide
+
+/-- the same, for every state with both false, stated over all Bools so no case is skipped -/
+theorem one_flip_fails_all (w e : Bool) (hw : w = false) (he : e = false) :
+    gate (!w) e = false ∧ gate w (!e) = false := by
+  subst hw; subst he; decide
+
+/-- control: flipping both does pass, so the gate is not simply constant false -/
+theorem both_flips_pass : gate (!false) (!false) = true := by decide
+
+/-- and a pass needs both: no state with either one false passes -/
+theorem pass_needs_both : ∀ w e : Bool, gate w e = true → w = true ∧ e = true := by decide
+
+end Guard

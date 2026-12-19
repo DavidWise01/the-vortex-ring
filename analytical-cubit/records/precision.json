@@ -528,6 +528,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+50: v0+49's rows re-marked by executed instruction, each survivor linked to its brute-force check, built once"
+  },
+  {
+   "file": "mutants-v0p51-kinds\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+51: the four kinds on ci_watch, machines, mode_policy, kappa_sweep, marked by executed instruction from the first run; first_run and after_fix, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

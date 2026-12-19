@@ -46,6 +46,7 @@ jobs:
           python3 analytical-cubit/scripts/check_clean.py --verdicts /tmp/gate.log
           python3 analytical-cubit/scripts/check_clean.py --self-test-verdict /tmp/gate.log
           python3 analytical-cubit/scripts/check_clean.py --self-test-verdict-flip /tmp/gate.log   # v0+45: a script verdict line flipped must fail the compare
+          python3 analytical-cubit/scripts/check_clean.py --self-test-frame /tmp/gate.log   # v0+51: the frame's known-bads around the real log as control (the gate can only use a synthetic one)
           python3 analytical-cubit/scripts/check_clean.py
           python3 analytical-cubit/scripts/check_clean.py --self-test
           python3 analytical-cubit/scripts/check_clean.py --self-test-fold

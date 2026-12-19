@@ -26,7 +26,10 @@ def check(d):
 if "--check" in sys.argv: sys.exit(check(json.load(open(os.path.join(ROOT, "records", "machines.json")))))
 if "--self-test-check" in sys.argv:
     d = json.load(open(os.path.join(ROOT, "records", "machines.json"))); d["disagreements"] = d["disagreements"] + [dict(run=0, cpu="INJECTED", clean="PASS", rewritten=1)]
-    rc = check(d); print("SELF-TEST (one injected disagreement):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+    import io, contextlib; buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): rc = check(d)
+    named = "disagreed: run 0 INJECTED" in buf.getvalue()   # v0+51: the disagreement is named, not only counted
+    print(buf.getvalue(), end=""); print("SELF-TEST (one injected disagreement counted and named):", "PASS (caught)" if rc == 1 and named else "FAIL (missed)"); sys.exit(0 if rc == 1 and named else 1)
 def summarize(pinned, models, hist):
     """v0+46: the record's shape, moved into a function so the self-test reaches the history split"""
     return dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
@@ -43,7 +46,21 @@ if "--self-test" in sys.argv:
     ok = good["reproduced"] and not bad["reproduced"] and fail["clean"] == "FAIL" and not fail["reproduced"] and cache["clean"] == "CACHE" and mixed["clean"] == "FAIL"
     hs = summarize([], [], [dict(cpu="A", clean="PASS", rewritten=0), dict(cpu="B", clean="FAIL", rewritten=2), dict(cpu="C", clean="PASS", rewritten=1)])["history"]   # v0+46 KB
     ok = ok and hs["reproduced_by"] == ["A"] and [x["cpu"] for x in hs["disagreed"]] == ["B", "C"]
-    print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    # v0+51: whole records, not two flags (mutation found the cpu, rewritten, pinned and files fields never compared)
+    one_pin = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell\nCLEAN: PASS (0 tracked file(s) rewritten, all equal by value)")
+    counted = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: FAIL (2 tracked file(s) rewritten)")
+    want = [(good, dict(cpu="X", clean="PASS", rewritten=0, pinned=True, reproduced=True)), (bad, dict(cpu="X", clean="PASS", rewritten=1, pinned=True, reproduced=False)),
+            (fail, dict(cpu="X", clean="FAIL", rewritten=None, pinned=True, reproduced=False)),
+            (cache, dict(cpu="X", clean="CACHE", rewritten=None, pinned=True, reproduced=False, files=["analytical-cubit/scripts/__pycache__/a.cpython-313.pyc"])),
+            (mixed, dict(cpu="X", clean="FAIL", rewritten=None, pinned=True, reproduced=False)), (one_pin, dict(cpu="X", clean="PASS", rewritten=0, pinned=False, reproduced=False)),
+            (counted, dict(cpu="X", clean="FAIL", rewritten=2, pinned=True, reproduced=False)),
+            # the listing stops at the runner's first ##[ marker: a real record after it doesn't count (L14's split, never fed a marker before v0+51)
+            (classify(H + "   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\n##[endgroup]\n   analytical-cubit/records/x.json: changed (value)"),
+             dict(cpu="X", clean="CACHE", rewritten=None, pinned=True, reproduced=False, files=["analytical-cubit/scripts/__pycache__/a.cpython-313.pyc"])),
+            # a CLEAN FAIL with one pin is not pinned (the FAIL path's own pin test, L18)
+            (classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell\nCLEAN: FAIL, the gate changed tracked records:"), dict(cpu="X", clean="FAIL", rewritten=None, pinned=False, reproduced=False))]
+    ok = ok and all(g == w for g, w in want)
+    print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
 gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True, cwd=ROOT).stdout
 after = set(subprocess.run(["git", "rev-list", f"{PIN}^..HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.split())
 runs = json.loads(gh("run", "list", "--workflow", "analytical-cubit-gate.yml", "--limit", "60", "--json", "databaseId,headSha,conclusion,event,createdAt") or "[]")

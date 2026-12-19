@@ -21,8 +21,9 @@ def advance(since, runs, pend, cur):
     if pend: return max([since] + [d for d in done if d < min(pend)])
     return cur
 if "--self-test" in sys.argv:
-    runs = [dict(id=1, sha="a" * 7, event="push", jobs=[dict(name="gate (A)", conclusion="success"), dict(name="gate (B)", conclusion="failure")])]
-    bad, _, _ = judge(runs, {"acknowledged": {}}); ok = bad == [(1, "gate (B)", "failure")]
+    runs = [dict(id=1, sha="a" * 9, event="push", jobs=[dict(name="gate (A)", conclusion="success"), dict(name="gate (B)", conclusion="failure")])]
+    bad, _, lines = judge(runs, {"acknowledged": {}}); ok = bad == [(1, "gate (B)", "failure")]
+    ok = ok and lines == ["   run 1 aaaaaaa push     gate (A)   success", "   run 1 aaaaaaa push     gate (B)   failure"]   # v0+51: the printed lines, which mutation found unread
     bad2, _, _ = judge(runs, {"acknowledged": {"1": "known"}}); ok = ok and bad2 == []
     fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14
     ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10

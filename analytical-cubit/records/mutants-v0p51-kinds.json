@@ -1,0 +1,5830 @@
+{
+ "rule": "the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise",
+ "scripts": {
+  "ci_watch.py": {
+   "gate_lines": [
+    "4ah"
+   ],
+   "base_fail": false,
+   "self_test": [
+    24,
+    30
+   ],
+   "executed": 247,
+   "static": 536,
+   "first_run": [
+    {
+     "kind": "constant",
+     "line": 12,
+     "change": "7 \u2192 8",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 12,
+     "change": "7 \u2192 6",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 12,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 14,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "elif st not in (\"success\", \"skipped\") and str(r[\"id\"]) not in seen.get(\"acknowledged\", {}): bad.append((r[\"id\"], j[\"name\"], st))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "0 \u2192 1",
+     "code": "def load(): return json.load(open(SEEN)) if os.path.exists(SEEN) else {\"checked_through\": 0, \"acknowledged\": {}}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "0 \u2192 -1",
+     "code": "def load(): return json.load(open(SEEN)) if os.path.exists(SEEN) else {\"checked_through\": 0, \"acknowledged\": {}}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 20,
+     "change": "drop not",
+     "code": "if done and not pend: return max(done)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 20,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if done and not pend: return max(done)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 21,
+     "change": "+ \u2192 -",
+     "code": "if pend: return max([since] + [d for d in done if d < min(pend)])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "runs = [dict(id=1, sha=\"a\" * 7, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "runs = [dict(id=1, sha=\"a\" * 7, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 24,
+     "change": "* \u2192 /",
+     "code": "runs = [dict(id=1, sha=\"a\" * 7, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "7 \u2192 8",
+     "code": "runs = [dict(id=1, sha=\"a\" * 7, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "7 \u2192 6",
+     "code": "runs = [dict(id=1, sha=\"a\" * 7, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 2",
+     "code": "bad, _, _ = judge(runs, {\"acknowledged\": {}}); ok = bad == [(1, \"gate (B)\", \"failure\")]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 0",
+     "code": "bad, _, _ = judge(runs, {\"acknowledged\": {}}); ok = bad == [(1, \"gate (B)\", \"failure\")]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 26,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "bad2, _, _ = judge(runs, {\"acknowledged\": {\"1\": \"known\"}}); ok = ok and bad2 == []",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "11 \u2192 12",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "11 \u2192 10",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "12 \u2192 13",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "12 \u2192 11",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "13 \u2192 14",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "13 \u2192 12",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "14 \u2192 15",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 27,
+     "change": "14 \u2192 13",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "13 \u2192 14",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "13 \u2192 12",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "12 \u2192 13",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "12 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "14 \u2192 15",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "14 \u2192 13",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 28,
+     "change": "and \u2192 or (3 \u00d7)",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "0 \u2192 1",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 32,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 32,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "2 \u2192 3",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "2 \u2192 1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 32,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "0 \u2192 1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "0 \u2192 -1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 33,
+     "change": "+ \u2192 -",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 1",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 -1",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 34,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "lst = json.loads(gh(\"run\", \"list\", \"--workflow\", \"analytical-cubit-gate.yml\", \"--limit\", \"100\", \"--json\", \"databaseId,headSha,event,status\")",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "jobs = json.loads(gh(\"run\", \"view\", str(r[\"databaseId\"]), \"--json\", \"jobs\") or \"{}\").get(\"jobs\", [])",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 1",
+     "code": "seen[\"checked_through\"] = advance(since, runs, pend, seen.get(\"checked_through\", 0))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 -1",
+     "code": "seen[\"checked_through\"] = advance(since, runs, pend, seen.get(\"checked_through\", 0))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 2",
+     "code": "json.dump(seen, open(SEEN, \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "1 \u2192 0",
+     "code": "json.dump(seen, open(SEEN, \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 44,
+     "change": "+ \u2192 -",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 44,
+     "change": "+ \u2192 -",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 2",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 0",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 45,
+     "change": "+ \u2192 -",
+     "code": "print(f\"CI WATCH: PASS ({len(runs)} runs checked{', ' + str(len(set(pend))) + ' pending' if pend else ''}; {len(seen['acknowledged'])} ackno",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 45,
+     "change": "+ \u2192 -",
+     "code": "print(f\"CI WATCH: PASS ({len(runs)} runs checked{', ' + str(len(set(pend))) + ' pending' if pend else ''}; {len(seen['acknowledged'])} ackno",
+     "mark": "N",
+     "outcome": "SILENT"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "constant",
+     "line": 12,
+     "change": "7 \u2192 8",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 12,
+     "change": "7 \u2192 6",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 12,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "st = j[\"conclusion\"] or \"pending\"; lines.append(f\"   run {r['id']} {r['sha'][:7]} {r['event']:8s} {j['name']:10s} {st}\")",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 14,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "elif st not in (\"success\", \"skipped\") and str(r[\"id\"]) not in seen.get(\"acknowledged\", {}): bad.append((r[\"id\"], j[\"name\"], st))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "0 \u2192 1",
+     "code": "def load(): return json.load(open(SEEN)) if os.path.exists(SEEN) else {\"checked_through\": 0, \"acknowledged\": {}}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "0 \u2192 -1",
+     "code": "def load(): return json.load(open(SEEN)) if os.path.exists(SEEN) else {\"checked_through\": 0, \"acknowledged\": {}}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 20,
+     "change": "drop not",
+     "code": "if done and not pend: return max(done)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 20,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if done and not pend: return max(done)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 21,
+     "change": "+ \u2192 -",
+     "code": "if pend: return max([since] + [d for d in done if d < min(pend)])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "runs = [dict(id=1, sha=\"a\" * 9, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "runs = [dict(id=1, sha=\"a\" * 9, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 24,
+     "change": "* \u2192 /",
+     "code": "runs = [dict(id=1, sha=\"a\" * 9, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "9 \u2192 10",
+     "code": "runs = [dict(id=1, sha=\"a\" * 9, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "9 \u2192 8",
+     "code": "runs = [dict(id=1, sha=\"a\" * 9, event=\"push\", jobs=[dict(name=\"gate (A)\", conclusion=\"success\"), dict(name=\"gate (B)\", conclusion=\"failure\")",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 2",
+     "code": "bad, _, lines = judge(runs, {\"acknowledged\": {}}); ok = bad == [(1, \"gate (B)\", \"failure\")]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 0",
+     "code": "bad, _, lines = judge(runs, {\"acknowledged\": {}}); ok = bad == [(1, \"gate (B)\", \"failure\")]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 26,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and lines == [\"   run 1 aaaaaaa push     gate (A)   success\", \"   run 1 aaaaaaa push     gate (B)   failure\"]   # v0+51: the printed",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "bad2, _, _ = judge(runs, {\"acknowledged\": {\"1\": \"known\"}}); ok = ok and bad2 == []",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "11 \u2192 12",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "11 \u2192 10",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "12 \u2192 13",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "12 \u2192 11",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "13 \u2192 14",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "13 \u2192 12",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "14 \u2192 15",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "14 \u2192 13",
+     "code": "fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "13 \u2192 14",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "13 \u2192 12",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "12 \u2192 13",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "12 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "14 \u2192 15",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "14 \u2192 13",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 11",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "10 \u2192 9",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 29,
+     "change": "and \u2192 or (3 \u00d7)",
+     "code": "ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "0 \u2192 1",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 2",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 0",
+     "code": "print(\"SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):\", \"PASS (caught)\" if ok else",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 33,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 33,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "2 \u2192 3",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "2 \u2192 1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 33,
+     "change": "+ \u2192 -",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 2",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "1 \u2192 0",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 33,
+     "change": "0 \u2192 -1",
+     "code": "i = sys.argv.index(\"--ack\"); seen[\"acknowledged\"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, \"w\"), indent=1); print(\"ack",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 34,
+     "change": "+ \u2192 -",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 2",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "1 \u2192 0",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "0 \u2192 1",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 34,
+     "change": "0 \u2192 -1",
+     "code": "since = int(sys.argv[sys.argv.index(\"--since\") + 1]) if \"--since\" in sys.argv else seen.get(\"checked_through\", 0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 35,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "lst = json.loads(gh(\"run\", \"list\", \"--workflow\", \"analytical-cubit-gate.yml\", \"--limit\", \"100\", \"--json\", \"databaseId,headSha,event,status\")",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 39,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "jobs = json.loads(gh(\"run\", \"view\", str(r[\"databaseId\"]), \"--json\", \"jobs\") or \"{}\").get(\"jobs\", [])",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "0 \u2192 1",
+     "code": "seen[\"checked_through\"] = advance(since, runs, pend, seen.get(\"checked_through\", 0))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 42,
+     "change": "0 \u2192 -1",
+     "code": "seen[\"checked_through\"] = advance(since, runs, pend, seen.get(\"checked_through\", 0))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 2",
+     "code": "json.dump(seen, open(SEEN, \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 0",
+     "code": "json.dump(seen, open(SEEN, \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 45,
+     "change": "+ \u2192 -",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 45,
+     "change": "+ \u2192 -",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 2",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "1 \u2192 0",
+     "code": "print(\"CI WATCH: FAIL !!! \" + \" \u00b7 \".join(f\"run {i} {n} {s}\" for i, n, s in bad) + \"  \u2190 unacknowledged failed jobs\"); sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 46,
+     "change": "+ \u2192 -",
+     "code": "print(f\"CI WATCH: PASS ({len(runs)} runs checked{', ' + str(len(set(pend))) + ' pending' if pend else ''}; {len(seen['acknowledged'])} ackno",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 46,
+     "change": "+ \u2192 -",
+     "code": "print(f\"CI WATCH: PASS ({len(runs)} runs checked{', ' + str(len(set(pend))) + ' pending' if pend else ''}; {len(seen['acknowledged'])} ackno",
+     "mark": "N",
+     "outcome": "SILENT"
+    }
+   ]
+  },
+  "machines.py": {
+   "gate_lines": [
+    "4ae",
+    "4af"
+   ],
+   "base_fail": false,
+   "self_test": [
+    40,
+    63
+   ],
+   "executed": 566,
+   "static": 786,
+   "first_run": [
+    {
+     "kind": "constant",
+     "line": 10,
+     "change": "2 \u2192 3",
+     "code": "rew = int(clean.group(2)) if clean else None",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 10,
+     "change": "2 \u2192 1",
+     "code": "rew = int(clean.group(2)) if clean else None",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "drop not",
+     "code": "if not clean and \"CLEAN: FAIL\" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if not clean and \"CLEAN: FAIL\" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "0 \u2192 1",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "0 \u2192 -1",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 15,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if listed and all(\"__pycache__/\" in f for f in listed):",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=\"CACHE\", rewritten=None, pinned=True, reproduced=False, files=listed)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=\"CACHE\", rewritten=None, pinned=True, reproduced=False, files=listed)",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=re.search(r\"FINGERPRINT cpu: ([^\u00b7\\n]+)\", log).group(1).strip() if cpu else None, clean=\"FAIL\", rewritten=None,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=re.search(r\"FINGERPRINT cpu: ([^\u00b7\\n]+)\", log).group(1).strip() if cpu else None, clean=\"FAIL\", rewritten=None,",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 18,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "pinned=\"NPY_ENABLE_CPU_FEATURES=X86_V3\" in log and \"OPENBLAS_CORETYPE=Haswell\" in log, reproduced=False)",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 19,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "pinned = \"NPY_ENABLE_CPU_FEATURES=X86_V3\" in log and \"OPENBLAS_CORETYPE=Haswell\" in log   # v0+24b: both pins",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "1 \u2192 2",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "1 \u2192 0",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "0 \u2192 1",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "0 \u2192 -1",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (4 \u00d7)",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "drop not",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 25,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 2",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 0",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "0 \u2192 1",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "0 \u2192 -1",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 28,
+     "change": "+ \u2192 -",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 1",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 -1",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "0 \u2192 1",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "0 \u2192 -1",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "rc = check(d); print(\"SELF-TEST (one injected disagreement):\", \"PASS (caught)\" if rc == 1 else \"FAIL (missed)\"); sys.exit(0 if rc == 1 else ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 33,
+     "change": "drop not",
+     "code": "runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x[\"clean\"] and x[\"clean\"] != \"CACHE\" and not x[\"reproduced\"]],",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 33,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x[\"clean\"] and x[\"clean\"] != \"CACHE\" and not x[\"reproduced\"]],",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 -1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 35,
+     "change": "drop not",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "0 \u2192 -1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 35,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 35,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 35,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "+ \u2192 -",
+     "code": "cache = classify(H + \"   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "+ \u2192 -",
+     "code": "mixed = classify(H + \"   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\\n   analytical-cubit/records/results",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 43,
+     "change": "drop not",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 43,
+     "change": "drop not",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 43,
+     "change": "and \u2192 or (5 \u00d7)",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 -1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "2 \u2192 3",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "2 \u2192 1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 2",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 0",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 45,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = ok and hs[\"reproduced_by\"] == [\"A\"] and [x[\"cpu\"] for x in hs[\"disagreed\"]] == [\"B\", \"C\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 1",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "1 \u2192 2",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "1 \u2192 0",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 49,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "runs = json.loads(gh(\"run\", \"list\", \"--workflow\", \"analytical-cubit-gate.yml\", \"--limit\", \"60\", \"--json\", \"databaseId,headSha,conclusion,eve",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 53,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "jobs = json.loads(gh(\"run\", \"view\", str(r[\"databaseId\"]), \"--json\", \"jobs\") or \"{}\").get(\"jobs\", [])",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 56,
+     "change": "7 \u2192 8",
+     "code": "rows.append(dict(run=r[\"databaseId\"], job=j[\"name\"], commit=r[\"headSha\"][:7], event=r[\"event\"], conclusion=j[\"conclusion\"], **c))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 56,
+     "change": "7 \u2192 6",
+     "code": "rows.append(dict(run=r[\"databaseId\"], job=j[\"name\"], commit=r[\"headSha\"][:7], event=r[\"event\"], conclusion=j[\"conclusion\"], **c))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 58,
+     "change": "drop not",
+     "code": "pinned = [x for x in rows if x[\"pinned\"]]; hist = [x for x in rows if not x[\"pinned\"]]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 60,
+     "change": "1 \u2192 2",
+     "code": "json.dump(out, open(os.path.join(ROOT, \"records\", \"machines.json\"), \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 60,
+     "change": "1 \u2192 0",
+     "code": "json.dump(out, open(os.path.join(ROOT, \"records\", \"machines.json\"), \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 61,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES: {len(rows)} jobs since the pin \u00b7 {len(models)} CPU models reproduced: \" + \"; \".join(models) + f\" \u00b7 disagreements: {len(out",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 61,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES: {len(rows)} jobs since the pin \u00b7 {len(models)} CPU models reproduced: \" + \"; \".join(models) + f\" \u00b7 disagreements: {len(out",
+     "mark": "N",
+     "outcome": "SILENT"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "constant",
+     "line": 10,
+     "change": "2 \u2192 3",
+     "code": "rew = int(clean.group(2)) if clean else None",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 10,
+     "change": "2 \u2192 1",
+     "code": "rew = int(clean.group(2)) if clean else None",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "drop not",
+     "code": "if not clean and \"CLEAN: FAIL\" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 11,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if not clean and \"CLEAN: FAIL\" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 2",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "1 \u2192 0",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "0 \u2192 1",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 14,
+     "change": "0 \u2192 -1",
+     "code": "listed = re.findall(r\"(\\S+): changed \\(\", log.split(\"CLEAN: FAIL\", 1)[1].split(\"##[\", 1)[0])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 15,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "if listed and all(\"__pycache__/\" in f for f in listed):",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=\"CACHE\", rewritten=None, pinned=True, reproduced=False, files=listed)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=\"CACHE\", rewritten=None, pinned=True, reproduced=False, files=listed)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=re.search(r\"FINGERPRINT cpu: ([^\u00b7\\n]+)\", log).group(1).strip() if cpu else None, clean=\"FAIL\", rewritten=None,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 17,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=re.search(r\"FINGERPRINT cpu: ([^\u00b7\\n]+)\", log).group(1).strip() if cpu else None, clean=\"FAIL\", rewritten=None,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 18,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "pinned=\"NPY_ENABLE_CPU_FEATURES=X86_V3\" in log and \"OPENBLAS_CORETYPE=Haswell\" in log, reproduced=False)",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 19,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "pinned = \"NPY_ENABLE_CPU_FEATURES=X86_V3\" in log and \"OPENBLAS_CORETYPE=Haswell\" in log   # v0+24b: both pins",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(cpu=cpu.group(1).strip() if cpu else None, clean=clean.group(1) if clean else None, rewritten=rew, pinned=pinned,",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "1 \u2192 2",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "1 \u2192 0",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "0 \u2192 1",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 21,
+     "change": "0 \u2192 -1",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 21,
+     "change": "and \u2192 or (4 \u00d7)",
+     "code": "reproduced=bool(pinned and cpu and clean and clean.group(1) == \"PASS\" and rew == 0))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 25,
+     "change": "drop not",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 25,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 2",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "1 \u2192 0",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "0 \u2192 1",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 25,
+     "change": "0 \u2192 -1",
+     "code": "print(f\"MACHINES CHECK: {'PASS' if not bad else 'FAIL'} ({n} CPU models reproduced, {len(bad)} disagreements)\" + \"\".join(f\"\\n   disagreed: r",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 28,
+     "change": "+ \u2192 -",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 1",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 -1",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "d = json.load(open(os.path.join(ROOT, \"records\", \"machines.json\"))); d[\"disagreements\"] = d[\"disagreements\"] + [dict(run=0, cpu=\"INJECTED\", ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "0 \u2192 1",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "0 \u2192 -1",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 32,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 32,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "print(buf.getvalue(), end=\"\"); print(\"SELF-TEST (one injected disagreement, counted and named):\", \"PASS (caught)\" if rc == 1 and named else ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 36,
+     "change": "drop not",
+     "code": "runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x[\"clean\"] and x[\"clean\"] != \"CACHE\" and not x[\"reproduced\"]],",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 36,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x[\"clean\"] and x[\"clean\"] != \"CACHE\" and not x[\"reproduced\"]],",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "0 \u2192 1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "0 \u2192 -1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "drop not",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "0 \u2192 1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 38,
+     "change": "0 \u2192 -1",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 38,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "runs=hist, reproduced_by=sorted({x[\"cpu\"] for x in hist if x[\"clean\"] == \"PASS\" and x[\"rewritten\"] == 0}), disagreed=[x for x in hist if x[\"",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 44,
+     "change": "+ \u2192 -",
+     "code": "cache = classify(H + \"   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\")",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 45,
+     "change": "+ \u2192 -",
+     "code": "mixed = classify(H + \"   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\\n   analytical-cubit/records/results",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 46,
+     "change": "drop not",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 46,
+     "change": "drop not",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 46,
+     "change": "and \u2192 or (5 \u00d7)",
+     "code": "ok = good[\"reproduced\"] and not bad[\"reproduced\"] and fail[\"clean\"] == \"FAIL\" and not fail[\"reproduced\"] and cache[\"clean\"] == \"CACHE\" and m",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "2 \u2192 3",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "2 \u2192 1",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 2",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 0",
+     "code": "hs = summarize([], [], [dict(cpu=\"A\", clean=\"PASS\", rewritten=0), dict(cpu=\"B\", clean=\"FAIL\", rewritten=2), dict(cpu=\"C\", clean=\"PASS\", rewr",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 48,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = ok and hs[\"reproduced_by\"] == [\"A\"] and [x[\"cpu\"] for x in hs[\"disagreed\"]] == [\"B\", \"C\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 52,
+     "change": "0 \u2192 1",
+     "code": "want = [(good, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinned=True, reproduced=True)), (bad, dict(cpu=\"X\", clean=\"PASS\", rewritten=1, pinne",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 52,
+     "change": "0 \u2192 -1",
+     "code": "want = [(good, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinned=True, reproduced=True)), (bad, dict(cpu=\"X\", clean=\"PASS\", rewritten=1, pinne",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 52,
+     "change": "1 \u2192 2",
+     "code": "want = [(good, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinned=True, reproduced=True)), (bad, dict(cpu=\"X\", clean=\"PASS\", rewritten=1, pinne",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 52,
+     "change": "1 \u2192 0",
+     "code": "want = [(good, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinned=True, reproduced=True)), (bad, dict(cpu=\"X\", clean=\"PASS\", rewritten=1, pinne",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 55,
+     "change": "0 \u2192 1",
+     "code": "(mixed, dict(cpu=\"X\", clean=\"FAIL\", rewritten=None, pinned=True, reproduced=False)), (one_pin, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinn",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 55,
+     "change": "0 \u2192 -1",
+     "code": "(mixed, dict(cpu=\"X\", clean=\"FAIL\", rewritten=None, pinned=True, reproduced=False)), (one_pin, dict(cpu=\"X\", clean=\"PASS\", rewritten=0, pinn",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 56,
+     "change": "2 \u2192 3",
+     "code": "(counted, dict(cpu=\"X\", clean=\"FAIL\", rewritten=2, pinned=True, reproduced=False)),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 56,
+     "change": "2 \u2192 1",
+     "code": "(counted, dict(cpu=\"X\", clean=\"FAIL\", rewritten=2, pinned=True, reproduced=False)),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 58,
+     "change": "+ \u2192 -",
+     "code": "(classify(H + \"   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\\n##[endgroup]\\n   analytical-cubit/records/",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 62,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "ok = ok and all(g == w for g, w in want)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 63,
+     "change": "0 \u2192 1",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 63,
+     "change": "0 \u2192 -1",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 63,
+     "change": "1 \u2192 2",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 63,
+     "change": "1 \u2192 0",
+     "code": "print(\"SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cach",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 66,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "runs = json.loads(gh(\"run\", \"list\", \"--workflow\", \"analytical-cubit-gate.yml\", \"--limit\", \"60\", \"--json\", \"databaseId,headSha,conclusion,eve",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 70,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "jobs = json.loads(gh(\"run\", \"view\", str(r[\"databaseId\"]), \"--json\", \"jobs\") or \"{}\").get(\"jobs\", [])",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 73,
+     "change": "7 \u2192 8",
+     "code": "rows.append(dict(run=r[\"databaseId\"], job=j[\"name\"], commit=r[\"headSha\"][:7], event=r[\"event\"], conclusion=j[\"conclusion\"], **c))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 73,
+     "change": "7 \u2192 6",
+     "code": "rows.append(dict(run=r[\"databaseId\"], job=j[\"name\"], commit=r[\"headSha\"][:7], event=r[\"event\"], conclusion=j[\"conclusion\"], **c))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 75,
+     "change": "drop not",
+     "code": "pinned = [x for x in rows if x[\"pinned\"]]; hist = [x for x in rows if not x[\"pinned\"]]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 77,
+     "change": "1 \u2192 2",
+     "code": "json.dump(out, open(os.path.join(ROOT, \"records\", \"machines.json\"), \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 77,
+     "change": "1 \u2192 0",
+     "code": "json.dump(out, open(os.path.join(ROOT, \"records\", \"machines.json\"), \"w\"), indent=1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 78,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES: {len(rows)} jobs since the pin \u00b7 {len(models)} CPU models reproduced: \" + \"; \".join(models) + f\" \u00b7 disagreements: {len(out",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 78,
+     "change": "+ \u2192 -",
+     "code": "print(f\"MACHINES: {len(rows)} jobs since the pin \u00b7 {len(models)} CPU models reproduced: \" + \"; \".join(models) + f\" \u00b7 disagreements: {len(out",
+     "mark": "N",
+     "outcome": "SILENT"
+    }
+   ]
+  },
+  "mode_policy.py": {
+   "gate_lines": [
+    "4av"
+   ],
+   "base_fail": false,
+   "self_test": [
+    21,
+    24
+   ],
+   "executed": 354,
+   "static": 683,
+   "first_run": [
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "0 \u2192 1",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "0 \u2192 -1",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "1000 \u2192 1001",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "1000 \u2192 999",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 12,
+     "change": "* \u2192 /",
+     "code": "def clears(meas, sim): return sim is not None and meas <= K * sim",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 12,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "def clears(meas, sim): return sim is not None and meas <= K * sim",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "drop not",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "0 \u2192 1",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "0 \u2192 -1",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "drop not",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 2",
+     "code": "rows.append(dict(scorer=r[\"scorer\"], tag=r[\"tag\"], R=1, cls=\"direct\", meas=r[\"D_LD\"], random=rnd[(r[\"scorer\"], r[\"tag\"])], fixed=f))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 0",
+     "code": "rows.append(dict(scorer=r[\"scorer\"], tag=r[\"tag\"], R=1, cls=\"direct\", meas=r[\"D_LD\"], random=rnd[(r[\"scorer\"], r[\"tag\"])], fixed=f))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 43,
+     "change": "/ \u2192 *",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 2",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 0",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY: written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY: written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 2",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 0",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 2",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "1 \u2192 0",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "2 \u2192 3",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 47,
+     "change": "2 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 48,
+     "change": "+ \u2192 -",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "1 \u2192 2",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "1 \u2192 0",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "2 \u2192 3",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "2 \u2192 1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 49,
+     "change": "+ \u2192 -",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 49,
+     "change": "drop not",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 49,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1e-07 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1e-09 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1.0000000000000002e-08 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 9.999999999999999e-09 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1e-07 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1e-09 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1.0000000000000002e-08 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 9.999999999999999e-09 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 9.999999999999999e-06 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 1e-07 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 1.0000000000000002e-06 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 9.999999999999997e-07 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "0 \u2192 1",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "0 \u2192 -1",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "1000 \u2192 1001",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 11,
+     "change": "1000 \u2192 999",
+     "code": "sys.path.insert(0, HERE); K = 1000",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 12,
+     "change": "* \u2192 /",
+     "code": "def clears(meas, sim): return sim is not None and meas <= K * sim",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 12,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "def clears(meas, sim): return sim is not None and meas <= K * sim",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "drop not",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "0 \u2192 1",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "0 \u2192 -1",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "drop not",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 23,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = (not bad[0][\"cleared\"]) and (not bad[1][\"cleared\"]) and bad[1][\"other\"] is True",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "print(\"MODE POLICY SELF-TEST:\", \"PASS (planted law and direct verdicts NOT cleared by their named modes; the other mode's clearance reported",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 2",
+     "code": "rows.append(dict(scorer=r[\"scorer\"], tag=r[\"tag\"], R=1, cls=\"direct\", meas=r[\"D_LD\"], random=rnd[(r[\"scorer\"], r[\"tag\"])], fixed=f))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 35,
+     "change": "1 \u2192 0",
+     "code": "rows.append(dict(scorer=r[\"scorer\"], tag=r[\"tag\"], R=1, cls=\"direct\", meas=r[\"D_LD\"], random=rnd[(r[\"scorer\"], r[\"tag\"])], fixed=f))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 43,
+     "change": "/ \u2192 *",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 2",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 43,
+     "change": "1 \u2192 0",
+     "code": "json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap[\"run_calls_v7\"][\"gap_rel_min\"] / gap[\"run_calls_v5\"][\"gap_rel_min\"",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY: written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY: written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "1 \u2192 2",
+     "code": "if P[\"k\"] != K: print(f\"MODE POLICY: FAIL (K = {K} here, k = {P['k']} in the record: the printed k would not be the k that judged)\"); sys.ex",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "1 \u2192 0",
+     "code": "if P[\"k\"] != K: print(f\"MODE POLICY: FAIL (K = {K} here, k = {P['k']} in the record: the printed k would not be the k that judged)\"); sys.ex",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "0 \u2192 -1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 2",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 0",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 2",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 0",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "2 \u2192 3",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "2 \u2192 1",
+     "code": "for r in R: by.setdefault((r[\"cls\"], r[\"policy\"]), [0, 0, 0]); b = by[(r[\"cls\"], r[\"policy\"])]; b[0] += 1; b[1] += r[\"cleared\"]; b[2] += (r[",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 50,
+     "change": "+ \u2192 -",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "1 \u2192 2",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "1 \u2192 0",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "0 \u2192 1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "0 \u2192 -1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "2 \u2192 3",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 50,
+     "change": "2 \u2192 1",
+     "code": "print(\"MODE POLICY (k = %d): \" % P[\"k\"] + \" \u00b7 \".join(f\"{c} \u2192 {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})\" for (c, p), b in so",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 51,
+     "change": "+ \u2192 -",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 51,
+     "change": "drop not",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 51,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "print(\"   not cleared by their named mode: \" + (\", \".join(f\"{r[\"scorer\"].replace(\"run_calls_\", \"\")} {r['tag']} ({r['policy']}; other {'clear",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1e-07 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1e-09 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 1.0000000000000002e-08 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-8 \u2192 9.999999999999999e-09 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 21,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "bad = judge([dict(scorer=\"planted\", tag=\"X\", cls=\"law\", meas=1e-8, fixed=1e-12, random=1e-12),",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1e-07 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1e-09 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 1.0000000000000002e-08 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-8 \u2192 9.999999999999999e-09 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1e-11 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1e-13 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 1.0000000000000002e-12 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-12 \u2192 9.999999999999998e-13 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 9.999999999999999e-06 (\u00d710)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 1e-07 (/10)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 1.0000000000000002e-06 (next up)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 22,
+     "change": "1e-6 \u2192 9.999999999999997e-07 (next down)",
+     "code": "dict(scorer=\"planted\", tag=\"Y\", cls=\"direct\", meas=1e-8, random=1e-12, fixed=1e-6)])",
+     "mark": "T",
+     "outcome": "SILENT"
+    }
+   ]
+  },
+  "kappa_sweep.py": {
+   "gate_lines": [
+    "4as"
+   ],
+   "base_fail": false,
+   "self_test": [
+    25,
+    28
+   ],
+   "executed": 378,
+   "static": 709,
+   "first_run": [
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "10 \u2192 11",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "10 \u2192 9",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "+ \u2192 -",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "+ \u2192 -",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 21,
+     "change": "* \u2192 /",
+     "code": "sim_cov=row[\"D_LD\"] <= K * row[\"D_sim\"])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "a = sys.argv[1:]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "a = sys.argv[1:]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 26,
+     "change": "* \u2192 /",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 26,
+     "change": "* \u2192 /",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "drop not",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 27,
+     "change": "* \u2192 /",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 1",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 -1",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--build\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--build\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 2",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 0",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "5 \u2192 6",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "5 \u2192 4",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "LD = {(r[\"scorer\"], r[\"tag\"]): r[\"drift\"] for r in json.load(open(os.path.join(REC, \"ldx-sweep-v0p38.json\")))[\"rows\"] if r[\"R\"] == 1}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "LD = {(r[\"scorer\"], r[\"tag\"]): r[\"drift\"] for r in json.load(open(os.path.join(REC, \"ldx-sweep-v0p38.json\")))[\"rows\"] if r[\"R\"] == 1}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 34,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "outside = {(o[\"scorer\"], o[\"tag\"]) for o in SC if o.get(\"direct\") and o.get(\"outside_law\")}; live = {(o[\"scorer\"], o[\"tag\"]) for o in SC if ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "5 \u2192 6",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "5 \u2192 4",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 37,
+     "change": "+ \u2192 -",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "+ \u2192 -",
+     "code": "m9 = moves(B, json.load(open(f))); m8 = moves(B, json.load(open(os.path.join(d8, s + \".json\")))); me = moves(B, json.load(open(os.path.join(",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "+ \u2192 -",
+     "code": "m9 = moves(B, json.load(open(f))); m8 = moves(B, json.load(open(os.path.join(d8, s + \".json\")))); me = moves(B, json.load(open(os.path.join(",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 40,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "if (s, t) not in live or (s, t) not in LD: continue",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "/ \u2192 *",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 1",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 -1",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "5 \u2192 6",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "5 \u2192 4",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "/ \u2192 *",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "20 \u2192 21",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "20 \u2192 19",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 41,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "/ \u2192 *",
+     "code": "norm=NRM[s][\"norm\"], N=T1[s] / T_STEP, outside=(s, t) in outside)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 2",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 0",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 1",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 -1",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 1",
+     "code": "R = json.load(open(OUT))[\"rows\"]; O = [r for r in R if r[\"outside\"]]; mv = [r for r in R if r[\"D9\"] > 0]",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 -1",
+     "code": "R = json.load(open(OUT))[\"rows\"]; O = [r for r in R if r[\"outside\"]]; mv = [r for r in R if r[\"D9\"] > 0]",
+     "mark": "code",
+     "outcome": "VISIBLE"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 1",
+     "code": "nz = [r for r in O if r[\"D_LD\"] > 0]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 -1",
+     "code": "nz = [r for r in O if r[\"D_LD\"] > 0]",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 48,
+     "change": "+ \u2192 -",
+     "code": "print(f\"KAPPA outside-law {len(O)}: \u03ba-bound covers {sum(r['kappa_cov'] for r in O)} \u00b7 rec form covers {sum(r['rec_cov'] for r in O)} \u00b7 sim b",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 49,
+     "change": "/ \u2192 *",
+     "code": "+ (f\" \u00b7 sim/LD ratio range {min(r['D_sim']/r['D_LD'] for r in nz):.2g} to {max(r['D_sim']/r['D_LD'] for r in nz):.2g}\" if nz else \"\"))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 49,
+     "change": "/ \u2192 *",
+     "code": "+ (f\" \u00b7 sim/LD ratio range {min(r['D_sim']/r['D_LD'] for r in nz):.2g} to {max(r['D_sim']/r['D_LD'] for r in nz):.2g}\" if nz else \"\"))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.220446049250313e-15 (\u00d710)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503132e-17 (/10)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503136e-16 (next up)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503128e-16 (next down)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 1.9999999999999998e-05 (\u00d710)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 2e-07 (/10)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 2.0000000000000003e-06 (next up)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 1.9999999999999995e-06 (next down)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 18,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 18,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 10000000.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 100000.0 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 1000000.0000000001 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 999999.9999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 10.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 0.1 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 1.0000000000000002 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 0.9999999999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 10.0 (\u00d710)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 0.1 (/10)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 1.0000000000000002 (next up)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 0.9999999999999999 (next down)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 20.0 (\u00d710)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 0.2 (/10)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 2.0000000000000004 (next up)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 1.9999999999999998 (next down)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 10000.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 100.0 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 1000.0000000000001 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 999.9999999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    }
+   ],
+   "after_fix": [
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "10 \u2192 11",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 16,
+     "change": "10 \u2192 9",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 18,
+     "change": "- \u2192 +",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 2",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 20,
+     "change": "1 \u2192 0",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "+ \u2192 -",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "* \u2192 /",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 20,
+     "change": "+ \u2192 -",
+     "code": "return dict(kappa_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (1 + row[\"norm\"]), rec_cov=row[\"D_LD\"] <= K * row[\"kappa\"] * EPS * (row[\"N\"] +",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 21,
+     "change": "* \u2192 /",
+     "code": "sim_cov=row[\"D_LD\"] <= K * row[\"D_sim\"])",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 2",
+     "code": "a = sys.argv[1:]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 23,
+     "change": "1 \u2192 0",
+     "code": "a = sys.argv[1:]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 24,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 26,
+     "change": "* \u2192 /",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 26,
+     "change": "* \u2192 /",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "drop not",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 27,
+     "change": "* \u2192 /",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "logic",
+     "line": 27,
+     "change": "and \u2192 or (2 \u00d7)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 1",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "0 \u2192 -1",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 2",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 28,
+     "change": "1 \u2192 0",
+     "code": "print(\"KAPPA SELF-TEST (\u03b4 = 0 gives \u03ba = 0; a drift 1e3 \u00d7 the sim bound is not covered, one at the bound is):\", \"PASS\" if ok else \"FAIL\"); sy",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 2",
+     "code": "if a[:1] == [\"--build\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 29,
+     "change": "1 \u2192 0",
+     "code": "if a[:1] == [\"--build\"]:",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 2",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "1 \u2192 0",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "5 \u2192 6",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 30,
+     "change": "5 \u2192 4",
+     "code": "base, d9, d8, de = a[1:5]",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 2",
+     "code": "LD = {(r[\"scorer\"], r[\"tag\"]): r[\"drift\"] for r in json.load(open(os.path.join(REC, \"ldx-sweep-v0p38.json\")))[\"rows\"] if r[\"R\"] == 1}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 32,
+     "change": "1 \u2192 0",
+     "code": "LD = {(r[\"scorer\"], r[\"tag\"]): r[\"drift\"] for r in json.load(open(os.path.join(REC, \"ldx-sweep-v0p38.json\")))[\"rows\"] if r[\"R\"] == 1}",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 34,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "outside = {(o[\"scorer\"], o[\"tag\"]) for o in SC if o.get(\"direct\") and o.get(\"outside_law\")}; live = {(o[\"scorer\"], o[\"tag\"]) for o in SC if ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "5 \u2192 6",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 37,
+     "change": "5 \u2192 4",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 37,
+     "change": "+ \u2192 -",
+     "code": "s = os.path.basename(f)[:-5]; B = json.load(open(os.path.join(base, s + \".json\")))",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "+ \u2192 -",
+     "code": "m9 = moves(B, json.load(open(f))); m8 = moves(B, json.load(open(os.path.join(d8, s + \".json\")))); me = moves(B, json.load(open(os.path.join(",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 38,
+     "change": "+ \u2192 -",
+     "code": "m9 = moves(B, json.load(open(f))); m8 = moves(B, json.load(open(os.path.join(d8, s + \".json\")))); me = moves(B, json.load(open(os.path.join(",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 40,
+     "change": "or \u2192 and (1 \u00d7)",
+     "code": "if (s, t) not in live or (s, t) not in LD: continue",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "/ \u2192 *",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 1",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "0 \u2192 -1",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "5 \u2192 6",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "5 \u2192 4",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 41,
+     "change": "/ \u2192 *",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "20 \u2192 21",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 41,
+     "change": "20 \u2192 19",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "logic",
+     "line": 41,
+     "change": "and \u2192 or (1 \u00d7)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 42,
+     "change": "/ \u2192 *",
+     "code": "norm=NRM[s][\"norm\"], N=T1[s] / T_STEP, outside=(s, t) in outside)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 2",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "1 \u2192 0",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 1",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 44,
+     "change": "0 \u2192 -1",
+     "code": "json.dump(dict(rows=rows), open(OUT, \"w\"), indent=1); print(f\"KAPPA: {len(rows)} rows written\"); sys.exit(0)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 1",
+     "code": "R = json.load(open(OUT))[\"rows\"]; O = [r for r in R if r[\"outside\"]]; mv = [r for r in R if r[\"D9\"] > 0]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 45,
+     "change": "0 \u2192 -1",
+     "code": "R = json.load(open(OUT))[\"rows\"]; O = [r for r in R if r[\"outside\"]]; mv = [r for r in R if r[\"D9\"] > 0]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 1",
+     "code": "nz = [r for r in O if r[\"D_LD\"] > 0]",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 46,
+     "change": "0 \u2192 -1",
+     "code": "nz = [r for r in O if r[\"D_LD\"] > 0]",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 48,
+     "change": "+ \u2192 -",
+     "code": "print(f\"KAPPA recheck: the three coverage flags recomputed on {len(R)} rows \u00b7 {len(diff)} differ from the record\" + \"\".join(f\"\\n   differs: ",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "5 \u2192 6",
+     "code": "print(f\"KAPPA recheck: the three coverage flags recomputed on {len(R)} rows \u00b7 {len(diff)} differ from the record\" + \"\".join(f\"\\n   differs: ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 48,
+     "change": "5 \u2192 4",
+     "code": "print(f\"KAPPA recheck: the three coverage flags recomputed on {len(R)} rows \u00b7 {len(diff)} differ from the record\" + \"\".join(f\"\\n   differs: ",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 2",
+     "code": "if diff: sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "constant",
+     "line": 49,
+     "change": "1 \u2192 0",
+     "code": "if diff: sys.exit(1)",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 51,
+     "change": "+ \u2192 -",
+     "code": "print(f\"KAPPA outside-law {len(O)}: \u03ba-bound covers {sum(r['kappa_cov'] for r in O)} \u00b7 rec form covers {sum(r['rec_cov'] for r in O)} \u00b7 sim b",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 52,
+     "change": "/ \u2192 *",
+     "code": "+ (f\" \u00b7 sim/LD ratio range {min(r['D_sim']/r['D_LD'] for r in nz):.2g} to {max(r['D_sim']/r['D_LD'] for r in nz):.2g}\" if nz else \"\"))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "arithmetic",
+     "line": 52,
+     "change": "/ \u2192 *",
+     "code": "+ (f\" \u00b7 sim/LD ratio range {min(r['D_sim']/r['D_LD'] for r in nz):.2g} to {max(r['D_sim']/r['D_LD'] for r in nz):.2g}\" if nz else \"\"))",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.220446049250313e-15 (\u00d710)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503132e-17 (/10)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503136e-16 (next up)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2.220446049250313e-16 \u2192 2.2204460492503128e-16 (next down)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 1.9999999999999998e-05 (\u00d710)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 2e-07 (/10)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 2.0000000000000003e-06 (next up)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 16,
+     "change": "2e-6 \u2192 1.9999999999999995e-06 (next down)",
+     "code": "EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 18,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 18,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "return {t: max((max(abs(x[\"a\"] - y[\"a\"]), abs(x[\"b\"] - y[\"b\"])) for x, y in zip(B[t], X.get(t, [])) if x.get(\"numeric\")), default=0.0) for t",
+     "mark": "code",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 10000000.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 100000.0 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 1000000.0000000001 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e6 \u2192 999999.9999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 10.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 0.1 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 1.0000000000000002 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1.0 \u2192 0.9999999999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "0.0 \u2192 5e-324 (next up)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "0.0 \u2192 -5e-324 (next down)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 10.0 (\u00d710)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 0.1 (/10)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 1.0000000000000002 (next up)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "1.0 \u2192 0.9999999999999999 (next down)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 20.0 (\u00d710)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 0.2 (/10)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 2.0000000000000004 (next up)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 25,
+     "change": "2.0 \u2192 1.9999999999999998 (next down)",
+     "code": "B = {\"T\": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)[\"T\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 10000.0 (\u00d710)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 100.0 (/10)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 1000.0000000000001 (next up)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 26,
+     "change": "1e3 \u2192 999.9999999999999 (next down)",
+     "code": "r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 41,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "r = dict(scorer=s, tag=t, D9=m9[t], D8=m8[t], kappa=m9[t] / 1e-9, linear=(m9[t] > 0 and 5 <= m8[t] / m9[t] <= 20), D_sim=me[t], D_LD=LD[(s, ",
+     "mark": "N",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1e-08 (\u00d710)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1e-10 (/10)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 1.0000000000000003e-09 (next up)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "CAUGHT"
+    },
+    {
+     "kind": "float",
+     "line": 27,
+     "change": "1e-9 \u2192 9.999999999999999e-10 (next down)",
+     "code": "ok = z == 0.0 and not judge(r)[\"sim_cov\"] and judge(dict(r, D_LD=K * 1e-9))[\"sim_cov\"]",
+     "mark": "T",
+     "outcome": "SILENT"
+    }
+   ]
+  }
+ }
+}

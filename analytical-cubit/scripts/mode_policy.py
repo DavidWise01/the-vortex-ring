@@ -42,7 +42,9 @@ if __name__ == "__main__":
         ref = {s: subprocess.run([sys.executable, os.path.join(ROOT, "tests", "referee_v0p42.py"), f"/tmp/gap42/{s}.jsonl"], capture_output=True, text=True, cwd=ROOT).stdout.strip() for s in gap}
         json.dump(dict(k=K, rows=judge(rows), jumps=jumps, gap=gap, gap_ratio=gap["run_calls_v7"]["gap_rel_min"] / gap["run_calls_v5"]["gap_rel_min"], referee=ref), open(OUT, "w"), indent=1)
         print("MODE POLICY: written"); sys.exit(0)
-    P = json.load(open(OUT)); R = judge(P["rows"])
+    P = json.load(open(OUT))
+    if P["k"] != K: print(f"MODE POLICY: FAIL (K = {K} here, k = {P['k']} in the record: the printed k would not be the k that judged)"); sys.exit(1)   # v0+51
+    R = judge(P["rows"])
     by = {}
     for r in R: by.setdefault((r["cls"], r["policy"]), [0, 0, 0]); b = by[(r["cls"], r["policy"])]; b[0] += 1; b[1] += r["cleared"]; b[2] += (r["other"] is True)
     print("MODE POLICY (k = %d): " % P["k"] + " · ".join(f"{c} → {p}: {b[1]}/{b[0]} cleared (other mode would clear {b[2]})" for (c, p), b in sorted(by.items())))

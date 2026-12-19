@@ -44,6 +44,9 @@ if __name__ == "__main__":
         json.dump(dict(rows=rows), open(OUT, "w"), indent=1); print(f"KAPPA: {len(rows)} rows written"); sys.exit(0)
     R = json.load(open(OUT))["rows"]; O = [r for r in R if r["outside"]]; mv = [r for r in R if r["D9"] > 0]
     nz = [r for r in O if r["D_LD"] > 0]
+    diff = [r for r in R if {k: r[k] for k in ("kappa_cov", "rec_cov", "sim_cov")} != judge(r)]   # v0+51: the flags were printed as stored; now each is recomputed from its row (K, EPS and the three bound formulas)
+    print(f"KAPPA recheck: the three coverage flags recomputed on {len(R)} rows · {len(diff)} differ from the record" + "".join(f"\n   differs: {r['scorer']} {r['tag']}" for r in diff[:5]))
+    if diff: sys.exit(1)
     print(f"KAPPA: {len(R)} direct verdicts · moving under δ: {len(mv)} · linear: {sum(r['linear'] for r in mv)} of {len(mv)}")
     print(f"KAPPA outside-law {len(O)}: κ-bound covers {sum(r['kappa_cov'] for r in O)} · rec form covers {sum(r['rec_cov'] for r in O)} · sim bound covers {sum(r['sim_cov'] for r in O)}"
           + (f" · sim/LD ratio range {min(r['D_sim']/r['D_LD'] for r in nz):.2g} to {max(r['D_sim']/r['D_LD'] for r in nz):.2g}" if nz else ""))

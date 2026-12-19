@@ -238,15 +238,20 @@ SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
 SV C9 SCORED LIT  verdicts at nper 8000 :: LIT LIT LIT
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN k :: cleared
+SV E13 LIT  record facts :: cleared
 SV EQUIV CHECK :: PASS
-SV EQUIV CHECK SELF-TEST (three planted false reasons must be refuted) :: PASS
+SV EQUIV CHECK SELF-TEST (six planted false reasons must be refuted) :: PASS PASS
 SV EXIT PATH every reached sys.exit :: CAUGHT
 SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
+SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
 SV KINDS2 norms.py :: caught
 SV KINDS2 superseded.py :: caught
+SV KINDS3 :: PASS
+SV KINDS3 SELF-TEST (an uncovered survivor is a gap and a covered one is not) :: PASS
+SV KINDS3 machines.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV LABELS :: PASS
 SV LADDER v0 :: PASS cleared
@@ -259,14 +264,14 @@ SV MUTATE GATE :: CAUGHT
 SV MUTATE GATE SELF-TEST :: PASS SILENT CAUGHT
 SV SELF-TEST (a label removed) :: PASS caught
 SV SELF-TEST (a record list loses its last entry) :: PASS caught
-SV SELF-TEST (one injected disagreement) :: PASS caught
+SV SELF-TEST (one injected disagreement counted and named) :: PASS caught
 SV SELF-TEST (one verdict flipped) :: PASS caught
 SV SUPERSEDED :: PASS
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
 SV VARIANT VERDICT S1 :: kept kept cleared
 SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
-SV VERDICTS :: PASS
+SV VERDICT LINES (no frame checked) :: PASS
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

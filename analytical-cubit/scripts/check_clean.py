@@ -174,24 +174,75 @@ def script_verdicts(lines):
         words = re.findall(SV_WORDS, l[m.end():])
         if words: out.append(f"{m.group(1).strip()} :: {' '.join(words)}")
     return out
+def fixture_lines():
+    """the fewest lines that carry every verdict in records/verdicts.txt (v0+46; a function since v0+51, which also uses it as the frame's floor)"""
+    import re, collections
+    rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
+    sv = ["   " + w[3:].replace(" :: ", ": ", 1) for w in rows if w.startswith("SV ")]
+    left = collections.Counter(w for w in rows if not w.startswith("SV ")) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
+    return sorted(left.elements()) + sv
 if len(sys.argv) > 2 and sys.argv[1] == "--fixture-log":
     # v0+46: a log rebuilt from records/verdicts.txt alone, so the gate itself can run --self-test-verdict (before, only CI did).
     # Pattern verdicts go in as written; each "SV LABEL :: words" goes in as an indented "LABEL: words" line.
     rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
-    import re, collections
-    sv = ["   " + w[3:].replace(" :: ", ": ", 1) for w in rows if w.startswith("SV ")]
-    left = collections.Counter(w for w in rows if not w.startswith("SV ")) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
-    open(sys.argv[2], "w").write("\n".join(sorted(left.elements()) + sv) + "\n")
+    open(sys.argv[2], "w").write("\n".join(fixture_lines()) + "\n")
     print(f"FIXTURE LOG: {len(rows)} verdict lines written"); sys.exit(0)
-if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
-    # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
+def frame_faults(raw):
+    """v0+51: is this a gate run, or a summary of one? Its first line, its last line, and a floor of (verdict lines + one header per gate line declared in check.sh)"""
+    import re
+    body = [l.rstrip() for l in raw if l.strip()]
+    carry = len(fixture_lines())   # 293 verdicts ride on 289 lines: an SV line can carry a pattern verdict too (the first floor, verdicts + headers, overcounted by 4)
+    heads = set(re.findall(r'^\s*echo "(\d+[a-z]*) ', open(os.path.join(ROOT, "scripts", "check.sh")).read(), re.M))
+    floor = carry + len(heads); f = []
+    if not body or not body[0].startswith("1 compile:"): f.append("first line is not '1 compile:'")
+    if not body or body[-1] != "GATE: PASS": f.append("last line is not 'GATE: PASS'")
+    if len(body) < floor: f.append(f"{len(body)} lines, under the floor {floor} ({carry} lines to carry the verdicts + {len(heads)} gate-line headers)")
+    return f
+def compare_verdicts(raw):
     import re
     pat = re.compile(VPAT)
-    raw = [re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line).rstrip("\n") for line in open(sys.argv[2])]
     got = sorted([m.group(1) for line in raw for m in [pat.match(line)] if m] + ["SV " + x for x in script_verdicts(raw)])
-    want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); want = [w for w in want if w]
+    want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); return got, [w for w in want if w]
+def read_log(path):
+    import re
+    return [re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line).rstrip("\n") for line in open(path)]
+if len(sys.argv) > 2 and sys.argv[1] == "--verdicts-lines":
+    # v0+51: the compare alone, no frame. Only for logs rebuilt from records/verdicts.txt (gate line 4ba's round trip, --self-test-verdict); a real gate log goes through --verdicts.
+    got, want = compare_verdicts(read_log(sys.argv[2]))
+    if got == want: print(f"VERDICT LINES (no frame checked): PASS ({len(got)} verdict lines identical to records/verdicts.txt)"); sys.exit(0)
+    import difflib; print("VERDICT LINES (no frame checked): FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
+    # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
+    # v0+51: and the file must be a gate run, not its summary (090: a file of bare verdict lines passed). Exit 2 = not a gate run; exit 1 = verdicts differ.
+    raw = read_log(sys.argv[2]); ff = frame_faults(raw)
+    if ff: print("VERDICTS: FAIL (not a gate run: " + "; ".join(ff) + ")"); sys.exit(2)
+    got, want = compare_verdicts(raw)
     if got == want: print(f"VERDICTS: PASS ({len(got)} verdict lines identical to records/verdicts.txt)"); sys.exit(0)
     import difflib; print("VERDICTS: FAIL"); [print("   " + d) for d in list(difflib.unified_diff(want, got, lineterm=""))[2:12]]; sys.exit(1)
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
+    # v0+51: known-bads that must exit 2, each naming only its own frame part, around a control that must exit 0.
+    # With a path: the control is that real gate log (post-gate, CI). Without: a synthetic framed log (inside the gate, whose own log isn't finished).
+    import tempfile, re
+    rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
+    fx = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log").name
+    subprocess.run([sys.executable, __file__, "--fixture-log", fx], capture_output=True)
+    summ = [l for l in open(fx).read().split("\n") if l]
+    if len(sys.argv) > 2: base = [l for l in read_log(sys.argv[2]) if l.strip()]; kind = "the real log " + os.path.basename(sys.argv[2])
+    else:
+        heads = sorted(set(re.findall(r'^\s*echo "(\d+[a-z]*) ', open(os.path.join(ROOT, "scripts", "check.sh")).read(), re.M)))
+        base = ["1 compile: errors=0 warnings=0"] + [h + " (synthetic header)" for h in heads] + summ + ["GATE: PASS"]; kind = "a synthetic framed log"
+    cases = [("control", base, 0, ""), ("the fixture log", summ, 2, "first line|last line|under the floor"),
+             ("first line dropped", base[1:], 2, "first line"), ("last line made GATE: FAIL", base[:-1] + ["GATE: FAIL"], 2, "last line"),
+             ("verdicts only, inside the true frame", [base[0]] + summ + [base[-1]], 2, "under the floor")]
+    out = []; ok = True
+    for name, body, want_rc, want_parts in cases:
+        t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
+        r = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True); os.unlink(t.name)
+        named = [p for p in ("first line", "last line", "under the floor") if p in r.stdout]
+        good = r.returncode == want_rc and (named == want_parts.split("|") if want_parts else not named)
+        ok &= good; out.append(f"{name}: exit {r.returncode}" + (f" ({', '.join(named)})" if named else "") + ("" if good else " ← WRONG"))
+    os.unlink(fx)
+    print(f"FRAME SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict-flip":   # v0+45: blind spot 2 of v0+44, as a log edit
     import tempfile, re; txt = open(sys.argv[2]).read(); new = re.sub(r"(VARIANT VERDICT S1: .*?→ )cleared", r"\1NOT cleared", txt, count=1)
     t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write(new); t.close()
@@ -201,8 +252,8 @@ if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict-flip":   # v0+45: b
 if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
     import tempfile; t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); txt = open(sys.argv[2]).read()
     t.write(txt.replace("SCORED LIT", "SCORED DEAD", 1)); t.close()
-    rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode
-    print("SELF-TEST (one verdict flipped):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+    rc = subprocess.run([sys.executable, __file__, "--verdicts-lines", t.name], capture_output=True, text=True).returncode   # v0+51: a fixture has no frame; exit 1 exactly = the compare caught it
+    print("SELF-TEST (one verdict flipped):", "PASS (caught)" if rc == 1 else f"FAIL (exit {rc})"); sys.exit(0 if rc == 1 else 1)
 rc = check()
 # v0+17: BLOCKING again. Each number is held to its method's declared precision (records/precision.json); --advisory restores v0+16 behaviour
 if rc and "--advisory" in sys.argv: print("   (advisory run)")
