@@ -1,0 +1,423 @@
+{
+ "rule": "every sys.exit call reached by the script's own gate lines (traced), E \u2192 int(not (E)), v0+47 gate; declared after the last-sys.exit run",
+ "rows": [
+  {
+   "script": "blind_sweep.py",
+   "line": 39,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/blind_sweep.py --self-test"
+   ]
+  },
+  {
+   "script": "blind_sweep.py",
+   "line": 57,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 81,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/check_clean.py --self-test-shorter"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 87,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 116,
+   "hits": 6,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = labels()",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/check_clean.py --labels"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 119,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if rc == 1 else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/check_clean.py --self-test-labels"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 130,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 132,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 139,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 146,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 153,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 162,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 185,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from --fixture-log /tmp/tmp.Pn1OMUzu3U"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 193,
+   "hits": 2,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from --verdicts /tmp/tmp.nKaj3Hp901"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 194,
+   "hits": 10,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": []
+  },
+  {
+   "script": "check_clean.py",
+   "line": 200,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "check_clean.py",
+   "line": 205,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if rc == 1 else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": []
+  },
+  {
+   "script": "check_clean.py",
+   "line": 209,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "ci_watch.py",
+   "line": 29,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/ci_watch.py --self-test"
+   ]
+  },
+  {
+   "script": "ci_watch.py",
+   "line": 32,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "ci_watch.py",
+   "line": 44,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "drift_screen.py",
+   "line": 125,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "drift_screen.py",
+   "line": 151,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/drift_screen.py --self-test"
+   ]
+  },
+  {
+   "script": "drift_screen.py",
+   "line": 162,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if same and k else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/drift_screen.py --check"
+   ]
+  },
+  {
+   "script": "jump_sim.py",
+   "line": 40,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/jump_sim.py --self-test"
+   ]
+  },
+  {
+   "script": "jump_sim.py",
+   "line": 62,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "kappa_sweep.py",
+   "line": 28,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/kappa_sweep.py --self-test"
+   ]
+  },
+  {
+   "script": "kappa_sweep.py",
+   "line": 44,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "kernel_spreads.py",
+   "line": 31,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/kernel_spreads.py --self-test"
+   ]
+  },
+  {
+   "script": "kernel_spreads.py",
+   "line": 41,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "kernel_variants.py",
+   "line": 29,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/kernel_variants.py --self-test"
+   ]
+  },
+  {
+   "script": "kernel_variants.py",
+   "line": 36,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if out[\"V1\"][\"identical\"] else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from python3 ../scripts/kernel_variants.py"
+   ]
+  },
+  {
+   "script": "known_bad_steps.py",
+   "line": 48,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/known_bad_steps.py --self-test"
+   ]
+  },
+  {
+   "script": "known_bad_steps.py",
+   "line": 52,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if not bad else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from python3 ../scripts/known_bad_steps.py"
+   ]
+  },
+  {
+   "script": "ldx_sweep.py",
+   "line": 30,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/ldx_sweep.py --self-test"
+   ]
+  },
+  {
+   "script": "ldx_sweep.py",
+   "line": 39,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "machines.py",
+   "line": 26,
+   "hits": 3,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = check(json.load(open(os.path.join(ROOT, \"records\", \"machines",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/machines.py --check"
+   ]
+  },
+  {
+   "script": "machines.py",
+   "line": 29,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if rc == 1 else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/machines.py --self-test-check"
+   ]
+  },
+  {
+   "script": "machines.py",
+   "line": 46,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/machines.py --self-test"
+   ]
+  },
+  {
+   "script": "mode_policy.py",
+   "line": 24,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/mode_policy.py --self-test"
+   ]
+  },
+  {
+   "script": "mode_policy.py",
+   "line": 44,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "norms.py",
+   "line": 17,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/norms.py --self-test"
+   ]
+  },
+  {
+   "script": "sign_modes.py",
+   "line": 30,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/sign_modes.py --self-test"
+   ]
+  },
+  {
+   "script": "sign_modes.py",
+   "line": 56,
+   "hits": 0,
+   "outcome": "UNREACHED"
+  },
+  {
+   "script": "superseded.py",
+   "line": 33,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/superseded.py --self-test"
+   ]
+  },
+  {
+   "script": "superseded.py",
+   "line": 39,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if not bad else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from python3 ../scripts/superseded.py"
+   ]
+  },
+  {
+   "script": "variant_verdict.py",
+   "line": 35,
+   "hits": 1,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome": "CAUGHT",
+   "base_fail": false,
+   "exit_line": [
+    "EXIT 1 from ../scripts/variant_verdict.py --self-test"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "rule": "third fault: the LAST sys.exit(\u2026) in source; E \u2192 int(not (E)); scored against the v0+46 gate (no wrapper) and the v0+47 gate",
+ "rows": [
+  {
+   "script": "blind_sweep.py",
+   "line": 57,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.1,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.1,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4aw"
+   ]
+  },
+  {
+   "script": "check_clean.py",
+   "line": 209,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if \"--advisory\" in sys.argv else rc",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.5,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.6,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4ay",
+    "4ba",
+    "4ac"
+   ]
+  },
+  {
+   "script": "ci_watch.py",
+   "line": 44,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.2,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4ah"
+   ]
+  },
+  {
+   "script": "drift_screen.py",
+   "line": 162,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if same and k else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 0.1,
+   "exit_line_new": [
+    "   EXIT 1 from ../scripts/drift_screen.py --check"
+   ],
+   "gate_lines": [
+    "4an"
+   ]
+  },
+  {
+   "script": "jump_sim.py",
+   "line": 62,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.1,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4at"
+   ]
+  },
+  {
+   "script": "kappa_sweep.py",
+   "line": 44,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.2,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4as"
+   ]
+  },
+  {
+   "script": "kernel_spreads.py",
+   "line": 41,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 2.4,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 2.3,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4ao"
+   ]
+  },
+  {
+   "script": "kernel_variants.py",
+   "line": 36,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if out[\"V1\"][\"identical\"] else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 14.1,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 14.1,
+   "exit_line_new": [
+    "   EXIT 1 from python3 ../scripts/kernel_variants.py"
+   ],
+   "gate_lines": [
+    "4ap"
+   ]
+  },
+  {
+   "script": "known_bad_steps.py",
+   "line": 52,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if not bad else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 912.7,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 869.0,
+   "exit_line_new": [
+    "   EXIT 1 from python3 ../scripts/known_bad_steps.py"
+   ],
+   "gate_lines": [
+    "4ai"
+   ]
+  },
+  {
+   "script": "ldx_sweep.py",
+   "line": 39,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 1.5,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 1.6,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4aq",
+    "4ar",
+    "4as"
+   ]
+  },
+  {
+   "script": "machines.py",
+   "line": 46,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 0.2,
+   "exit_line_new": [
+    "EXIT 1 from ../scripts/machines.py --self-test"
+   ],
+   "gate_lines": [
+    "4ae",
+    "4af"
+   ]
+  },
+  {
+   "script": "mode_policy.py",
+   "line": 44,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 0.1,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 0.1,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4av"
+   ]
+  },
+  {
+   "script": "norms.py",
+   "line": 17,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 1.1,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 1.2,
+   "exit_line_new": [
+    "   EXIT 1 from ../scripts/norms.py --self-test"
+   ],
+   "gate_lines": [
+    "4ar"
+   ]
+  },
+  {
+   "script": "sign_modes.py",
+   "line": 56,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 0,
+   "s_old": 2.6,
+   "exit_line_old": [],
+   "outcome_new": "SILENT",
+   "base_fail_new": false,
+   "hits_new": 0,
+   "s_new": 2.4,
+   "exit_line_new": [],
+   "gate_lines": [
+    "4au"
+   ]
+  },
+  {
+   "script": "superseded.py",
+   "line": 39,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if not bad else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 0.1,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 0.1,
+   "exit_line_new": [
+    "   EXIT 1 from python3 ../scripts/superseded.py"
+   ],
+   "gate_lines": [
+    "4al"
+   ]
+  },
+  {
+   "script": "variant_verdict.py",
+   "line": 34,
+   "mutation": "sys.exit(E) \u2192 sys.exit(int(not (E))), E = 0 if ok else 1",
+   "outcome_old": "SILENT",
+   "base_fail_old": false,
+   "hits_old": 1,
+   "s_old": 0.2,
+   "exit_line_old": [],
+   "outcome_new": "CAUGHT",
+   "base_fail_new": false,
+   "hits_new": 1,
+   "s_new": 0.2,
+   "exit_line_new": [
+    "   EXIT 1 from ../scripts/variant_verdict.py --self-test"
+   ],
+   "gate_lines": [
+    "4aq"
+   ]
+  }
+ ]
+}

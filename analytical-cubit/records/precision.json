@@ -486,6 +486,24 @@
    "path": ".",
    "class": "exact",
    "why": "v0+46: the v0+45 second faults refound after the fixes, reach traced, built once"
+  },
+  {
+   "file": "mutants-v0p47-exit\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+47: the last sys.exit per script flipped, old and new gate, built once"
+  },
+  {
+   "file": "mutants-v0p47-exits\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+47: every reached sys.exit flipped, built once"
+  },
+  {
+   "file": "mutants-v0p47-full\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+47: every comparison operator in two scripts, before and after fixes, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

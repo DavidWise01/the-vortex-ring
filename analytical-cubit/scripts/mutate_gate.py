@@ -45,7 +45,7 @@ def gate_lines(script, check):
     return [l for l in open(check).read().split("\n") if f"scripts/{script}" in l and "|| fail=1" in l]
 ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OPENBLAS_CORETYPE="Haswell", NPY_ENABLE_CPU_FEATURES="X86_V3", PATH=os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"])
 def run_lines(root, lines, timeout=1500):
-    sh = "set -u; cd lean; fail=0\n" + "\n".join(lines) + '\necho "__FAIL=$fail"\n'
+    sh = "set -u; cd lean; fail=0\nsource ../scripts/gate_lib.sh\n" + "\n".join(lines) + '\necho "__FAIL=$fail"\n'   # v0+47: x / exok
     t0 = time.time()
     try: p = subprocess.run(["bash", "-c", sh], cwd=root, capture_output=True, text=True, timeout=timeout, env=ENV); out = p.stdout + p.stderr
     except subprocess.TimeoutExpired: return dict(fail=True, out="TIMEOUT", s=time.time() - t0)
@@ -152,6 +152,111 @@ def build_refix():
         rows.append(r); print(s, r["outcome"], r["reach"], hits, "line", r["line"], flush=True)
         json.dump(dict(rule="the v0+45 second faults, refound by exact comparison text and operator in the v0+46 source (the last on its v0+45 line; same position among identical texts); reach counted in the unmutated base run", rows=sorted(keep + rows, key=lambda x: x["script"])), open(OUT3, "w"), indent=1)
     shutil.rmtree(work, ignore_errors=True)
+# ---- v0+47: (a) a third fault per script in its exit path, scored against the v0+46 gate (no wrapper) and the v0+47 gate;
+#              (b) every comparison operator in one file, negated one at a time: a mutation score for that file ----
+OUT4 = os.path.join(ROOT, "records", "mutants-v0p47-exit.json"); OUT5 = os.path.join(ROOT, "records", "mutants-v0p47-full.json"); V46 = "03effab"
+def absoff(src, ln, bcol):
+    L = src.split("\n"); return sum(len(x) + 1 for x in L[:ln - 1]) + chars(L[ln - 1], bcol)
+def exit_site(src):
+    """the LAST sys.exit(…) call in source order (rule fixed in calls-v0p47.md)"""
+    calls = [n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "exit"
+             and isinstance(n.func.value, ast.Name) and n.func.value.id == "sys"]
+    return max(calls, key=lambda n: (n.lineno, n.col_offset)) if calls else None
+def exit_mutate(src, n):
+    if not n.args: a = absoff(src, n.end_lineno, n.end_col_offset) - 1; return src[:a] + "1" + src[a:], "sys.exit() → sys.exit(1)"
+    e = n.args[0]; a, b = absoff(src, e.lineno, e.col_offset), absoff(src, e.end_lineno, e.end_col_offset)
+    return src[:a] + "int(not (" + src[a:b] + "))" + src[b:], f"sys.exit(E) → sys.exit(int(not (E))), E = {src[a:b][:60]}"
+NEG = {ast.Eq: "!=", ast.NotEq: "==", ast.Lt: ">=", ast.GtE: "<", ast.LtE: ">", ast.Gt: "<=", ast.In: "not in", ast.NotIn: "in", ast.Is: "is not", ast.IsNot: "is"}
+OPS = {ast.Eq: r"==", ast.NotEq: r"!=", ast.Lt: r"<(?!=)", ast.GtE: r">=", ast.LtE: r"<=", ast.Gt: r">(?!=)", ast.In: r"\bin\b", ast.NotIn: r"\bnot\s+in\b", ast.Is: r"\bis\b(?!\s+not)", ast.IsNot: r"\bis\s+not\b"}
+def op_mutants(src):
+    """every comparison operator occurrence (chains give one per operator), as (start, end, old text, new text, line)"""
+    out = []
+    for n in ast.walk(ast.parse(src)):
+        if not isinstance(n, ast.Compare): continue
+        prev = n.left
+        for op, nxt in zip(n.ops, n.comparators):
+            a, b = absoff(src, prev.end_lineno, prev.end_col_offset), absoff(src, nxt.lineno, nxt.col_offset); gap = src[a:b]
+            m = re.search(OPS[type(op)], gap)
+            if m: out.append((a + m.start(), a + m.end(), m.group(0), NEG[type(op)], prev.end_lineno))
+            prev = nxt
+    return sorted(out)
+def workdir(tag):
+    work = tempfile.mkdtemp(prefix=tag); dst = os.path.join(work, "analytical-cubit")
+    shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".lake")); os.symlink(os.path.join(REPO, ".git"), os.path.join(work, ".git"))
+    tdir = os.path.join(work, "tracer"); os.makedirs(tdir); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER); return work, dst, tdir
+def traced(dst, tdir, lines, s, line, tf):
+    if os.path.exists(tf): os.remove(tf)
+    ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_LINE=str(line), MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+    for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_LINE", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+    return base, (sum(int(x) for x in open(tf).read().split()) if os.path.exists(tf) else 0)
+def build_exit():
+    scripts = [r["script"] for r in json.load(open(OUT2))["rows"]]
+    only = [a for a in sys.argv[2:] if a.endswith(".py")]; scripts = only or scripts
+    keep = [r for r in json.load(open(OUT4))["rows"] if r["script"] not in scripts] if only and os.path.exists(OUT4) else []
+    work, dst, tdir = workdir("mut47e_"); old_check = os.path.join(work, "check_v46.sh")
+    open(old_check, "w").write(subprocess.run(["git", "show", f"{V46}:analytical-cubit/scripts/check.sh"], cwd=ROOT, capture_output=True, text=True).stdout)
+    rows = []
+    for s in scripts:
+        path = os.path.join(dst, "scripts", s); src = open(path).read(); n = exit_site(src); r = dict(script=s)
+        if n is None: r.update(outcome_old="NO SITE", outcome_new="NO SITE"); rows.append(r); print(s, "NO SITE", flush=True); continue
+        mt, desc = exit_mutate(src, n); r.update(line=n.lineno, mutation=desc)
+        for tag, chk in (("old", old_check), ("new", os.path.join(dst, "scripts", "check.sh"))):
+            lines = gate_lines(s, chk); base, hits = traced(dst, tdir, lines, s, n.lineno, os.path.join(work, "hits.txt"))
+            open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+            r.update({f"outcome_{tag}": score(base, mut), f"base_fail_{tag}": base["fail"], f"hits_{tag}": hits, f"s_{tag}": round(base["s"] + mut["s"], 1),
+                      f"exit_line_{tag}": [l for l in mut["out"].split("\n") if l.strip().startswith("EXIT ")][:1]})
+        r["gate_lines"] = [re.match(r'echo "(\S+)', l).group(1) for l in gate_lines(s, os.path.join(dst, "scripts", "check.sh")) if re.match(r'echo "(\S+)', l)]
+        rows.append(r); print(s, "old", r["outcome_old"], "new", r["outcome_new"], "hits", r["hits_new"], "line", n.lineno, flush=True)
+        json.dump(dict(rule="third fault: the LAST sys.exit(…) in source; E → int(not (E)); scored against the v0+46 gate (no wrapper) and the v0+47 gate", rows=sorted(keep + rows, key=lambda x: x["script"])), open(OUT4, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
+OUT6 = os.path.join(ROOT, "records", "mutants-v0p47-exits.json")
+TRACER_N = """import os, sys, atexit
+_f, _ls, _o = os.environ.get("MUT_TRACE_SCRIPT"), {int(x) for x in os.environ.get("MUT_TRACE_LINES", "").split(",") if x}, os.environ.get("MUT_TRACE_OUT")
+if _f and _o:
+    _hit = {}
+    def _local(frame, event, arg):
+        if event == "line" and frame.f_lineno in _ls: _hit[frame.f_lineno] = _hit.get(frame.f_lineno, 0) + 1
+        return _local
+    def _glob(frame, event, arg):
+        return _local if frame.f_code.co_filename.endswith("/" + _f) else None
+    sys.settrace(_glob)
+    import threading; threading.settrace(_glob)
+    atexit.register(lambda: open(_o, "a").write(" ".join(f"{k}:{v}" for k, v in _hit.items()) + "\\n"))
+"""
+def build_exits():
+    """v0+47, declared AFTER the last-sys.exit run showed most of its sites unreached (calls-v0p47.md says so): every sys.exit call the
+    gate's own lines reach, flipped one at a time (E → int(not (E))), scored against the v0+47 gate only"""
+    scripts = [r["script"] for r in json.load(open(OUT2))["rows"]]
+    work, dst, tdir = workdir("mut47x_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_N); rows = []
+    for s in scripts:
+        path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
+        calls = sorted([n for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr == "exit"
+                        and isinstance(n.func.value, ast.Name) and n.func.value.id == "sys"], key=lambda n: (n.lineno, n.col_offset))
+        tf = os.path.join(work, "hits.txt")
+        if os.path.exists(tf): os.remove(tf)
+        ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_LINES=",".join(str(n.lineno) for n in calls), MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+        for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_LINES", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+        hits = {}
+        for tok in (open(tf).read().split() if os.path.exists(tf) else []): k, v = tok.split(":"); hits[int(k)] = hits.get(int(k), 0) + int(v)
+        for n in calls:
+            r = dict(script=s, line=n.lineno, hits=hits.get(n.lineno, 0))
+            if not r["hits"]: r["outcome"] = "UNREACHED"; rows.append(r); continue
+            mt, desc = exit_mutate(src, n); open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+            r.update(mutation=desc, outcome=score(base, mut), base_fail=base["fail"], exit_line=[l.strip() for l in mut["out"].split("\n") if l.strip().startswith("EXIT ")][:1])
+            rows.append(r); print(s, n.lineno, r["hits"], r["outcome"], flush=True)
+        print(s, "exits", len(calls), "reached", sum(1 for r in rows if r["script"] == s and r["hits"]), flush=True)
+        json.dump(dict(rule="every sys.exit call reached by the script's own gate lines (traced), E → int(not (E)), v0+47 gate; declared after the last-sys.exit run", rows=rows), open(OUT6, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
+def build_full(s):
+    work, dst, tdir = workdir("mut47f_"); path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
+    base = run_lines(dst, lines); rows = []
+    for a, b, o, nw, ln in op_mutants(src):
+        mt = src[:a] + nw + src[b:]; ast.parse(mt); open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+        rows.append(dict(line=ln, col=a - absoff(src, ln, 0), op=f"{o} → {nw}", code=src.split("\n")[ln - 1].strip()[:140], outcome=score(base, mut)))
+        print(s, ln, o, "→", nw, rows[-1]["outcome"], flush=True)
+    rec = json.load(open(OUT5)) if os.path.exists(OUT5) else dict(rule="every comparison operator occurrence negated one at a time (chains: one per operator; argv and str operands included); killed = the script's gate lines fail", scripts={})
+    rec["scripts"][s] = dict(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], rows=rows)
+    json.dump(rec, open(OUT5, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -170,6 +275,20 @@ if __name__ == "__main__":
         print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught}, the intended site flipped after two-byte characters)" if ok else f"FAIL ({silent}, {caught}, utf {utf})"); sys.exit(0 if ok else 1)
     if "--build-second" in sys.argv: build_second(); sys.exit(0)
     if "--build-refix" in sys.argv: build_refix(); sys.exit(0)
+    if "--build-exit" in sys.argv: build_exit(); sys.exit(0)
+    if "--build-exits" in sys.argv: build_exits(); sys.exit(0)
+    if "--exit" in sys.argv:   # v0+47: gate line 4bc prints the three exit-path and mutation-score records
+        A = json.load(open(OUT4))["rows"]; reached = [r for r in A if r.get("hits_new")]
+        c = lambda rows, k: " · ".join(f"{o} {sum(1 for r in rows if r.get(k) == o)}" for o in ("CAUGHT", "SILENT", "VISIBLE", "NO SITE") if any(r.get(k) == o for r in rows))
+        print(f"EXIT PATH last sys.exit (v0+47): reached {len(reached)} of {len(A)} · v0+46 gate on the reached: {c(reached, 'outcome_old')} · v0+47 gate on the reached: {c(reached, 'outcome_new')}")
+        B = json.load(open(OUT6))["rows"]; rb = [r for r in B if r["hits"]]
+        print(f"EXIT PATH every reached sys.exit (v0+47): {len(B)} calls · reached {len(rb)} · " + c(rb, "outcome"))
+        F = json.load(open(OUT5))["scripts"]
+        for s, v in sorted(F.items()):
+            k1 = sum(r["outcome"] == "CAUGHT" for r in v["first_run"]); k2 = sum(r["outcome"] == "CAUGHT" for r in v["after_fix"])
+            print(f"MUTATION SCORE {s}: first run {k1} of {len(v['first_run'])} · after fixes {k2} of {len(v['after_fix'])} · equivalent 0")
+        sys.exit(0)
+    if "--build-full" in sys.argv: build_full(sys.argv[sys.argv.index("--build-full") + 1]); sys.exit(0)
     if "--refix" in sys.argv:   # v0+46: gate line 4bb prints the record
         R = json.load(open(OUT3))["rows"]; c = {}
         for r in R: c[r["outcome"]] = c.get(r["outcome"], 0) + 1

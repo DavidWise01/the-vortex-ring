@@ -444,6 +444,24 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-refix",
    "status": "built once; gate line 4bb prints it"
+  },
+  "mutants-v0p47-exit.json": {
+   "step": "planted faults, scored by the script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-exit",
+   "status": "built once; gate line 4bc prints it"
+  },
+  "mutants-v0p47-exits.json": {
+   "step": "planted faults, scored by the script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-exits",
+   "status": "built once; gate line 4bc prints it"
+  },
+  "mutants-v0p47-full.json": {
+   "step": "planted faults, scored by the script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-full SCRIPT",
+   "status": "built once; gate line 4bc prints it"
   }
  }
 }

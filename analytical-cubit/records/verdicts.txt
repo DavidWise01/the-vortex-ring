@@ -238,6 +238,8 @@ SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
 SV C9 SCORED LIT  verdicts at nper 8000 :: LIT LIT LIT
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN k :: cleared
+SV EXIT PATH every reached sys.exit :: CAUGHT
+SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS

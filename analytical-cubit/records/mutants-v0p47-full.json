@@ -1,0 +1,413 @@
+{
+ "rule": "every comparison operator occurrence negated one at a time (chains: one per operator; argv and str operands included); killed = the script's gate lines fail",
+ "scripts": {
+  "superseded.py": {
+   "gate_lines": [
+    "4al"
+   ],
+   "first_run": [
+    {
+     "line": 11,
+     "col": 118,
+     "op": "is not \u2192 is",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 18,
+     "col": 20,
+     "op": "in \u2192 not in",
+     "code": "if e[\"new\"] in olds: bad.append(f\"{e['old']} \u2192 {e['new']}, which is itself superseded (a chain)\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 20,
+     "col": 13,
+     "op": "not in \u2192 in",
+     "code": "if k not in (\"round-off\", \"method\"): bad.append(f\"{e['old']} has no kind (round-off or method)\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 21,
+     "col": 13,
+     "op": "== \u2192 !=",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 21,
+     "col": 93,
+     "op": "> \u2192 <=",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 22,
+     "col": 22,
+     "op": "!= \u2192 ==",
+     "code": "if len(set(olds)) != len(olds): bad.append(\"an old tag is listed twice\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 25,
+     "col": 12,
+     "op": "== \u2192 !=",
+     "code": "if __name__ == \"__main__\":",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 26,
+     "col": 20,
+     "op": "== \u2192 !=",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "VISIBLE"
+    },
+    {
+     "line": 28,
+     "col": 93,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and problems(E + [{\"old\": \"run_calls_v14:A1\", \"new\": \"run_calls_v30:NOPE\"}]) != []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 29,
+     "col": 115,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 31,
+     "col": 52,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and all(problems([dict(base, **x)]) != [] for x in ({\"kind\": \"round-off\", \"stake\": 0.05}, {\"kind\": \"round-off\"}, {}))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 32,
+     "col": 73,
+     "op": "== \u2192 !=",
+     "code": "ok = ok and problems([dict(base, kind=\"round-off\", stake=42.3)]) == []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 37,
+     "col": 27,
+     "op": "== \u2192 !=",
+     "code": "nr = sum(e.get(\"kind\") == \"round-off\" for e in E)",
+     "outcome": "VISIBLE"
+    }
+   ],
+   "after_fix": [
+    {
+     "line": 11,
+     "col": 118,
+     "op": "is not \u2192 is",
+     "code": "return os.path.exists(p) and re.search(r'\\b(?:say|scored|verdict)\\(\\s*\"' + re.escape(tag) + r'\"', open(p).read()) is not None",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 18,
+     "col": 20,
+     "op": "in \u2192 not in",
+     "code": "if e[\"new\"] in olds: bad.append(f\"{e['old']} \u2192 {e['new']}, which is itself superseded (a chain)\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 20,
+     "col": 13,
+     "op": "not in \u2192 in",
+     "code": "if k not in (\"round-off\", \"method\"): bad.append(f\"{e['old']} has no kind (round-off or method)\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 21,
+     "col": 13,
+     "op": "== \u2192 !=",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 21,
+     "col": 93,
+     "op": "> \u2192 <=",
+     "code": "if k == \"round-off\" and not (isinstance(e.get(\"stake\"), (int, float)) and e[\"stake\"] > STAKE_MIN): bad.append(f\"{e['old']} is a round-off re",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 22,
+     "col": 22,
+     "op": "!= \u2192 ==",
+     "code": "if len(set(olds)) != len(olds): bad.append(\"an old tag is listed twice\")",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 25,
+     "col": 12,
+     "op": "== \u2192 !=",
+     "code": "if __name__ == \"__main__\":",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 26,
+     "col": 20,
+     "op": "== \u2192 !=",
+     "code": "if sys.argv[1:] == [\"--self-test\"]:",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 28,
+     "col": 93,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and problems(E + [{\"old\": \"run_calls_v14:A1\", \"new\": \"run_calls_v30:NOPE\"}]) != []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 29,
+     "col": 115,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and problems(E[:1] + [{\"old\": \"run_calls_v30:A1s\", \"new\": \"run_calls_v30:A4s\", \"kind\": \"method\"}]) != []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 31,
+     "col": 52,
+     "op": "!= \u2192 ==",
+     "code": "ok = ok and all(problems([dict(base, **x)]) != [] for x in ({\"kind\": \"round-off\", \"stake\": 0.05}, {\"kind\": \"round-off\"}, {}))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 32,
+     "col": 73,
+     "op": "== \u2192 !=",
+     "code": "ok = ok and problems([dict(base, kind=\"round-off\", stake=42.3)]) == []",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 37,
+     "col": 27,
+     "op": "== \u2192 !=",
+     "code": "nr = sum(e.get(\"kind\") == \"round-off\" for e in E)",
+     "outcome": "CAUGHT"
+    }
+   ]
+  },
+  "variant_verdict.py": {
+   "gate_lines": [
+    "4aq"
+   ],
+   "first_run": [
+    {
+     "line": 16,
+     "col": 22,
+     "op": "<= \u2192 >",
+     "code": "return {\"S1\": (s1 <= bound, abs(bound - s1)),",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 31,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 36,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 131,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 136,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 238,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT"
+    },
+    {
+     "line": 17,
+     "col": 243,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "SILENT"
+    },
+    {
+     "line": 18,
+     "col": 23,
+     "op": ">= \u2192 <",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "VISIBLE"
+    },
+    {
+     "line": 24,
+     "col": 80,
+     "op": "== \u2192 !=",
+     "code": "r, s = v[t]; rows.append(dict(variant=n, result=r, slack=s, kept=(r == rec), grew=(s >= s0)))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 24,
+     "col": 97,
+     "op": ">= \u2192 <",
+     "code": "r, s = v[t]; rows.append(dict(variant=n, result=r, slack=s, kept=(r == rec), grew=(s >= s0)))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 25,
+     "col": 74,
+     "op": "== \u2192 !=",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 27,
+     "col": 12,
+     "op": "== \u2192 !=",
+     "code": "if __name__ == \"__main__\":",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 29,
+     "col": 13,
+     "op": "== \u2192 !=",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "VISIBLE"
+    },
+    {
+     "line": 41,
+     "col": 17,
+     "op": "in \u2192 not in",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "SILENT"
+    }
+   ],
+   "after_fix": [
+    {
+     "line": 16,
+     "col": 22,
+     "op": "<= \u2192 >",
+     "code": "return {\"S1\": (s1 <= bound, abs(bound - s1)),",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 31,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 36,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 131,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 136,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 238,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 17,
+     "col": 243,
+     "op": "<= \u2192 >",
+     "code": "\"S2\": (all(s1 / 10 <= o <= s1 * 10 for o in others), min(min(o - s1 / 10, s1 * 10 - o) for o in others) if all(s1 / 10 <= o <= s1 * 10 for o",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 18,
+     "col": 23,
+     "op": ">= \u2192 <",
+     "code": "\"S3\": (m16 >= 2 * m4, abs(m16 - 2 * m4))}",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 24,
+     "col": 80,
+     "op": "== \u2192 !=",
+     "code": "r, s = v[t]; rows.append(dict(variant=n, result=r, slack=s, kept=(r == rec), grew=(s >= s0)))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 24,
+     "col": 97,
+     "op": ">= \u2192 <",
+     "code": "r, s = v[t]; rows.append(dict(variant=n, result=r, slack=s, kept=(r == rec), grew=(s >= s0)))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 25,
+     "col": 74,
+     "op": "== \u2192 !=",
+     "code": "out[t] = dict(recorded=rec, slack0=s0, variants=rows, cleared=(r0 == rec) and all(x[\"kept\"] and x[\"grew\"] for x in rows))",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 27,
+     "col": 12,
+     "op": "== \u2192 !=",
+     "code": "if __name__ == \"__main__\":",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 29,
+     "col": 13,
+     "op": "== \u2192 !=",
+     "code": "if a[:1] == [\"--self-test\"]:",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 34,
+     "col": 71,
+     "op": "== \u2192 !=",
+     "code": "and verdicts({\"S2\": [1.0, 20.0, 0.5], \"S3\": (1, 3)}, 2.0) == {\"S1\": (True, 1.0), \"S2\": (False, 10.0), \"S3\": (True, 1)}   # v0+47 KB: one val",
+     "outcome": "CAUGHT"
+    },
+    {
+     "line": 42,
+     "col": 17,
+     "op": "in \u2192 not in",
+     "code": "if \"--write\" in a: json.dump(out, open(os.path.join(REC, \"variant-verdict-v0p37.json\"), \"w\"), indent=1)",
+     "outcome": "CAUGHT"
+    }
+   ]
+  }
+ },
+ "fixes": {
+  "superseded.py": "4al: the self-test line must come first (argv swap, L26); the method/round-off split pinned (L37)",
+  "variant_verdict.py": "self-test: a known input with one value out of band (L17 x2, and L18); 4aq: self-test first (L29), S3 kept/SHRANK words pinned (L18), the record file not written by the plain run (L41, mtime)"
+ },
+ "equivalent": "none judged equivalent; every survivor was killed by a fix"
+}

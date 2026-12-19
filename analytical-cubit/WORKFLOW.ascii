@@ -601,3 +601,17 @@ SCOREBOARD v0+46, appended after the scoreboard above was written: + caught by a
            \n escapes turned into real newlines by re.sub, while the 12 structural checks passed) · caught by me 2 (the ad's dot colours were
            typed, not read from the record, and 2 were wrong, now derived from mutants-v0p46.json; the ocho's law seat claimed "exactly when half"
            for every length, but Lean proves one direction and the other is enumerated for 12 cases only, now worded that way)
+
+v0+47 (2026-12-19) · every captured script's exit code read · a third fault per script in its exit path · two full mutation scores · the converse
+RETRACTED LIT (v0+46 XUN seat, ad #547): "3 of 22 capturing lines read an exit code" → 2 of 22. 4ac's $? was tail's, and unused ~~> 077
+T352 measure   ~~> every command in the 22 captures exits 0 on a clean tree (known_bad_steps' main run left to the gate)
+T353 wrapper   ~~> scripts/gate_lib.sh: x records a non-zero exit, exok fails once and clears · 21 lines · 4bd is its known-bad      W2 LIT
+T354 exit      ~~> last sys.exit flipped: reached 7 of 16 · old gate SILENT 7 · new gate CAUGHT 7                                      T1 broke ~~> 079 · T2 LIT
+T355 exits     ~~> [declared after T354] every reached sys.exit: 47 calls, 28 reached, CAUGHT 28                                      X1 LIT
+T356 full      ~~> every operator in superseded 11/13, variant_verdict 9/14 ~~> fixes ~~> 13/13, 15/15 · 0 equivalent               M1 LIT · M2 broke
+T357 swap      ~~> [nobody asked] $(a --self-test; a) can't tell which call printed what · 2 lines pinned, the rest not ~~> 078
+T358 lean      ~~> Count.keeps_iff_half, odd_always_moves · KnownBad48 2/2                                                             L161–L163
+SCOREBOARD v0+47: caught by a control 2 (the full mutation found 7 survivors; the exit run's reach trace split 7 reached from 9 never run)
+           · caught by me 3 (the "3 of 22" count, before building on it; shared track and clipped labels on the
+           transit map, by eye) · retracted LIT 1 (above) · broken calls T1, M2
+The board cannot see: 19 sys.exit calls the gate never reaches, and the other `$(a --self-test; a)` lines' order.

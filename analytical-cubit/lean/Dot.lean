@@ -1492,3 +1492,17 @@ theorem swap_differs (b : Bool) (l : List Bool) : (b :: l).map not ≠ b :: l :=
 theorem jump_sim_six : ones ([true,true,true,true,true,true,false,false,false,false,false,false].map not) = 6
     ∧ ones [true,true,true,true,true,true,false,false,false,false,false,false] = 6 := by decide
 end Count
+
+/-! v0+47 · the converse (L161, L162): the swap keeps the count ONLY if exactly half are chosen, for every length. With L159 this is an iff,
+so a count is blind to the swap exactly on the balanced lists, and on no other. In ℕ, over lists of booleans. -/
+namespace Count
+/-- L161: swap keeps the count ⇒ exactly half chosen -/
+theorem keeps_only_if_half (l : List Bool) (h : ones (l.map not) = ones l) : 2 * ones l = l.length := by
+  have := swap_plus l; omega
+/-- L161: so it is an iff -/
+theorem keeps_iff_half (l : List Bool) : ones (l.map not) = ones l ↔ 2 * ones l = l.length :=
+  ⟨keeps_only_if_half l, half_hides_swap l⟩
+/-- L162: on an odd-length list the swap always changes the count -/
+theorem odd_always_moves (l : List Bool) (h : l.length % 2 = 1) : ones (l.map not) ≠ ones l := by
+  intro e; have := keeps_only_if_half l e; omega
+end Count

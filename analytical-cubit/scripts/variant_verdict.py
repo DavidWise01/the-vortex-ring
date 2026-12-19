@@ -30,8 +30,9 @@ if __name__ == "__main__":
         rec = {"X": True}; base = {"X": (True, 1.0)}
         ok = (not rule(rec, base, {"v": {"X": (True, 0.9)}})["X"]["cleared"]) and (not rule(rec, base, {"v": {"X": (False, 2.0)}})["X"]["cleared"]) \
              and rule(rec, base, {"v": {"X": (True, 1.0)}, "w": {"X": (True, 1.5)}})["X"]["cleared"] \
-             and not rule(rec, base, {"v": {"X": (True, 1.5)}, "w": {"X": (True, 0.5)}})["X"]["cleared"]
-        print("VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+             and not rule(rec, base, {"v": {"X": (True, 1.5)}, "w": {"X": (True, 0.5)}})["X"]["cleared"] \
+             and verdicts({"S2": [1.0, 20.0, 0.5], "S3": (1, 3)}, 2.0) == {"S1": (True, 1.0), "S2": (False, 10.0), "S3": (True, 1)}   # v0+47 KB: one value out of band (20) and one in (0.5); the real data never leaves the band
+        print("VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     R = json.load(open(os.path.join(REC, "results-v0p21b.json"))); bound = R["bound"]["-16000"]
     K = json.load(open(os.path.join(REC, "kernel-variants-v0p36.json")))["values"]
     recorded = {t: bool(R[t]) for t in ("S1", "S2", "S3")}

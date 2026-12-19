@@ -3712,4 +3712,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <p>Last time the checklist missed 9 of 13 breaks. Three changed numbers nobody checked: now it checks them. Five were in code it never ran: now it runs that code with saved files or practice data.</p>
 <p>We broke all 13 again and it noticed 12. The last break only changed the program's quiet "I failed" signal, and the checklist line wasn't listening for it. Now it is: 13 of 13.</p>
 <p>The proof checker shows why last time's hidden break hid: if exactly half are picked, swapping which half gives the same count.</p></section>
+<!-- ===================== v0+47 · 2026-12-19 · appended (v0 to v0+46 above untouched) ===================== -->
+<header><h1>v0+47 · <b>every captured script's exit code read</b> · 28 of 28 reached exits caught · two full mutation scores: 11/13 and 9/14, then 13/13 and 15/15</h1>
+<div class="sub">full ocho: <a href="v0p47-ocho.html" style="color:inherit">v0p47-ocho.html</a> · scripts/gate_lib.sh · gate lines 4bc, 4bd, 2av · pins in 4al, 4aq · tombstones 077–079 · v0+46's "3 of 22" retracted (it was 2)</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+47</h2>
+<p>Every helper program prints words and also gives a quiet "I'm fine" or "I failed" signal. The checklist used to read only the words. Now every line listens for the signal too.</p>
+<p>We broke the signal in every helper. The old checklist missed every one it ran; the new one caught all 28. Then we broke every comparison in two small programs, one at a time: the checklist caught most, we fixed the reasons it missed the rest, and now it catches them all.</p></section>
 </body></html>
