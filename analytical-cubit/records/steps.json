@@ -438,6 +438,12 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-second",
    "status": "built once; gate line 4az prints it"
+  },
+  "mutants-v0p46.json": {
+   "step": "each v0+45 second fault refound by comparison text and operator in the v0+46 source, gate lines run unmutated (traced) and mutated",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-refix",
+   "status": "built once; gate line 4bb prints it"
   }
  }
 }

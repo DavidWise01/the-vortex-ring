@@ -30,10 +30,12 @@ def first_compare(src):
         if best is None or k < best[0]: best = (k, n)
     if best is None: return None
     n = best[1]; return n.lineno, n.col_offset, n.end_lineno, n.end_col_offset, type(n.ops[0])
+def chars(line, bytecol): return len(line.encode()[:bytecol].decode())
 def mutate(src, site):
     """flip the operator of the comparison at `site` by rewriting just that source span"""
     ln, col, eln, ecol, op = site; L = src.split("\n")
     if ln != eln: return None
+    col, ecol = chars(L[ln - 1], col), chars(L[ln - 1], ecol)   # v0+46: ast columns are UTF-8 bytes; slicing needs characters
     seg = L[ln - 1][col:ecol]; s = SYM[op]; t = SYM[FLIP[op]]
     m = re.search(r"\s" + re.escape(s) + r"\s", seg)
     if not m: return None
@@ -95,6 +97,61 @@ def build_second():
         rows.append(r); print(s, r["outcome"], "(lines alone:", r["outcome_lines_only"] + ")", r["line"], r["op"], flush=True)
         json.dump(dict(rule="second fault: last comparison before the last print, not fault 1's line", rows=rows), open(OUT2, "w"), indent=1)
     shutil.rmtree(work, ignore_errors=True)
+# ---- v0+46: the same 13 second faults, found again by their exact comparison text after this turn's fixes moved them; reach traced in the base run ----
+OUT3 = os.path.join(ROOT, "records", "mutants-v0p46.json"); V45 = "1fd074a"
+TRACER = """import os, sys, atexit
+_f, _l, _o = os.environ.get("MUT_TRACE_SCRIPT"), int(os.environ.get("MUT_TRACE_LINE", "0")), os.environ.get("MUT_TRACE_OUT")
+if _f and _o:
+    _hit = [0]
+    def _local(frame, event, arg):
+        if event == "line" and frame.f_lineno == _l: _hit[0] += 1
+        return _local
+    def _glob(frame, event, arg):
+        return _local if frame.f_code.co_filename.endswith("/" + _f) else None
+    sys.settrace(_glob)
+    import threading; threading.settrace(_glob)
+    atexit.register(lambda: open(_o, "a").write(f"{_hit[0]}\\n"))
+"""
+def seg_of(src, site):
+    L = src.split("\n")[site[0] - 1]; return L[chars(L, site[1]):chars(L, site[3])]
+def refind(old_src, row, new_src):
+    """the v0+45 site (its line and operator in the v0+45 source), found in the new source by identical comparison text and operator"""
+    # v0+46 amendment (after the first pass found 2 matches on some lines): v0+45's second_site took the LAST comparison on its line, so that one
+    # is the site; and where the same text occurs several times, the site keeps its position among the identical texts, which must number the same
+    op = row["op"].split(" → ")[0]
+    old = [c for c in all_compares(old_src) if c[0] == row["line"] and SYM[c[4]] == op]
+    if not old: return None, "no match in the v0+45 source"
+    site = old[-1]; text = seg_of(old_src, site)
+    same_old = [c for c in all_compares(old_src) if seg_of(old_src, c) == text and c[4] == site[4]]
+    same_new = [c for c in all_compares(new_src) if seg_of(new_src, c) == text and c[4] == site[4]]
+    if len(same_new) != len(same_old): return None, f"{len(same_old)} copies of {text!r} in the v0+45 source, {len(same_new)} now"
+    return same_new[same_old.index(site)], text
+def build_refix():
+    only = [a for a in sys.argv[2:] if a.endswith(".py")]
+    R = [r for r in json.load(open(OUT2))["rows"] if not only or r["script"] in only]
+    keep = [r for r in json.load(open(OUT3))["rows"] if r["script"] not in only] if only and os.path.exists(OUT3) else []
+    work = tempfile.mkdtemp(prefix="mut46_"); dst = os.path.join(work, "analytical-cubit")
+    shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns("__pycache__", ".lake")); os.symlink(os.path.join(REPO, ".git"), os.path.join(work, ".git"))
+    tdir = os.path.join(work, "tracer"); os.makedirs(tdir); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER)
+    rows = []
+    for r0 in R:
+        s = r0["script"]; r = dict(script=s, v45_line=r0.get("line"), v45_outcome=r0["outcome"], v45_reach=r0.get("reach"))
+        if not r0.get("line"): r.update(outcome="NO SITE"); rows.append(r); print(s, "NO SITE", flush=True); continue
+        old_src = subprocess.run(["git", "show", f"{V45}:analytical-cubit/scripts/{s}"], cwd=ROOT, capture_output=True, text=True).stdout
+        path = os.path.join(dst, "scripts", s); src = open(path).read(); site, text = refind(old_src, r0, src)
+        if site is None: r.update(outcome="NO SITE", why=text); rows.append(r); print(s, "NO SITE:", text, flush=True); continue
+        lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "hits.txt")
+        if os.path.exists(tf): os.remove(tf)
+        ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_LINE=str(site[0]), MUT_TRACE_OUT=tf, PYTHONPATH=tdir)
+        base = run_lines(dst, lines)
+        for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_LINE", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+        hits = sum(int(x) for x in open(tf).read().split()) if os.path.exists(tf) else 0
+        open(path, "w").write(mutate(src, site)); mut = run_lines(dst, lines); open(path, "w").write(src)
+        r.update(line=site[0], op=r0["op"], compare=text, gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)],
+                 reach_hits=hits, reach="REACHED" if hits else "UNREACHED", base_fail=base["fail"], outcome=score(base, mut), base_s=round(base["s"], 1), mut_s=round(mut["s"], 1))
+        rows.append(r); print(s, r["outcome"], r["reach"], hits, "line", r["line"], flush=True)
+        json.dump(dict(rule="the v0+45 second faults, refound by exact comparison text and operator in the v0+46 source (the last on its v0+45 line; same position among identical texts); reach counted in the unmutated base run", rows=sorted(keep + rows, key=lambda x: x["script"])), open(OUT3, "w"), indent=1)
+    shutil.rmtree(work, ignore_errors=True)
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -107,9 +164,19 @@ if __name__ == "__main__":
         tree = ast.parse(toy); cmps = [n for n in ast.walk(tree) if isinstance(n, ast.Compare)]; cmps.sort(key=lambda n: (n.lineno, n.col_offset))
         c2 = cmps[1]; site2 = (c2.lineno, c2.col_offset, c2.end_lineno, c2.end_col_offset, type(c2.ops[0]))
         caught = score(base, (open(f"{d}/scripts/toy.py", "w").write(mutate(toy, site2)), run_lines(d, [line]))[1])
-        shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT"
-        print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught})" if ok else f"FAIL ({silent}, {caught})"); sys.exit(0 if ok else 1)
+        u = 'x = 1\nprint(f"·· {x > 0} ·· {x > 5}")\n'; uc = all_compares(u); um = mutate(u, uc[0])   # v0+46 KB: two-byte characters before the site
+        utf = um == 'x = 1\nprint(f"·· {x <= 0} ·· {x > 5}")\n'
+        shutil.rmtree(d); ok = silent == "SILENT" and caught == "CAUGHT" and utf
+        print("MUTATE GATE SELF-TEST:", f"PASS (dead-code mutant {silent}, printed-path mutant {caught}, the intended site flipped after two-byte characters)" if ok else f"FAIL ({silent}, {caught}, utf {utf})"); sys.exit(0 if ok else 1)
     if "--build-second" in sys.argv: build_second(); sys.exit(0)
+    if "--build-refix" in sys.argv: build_refix(); sys.exit(0)
+    if "--refix" in sys.argv:   # v0+46: gate line 4bb prints the record
+        R = json.load(open(OUT3))["rows"]; c = {}
+        for r in R: c[r["outcome"]] = c.get(r["outcome"], 0) + 1
+        print("MUTATE GATE 2nd after fixes (v0+46): " + " · ".join(f"{k} {v}" for k, v in sorted(c.items())) + f" of {len(R)} · reached {sum(r.get('reach') == 'REACHED' for r in R)} of {sum(1 for r in R if r.get('line'))}")
+        for r in R:
+            if r.get("v45_outcome") != r["outcome"]: print(f"   {r['script']}:{r.get('line')} {r.get('op')} · v0+45 {r['v45_outcome']} ({r.get('v45_reach') or '-'}) → {r['outcome']} ({r.get('reach')}, {r.get('reach_hits')} hits)")
+        sys.exit(0)
     if "--second" in sys.argv:
         R = json.load(open(OUT2))["rows"]; c = {}; c1 = {}
         for r in R: c[r["outcome"]] = c.get(r["outcome"], 0) + 1; c1[r.get("outcome_lines_only", r["outcome"])] = c1.get(r.get("outcome_lines_only", r["outcome"]), 0) + 1

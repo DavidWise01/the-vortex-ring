@@ -1,0 +1,265 @@
+{
+ "rule": "the v0+45 second faults, refound by exact comparison text and operator in the v0+46 source (the last on its v0+45 line; same position among identical texts); reach counted in the unmutated base run",
+ "rows": [
+  {
+   "script": "blind_sweep.py",
+   "v45_line": 42,
+   "v45_outcome": "SILENT",
+   "v45_reach": "UNREACHED",
+   "line": 30,
+   "op": ">= \u2192 <",
+   "compare": "k * h[mode] >= h[\"D_meas\"]",
+   "gate_lines": [
+    "4aw"
+   ],
+   "reach_hits": 12,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "check_clean.py",
+   "v45_line": 195,
+   "v45_outcome": "SILENT",
+   "v45_reach": "UNREACHED",
+   "line": 205,
+   "op": "== \u2192 !=",
+   "compare": "rc == 1",
+   "gate_lines": [
+    "4ay",
+    "4ba",
+    "4ac"
+   ],
+   "reach_hits": 1,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.4,
+   "mut_s": 0.3
+  },
+  {
+   "script": "ci_watch.py",
+   "v45_line": 35,
+   "v45_outcome": "SILENT",
+   "v45_reach": "UNREACHED",
+   "line": 21,
+   "op": "< \u2192 >=",
+   "compare": "d < min(pend)",
+   "gate_lines": [
+    "4ah"
+   ],
+   "reach_hits": 5,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "drift_screen.py",
+   "v45_line": 157,
+   "v45_outcome": "CAUGHT",
+   "v45_reach": null,
+   "line": 157,
+   "op": "<= \u2192 >",
+   "compare": "S[\"max_ratio\"] <= 1",
+   "gate_lines": [
+    "4an"
+   ],
+   "reach_hits": 1,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "jump_sim.py",
+   "v45_line": 66,
+   "v45_outcome": "SILENT",
+   "v45_reach": "REACHED",
+   "line": 66,
+   "op": "> \u2192 <=",
+   "compare": "c[\"D_sim\"] > 0",
+   "gate_lines": [
+    "4at"
+   ],
+   "reach_hits": 13,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "kappa_sweep.py",
+   "v45_line": 46,
+   "v45_outcome": "VISIBLE",
+   "v45_reach": "REACHED",
+   "line": 46,
+   "op": "> \u2192 <=",
+   "compare": "r[\"D_LD\"] > 0",
+   "gate_lines": [
+    "4as"
+   ],
+   "reach_hits": 34,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "kernel_spreads.py",
+   "v45_line": null,
+   "v45_outcome": "NO SITE",
+   "v45_reach": null,
+   "outcome": "NO SITE"
+  },
+  {
+   "script": "kernel_variants.py",
+   "v45_line": null,
+   "v45_outcome": "NO SITE",
+   "v45_reach": null,
+   "outcome": "NO SITE"
+  },
+  {
+   "script": "known_bad_steps.py",
+   "v45_line": 50,
+   "v45_outcome": "VISIBLE",
+   "v45_reach": "REACHED",
+   "line": 50,
+   "op": "!= \u2192 ==",
+   "compare": "a != b",
+   "gate_lines": [
+    "4ai"
+   ],
+   "reach_hits": 27,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 536.2,
+   "mut_s": 425.2
+  },
+  {
+   "script": "ldx_sweep.py",
+   "v45_line": 42,
+   "v45_outcome": "CAUGHT",
+   "v45_reach": null,
+   "line": 42,
+   "op": "== \u2192 !=",
+   "compare": "r[\"R\"] == R",
+   "gate_lines": [
+    "4aq",
+    "4ar",
+    "4as"
+   ],
+   "reach_hits": 986,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 1.0,
+   "mut_s": 0.9
+  },
+  {
+   "script": "machines.py",
+   "v45_line": 54,
+   "v45_outcome": "SILENT",
+   "v45_reach": "UNREACHED",
+   "line": 35,
+   "op": "== \u2192 !=",
+   "compare": "x[\"rewritten\"] == 0",
+   "gate_lines": [
+    "4ae",
+    "4af"
+   ],
+   "reach_hits": 7,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "mode_policy.py",
+   "v45_line": null,
+   "v45_outcome": "NO SITE",
+   "v45_reach": null,
+   "outcome": "NO SITE"
+  },
+  {
+   "script": "norms.py",
+   "v45_line": 20,
+   "v45_outcome": "VISIBLE",
+   "v45_reach": "REACHED",
+   "line": 20,
+   "op": "> \u2192 <=",
+   "compare": "v['norm'] > 0",
+   "gate_lines": [
+    "4ar"
+   ],
+   "reach_hits": 121,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.8,
+   "mut_s": 0.6
+  },
+  {
+   "script": "sign_modes.py",
+   "v45_line": 42,
+   "v45_outcome": "SILENT",
+   "v45_reach": "UNREACHED",
+   "line": 19,
+   "op": "<= \u2192 >",
+   "compare": "dl <= k * ds",
+   "gate_lines": [
+    "4au"
+   ],
+   "reach_hits": 139,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 1.5,
+   "mut_s": 1.5
+  },
+  {
+   "script": "superseded.py",
+   "v45_line": 31,
+   "v45_outcome": "CAUGHT",
+   "v45_reach": null,
+   "line": 31,
+   "op": "!= \u2192 ==",
+   "compare": "problems([dict(base, **x)]) != []",
+   "gate_lines": [
+    "4al"
+   ],
+   "reach_hits": 5,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.1,
+   "mut_s": 0.1
+  },
+  {
+   "script": "variant_verdict.py",
+   "v45_line": 25,
+   "v45_outcome": "CAUGHT",
+   "v45_reach": null,
+   "line": 25,
+   "op": "== \u2192 !=",
+   "compare": "r0 == rec",
+   "gate_lines": [
+    "4aq"
+   ],
+   "reach_hits": 22,
+   "reach": "REACHED",
+   "base_fail": false,
+   "outcome": "CAUGHT",
+   "base_s": 0.2,
+   "mut_s": 0.1
+  }
+ ]
+}

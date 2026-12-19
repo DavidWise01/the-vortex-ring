@@ -163,6 +163,7 @@ if len(sys.argv) > 2 and sys.argv[1] == "--against":
 
 # v0+45: a gate script's own verdict line (indented, "LABEL: …") enters the verdict compare as its label plus ONLY its verdict words,
 # never its numbers (which jitter in the last digits across CPUs). Lines naming a cpu are machine-specific by design and left out.
+VPAT = r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))"   # the pattern verdict, shared by --verdicts and --fixture-log (v0+46)
 SV_WORDS = r"NOT cleared|cleared|PASS|FAIL|GREEN|RED|CAUGHT|SILENT|VISIBLE|NO SITE|FLIPPED|kept|held|broke|caught|missed|LIT|DEAD|AMBER"
 def script_verdicts(lines):
     import re
@@ -173,10 +174,19 @@ def script_verdicts(lines):
         words = re.findall(SV_WORDS, l[m.end():])
         if words: out.append(f"{m.group(1).strip()} :: {' '.join(words)}")
     return out
+if len(sys.argv) > 2 and sys.argv[1] == "--fixture-log":
+    # v0+46: a log rebuilt from records/verdicts.txt alone, so the gate itself can run --self-test-verdict (before, only CI did).
+    # Pattern verdicts go in as written; each "SV LABEL :: words" goes in as an indented "LABEL: words" line.
+    rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
+    import re, collections
+    sv = ["   " + w[3:].replace(" :: ", ": ", 1) for w in rows if w.startswith("SV ")]
+    left = collections.Counter(w for w in rows if not w.startswith("SV ")) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
+    open(sys.argv[2], "w").write("\n".join(sorted(left.elements()) + sv) + "\n")
+    print(f"FIXTURE LOG: {len(rows)} verdict lines written"); sys.exit(0)
 if len(sys.argv) > 2 and sys.argv[1] == "--verdicts":
     # v0+16 C5: the blocking check. Every verdict line in the gate log, sorted, must equal records/verdicts.txt byte for byte.
     import re
-    pat = re.compile(r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))")
+    pat = re.compile(VPAT)
     raw = [re.sub(r"^.*?\d{4}-\d\d-\d\dT[\d:.]+Z ", "", line).rstrip("\n") for line in open(sys.argv[2])]
     got = sorted([m.group(1) for line in raw for m in [pat.match(line)] if m] + ["SV " + x for x in script_verdicts(raw)])
     want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); want = [w for w in want if w]

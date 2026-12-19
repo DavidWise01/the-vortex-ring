@@ -14,11 +14,19 @@ def judge(runs, seen):
             elif st not in ("success", "skipped") and str(r["id"]) not in seen.get("acknowledged", {}): bad.append((r["id"], j["name"], st))
     return bad, pend, lines
 def load(): return json.load(open(SEEN)) if os.path.exists(SEEN) else {"checked_through": 0, "acknowledged": {}}
+def advance(since, runs, pend, cur):
+    """v0+46: the checkpoint, moved into a function so the self-test reaches the pending path. Never past the first pending run."""
+    done = [r["id"] for r in runs if r["id"] not in pend]
+    if done and not pend: return max(done)
+    if pend: return max([since] + [d for d in done if d < min(pend)])
+    return cur
 if "--self-test" in sys.argv:
     runs = [dict(id=1, sha="a" * 7, event="push", jobs=[dict(name="gate (A)", conclusion="success"), dict(name="gate (B)", conclusion="failure")])]
     bad, _, _ = judge(runs, {"acknowledged": {}}); ok = bad == [(1, "gate (B)", "failure")]
     bad2, _, _ = judge(runs, {"acknowledged": {"1": "known"}}); ok = ok and bad2 == []
-    print("SELF-TEST (one failed job is loud; acknowledged it is quiet):", "PASS (caught)" if ok else "FAIL (missed)"); sys.exit(0 if ok else 1)
+    fx = [dict(id=i) for i in (11, 12, 13, 14)]   # v0+46 KB: run 13 still pending; the checkpoint must stop at 12, not jump to 14
+    ok = ok and advance(10, fx, [13], 10) == 12 and advance(10, fx, [], 10) == 14 and advance(10, [], [], 10) == 10
+    print("SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run):", "PASS (caught)" if ok else "FAIL (missed)"); sys.exit(0 if ok else 1)
 seen = load()
 if "--ack" in sys.argv:
     i = sys.argv.index("--ack"); seen["acknowledged"][sys.argv[i + 1]] = sys.argv[i + 2]; json.dump(seen, open(SEEN, "w"), indent=1); print("acknowledged", sys.argv[i + 1]); sys.exit(0)
@@ -30,9 +38,7 @@ for r in sorted(lst, key=lambda r: r["databaseId"]):
     jobs = json.loads(gh("run", "view", str(r["databaseId"]), "--json", "jobs") or "{}").get("jobs", [])
     runs.append(dict(id=r["databaseId"], sha=r["headSha"], event=r["event"], jobs=[dict(name=j["name"], conclusion=j["conclusion"]) for j in jobs]))
 bad, pend, lines = judge(runs, seen); print("\n".join(lines))
-done = [r["id"] for r in runs if r["id"] not in pend]
-if done and not pend: seen["checked_through"] = max(done)
-elif pend: seen["checked_through"] = max([since] + [d for d in done if d < min(pend)])
+seen["checked_through"] = advance(since, runs, pend, seen.get("checked_through", 0))
 json.dump(seen, open(SEEN, "w"), indent=1)
 if bad:
     print("CI WATCH: FAIL !!! " + " · ".join(f"run {i} {n} {s}" for i, n, s in bad) + "  ← unacknowledged failed jobs"); sys.exit(1)

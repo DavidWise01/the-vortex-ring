@@ -1469,3 +1469,26 @@ theorem flip_differs (a b : Nat) : decide (a ≤ b) ≠ decide (b < a) := by
 /-- L156 instance: at (0, 0) the original says true and the flip says false -/
 theorem at_zero : decide (0 ≤ 0) = true ∧ decide (0 < 0) = false := by decide
 end Flip
+
+/-! v0+46 · propagation: a count can't see a swap (L158, L159). A gate line that prints only HOW MANY of n cases were chosen maps the chosen
+set and its complement to the same number whenever exactly half are chosen. `ones l` counts the chosen cases; `l.map not` is the swap.
+This is why v0+45's flipped jump_sim selection reached the output unchanged: 6 of 12 either way. In ℕ, over lists of booleans. -/
+namespace Count
+def ones : List Bool → Nat
+  | [] => 0
+  | b :: l => (if b then 1 else 0) + ones l
+/-- L158: ones in the swapped list + ones in the list = its length -/
+theorem swap_plus (l : List Bool) : ones (l.map not) + ones l = l.length := by
+  induction l with
+  | nil => rfl
+  | cons b l ih => cases b <;> simp [ones, List.length] at * <;> omega
+/-- L159: exactly half chosen ⇒ the swap keeps the count -/
+theorem half_hides_swap (l : List Bool) (h : 2 * ones l = l.length) : ones (l.map not) = ones l := by
+  have := swap_plus l; omega
+/-- L159: yet for a nonempty list the swapped list is a different list: the input changed -/
+theorem swap_differs (b : Bool) (l : List Bool) : (b :: l).map not ≠ b :: l := by
+  cases b <;> simp
+/-- L159 instance: jump_sim's 12 law cases, six reached; the swap reaches the other six and the count is 6 both times -/
+theorem jump_sim_six : ones ([true,true,true,true,true,true,false,false,false,false,false,false].map not) = 6
+    ∧ ones [true,true,true,true,true,true,false,false,false,false,false,false] = 6 := by decide
+end Count

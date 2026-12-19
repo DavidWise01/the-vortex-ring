@@ -14,12 +14,20 @@ LOOP = ("import sys; sys.path.insert(0, %r); import numpy as np, dot5\nH=np.arra
 def run(mode):
     env = dict(os.environ, CUBIT_NUDGE="1e-9", CUBIT_NUDGE_SIGN=mode, PYTHONPATH=os.path.join(ROOT, "sim", "nudge_site"))
     o = subprocess.run([sys.executable, "-c", LOOP], env=env, capture_output=True, text=True, check=True).stdout.split(); return o[0], float(o[1])
+def cover_of(O, get):
+    """v0+46: how many outside-law verdicts a mode covers at k = 10, 100, 1000; moved out of --build so the gate can recompute it"""
+    v = {(r["scorer"], r["tag"]): (r["D_LD"], get(r)) for r in O}; return {str(k): sum(dl <= k * ds for dl, ds in v.values()) for k in (10, 100, 1000)}
+def random_inputs():
+    O = [r for r in json.load(open(os.path.join(REC, "kappa-v0p39.json")))["rows"] if r["outside"]]
+    rnd = {(d["scorer"], d["tag"]): d["D_sim"] for d in json.load(open(os.path.join(REC, "jump-sim-v0p40.json")))["direct"]}
+    return O, lambda r: rnd[(r["scorer"], r["tag"])]
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--self-test"]:
         f1, f2, r, p, ph = run("fixed"), run("fixed"), run("random"), run("plus"), run("phase")
-        ok = f1 == f2 and r[0] != f1[0] and p[0] != f1[0] and abs(ph[1]) < 1e-11 and abs(f1[1]) > 1e-8
-        print("SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        rc = cover_of(*random_inputs()) == json.load(open(OUT))["cover33"]["random"]   # v0+46: the build's random-mode coverage, recomputed from committed records
+        ok = f1 == f2 and r[0] != f1[0] and p[0] != f1[0] and abs(ph[1]) < 1e-11 and abs(f1[1]) > 1e-8 and rc
+        print("SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record):", "PASS" if ok else f"FAIL (coverage {rc})"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         from jump_sim import mv, stake_toward
         I = json.load(open(os.path.join(REC, "drift-inputs-v0p39.json")))["measured"]
@@ -39,7 +47,7 @@ if __name__ == "__main__":
         rnd = {(d["scorer"], d["tag"]): d["D_sim"] for d in json.load(open(OUT.replace("sign-modes-v0p41", "jump-sim-v0p40")))["direct"]}
         cov = {}
         for mode, get in (("random", lambda r: rnd[(r["scorer"], r["tag"])]), ("fixed", lambda r: mv(json.load(open(f"/tmp/o33_1/{r['scorer']}.json")), json.load(open(f"/tmp/f41_d1/{r['scorer']}.json")), r["tag"]))):
-            v = {(r["scorer"], r["tag"]): (r["D_LD"], get(r)) for r in O}; cov[mode] = {str(k): sum(dl <= k * ds for dl, ds in v.values()) for k in (10, 100, 1000)}
+            cov[mode] = cover_of(O, get)
         fill = {}
         for s, t in (("run_calls_v17", "K1"), ("run_calls_v16", "W1")):
             B = json.load(open(f"/tmp/o33_1/{s}.json"))[t]; fill[f"{s}:{t}"] = []

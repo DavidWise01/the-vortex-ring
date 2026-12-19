@@ -27,6 +27,12 @@ if "--check" in sys.argv: sys.exit(check(json.load(open(os.path.join(ROOT, "reco
 if "--self-test-check" in sys.argv:
     d = json.load(open(os.path.join(ROOT, "records", "machines.json"))); d["disagreements"] = d["disagreements"] + [dict(run=0, cpu="INJECTED", clean="PASS", rewritten=1)]
     rc = check(d); print("SELF-TEST (one injected disagreement):", "PASS (caught)" if rc == 1 else "FAIL (missed)"); sys.exit(0 if rc == 1 else 1)
+def summarize(pinned, models, hist):
+    """v0+46: the record's shape, moved into a function so the self-test reaches the history split"""
+    return dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
+           runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x["clean"] and x["clean"] != "CACHE" and not x["reproduced"]],
+           history=dict(note="before the numpy X86_V3 pin: AVX-512 runners agreed bit-for-bit; an AMD EPYC 9V74 without AVX-512 (run 49912866339) moved records by up to 1e-13",
+                        runs=hist, reproduced_by=sorted({x["cpu"] for x in hist if x["clean"] == "PASS" and x["rewritten"] == 0}), disagreed=[x for x in hist if x["clean"] and not (x["clean"] == "PASS" and x["rewritten"] == 0)]))
 if "--self-test" in sys.argv:
     good = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: PASS (0 tracked file(s) rewritten, all equal by value)")
     bad = classify("FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: PASS (1 tracked file(s) rewritten, all equal by value)")
@@ -35,6 +41,8 @@ if "--self-test" in sys.argv:
     cache = classify(H + "   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)")
     mixed = classify(H + "   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\n   analytical-cubit/records/results-v0p7.json: changed (value)")   # v0+43 KB: one real record among cache files is still a disagreement
     ok = good["reproduced"] and not bad["reproduced"] and fail["clean"] == "FAIL" and not fail["reproduced"] and cache["clean"] == "CACHE" and mixed["clean"] == "FAIL"
+    hs = summarize([], [], [dict(cpu="A", clean="PASS", rewritten=0), dict(cpu="B", clean="FAIL", rewritten=2), dict(cpu="C", clean="PASS", rewritten=1)])["history"]   # v0+46 KB
+    ok = ok and hs["reproduced_by"] == ["A"] and [x["cpu"] for x in hs["disagreed"]] == ["B", "C"]
     print("SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is):", "PASS (caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
 gh = lambda *a: subprocess.run(["gh", *a], capture_output=True, text=True, cwd=ROOT).stdout
 after = set(subprocess.run(["git", "rev-list", f"{PIN}^..HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.split())
@@ -48,9 +56,6 @@ for r in runs:
         rows.append(dict(run=r["databaseId"], job=j["name"], commit=r["headSha"][:7], event=r["event"], conclusion=j["conclusion"], **c))
 models = sorted({x["cpu"] for x in rows if x["reproduced"]})
 pinned = [x for x in rows if x["pinned"]]; hist = [x for x in rows if not x["pinned"]]
-out = dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
-           runs=pinned, reproduced_by=models, disagreements=[x for x in pinned if x["clean"] and x["clean"] != "CACHE" and not x["reproduced"]],
-           history=dict(note="before the numpy X86_V3 pin: AVX-512 runners agreed bit-for-bit; an AMD EPYC 9V74 without AVX-512 (run 49912866339) moved records by up to 1e-13",
-                        runs=hist, reproduced_by=sorted({x["cpu"] for x in hist if x["clean"] == "PASS" and x["rewritten"] == 0}), disagreed=[x for x in hist if x["clean"] and not (x["clean"] == "PASS" and x["rewritten"] == 0)]))
+out = summarize(pinned, models, hist)
 json.dump(out, open(os.path.join(ROOT, "records", "machines.json"), "w"), indent=1)
 print(f"MACHINES: {len(rows)} jobs since the pin · {len(models)} CPU models reproduced: " + "; ".join(models) + f" · disagreements: {len(out['disagreements'])}")

@@ -583,3 +583,21 @@ T343 lean      ~~> Flip.flip_exact (a ≤ b ⇔ ¬ b < a at every input), flip_d
 SCOREBOARD v0+45: caught by a control 2 (the harness found the masked swap; the tracer split SILENT into unreached and masked)
            · caught by me 1 (the stray cat that hung on stdin, stopped before it ran anything else) · retracted LIT 0 · broken calls S1, S3
 The board cannot see: faults in code the gate never runs. 5 of the 6 silent ones live there, by design.
+
+v0+46 (2026-12-19) · the 3 visible second faults pinned · the 5 never-run sites given gate routes · the count that can't see a swap, in Lean
+T344 pins      ~~> kappa's ratio range, the NORMS line, known_bad_steps' DIFFERS marks + counts · all at printed precision, frozen inputs   P1 LIT
+T345 routes    ~~> blind_sweep leave-one-out + sign_modes coverage recomputed from committed records = stored, exactly                   R3 LIT
+               ~~> ci_watch checkpoint, machines history split: moved into functions, self-tests given fixtures
+T346 fixture   ~~> check_clean --fixture-log: verdicts.txt rebuilt as a log · first draft wrote one verdict twice ~~> 074 · now 283/283   F1 broke, fixed
+T347 refind    ~~> 13 faults found again by comparison text · first pass NO SITE ×4 ~~> amended to v0+45's last-on-line rule
+T348 bytes     ~~> [nobody asked] ast columns are bytes, slices were characters ~~> 075 · 1 of 29 recorded faults at risk, landed right by luck
+T349 exit      ~~> check_clean:205 reached, SILENT: the fault flips sys.exit only, 4ba read output only ~~> 076 · 4ba reads the exit code     R2 broke, fixed
+T350 result    ~~> second faults: CAUGHT 13 · NO SITE 3 · reached 13 of 13 (was 4 caught, 5 never reached)                                   S1 LIT
+T351 lean      ~~> Count.swap_plus, half_hides_swap, swap_differs, jump_sim_six · KnownBad47 2/2                                              L158–L160
+SCOREBOARD v0+46: caught by a control 4 (the round-trip compare caught 074; the refind's printout exposed 075; the harness re-run caught 076;
+           the refind's own NO SITE refused to guess) · caught by me 0 · retracted LIT 0 · broken calls R2, F1 (both fixed in turn)
+The board cannot see: exit codes in every gate line but 4ba, and every comparison that is neither a first nor a second site.
+SCOREBOARD v0+46, appended after the scoreboard above was written: + caught by a control 1 (the browser run: the ocho page's script didn't parse,
+           \n escapes turned into real newlines by re.sub, while the 12 structural checks passed) · caught by me 2 (the ad's dot colours were
+           typed, not read from the record, and 2 were wrong, now derived from mutants-v0p46.json; the ocho's law seat claimed "exactly when half"
+           for every length, but Lean proves one direction and the other is enumerated for 12 cases only, now worded that way)

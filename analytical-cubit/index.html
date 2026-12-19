@@ -3705,4 +3705,11 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <p>We broke the checklist's helpers again, this time near where each one prints its answer. The checklist noticed 4.</p>
 <p>Five of the misses are in parts of programs the checklist never runs, so it can't see them. One was hiding: 12 cases, 6 above zero and 6 at zero. The break picked the other 6, and the program still said "6 of 12". It names them now, and the checklist reads the names.</p>
 <p>The checklist also reads every helper's answer words now ("cleared", "NOT cleared"). That fixes last time's second hole for good.</p></section>
+<!-- ===================== v0+46 · 2026-12-19 · appended (v0 to v0+45 above untouched) ===================== -->
+<header><h1>v0+46 · <b>last turn's 9 missed second faults, each fixed by its own reason</b> · 13 of 13 caught · 13 of 13 reached</h1>
+<div class="sub">full ocho: <a href="v0p46-ocho.html" style="color:inherit">v0p46-ocho.html</a> · gate lines 4ba, 4bb, 2au · pins in 4ar, 4as, 4ai · tombstones 074–076</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+46</h2>
+<p>Last time the checklist missed 9 of 13 breaks. Three changed numbers nobody checked: now it checks them. Five were in code it never ran: now it runs that code with saved files or practice data.</p>
+<p>We broke all 13 again and it noticed 12. The last break only changed the program's quiet "I failed" signal, and the checklist line wasn't listening for it. Now it is: 13 of 13.</p>
+<p>The proof checker shows why last time's hidden break hid: if exactly half are picked, swapping which half gives the same count.</p></section>
 </body></html>

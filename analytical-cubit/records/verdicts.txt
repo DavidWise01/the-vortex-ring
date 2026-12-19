@@ -248,15 +248,18 @@ SV MACHINES CHECK :: PASS
 SV MODE POLICY (k = 1000) :: cleared cleared cleared
 SV MODE POLICY SELF-TEST :: PASS NOT cleared
 SV MUTATE GATE 2nd :: CAUGHT NO SITE SILENT VISIBLE CAUGHT NO SITE SILENT VISIBLE
+SV MUTATE GATE 2nd after fixes :: CAUGHT NO SITE
 SV MUTATE GATE :: CAUGHT
 SV MUTATE GATE SELF-TEST :: PASS SILENT CAUGHT
 SV SELF-TEST (a label removed) :: PASS caught
 SV SELF-TEST (a record list loses its last entry) :: PASS caught
 SV SELF-TEST (one injected disagreement) :: PASS caught
+SV SELF-TEST (one verdict flipped) :: PASS caught
 SV SUPERSEDED :: PASS
 SV VARIANT VERDICT S1 :: kept kept cleared
 SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
+SV VERDICTS :: PASS
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

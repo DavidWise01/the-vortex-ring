@@ -19,12 +19,24 @@ RS = [1, 2, 4, 8, 16, 32]; MODES = ["rel_full_fixed", "rel_full_random", "rel_fl
 def fit_p(rs, ys):
     xs = [math.log(r) for r in rs]; ls = [math.log(y) for y in ys]; mx = sum(xs) / len(xs); my = sum(ls) / len(ls)
     return sum((a - mx) * (b - my) for a, b in zip(xs, ls)) / sum((a - mx) ** 2 for a in xs)
+def law_cases(): return [e for e in json.load(open(os.path.join(REC, "sign-modes-v0p41.json")))["law"] if e.get("fixed")]
+def loo_of(L):
+    """v0+46: leave-one-out, moved out of --build so the gate can recompute it from the committed record"""
+    loo = {}
+    for mode in ("fixed", "random"):
+        res = []
+        for h in L:
+            need = max(e["D_meas"] / e[mode] for e in L if e is not h); k = next((k for k in (1, 10, 100, 1000, 10**4) if k >= need), None)
+            res.append(dict(case=f"{h['scorer'].replace('run_calls_', '')} {h['tag']}", k=k, covered=bool(k and k * h[mode] >= h["D_meas"])))
+        loo[mode] = res
+    return loo
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         x = [1.0, 1e-4]; dl = 1e-6; rel = abs(x[1] * dl); nrm = dl * math.hypot(*x); t1 = abs(rel / nrm - 1e-4) < 1e-8
         p1 = fit_p(RS, [3e-10 * r for r in RS]); p2 = fit_p(RS, [3e-10 * math.sqrt(r) for r in RS]); t2 = abs(p1 - 1) < .02 and abs(p2 - .5) < .02
-        ok = t1 and t2
-        print("BLIND SWEEP SELF-TEST:", "PASS (relative nudge on the 1e-4 element = 1e-4 of the normwise one; fitter p 1.00 and 0.50)" if ok else f"FAIL ({t1} {p1:.3f} {p2:.3f})"); sys.exit(0 if ok else 1)
+        t3 = loo_of(law_cases()) == json.load(open(OUT))["loo"]   # v0+46: the build's leave-one-out, recomputed from the committed record
+        ok = t1 and t2 and t3
+        print("BLIND SWEEP SELF-TEST:", "PASS (relative nudge on the 1e-4 element = 1e-4 of the normwise one; fitter p 1.00 and 0.50; leave-one-out recomputed equals the record)" if ok else f"FAIL ({t1} {p1:.3f} {p2:.3f} loo {t3})"); sys.exit(0 if ok else 1)
     if "--build" in sys.argv:
         P = json.load(open("/tmp/path43.json"))["summary"]
         rows = [json.loads(l) for f in ("/tmp/s43_sweepA.jsonl", "/tmp/s43_sweepB.jsonl") for l in open(f)]
@@ -34,13 +46,7 @@ if __name__ == "__main__":
         for m in MODES:
             dd = [abs(op[(m, R)] - op[("base", R)]) for R in RS]
             sw["modes"][m] = dict(drift=dd, p=fit_p(RS, dd), ratio32=real[-1] / dd[-1])
-        SM = json.load(open(os.path.join(REC, "sign-modes-v0p41.json"))); L = [e for e in SM["law"] if e.get("fixed")]; loo = {}
-        for mode in ("fixed", "random"):
-            res = []
-            for h in L:
-                need = max(e["D_meas"] / e[mode] for e in L if e is not h); k = next((k for k in (1, 10, 100, 1000, 10**4) if k >= need), None)
-                res.append(dict(case=f"{h['scorer'].replace('run_calls_', '')} {h['tag']}", k=k, covered=bool(k and k * h[mode] >= h["D_meas"])))
-            loo[mode] = res
+        loo = loo_of(law_cases())
         E = {int(r["R"]): r["operand"] for r in map(json.loads, open("/tmp/s43_eig.jsonl"))}
         eig = {str(R): dict(drift=abs(E[R] - op[("base", R)]), ratio=real[RS.index(R)] / abs(E[R] - op[("base", R)])) for R in sorted(E)}
         eig["p_1_32"] = math.log(eig["32"]["drift"] / eig["1"]["drift"]) / math.log(32)
