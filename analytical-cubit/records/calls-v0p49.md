@@ -52,3 +52,8 @@ record. superseded: STAKE_MIN edge checks (9 checks, pinned).
 
 GATE (local, v0+49): PASS · 3b theorems=654 outside-the-basics=0 · 2ax errors 2 by-decide 2 · 4an, 4al, 4ar pins hold · 4bf as pinned · the only EXIT line is 4bd's known-bad ·
 the log differs from v0+48's only by design (new lines, counts) or timing · verdict compare 291 (289 + 2 from 4bf: the KINDS2 lines whose labels carry no underscore; 0 dropped) · report: no number moved
+
+## v0+49b · CI (appended)
+CI run 50490598197 on c0100a4: success, both jobs, one on Intel Xeon 6975P-C, one on AMD EPYC 9V74.
+Each job: GATE: PASS · 3b theorems=654 outside-the-basics=0 · 2ax errors 2 by-decide 2 · 4bf as pinned · the only EXIT line is 4bd's known-bad · VERDICTS: PASS (291).
+ci_watch: PASS · machines: 119 jobs since the pin, 7 CPU models, 0 disagreements · machines --check: PASS.
