@@ -19,3 +19,23 @@
 | L181 | `Window.prefix_holds_since_pin`: for a list sorted newest first, if some run in a prefix is older than the pin, every run in the list at or after the pin is in that prefix. A real induction, no Mathlib; propext and Quot.sound at most |
 | L182 | control `Window.full_listing`: the whole list holds every run since the pin with no condition |
 | L183 | KnownBad54, "a prefix that never reaches the pin still holds every run since the pin": 2 concrete claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 902f72f, before any run)
+| # | result | measured |
+|---|---|---|
+| T1 | **held** | 25 table rows tracked; the named list 28 → 3 (rec2, instrument, the 4bk header); 0 existing verdict lines changed |
+| T2 | **held** | one "16x PASS" made FAIL in the real v0+52 log, and again in v0+53's: exit 1, the compare |
+| T3 | **held** | `TB precision_probe Z2 :: PASS FAIL`, gate passes |
+| C1 | **held here** | `CALLS ORDER v0p53: held · first commit touches 1 file · its parent is v0+52's last commit`; CI pending |
+| C2 | **held** | v0p50 17 files, v0p51 24, v0p52 16 (15 others, as the flags said): all broke on rule (a), all with the right parent |
+| C3 | **held** | scratch repo: calls committed with records → not alone; calls alone but after the records → alone, not first of its turn; control → both hold |
+| L181 | **held** | `Window.prefix_holds_since_pin`: induction on the list, propext + Quot.sound; first attempt compiled |
+| L182 | **held** | `Window.full_listing`: propext only |
+| L183 | **held** | KnownBad54: errors 2, by-decide 2 (gate line 2bb) |
+
+**[nobody asked] My own clone was shallow too.** The first real run of calls_order.py refused: "shallow clone: no history to read". The working clone held 149 commits; unshallowing brought 151. Its shallow guard was written for CI and caught here first.
+
+**[nobody asked] The picture's first check was a tautology.** The seed packet's "petals drawn = petals printed" compared one variable with itself. It now counts petals from the drawn shape (separate arcs on a ring at 80% of the radius).
+
+## GATE
+GATE: PASS, 660 lines. Verdicts, as a multiset: +7, −0 (CALLS ORDER ×6, the TABLE self-test), each reviewed; record 352 → 359 (the 25 TB rows went in before the gate, from v0+52's log, so the gate's own self-tests could be built from records that already followed the rule). Untracked: 3, all named, none new. On the real log: VERDICTS PASS, both flips caught (exit 1), FRAME, UNTRACKED and TABLE self-tests PASS, round trip through a scratch path. Whole-log diff against v0+52: every difference is this turn's. 3b: 668 → 672 = Window's 3 + 1 that Lean generated from `omega` (`prefix_holds_since_pin._proof_1_1`).

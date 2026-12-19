@@ -702,3 +702,16 @@ SCOREBOARD v0+52: caught by a control 1 (the untracked check: my own header) · 
            · retracted LIT 0 · broken calls G1
 The board cannot see: 8 scripts not yet broken by kind; machines.py's window code is not mutation-tested (its v0+51 record predates it);
            the calls file's timing relative to the runs (everything lands in one commit).
+
+v0+53 (2026-12-19) · calls committed first · the table tracked row by row · the window proved
+T408 calls     ~~> calls-v0p53.md committed alone (902f72f) on v0+52's last commit, before any run · the first turn under the rule  C1
+T409 order     ~~> calls_order.py: (a) the first commit is the calls file alone, (b) its parent ends the previous turn · v0p50–52 broke (a)  C2
+T410 scratch   ~~> a scratch repo: calls with their records; calls alone but after the records; a control                       C3
+T411 shallow   ~~> [nobody asked] my own clone was shallow; the guard refused before CI could ~~> unshallowed; CI gets fetch-depth 0
+T412 table     ~~> TB rows: 25 tracked, baseline 28 → 3, 0 old lines changed · a 16x PASS made FAIL exits 1                    T1–T3
+T413 lean      ~~> Window: a newest-first prefix that reaches past the pin holds every run since it · induction · KB54 2/2     L181–L183
+T414 picture   ~~> [nobody asked] the seed packet's petal check compared a variable with itself ~~> counted from the drawing
+SCOREBOARD v0+53: caught by a control 1 (the shallow guard, on my clone) · caught by me 1 (the tautological picture check)
+           · retracted LIT 0 · broken calls none
+The board cannot see: 8 scripts not yet broken by kind; machines.py's window code is not mutation-tested; the calls rule shows order,
+           not content — a call can still be vague enough to be untestable.

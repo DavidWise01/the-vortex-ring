@@ -1682,3 +1682,43 @@ theorem and_or_agree_at_TT : (true && true) = (true || true) := by decide
 theorem and_or_differ_at_TF : (true && false) ≠ (true || false) := by decide
 
 end MCDC
+
+/-! v0+53 · why the machines window works: a newest-first listing that reaches past the pin holds every run since it. -/
+namespace Window
+
+/-- newest first: every later run is no newer than the one before it -/
+def desc : List Nat → Prop
+  | [] => True
+  | a :: t => (∀ z, z ∈ t → z ≤ a) ∧ desc t
+
+/-- if a prefix holds a run older than the pin, it holds every run at or after the pin -/
+theorem prefix_holds_since_pin (p : Nat) :
+    ∀ (l : List Nat) (k : Nat), desc l → ∀ x, x ∈ l.take k → x < p → ∀ y, y ∈ l → p ≤ y → y ∈ l.take k := by
+  intro l
+  induction l with
+  | nil => intro k _ x hx; cases k <;> exact absurd hx (List.not_mem_nil)
+  | cons a t ih =>
+    intro k hd x hx hxp y hy hpy
+    cases k with
+    | zero => exact absurd hx (List.not_mem_nil)
+    | succ k =>
+      show y ∈ a :: t.take k
+      cases List.mem_cons.mp hy with
+      | inl hya => exact List.mem_cons.mpr (Or.inl hya)
+      | inr hyt =>
+        have hx' : x ∈ a :: t.take k := hx
+        cases List.mem_cons.mp hx' with
+        | inl hxa =>
+          have : y ≤ a := hd.1 y hyt
+          omega
+        | inr hxt => exact List.mem_cons.mpr (Or.inr (ih k hd.2 x hxt hxp y hyt hpy))
+
+/-- control: the whole listing needs no condition -/
+theorem full_listing (l : List Nat) (y : Nat) (hy : y ∈ l) : y ∈ l.take l.length := by
+  rw [List.take_length]; exact hy
+
+/-- a concrete case: runs 9 7 5 3, pin 5; the first four reach past it -/
+theorem example_reaches : (5 ∈ [9, 7, 5, 3].take 4) ∧ (3 ∈ [9, 7, 5, 3].take 4) := by decide
+
+end Window
+

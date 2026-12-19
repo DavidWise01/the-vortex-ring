@@ -166,12 +166,16 @@ if len(sys.argv) > 2 and sys.argv[1] == "--against":
 VPAT = r"^\s*([A-Z][A-Za-z0-9-]* (?:SCORED (?:LIT|DEAD)|PASS|FAIL))"   # the pattern verdict, shared by --verdicts and --fixture-log (v0+46)
 SV_WORDS = r"NOT cleared|cleared|PASS|FAIL|GREEN|RED|CAUGHT|SILENT|VISIBLE|NO SITE|FLIPPED|kept|held|broke|caught|missed|LIT|DEAD|AMBER"
 SV_KEY = r"^\s{3,}([A-Z][A-Z0-9][^:\n]*?)(?::| —|\s\(v0)"   # v0+52: a label is anything up to its colon (before: letters, digits, space, + ( ) . / = -, so a comma or a semicolon silently untracked the line, 093)
+TABLE_ROW = r"^\s{3,}([a-z][a-z0-9_]*)\s+([A-Za-z0-9]+)\s+1x (PASS|FAIL)\s+16x (PASS|FAIL)\b"   # v0+53: 4ai's 1x/16x table, one verdict line per row (name, tag, the two words; a trailing note is not tracked)
+def table_verdicts(lines):
+    import re
+    return [f"{m.group(1)} {m.group(2)} :: {m.group(3)} {m.group(4)}" for l in lines for m in [re.match(TABLE_ROW, l)] if m]
 def untracked_lines(raw):
     """v0+52: lines that say PASS or FAIL but that neither the pattern verdict nor an SV label tracks (the gate's closing line excluded)"""
     import re
     body = [l.rstrip() for l in raw if l.strip()]
     if body and body[-1] in ("GATE: PASS", "GATE: FAIL"): body = body[:-1]
-    return [l.strip() for l in body if re.search(r"\b(PASS|FAIL)\b", l) and not re.match(VPAT, l) and not re.match(SV_KEY, l)]
+    return [l.strip() for l in body if re.search(r"\b(PASS|FAIL)\b", l) and not re.match(VPAT, l) and not re.match(SV_KEY, l) and not re.match(TABLE_ROW, l)]
 def script_verdicts(lines):
     import re
     key = re.compile(SV_KEY); out = []
@@ -186,8 +190,9 @@ def fixture_lines():
     import re, collections
     rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
     sv = ["   " + w[3:].replace(" :: ", ": ", 1) for w in rows if w.startswith("SV ")]
-    left = collections.Counter(w for w in rows if not w.startswith("SV ")) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
-    return sorted(left.elements()) + sv
+    tb = ["   {}  {}  1x {}  16x {}".format(*w[3:].replace(" :: ", " ").split()) for w in rows if w.startswith("TB ")]   # v0+53
+    left = collections.Counter(w for w in rows if not w.startswith(("SV ", "TB "))) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
+    return sorted(left.elements()) + sv + tb
 if len(sys.argv) > 2 and sys.argv[1] == "--fixture-log":
     # v0+46: a log rebuilt from records/verdicts.txt alone, so the gate itself can run --self-test-verdict (before, only CI did).
     # Pattern verdicts go in as written; each "SV LABEL :: words" goes in as an indented "LABEL: words" line.
@@ -208,7 +213,7 @@ def frame_faults(raw):
 def compare_verdicts(raw):
     import re
     pat = re.compile(VPAT)
-    got = sorted([m.group(1) for line in raw for m in [pat.match(line)] if m] + ["SV " + x for x in script_verdicts(raw)])
+    got = sorted([m.group(1) for line in raw for m in [pat.match(line)] if m] + ["SV " + x for x in script_verdicts(raw)] + ["TB " + x for x in table_verdicts(raw)])
     want = open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n"); return got, [w for w in want if w]
 def read_log(path):
     import re
@@ -236,6 +241,20 @@ def synthetic_log(heads, summ):
     """v0+51 (+ v0+52: the named untracked lines, so a control built from records alone passes all three checks)"""
     named = ["   " + l for l in open(os.path.join(ROOT, "records", "untracked-verdicts.txt")).read().split("\n") if l]
     return ["1 compile: errors=0 warnings=0"] + [h + " (synthetic header)" for h in heads] + summ + named + ["GATE: PASS"]
+if len(sys.argv) > 1 and sys.argv[1] == "--self-test-table":
+    # v0+53: a table row's 16x PASS flipped to FAIL must exit 1 (the compare now tracks the row), not 3; control exit 0. With a path: the real log; without: synthetic.
+    import tempfile, re
+    fx = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log").name; subprocess.run([sys.executable, __file__, "--fixture-log", fx], capture_output=True)
+    summ = [l for l in open(fx).read().split("\n") if l]; os.unlink(fx)
+    heads = sorted(set(re.findall(r'^\s*echo "(\d+[a-z]*) ', open(os.path.join(ROOT, "scripts", "check.sh")).read(), re.M)))
+    base = [l for l in read_log(sys.argv[2]) if l.strip()] if len(sys.argv) > 2 else synthetic_log(heads, summ); kind = ("the real log " + os.path.basename(sys.argv[2])) if len(sys.argv) > 2 else "a synthetic framed log"
+    i = next(k for k, l in enumerate(base) if re.match(TABLE_ROW, l) and "16x PASS" in l); flipped = base[:i] + [base[i].replace("16x PASS", "16x FAIL", 1)] + base[i + 1:]
+    out = []; ok = True
+    for name, body, want in (("control", base, 0), ("one row's 16x PASS made FAIL", flipped, 1)):
+        t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
+        rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode; os.unlink(t.name)
+        ok &= rc == want; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
+    print(f"TABLE SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
     # v0+52: a control that must exit 0 and two known-bads that must exit 3 (a new untracked PASS line; a named line gone). With a path: the real log; without: synthetic.
     import tempfile, re

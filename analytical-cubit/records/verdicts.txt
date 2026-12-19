@@ -236,6 +236,12 @@ SV ALL CALLS v0+9 (instrument) :: PASS
 SV BLIND SWEEP SELF-TEST :: PASS
 SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
 SV C9 SCORED LIT  verdicts at nper 8000 :: LIT LIT LIT
+SV CALLS ORDER :: PASS held broke
+SV CALLS ORDER SELF-TEST (a scratch repo :: PASS
+SV CALLS ORDER v0p50 :: broke
+SV CALLS ORDER v0p51 :: broke
+SV CALLS ORDER v0p52 :: broke
+SV CALLS ORDER v0p53 :: held
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -294,6 +300,7 @@ SV SILENT   jump_sim.py :: CAUGHT
 SV SUPERSEDED :: PASS
 SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS caught
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
+SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL
 SV UNTRACKED SELF-TEST on a synthetic framed log :: PASS PASS
 SV VARIANT VERDICT S1 :: kept kept cleared
 SV VARIANT VERDICT S2 :: kept kept cleared
@@ -311,6 +318,31 @@ T3 SCORED LIT
 T4 SCORED LIT
 T5 SCORED DEAD
 T6 PASS
+TB precision_probe Z2 :: PASS FAIL
+TB precision_probe Z2b :: PASS PASS
+TB run_calls A6 :: PASS PASS
+TB run_calls A8 :: PASS PASS
+TB run_calls_v11 H4 :: PASS PASS
+TB run_calls_v11 P4 :: PASS PASS
+TB run_calls_v12 G3 :: PASS PASS
+TB run_calls_v12 R4b :: PASS PASS
+TB run_calls_v14 A4 :: PASS PASS
+TB run_calls_v14 F3 :: PASS PASS
+TB run_calls_v15 S4 :: PASS PASS
+TB run_calls_v16 W4 :: PASS PASS
+TB run_calls_v17 K5 :: PASS PASS
+TB run_calls_v18 E5 :: PASS PASS
+TB run_calls_v19 D3 :: PASS PASS
+TB run_calls_v20 H5 :: PASS PASS
+TB run_calls_v21 C7 :: PASS PASS
+TB run_calls_v21b S4 :: PASS PASS
+TB run_calls_v3 R4 :: PASS PASS
+TB run_calls_v30 A4s :: PASS PASS
+TB run_calls_v31 P4p :: PASS PASS
+TB run_calls_v4 F6 :: PASS PASS
+TB run_calls_v4 M5b :: PASS PASS
+TB run_calls_v5 S4 :: PASS PASS
+TB run_calls_v7 E1 :: PASS PASS
 W0 PASS
 W1 SCORED DEAD
 W2 SCORED DEAD
