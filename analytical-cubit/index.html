@@ -3724,4 +3724,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+48</h2>
 <p>Each helper runs twice, once to test itself and once to do the job. The checklist used to read both answers as one, so if they swapped jobs it couldn't tell. Now each run has its own bucket: we made all fifteen swap, and the checklist caught all fifteen.</p>
 <p>We also broke two small programs in new ways (plus to minus, numbers nudged by one, "and" to "or"). Each miss showed us a test we hadn't written. Now every break that changes anything there is caught.</p></section>
+<!-- ===================== v0+49 · 2026-12-19 · appended (v0 to v0+48 above untouched) ===================== -->
+<header><h1>v0+49 · <b>four kinds of break in four scripts, marked automatically</b> · code under test 170/238 first run, then every non-equivalent caught · counted checks, proved</h1>
+<div class="sub">full ocho: <a href="v0p49-ocho.html" style="color:inherit">v0p49-ocho.html</a> · mutate_gate --build-kinds2 / --kinds2 · gate lines 4bf, 2ax · pins in 4an, 4al · tombstones 084–087</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+49</h2>
+<p>We broke four helper programs four ways (plus to minus, numbers nudged by one, "and" to "or", decimals nudged by the smallest step) and let the computer sort each break: inside the self-test, never run, or real code.</p>
+<p>In the real code the checklist missed a lot at first, mostly at edges the real data never touches. We wrote a tiny test at each edge. Now every break that could change anything is caught, and for each one that can't, the reason is written down.</p></section>
 </body></html>

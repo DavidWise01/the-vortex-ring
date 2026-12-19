@@ -11,7 +11,7 @@ output is diffed against an unmutated baseline.
   mutate_gate.py             print (gate line 4ax)
   mutate_gate.py --self-test KB: a toy script + a toy gate line: a flipped comparison on the path the line greps is CAUGHT; one in a
                              function nobody calls is SILENT"""
-import ast, os, re, sys, json, shutil, subprocess, tempfile, time
+import ast, collections, os, re, sys, json, shutil, subprocess, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REPO = os.path.dirname(ROOT); OUT = os.path.join(ROOT, "records", "mutants-v0p44.json")
 RULE2 = os.environ.get("MUT_RULE2") == "1"
 FLIP = {ast.Lt: ast.GtE, ast.LtE: ast.Gt, ast.Gt: ast.LtE, ast.GtE: ast.Lt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
@@ -315,6 +315,60 @@ def build_kinds(s):
     nf = sum(1 for n in ast.walk(ast.parse(src)) if isinstance(n, ast.Constant) and type(n.value) is float)
     rec["scripts"][s] = dict(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], floats_skipped=nf, first_run=rows)
     json.dump(rec, open(OUT8, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+# ---- v0+49: four kinds incl. floats, marked automatically: T (self-test block), N (never run by the gate lines), code (the rest) ----
+OUT9 = os.path.join(ROOT, "records", "mutants-v0p49-kinds.json")
+TRACER_COV = """import os, sys, atexit
+_f, _o = os.environ.get("MUT_TRACE_SCRIPT"), os.environ.get("MUT_TRACE_OUT")
+if _f and _o:
+    _seen = set()
+    def _local(frame, event, arg):
+        if event == "line": _seen.add(frame.f_lineno)
+        return _local
+    def _glob(frame, event, arg):
+        return _local if frame.f_code.co_filename.endswith("/" + _f) else None
+    sys.settrace(_glob)
+    import threading; threading.settrace(_glob)
+    atexit.register(lambda: open(_o, "a").write(" ".join(map(str, sorted(_seen))) + "\\n"))
+"""
+def float_mutants(src):
+    """every float literal c: c*10, c/10, nextafter up, nextafter down (a mutant equal to c is skipped)"""
+    import math; out = []
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.Constant) and type(n.value) is float:
+            a, b = absoff(src, n.lineno, n.col_offset), absoff(src, n.end_lineno, n.end_col_offset); c = n.value
+            for tag, v in (("×10", c * 10), ("/10", c / 10), ("next up", math.nextafter(c, math.inf)), ("next down", math.nextafter(c, -math.inf))):
+                if v != c: out.append((a, b, repr(v), "float", n.lineno, f"{src[a:b]} → {repr(v)} ({tag})"))
+    return out
+def self_test_range(src):
+    """the body of the if whose whole test is a comparison with the constant "--self-test" (the swap rule's test)"""
+    for i in ast.walk(ast.parse(src)):
+        if isinstance(i, ast.If) and isinstance(i.test, ast.Compare) and any(isinstance(y, ast.Constant) and y.value == "--self-test" for y in ast.walk(i.test)):
+            return i.body[0].lineno, i.body[-1].end_lineno
+    return None
+def stmt_span(src, line):
+    """the innermost statement containing the line"""
+    best = None
+    for n in ast.walk(ast.parse(src)):
+        if isinstance(n, ast.stmt) and n.lineno <= line <= n.end_lineno and (best is None or n.end_lineno - n.lineno < best[1] - best[0]): best = (n.lineno, n.end_lineno)
+    return best or (line, line)
+def build_kinds2(s, tag):
+    work, dst, tdir = workdir("mut49k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_COV)
+    path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "cov.txt")
+    ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+    for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
+    cov = {int(x) for x in open(tf).read().split()} if os.path.exists(tf) else set(); st = self_test_range(src); rows = []
+    for m in kind_mutants(src) + float_mutants(src):
+        mt = apply_kind(src, m)
+        try: ast.parse(mt)
+        except SyntaxError: rows.append(dict(kind=m[3], line=m[4], change=m[5], outcome="NOT VALID", mark="-")); continue
+        sp = stmt_span(src, m[4]); mark = "T" if st and st[0] <= m[4] <= st[1] else ("code" if any(l in cov for l in range(sp[0], sp[1] + 1)) else "N")
+        open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
+        rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut)))
+    rec = json.load(open(OUT9)) if os.path.exists(OUT9) else dict(rule="arithmetic (+ ↔ -, * ↔ /), int constants c±1, logic (and ↔ or, drop not), floats (×10, /10, nextafter up and down); marks: T self-test block, N never run by the gate lines (traced), code otherwise", scripts={})
+    e = rec["scripts"].setdefault(s, {}); e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, lines_run=len(cov))
+    e[tag] = rows; json.dump(rec, open(OUT9, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+    c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
+    print(s, tag, "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
 def build_full(s):
     work, dst, tdir = workdir("mut47f_"); path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh"))
     base = run_lines(dst, lines); rows = []
@@ -356,6 +410,13 @@ if __name__ == "__main__":
                 print(f"KINDS {s} {k}: first run {sum(r['outcome'] == 'CAUGHT' for r in f)} of {len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)} of {len(a) - len(eq)} non-equivalent ({len(eq)} equivalent) · code under test")
         sys.exit(0)
     if "--build-kinds" in sys.argv: build_kinds(sys.argv[sys.argv.index("--build-kinds") + 1]); sys.exit(0)
+    if "--kinds2" in sys.argv:   # v0+49: gate line 4bf prints the four-kind record with its automatic marks and hand classes
+        for s, v in sorted(json.load(open(OUT9))["scripts"].items()):
+            f, a = v["first_run"], v["after_fix"]; cf = [r for r in f if r["mark"] == "code"]; ca = [r for r in a if r["mark"] == "code"]
+            m = collections.Counter(r["mark"] for r in a); eq = [r for r in ca if r["outcome"] != "CAUGHT" and r.get("class", "U") != "U"]
+            print(f"KINDS2 {s}: marks T {m['T']} · N {m['N']} · code {m['code']} · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in cf)}/{len(cf)} (real gaps {sum(r.get('class') == 'U' for r in cf)}) · after fixes {sum(r['outcome'] == 'CAUGHT' for r in ca)}/{len(ca)} · equivalent {len(eq)} · real gaps {sum(r.get('class') == 'U' for r in ca)}")
+        sys.exit(0)
+    if "--build-kinds2" in sys.argv: i = sys.argv.index("--build-kinds2"); build_kinds2(sys.argv[i + 1], sys.argv[i + 2] if len(sys.argv) > i + 2 else "first_run"); sys.exit(0)
     if "--exit" in sys.argv:   # v0+47: gate line 4bc prints the three exit-path and mutation-score records
         A = json.load(open(OUT4))["rows"]; reached = [r for r in A if r.get("hits_new")]
         c = lambda rows, k: " · ".join(f"{o} {sum(1 for r in rows if r.get(k) == o)}" for o in ("CAUGHT", "SILENT", "VISIBLE", "NO SITE") if any(r.get(k) == o for r in rows))

@@ -516,6 +516,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+48: arithmetic, constant and logic mutants in two scripts, first run and after fixes, survivors classified, built once"
+  },
+  {
+   "file": "mutants-v0p49-kinds\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+49: four kinds incl. floats in four scripts, auto-marked T/N/code, survivors classed, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

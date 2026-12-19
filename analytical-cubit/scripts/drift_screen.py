@@ -59,6 +59,14 @@ def summary(k, out, ratios=(), reopened=None):
                 direct_measured32=sum(o["direct"] and o["d32"] is not None for o in out), direct_unscreened32=sum(o["direct"] and not o["direct_ok32"] for o in out),
                 outside_law=sum(o["direct"] and o["outside_law"] for o in out),
                 outside_after_kappa=sum(o["direct"] and o["outside_law"] and not o.get("kappa_cov") for o in out), direct_flipped=[f"{o['scorer']}:{o['tag']}" for o in out if o["direct"] and o["d1"] and o["d1"]["flipped"]])
+def agrees_s(S):
+    """v0+49: what --check requires of the recomputed summary alone"""
+    return not S["g1_fail"] and S["max_ratio"] is not None and S["max_ratio"] <= 1 and not S["direct_flipped"]
+def agrees(stored, S, out):
+    """v0+49: --check's comparison, as a function the self-test can feed tampered records (it had no known-bad of its own)"""
+    return stored["summary"] == S and len(stored["rows"]) == len(out) and all(
+        x["scorer"] == y["scorer"] and x["tag"] == y["tag"] and x["risk1"] == y["risk1"] and x["risk32"] == y["risk32"] and math.isclose(x["B1"], y["B1"], rel_tol=1e-12)
+        for x, y in zip(stored["rows"], out)) and agrees_s(S)
 if __name__ == "__main__":
     a = sys.argv[1:]
     if a[:1] == ["--build"]:
@@ -124,39 +132,63 @@ if __name__ == "__main__":
         json.dump(dict(summary=summary(k, out, ratios, I.get("reopened")), rows=out, ratios=ratios), open(os.path.join(REC, f"drift-screen-{VER}.json"), "w"), indent=1)
         print(json.dumps(summary(k, out, ratios, I.get("reopened")), indent=1)); sys.exit(0)
     if a[:1] == ["--self-test"]:
-        r = dict(scorer="x", tag="t", value=0.2, bar=0.2156, slack=0.0156, t1=6, long_double=False)
-        ok = calibrate([r], [dict(scorer="x", tag="t", R=32, drift=1.5e-8)]) == 10              # raw (k = 1) bound 1.06e-8 doesn't cover 1.5e-8
-        ok = ok and calibrate([r], [dict(scorer="x", tag="t", R=32, drift=1.0)]) is None        # nothing covers an absurd drift: the screen refuses
+        # v0+49: a counted list (the old `ok = ok and …` chain could lose a check under and → or, 082), and known inputs at every edge
+        # the real data never reaches (each one was mutation-found: v0+49 kinds), and the --check comparison fed tampered records
+        r = dict(scorer="x", tag="t", value=0.2, bar=0.2156, slack=0.0156, t1=6, long_double=False); M0 = [dict(scorer="x", tag="t", R=32, drift=0.0)]
         k, out, _ = screen(dict(rows=[dict(r, slack=1e-12, value=0.0, bar=1e-12)], measured=[dict(scorer="x", tag="t", R=1, drift=0.0)], cleared={}))
-        ok = ok and out[0]["risk1"] and out[0]["zero_check"]
-        # v0+36 D3 (KnownBad36 in code): ratios 0.1 and 1.9 at k = 1 average 1.0, but one case is uncovered, so k = 1 must be refused
         r2 = dict(r, tag="u"); b1 = bound(r, 32, 1); b2 = bound(r2, 32, 1)
-        ok = ok and calibrate([r, r2], [dict(scorer="x", tag="t", R=32, drift=0.1 * b1), dict(scorer="x", tag="u", R=32, drift=1.9 * b2)]) == 10
-        # v0+36 G1: a cleared row whose slack is 0.5% of its bar must be caught
-        # v0+38 N6 / KnownBad39 in code: a drift of 0.5·ε·‖A‖ from one leap (A = 1e6) over a 1-step run is NOT covered by the step term alone, and IS
-        # covered once the leap term is in; and a planted law-class drift above the two-term bound makes calibration refuse every k up to 1000
         lr = dict(r, scorer="x", tag="leap", t1=T_STEP, value=0.0, bar=1.0, slack=1.0, norm=0.0); d = 0.5 * EPS * 1e6
-        ok = ok and bound(lr, 1, 1) < d and bound(dict(lr, norm=1e6), 1, 1) >= d
-        ok = ok and calibrate([dict(lr, norm=1e6)], [dict(scorer="x", tag="leap", R=1, drift=1e4 * bound(dict(lr, norm=1e6), 1, 1))]) is None
-        # v0+37: a directly measured verdict with stake 0.2 must stay open; one at 0.01 is cleared; a flip is reported
-        dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=[dict(scorer="x", tag="t", R=32, drift=0.0)], measured_rows=[r], cleared={},
+        dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=M0, measured_rows=[r], cleared={},
                                   direct=[dict(scorer="y", tag="d", R=1, drift=0.1, stake=0.2, flipped=False)]))
-        ok = ok and dout[0]["direct"] and not dout[0]["direct_ok1"] and summary(dk, dout)["direct_open1"] == ["y:d"]
-        dk, dout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=[dict(scorer="x", tag="t", R=32, drift=0.0)], measured_rows=[r], cleared={},
+        fk, fout, _ = screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=M0, measured_rows=[r], cleared={},
                                   direct=[dict(scorer="y", tag="d", R=1, drift=0.01, stake=0.01, flipped=True)]))
-        ok = ok and summary(dk, dout)["direct_flipped"] == ["y:d"] and not dout[0]["direct_ok1"]
-        ok = ok and g1([dict(scorer="x", tag="t", slack=0.005, bar=1.0, cleared_by="planted", exact=False)]) == ["x:t"] and g1([dict(scorer="x", tag="t", slack=0.02, bar=1.0, cleared_by="ok", exact=False)]) == []
-        ok = ok and not exact(dict(value=1.0, bar=0.9, slack=0.1)) and exact(dict(value=1.0, bar=1 - 1e-12, slack=1e-12)) and exact(dict(value=6.0, bar=6.0, slack=0.0))   # v0+35 E3
-        ok = ok and not exact(dict(value=4.4e-16, bar=1e-12, slack=1e-12))   # a zero check is not exact
-        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound):", "PASS (all caught)" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        direct_at = lambda st: screen(dict(rows=[dict(r, scorer="y", tag="d", slack=1.0, value=0.5, bar=1.5)], measured=M0, measured_rows=[r], cleared={},
+                                           direct=[dict(scorer="y", tag="d", R=1, drift=0.01, stake=st, flipped=False)]))[1][0]["direct_ok1"]
+        row_at = lambda **kw: screen(dict(rows=[dict(r, **kw)], measured=M0, cleared={}))[1][0]
+        u = 2.0 ** -52; v3, v4 = 1 + 3 * u, 1 + 4 * u
+        I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); K, OUT, RAT = screen(I); SS = summary(K, OUT, RAT, I.get("reopened"))
+        ST = json.load(open(os.path.join(REC, f"drift-screen-{VER}.json"))); rows2 = lambda f: [f(dict(x)) if n == 0 else dict(x) for n, x in enumerate(ST["rows"])]
+        checks = [calibrate([r], [dict(scorer="x", tag="t", R=32, drift=1.5e-8)]) == 10,              # raw (k = 1) bound 1.06e-8 doesn't cover 1.5e-8
+                  calibrate([r], [dict(scorer="x", tag="t", R=32, drift=1.0)]) is None,                # nothing covers an absurd drift: the screen refuses
+                  out[0]["risk1"] and out[0]["zero_check"],                                            # a planted at-risk zero check
+                  calibrate([r, r2], [dict(scorer="x", tag="t", R=32, drift=0.1 * b1), dict(scorer="x", tag="u", R=32, drift=1.9 * b2)]) == 10,   # v0+36 D3
+                  bound(lr, 1, 1) < d and bound(dict(lr, norm=1e6), 1, 1) >= d,                        # v0+38 N6: steps alone vs one leap
+                  calibrate([dict(lr, norm=1e6)], [dict(scorer="x", tag="leap", R=1, drift=1e4 * bound(dict(lr, norm=1e6), 1, 1))]) is None,
+                  dout[0]["direct"] and not dout[0]["direct_ok1"] and summary(dk, dout)["direct_open1"] == ["y:d"],   # v0+37: direct stake 0.2 stays open
+                  summary(fk, fout)["direct_flipped"] == ["y:d"] and not fout[0]["direct_ok1"],         # a direct flip is reported
+                  g1([dict(scorer="x", tag="t", slack=0.005, bar=1.0, cleared_by="planted", exact=False)]) == ["x:t"],
+                  g1([dict(scorer="x", tag="t", slack=0.02, bar=1.0, cleared_by="ok", exact=False)]) == [],
+                  not exact(dict(value=1.0, bar=0.9, slack=0.1)) and exact(dict(value=1.0, bar=1 - 1e-12, slack=1e-12)) and exact(dict(value=6.0, bar=6.0, slack=0.0)),   # v0+35 E3
+                  not exact(dict(value=4.4e-16, bar=1e-12, slack=1e-12)),                              # a zero check is not exact
+                  # v0+49 edges
+                  exact(dict(value=0.3, bar=0.3, slack=0)),                                            # slack exactly 0 alone is exact
+                  exact(dict(value=v3, bar=1 + 5e-7, slack=abs(v3 - 1 - 5e-7))),                       # 3 ulp from an integer: exact
+                  not exact(dict(value=v4, bar=1 + 5e-7, slack=abs(v4 - 1 - 5e-7))),                   # 4 ulp: not (4 · 2.22e-16 < 4 ulp)
+                  not exact(dict(value=v3, bar=1 + 2e-6, slack=1e-6)),                                 # bar 2e-6 from the integer: not
+                  exact(dict(value=2 + 3 * 2.0 ** -51, bar=2 + 5e-7, slack=abs(2 + 3 * 2.0 ** -51 - 2 - 5e-7))),   # 3 ulp from 2: the ulp test scales with |n|
+                  calibrate([r], [dict(scorer="x", tag="t", R=32, drift=50 * b1)]) == 100,             # the ladder's third rung
+                  calibrate([r], [dict(scorer="x", tag="t", R=32, drift=500 * b1)]) == 1000,           # and its fourth
+                  not direct_at(0.1) and direct_at(math.nextafter(0.1, 0)),                            # STAKE_MAX: exactly 0.1 stays open, the float below clears
+                  row_at(slack=b1)["risk32"] and not row_at(slack=math.nextafter(b1, 1))["risk32"],    # the 32x bound: at the slack is at risk, one float above is not
+                  row_at(value=0.0, bar=1e-6, slack=1e-6)["zero_check"] and not row_at(value=0.0, bar=math.nextafter(1e-6, 1), slack=1e-6)["zero_check"],
+                  g1([dict(scorer="x", tag="t", slack=0.01, bar=1.0, cleared_by="c", exact=False)]) == [] and
+                      g1([dict(scorer="x", tag="t", slack=math.nextafter(0.01, 0), bar=1.0, cleared_by="c", exact=False)]) == ["x:t"],   # G1's 1% edge
+                  # v0+49: --check's comparison, fed the real stored record and tampered copies
+                  agrees(ST, SS, OUT),
+                  not agrees(dict(ST, summary=dict(ST["summary"], verdicts=-1)), SS, OUT),
+                  not agrees(dict(ST, rows=ST["rows"][:-1]), SS, OUT),                                     # one stored row short
+                  not agrees(dict(ST, rows=rows2(lambda x: dict(x, risk1=not x["risk1"]))), SS, OUT),
+                  not agrees(dict(ST, rows=rows2(lambda x: dict(x, B1=x["B1"] * (1 + 5e-12)))), SS, OUT),     # B1 moved by 5e-12: outside rel_tol 1e-12
+                  agrees(dict(ST, rows=rows2(lambda x: dict(x, B1=x["B1"] * (1 + 5e-13)))), SS, OUT),         # 5e-13: inside it
+                  agrees_s(dict(SS, max_ratio=1.0)) and not agrees_s(dict(SS, max_ratio=1.5)) and not agrees_s(dict(SS, max_ratio=None)),
+                  not agrees_s(dict(SS, g1_fail=["x:t"])) and not agrees_s(dict(SS, direct_flipped=["x:t"]))]
+        ok = all(checks)
+        print("DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound):", ("PASS (all caught)" if ok else "FAIL") + f" · {sum(checks)} of {len(checks)} checks"); sys.exit(0 if ok else 1)
     if a[:1] == ["--check"]:
         I = json.load(open(os.path.join(REC, f"drift-inputs-{VER}.json"))); k, out, ratios = screen(I); S = summary(k, out, ratios, I.get("reopened"))
         stored = json.load(open(os.path.join(REC, f"drift-screen-{VER}.json")))
-        same = stored["summary"] == S and len(stored["rows"]) == len(out) and all(
-            x["scorer"] == y["scorer"] and x["tag"] == y["tag"] and x["risk1"] == y["risk1"] and x["risk32"] == y["risk32"] and math.isclose(x["B1"], y["B1"], rel_tol=1e-12) for x, y in zip(stored["rows"], out))
-        same = same and not S["g1_fail"] and S["max_ratio"] is not None and S["max_ratio"] <= 1
+        same = agrees(stored, S, out)
         print(f"DRIFT SCREEN direct class (v0+37, long double, the bound law does not apply): {S['direct']} verdicts · flipped: {', '.join(S['direct_flipped']) or 'none'} · open at 1x (stake ≥ {STAKE_MAX}): {', '.join(S['direct_open1']) or 'none'} · measured at 32x: {S['direct_measured32']} · unscreened at 32x: {S['direct_unscreened32']} · drift above k's bound: {S['outside_law']} · still above once κ is in: {S.get('outside_after_kappa')}")
-        same = same and not S["direct_flipped"]
         print(f"DRIFT SCREEN k: covers each of {S['measured']} measured drifts one by one (largest drift/bound {S['max_ratio']:.3f}, {S['max_ratio_by']}); G1 slack ≥ 1% of bar on every cleared verdict: {'yes' if not S['g1_fail'] else 'NO: ' + ', '.join(S['g1_fail'])}; reopened: {', '.join(S['reopened']) or 'none'}")
         print(f"DRIFT SCREEN: {'PASS' if same and k else 'FAIL'} (k = {k}; {S['verdicts']} live numeric verdicts; exact by construction: {', '.join(S['exact']) or 'none'}; at risk at 1x: {S['risk1']} ({S['risk1_zero']} zero checks, {S['risk1_cleared']} cleared by measurement, open: {', '.join(S['risk1_open']) or 'none'}); at risk at 32x: {S['risk32']})")
         sys.exit(0 if same and k else 1)

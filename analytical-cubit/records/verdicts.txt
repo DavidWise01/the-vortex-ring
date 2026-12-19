@@ -243,6 +243,8 @@ SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
+SV KINDS2 norms.py :: caught
+SV KINDS2 superseded.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV LABELS :: PASS
 SV LADDER v0 :: PASS cleared

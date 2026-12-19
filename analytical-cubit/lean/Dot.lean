@@ -1569,3 +1569,46 @@ theorem py_noop_int (n : Int) (hz : n ≠ 0) (hm : n % 256 = 0) : status (flip (
 /-- L166: the gate scripts' exits are the ints 0 and 1; both move -/
 theorem gate_exits_move : status (flip (.int 0)) ≠ status (.int 0) ∧ status (flip (.int 1)) ≠ status (.int 1) := by decide
 end ExitFlip
+
+/-! v0+49 · why a counted check list works, and why a chain doesn't (L168–L170). A self-test that prints "k of k checks" with k pinned
+catches a dropped check: all pass ↔ the count of passes equals the length, and dropping one changes the length. A chain
+`ok = A; ok = ok and B; ok = ok and C …` evaluates B, C … only while ok is True; flipped to `or`, it evaluates them only while ok is False,
+so once the first check passes, nothing after it is evaluated at all. -/
+namespace Checks
+open Count
+/-- L168: all checks pass ↔ the count of passing checks equals their number. Explicit steps: the simp route used Classical.choice (see 083) -/
+theorem all_iff_count : ∀ l : List Bool, l.all id = true ↔ ones l = l.length
+  | [] => Iff.intro (fun _ => rfl) (fun _ => rfl)
+  | true :: l => by
+    have ih := all_iff_count l
+    show (true && l.all id) = true ↔ 1 + ones l = l.length + 1
+    rw [Bool.true_and, ih]; constructor <;> intro h <;> omega
+  | false :: l => by
+    have := swap_plus l
+    show (false && l.all id) = true ↔ 0 + ones l = l.length + 1
+    rw [Bool.false_and]; constructor
+    · intro h; cases h
+    · intro h; omega
+/-- L169: dropping any one check changes the number of checks, so a pinned "k of k" fails -/
+theorem drop_changes_length (a b : List Bool) (x : Bool) : (a ++ b).length ≠ (a ++ x :: b).length := by
+  rw [List.length_append, List.length_append, List.length_cons]; omega
+/-- how many of the checks after the first a chain evaluates: `isAnd` true for `ok = ok and X`, false for `ok = ok or X`; `ok` is the running flag -/
+def evaluated (isAnd : Bool) : Bool → List Bool → Nat
+  | _, [] => 0
+  | ok, x :: xs =>
+    if isAnd then (if ok then 1 + evaluated isAnd x xs else evaluated isAnd false xs)
+    else (if ok then evaluated isAnd true xs else 1 + evaluated isAnd x xs)
+/-- L170: an `and` chain whose checks all pass evaluates every one of them -/
+theorem and_all_pass_all_evaluated (l : List Bool) (h : l.all id = true) : evaluated true true l = l.length := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx : x = true := by simp_all
+    have hxs : xs.all id = true := by simp_all
+    subst hx; simp [evaluated, ih hxs]; omega
+/-- L170: flipped to `or`, once the first check passes, none of the rest is evaluated, whatever they are -/
+theorem or_after_pass_none_evaluated (l : List Bool) : evaluated false true l = 0 := by
+  induction l with
+  | nil => rfl
+  | cons x xs ih => simp [evaluated, ih]
+end Checks

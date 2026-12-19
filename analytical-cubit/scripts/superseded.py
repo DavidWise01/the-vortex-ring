@@ -2,7 +2,7 @@
 """v0+32: records/superseded.json retires old verdicts without editing them. --check (gate line 4al): every entry's old and new tag must be
 a verdict its scorer prints (a scored/say/verdict call with that tag), no replacement may itself be superseded (no chains), and no old
 tag may appear twice. Prints the live count = verdict lines − entries. --self-test: a bogus tag and a chain must each FAIL."""
-import json, os, re, sys
+import json, math, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STAKE_MIN = 0.1
 def load(): return json.load(open(os.path.join(ROOT, "records", "superseded.json")))["entries"]
@@ -34,7 +34,9 @@ if __name__ == "__main__":
                   has(problems([dict(base, kind="round-off", stake=0.05)]), "without a stake"),
                   has(problems([dict(base, kind="round-off")]), "without a stake"),
                   has(problems([dict(base)]), "has no kind"),
-                  problems([dict(base, kind="round-off", stake=42.3)]) == []]
+                  problems([dict(base, kind="round-off", stake=42.3)]) == [],
+                  has(problems([dict(base, kind="round-off", stake=0.1)]), "without a stake"),                      # v0+49: exactly at STAKE_MIN is refused (the rule is >)
+                  problems([dict(base, kind="round-off", stake=math.nextafter(0.1, 1))]) == []]                   # the next float above it is accepted
         ok = all(checks)
         print("SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind):", ("PASS (both caught)" if ok else "FAIL") + f" · {sum(checks)} of {len(checks)} checks"); sys.exit(0 if ok else 1)
     E = load(); bad = problems(E)

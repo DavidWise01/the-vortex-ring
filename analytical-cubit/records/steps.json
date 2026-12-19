@@ -474,6 +474,12 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-kinds SCRIPT",
    "status": "built once; gate line 4be prints it"
+  },
+  "mutants-v0p49-kinds.json": {
+   "step": "planted faults, scored by the script's gate lines, marked by self-test range and traced coverage",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-kinds2 SCRIPT first_run|after_fix",
+   "status": "built once; gate line 4bf prints it"
   }
  }
 }
