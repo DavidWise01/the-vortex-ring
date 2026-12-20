@@ -41,3 +41,7 @@
 
 ## GATE
 GATE: PASS, 725 lines. Verdicts, as a multiset: +19 −2, each reviewed (MARKER ×2, MARKERS, UNRUN, PUSH RULES SELF-TEST, WITNESS v0p55, CALLS ORDER v0p55, KINDS5 ×6, the jump_sim and ldx_sweep self-tests under their new text, twice each since 4bq prints them too, and the blind_sweep and sign_modes self-test lines, newly tracked through 4bq). Record 368 → 385. Untracked: 3, all named, none new. On the real log: VERDICTS PASS; both flips caught (exit 1); FRAME, UNTRACKED and TABLE self-tests PASS. Whole-log diff against v0+54: every difference is this turn's; E21's line now reads 55 of 55 calls files, 3 under the rule, so its pin moves each turn, like 4bm's. 3b: 678 → 682, Substr's 4, none generated.
+
+## v0+55b · CI
+Run 50569328866 on dfa6345 (the work push; its message carries no skip marker, checked before committing): gate (A) on Intel Xeon Platinum 8573C, gate (B) on AMD EPYC 9V74, both success. In each job's log: GATE: PASS; VERDICTS: PASS (385); MARKERS: PASS; UNRUN: PASS; KINDS5: PASS; WITNESS v0p55: held. Harvests afterwards: unrun — 6 push heads since v0+54's calls, the work head dfa6345 has its run, only the acknowledged ed9a65b without one; witness — GitHub's log: calls 01:28:54Z, work 02:15:23Z, v0p55 held, the live compare matches; ci_watch PASS; machines (line below).
+Harvest after CI: MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 73 of 73 runs since the pin)
