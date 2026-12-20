@@ -41,9 +41,11 @@ if "--self-test-window" in sys.argv:   # v0+52 known-bads: a listing cut off bef
     a = window(full, after, pin); b = window(full[:2], after, pin)   # the same listing, cut at 2
     import io, contextlib
     rec = json.load(open(os.path.join(ROOT, "records", "machines.json"))); rec["window"] = dict(rec.get("window", {}), reached_before_pin=False)
-    with contextlib.redirect_stdout(io.StringIO()): rc = check(rec)
-    ok = a == (3, True) and b == (2, False) and rc == 1
-    print("WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check):", "PASS (caught)" if ok else f"FAIL ({a}, {b}, rc {rc})"); sys.exit(0 if ok else 1)
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf): rc = check(rec)
+    said_fail = buf.getvalue().startswith("MACHINES CHECK: FAIL")   # v0+54: the printed word too, not only the exit code (mutation: `not bad and full` → `or` printed PASS and exited 1)
+    ok = a == (3, True) and b == (2, False) and rc == 1 and said_fail
+    print("WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check):", ("PASS (caught)" if ok else "FAIL") + f" · full {a} · cut {b} · check exit {rc}, said FAIL {said_fail}"); sys.exit(0 if ok else 1)
 def summarize(pinned, models, hist):
     """v0+46: the record's shape, moved into a function so the self-test reaches the history split"""
     return dict(about="CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",

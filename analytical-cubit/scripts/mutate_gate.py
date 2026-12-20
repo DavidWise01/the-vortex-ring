@@ -431,6 +431,8 @@ def build_full(s):
     json.dump(rec, open(OUT5, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
 # ---- v0+51: the four kinds on four more scripts, marked by executed instruction from the first run (no line marks) ----
 OUT11 = os.path.join(ROOT, "records", "mutants-v0p51-kinds.json")
+OUT12 = os.path.join(ROOT, "records", "mutants-v0p54-kinds.json")   # v0+54: machines (with its window code) and calls_order, same rule, a record of their own
+KOUT = OUT12 if "--v0p54" in sys.argv else OUT11
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
     path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
@@ -445,9 +447,9 @@ def build_kinds3(s, tag):
         mark = "T" if st and st[0] <= m[4] <= st[1] else (ins_mark(m[6], static, executed) or "N")
         open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
         rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut)))
-    rec = json.load(open(OUT11)) if os.path.exists(OUT11) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
+    rec = json.load(open(KOUT)) if os.path.exists(KOUT) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
     e = rec["scripts"].setdefault(s, {}); e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))
-    e[tag] = rows; json.dump(rec, open(OUT11, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+    e[tag] = rows; json.dump(rec, open(KOUT, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
     c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
     print(s, tag, f"executed {len(executed)}/{len(static)}", "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
 def check51(s, r):
@@ -458,6 +460,14 @@ def check51(s, r):
         return {20: "E10", 18: "E11", 29: "E11", 24: "E12", 46: "E13", 48: "E13"}.get(L)
     if s == "mode_policy.py": return {11: "E14", 50: "E13"}.get(L) if not (L == 11 and "1000" in c) else None
     if s == "machines.py": return {14: "E15", 28: "E16", 32: "E17"}.get(L)
+    return None
+def check54(s, r):
+    """which measured reason (scripts/equiv_check.py) backs a v0+54 survivor; None = a real gap"""
+    L, k = r["line"], r["kind"]
+    if s == "machines.py": return {14: "E15", 33: "E16", 37: "E17", 40: "E20", 47: "E18"}.get(L)
+    if s == "calls_order.py":
+        if L in (52, 100): return "E18" if k == "logic" else "E19"
+        return {32: "E21", 51: "E20", 54: "E19", 126: "E21"}.get(L)
     return None
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
@@ -518,6 +528,16 @@ if __name__ == "__main__":
         fake = dict(line=11, change="and → or (1 ×)", kind="logic", mark="code", outcome="SILENT"); known = dict(line=14, change="1 → 2", kind="constant", mark="code", outcome="SILENT")
         ok = check51("machines.py", fake) is None and check51("machines.py", known) == "E15" and check51("mode_policy.py", dict(line=11, change="1000 → 1001")) is None
         print("KINDS3 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--self-test-kinds4" in sys.argv:   # v0+54 KB: a survivor at a line no rule covers is a real gap; one that is covered is not
+        ok = check54("calls_order.py", dict(line=24, kind="constant")) is None and check54("calls_order.py", dict(line=52, kind="logic")) == "E18" and check54("machines.py", dict(line=25, kind="logic")) is None
+        print("KINDS4 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds4" in sys.argv:   # v0+54: gate line 4bo prints machines and calls_order, and the check backing each survivor; a survivor with none fails
+        R = json.load(open(OUT12))["scripts"]; bad = 0
+        for s, v in sorted(R.items()):
+            f, a = [r for r in v["first_run"] if r["mark"] == "code"], [r for r in v["after_fix"] if r["mark"] == "code"]
+            sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check54(s, r) for r in sv); bad += ch.get(None, 0)
+            print(f"KINDS4 {s}: executed {v['executed']}/{v['static']} instructions · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in f)}/{len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{k} {n}" for k, n in sorted(ch.items(), key=str)) or "none"))
+        print(f"KINDS4: {'PASS' if bad == 0 else 'FAIL'} ({bad} survivors without a check)"); sys.exit(0 if bad == 0 else 1)
     if "--kinds3" in sys.argv:   # v0+51: gate line 4bj prints the four scripts' record and the check (scripts/equiv_check.py E10–E17) backing each survivor; a survivor with none fails
         R = json.load(open(OUT11))["scripts"]; bad = 0
         for s, v in sorted(R.items()):

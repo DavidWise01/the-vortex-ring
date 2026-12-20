@@ -203,6 +203,57 @@ def e17(both=False):
         res.append((name, "PASS (caught)" in r.stdout, r.returncode))
     return res
 
+# ---- v0+54: E18–E21, the survivors of machines.py (with its window code) and calls_order.py (records/mutants-v0p54-kinds.json) ----
+def _out(*a):
+    import subprocess
+    return subprocess.run([sys.executable, *a], capture_output=True, text=True).stdout
+def e18(lines=None):
+    """`and → or` on a self-test's own conjunction: every conjunct is True on the passing run, read from the values each self-test prints
+    (Lean MCDC.and_or_agree_at_TT: a passing run alone can't tell `and` from `or`)"""
+    S = os.path.join(ROOT, "scripts")
+    L = lines or dict(co=_out(os.path.join(S, "calls_order.py"), "--self-test"), wi=_out(os.path.join(S, "calls_order.py"), "--self-test-witness"), mw=_out(os.path.join(S, "machines.py"), "--self-test-window"))
+    v = lambda pat, t: re.search(pat, t).group(1) == "True"
+    co = L["co"]; wi = L["wi"]; mw = L["mw"]
+    conj = dict(
+        calls_order_L52=[not v(r"with records: alone (\w+)", co), v(r"after the records: alone (\w+)", co), not v(r"first of its turn (\w+) · control", co), v(r"control: alone (\w+)", co), v(r"control: alone \w+, first of its turn (\w+)", co)],
+        calls_order_L100=[v(r"alone then work (\w+)", wi), not v(r"together (\w+)", wi), not v(r"work first elsewhere (\w+)", wi), v(r"alone twice (\w+)", wi), v(r"earliest kept (\w+)", wi), not v(r"later pushes either side (\w+)", wi)],
+        machines_L47=["full (3, True)" in mw, "cut (2, False)" in mw, "check exit 1," in mw, v(r"said FAIL (\w+)", mw)])
+    return {k: (sum(x), len(x)) for k, x in conj.items()}
+def e19():
+    """index substitutes on the passing run: each index the survivors change ([0] → [-1], [0] → [1], [1] → [2], [1] → [0]) lands on a value of the same truth as the one it replaced"""
+    import calls_order as C
+    got = []; oj, ow = C.judge, C.witnessed
+    C.judge = lambda *a: (got.append(("judge", a[2], oj(*a))), got[-1][2])[1]
+    C.witnessed = lambda *a: (got.append(("witnessed", None, ow(*a))), got[-1][2])[1]
+    try:
+        import io, contextlib
+        with contextlib.redirect_stdout(io.StringIO()): C.self_test(); C.self_test_witness()
+    finally: C.judge, C.witnessed = oj, ow
+    T = {nn: t for k, nn, t in got if k == "judge"}; d = [t for k, _, t in got if k == "witnessed"][3]   # the fourth witnessed call is case d
+    swaps = [(T[3], 0, -1), (T[4], 0, -1), (T[4], 0, 1), (T[4], 1, 2), (T[4], 1, 0), (d, 0, 1), (d, 0, -1)]   # the tuples and indices the surviving constants touch
+    same = sum(bool(t[i]) == bool(t[j]) for t, i, j in swaps)
+    printed_equal = T[4][0] == T[4][1]                                                                          # L54: the two control fields printed side by side
+    return same, len(swaps), printed_equal
+def e20():
+    """test inputs whose change keeps the case on the same side of its rule: machines' window fixture dates (L40), calls_order's nn in judge calls (L51)"""
+    src = open(os.path.join(ROOT, "scripts", "machines.py")).read(); ns = {}
+    i = src.index("def window("); exec(src[i:src.index("\nif ", i)], ns); W = ns["window"]   # the function alone, up to the next top-level statement
+    after = {"c3", "c2", "c1"}; pin = "2026-01-02T00:00:00Z"; kept = tot = 0
+    for days in [(6, 4, 3), (4, 4, 3), (5, 5, 3), (5, 3, 3), (5, 4, 4), (5, 4, 2)]:   # the six date mutants of L40
+        full = [dict(headSha=s, createdAt=f"2026-01-0{i}T00:00:00Z") for i, s in zip(days, ("c3", "c2", "c1"))] + [dict(headSha="old", createdAt="2026-01-01T00:00:00Z")]
+        tot += 1; kept += W(full, after, pin) == (3, True) and W(full[:2], after, pin) == (2, False)
+    subj = {3: "analytical-cubit v0+3 work: the records first"}   # the parent subject of the scratch repo's v0p3 calls commit (calls_order.self_test)
+    rb = [(nn, subj[orig].startswith(f"analytical-cubit v0+{nn - 1}")) for orig, nn in ((3, 2),)]   # k3 with nn 2: rule (b) must stay False
+    import inspect, calls_order as C   # k2 is checked on rule (a) alone: the part of judge() that decides (a) must read no nn
+    k2_rule_a_only = "nn" not in inspect.getsource(C.judge).split("files == [path]")[0].split("first = adds[-1]")[1]
+    return kept, tot, all(not b for _, b in rb), k2_rule_a_only
+def e21():
+    """history facts: each calls file was added once (so adds[-1] = adds[0]); at least 2 calls files under the rule (so 's' if n != 1 = 's' if n != 0)"""
+    import calls_order as C, subprocess
+    repo = subprocess.run(["git", "-C", ROOT, "rev-parse", "--show-toplevel"], capture_output=True, text=True).stdout.strip()
+    nums = C.calls_numbers(); adds = {n: len(C.git(repo, "log", "--diff-filter=A", "--format=%H", "--", f"analytical-cubit/records/calls-v0p{n}.md").split()) for n in nums}
+    return sum(v == 1 for v in adds.values()), len(adds), len([n for n in nums if n >= C.FROM])
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--self-test"]:
         b1, n1 = e1(edge=1e-6, other=(1.0000001e-6,))     # planted false reason: "1e-6 and 1.0000001e-6 always agree"
@@ -213,7 +264,9 @@ if __name__ == "__main__":
         f10, _, _, _ = e10(extra=[lambda r: dict(kappa_cov=r["D_LD"] <= KS.K * r["kappa"] * KS.EPS * (1 + r["norm"]) / 1e3, rec_cov=KS.judge(r)["rec_cov"], sim_cov=KS.judge(r)["sim_cov"])])   # v0+51 planted: "the κ bound could shrink 1000× and change nothing"
         d15 = e15(seps=("Q",), n=5); (_, fooled, rc17), = e17(both=True)   # planted: "[1] never depends on maxsplit"; "the pair can't be fooled even with both flips"
         ok = ok and f10 > 0 and d15["total"] - d15["same0"] == 0 and fooled and rc17 == 0
-        print(f"EQUIV CHECK SELF-TEST (six planted false reasons must be refuted): {'PASS' if ok else 'FAIL'} · 1e-6 vs 1.0000001e-6 disagree on {b1} of {n1} · in band, inner ≤ 0 on {b6} of {n6} · EPS ×1.001 moves B1 by {r4:.1e} · κ bound ÷1000 flips {f10} flags · with both flips the pair prints PASS {fooled}, exit {rc17}")
+        bad18 = e18(lines=dict(co="with records: alone False · after the records: alone True, first of its turn True · control: alone True, first of its turn True", wi="alone then work True · together False · work first elsewhere False · alone twice True, earliest kept True · later pushes either side False", mw="full (3, True) · cut (2, False) · check exit 1, said FAIL True"))   # planted: one conjunct False
+        ok = ok and bad18["calls_order_L52"][0] < bad18["calls_order_L52"][1]
+        print(f"EQUIV CHECK SELF-TEST (seven planted false reasons must be refuted): {'PASS' if ok else 'FAIL'} · 1e-6 vs 1.0000001e-6 disagree on {b1} of {n1} · in band, inner ≤ 0 on {b6} of {n6} · EPS ×1.001 moves B1 by {r4:.1e} · κ bound ÷1000 flips {f10} flags · with both flips the pair prints PASS {fooled}, exit {rc17} · one conjunct planted False: all-true {bad18['calls_order_L52'][0]} of 5")
         sys.exit(0 if ok else 1)
     rows = []
     b, n = e1(); rows.append(("E1", "drift_screen L23 1e-6 one float either side", b == 0, f"{b} disagreements in {n} comparisons"))
@@ -239,6 +292,11 @@ if __name__ == "__main__":
     k16, s16 = e16(); rows.append(("E16", "machines L28 check() reads only run and cpu", k16 == ["cpu", "run"] and s16 == 0, f"keys read: {k16} · other subscripts of a disagreement: {s16}"))
     E17 = e17(); seen = all(not (p and c == 0) for _, p, c in E17)
     rows.append(("E17", "machines L32 guarded pair, second fault planted", seen and E17[0][1] is False and E17[0][2] == 1, " · ".join(f"{n}: printed PASS {p}, exit {c}" for n, p, c in E17)))
+    # v0+54
+    d = e18(); rows.append(("E18", "self-test conjunctions all True on the passing run (MC/DC)", all(a == b for a, b in d.values()), " · ".join(f"{k} {a} of {b}" for k, (a, b) in d.items())))
+    a, b, pe = e19(); rows.append(("E19", "index substitutes land on values of the same truth", a == b and pe, f"{a} of {b} swaps keep their truth · the two printed control fields equal: {pe}"))
+    k, t, rb, ra = e20(); rows.append(("E20", "test inputs keep their case on the same side", k == t and rb and ra, f"window fixture: {k} of {t} date mutants keep (3 of 3, reached) and (2, cut) · k3 with nn 2 still breaks rule (b): {rb} · k2's rule (a) reads no nn: {ra}"))
+    o, n, u = e21(); rows.append(("E21", "history: each calls file added once, ≥ 2 under the rule", o == n and u >= 2, f"added once: {o} of {n} · under the rule: {u}"))
     for i, what, ok, how in rows: print(f"{i} {'LIT ' if ok else 'DEAD'} {what}: {how}")
     print(f"EQUIV CHECK: {'PASS' if all(r[2] for r in rows) else 'FAIL'} ({sum(r[2] for r in rows)} of {len(rows)} reasons hold)")
     sys.exit(0 if all(r[2] for r in rows) else 1)

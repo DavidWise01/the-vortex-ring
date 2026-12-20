@@ -18,3 +18,20 @@
 | L184 | `Baseline.add_breaks`: if the untracked lines and the named list agree on every count, adding any line breaks that; via List.count, no Mathlib |
 | L185 | `Baseline.drop_breaks`: dropping one copy of a named line breaks it too |
 | L186 | KnownBad55, "adding one line keeps the counts equal": 2 concrete claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 8f0f63c and pushed alone, [skip ci], at 2026-12-20T00:04:42Z by GitHub's log)
+| # | result | measured |
+|---|---|---|
+| W1 | **held so far** | GitHub's push log: a push to main with `after` = 8f0f63c at 2026-12-20T00:04:42Z, and no later v0+54 commit pushed yet. The work push follows; v0+54b refreshes the record and the rule must still hold |
+| W2 | **held** | v0p53: never the head of a push (902f72f went up inside 430dfff's push) |
+| W3 | **held** | self-test on made-up logs: alone then work → held; together → broke; work first elsewhere → broke (two more cases added after mutation, below) |
+| M1 | **held** | first run: machines 61/77, calls_order 81/98. Three real gaps: calls_order L24 (no log with two pushes in a list, so `[0]` vs `[-1]` invisible); machines L25 (the window self-test read check()'s exit code but not its printed word); machines L37 VISIBLE (4af's loose "PASS (caught)" matched the window line and hid a FAIL, 098) |
+| M2 | **held** | after fixes: machines 65/78, calls_order 93/109; 29 survivors, each backed by E15–E21; `--kinds4` fails on an uncovered survivor (its known-bad) |
+| L184 | **held** | `Baseline.add_breaks`: propext, Quot.sound |
+| L185 | **held** | `Baseline.drop_breaks`, but not as first written: it used core's `List.count_erase_self`, which rests on Classical.choice. Replaced by `Baseline.count_erase_mem`, my own induction (propext only); then propext, Quot.sound |
+| L186 | **held** | KnownBad55: errors 2, by-decide 2 (gate line 2bc) |
+
+**[nobody asked] The first harvest read 0 pushes and its live compare said "matches" (097).** `gh repo view` uses GraphQL, which this environment refuses; the slug came back empty. Fixed: slug from the git remote; an empty read exits 1.
+
+## GATE
+GATE: PASS, 676 lines. Verdicts, as a multiset: +11 −2, each reviewed (CALLS ORDER v0p54, WITNESS ×4, KINDS4 ×4, the equiv self-test with seven planted reasons and the window self-test under their new text; the two old texts gone). Record 359 → 368. Untracked: 3, all named, none new. On the real log: VERDICTS PASS; both flips caught (exit 1); FRAME, UNTRACKED and TABLE self-tests PASS. Whole-log diff against v0+53: every difference is this turn's. 3b: 672 → 678 = Baseline's 4 + 2 that Lean generated from `omega`.

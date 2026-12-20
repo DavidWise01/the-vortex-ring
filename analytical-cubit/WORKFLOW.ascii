@@ -715,3 +715,15 @@ SCOREBOARD v0+53: caught by a control 1 (the shallow guard, on my clone) · caug
            · retracted LIT 0 · broken calls none
 The board cannot see: 8 scripts not yet broken by kind; machines.py's window code is not mutation-tested; the calls rule shows order,
            not content — a call can still be vague enough to be untestable.
+
+v0+54 (2026-12-20) · a third-party witness for the calls · the new code broken by kind · the baseline can't drift
+T415 witness   ~~> calls pushed alone ([skip ci]): GitHub logged 8f0f63c as a push head at 00:04:42Z · v0p53 never was     W1 W2
+T416 empty     ~~> [nobody asked] the first harvest read 0 pushes (GraphQL refused) and --live "matched" an empty record (097)
+T417 kinds     ~~> machines + calls_order, instruction marks: 142/175 first run · 3 real gaps                                M1
+T418 substring ~~> [nobody asked] 4af's "PASS (caught)" matched the window line and hid a FAIL — my v0+52 addition (098)
+T419 reasons   ~~> after fixes 158/187 · 29 survivors backed by E15–E21 · E18 is the MC/DC theorem on live code           M2
+T420 lean      ~~> Baseline: add_breaks, drop_breaks via my own count_erase_mem (core's uses Classical.choice) · KB55 2/2   L184–L186
+SCOREBOARD v0+54: caught by a control 3 (the offline witness check, on the empty read; #print axioms, on count_erase_self;
+           mutation, on 098) · caught by me 1 (reading "0 pushes") · retracted LIT 0 · broken calls none
+The board cannot see: 8 scripts not yet broken by kind; the witness reads GitHub's log, so it is only as good as that log;
+           the work push hasn't happened when the gate runs, so W1 is "so far" until v0+54b.

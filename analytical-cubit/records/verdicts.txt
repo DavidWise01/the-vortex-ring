@@ -242,6 +242,7 @@ SV CALLS ORDER v0p50 :: broke
 SV CALLS ORDER v0p51 :: broke
 SV CALLS ORDER v0p52 :: broke
 SV CALLS ORDER v0p53 :: held
+SV CALLS ORDER v0p54 :: held
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -249,7 +250,7 @@ SV E13 LIT  record facts :: cleared
 SV E17 LIT  machines L32 guarded pair, second fault planted :: PASS PASS PASS PASS
 SV E9 LIT  drift_screen L193/L194 guarded pair :: PASS PASS PASS PASS
 SV EQUIV CHECK :: PASS
-SV EQUIV CHECK SELF-TEST (six planted false reasons must be refuted) :: PASS PASS
+SV EQUIV CHECK SELF-TEST (seven planted false reasons must be refuted) :: PASS PASS
 SV EXIT PATH every reached sys.exit :: CAUGHT
 SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
@@ -270,6 +271,10 @@ SV KINDS3 ci_watch.py :: caught
 SV KINDS3 kappa_sweep.py :: caught
 SV KINDS3 machines.py :: caught
 SV KINDS3 mode_policy.py :: caught
+SV KINDS4 :: PASS
+SV KINDS4 SELF-TEST (an uncovered survivor is a gap and a covered one is not) :: PASS
+SV KINDS4 calls_order.py :: caught
+SV KINDS4 machines.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV KNOWN-BAD STEPS SELF-TEST (planted flip, missing line, the named exception) :: PASS caught
 SV LABELS :: PASS
@@ -307,7 +312,11 @@ SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
 SV VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two :: cleared held cleared PASS
 SV VERDICT LINES (no frame checked) :: PASS
-SV WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check) :: PASS caught
+SV WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check) :: PASS caught FAIL
+SV WITNESS :: PASS
+SV WITNESS SELF-TEST (made-up logs :: PASS kept
+SV WITNESS v0p53 :: broke
+SV WITNESS v0p54 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

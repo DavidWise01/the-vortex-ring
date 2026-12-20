@@ -1,0 +1,26 @@
+{
+ "about": "GitHub's push activity for each calls file under the witness rule (v0+54); harvested by calls_order.py --witness",
+ "files": {
+  "v0p53": {
+   "first_commit": "902f72f8738291a28949878ea38fb9fb30c2345b",
+   "held": false,
+   "alone_push": null,
+   "later_pushes": [
+    "2026-12-19T23:37:14Z",
+    "2026-12-20T00:00:34Z",
+    "2026-12-20T00:04:42Z"
+   ]
+  },
+  "v0p54": {
+   "first_commit": "8f0f63c41beeccfee6f5c2c1d8d7c4ff2d013d02",
+   "held": true,
+   "alone_push": {
+    "after": "8f0f63c41beeccfee6f5c2c1d8d7c4ff2d013d02",
+    "ref": "refs/heads/main",
+    "timestamp": "2026-12-20T00:04:42Z"
+   },
+   "later_pushes": []
+  }
+ },
+ "pushes_read": 152
+}

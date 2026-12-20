@@ -1722,3 +1722,47 @@ theorem example_reaches : (5 ∈ [9, 7, 5, 3].take 4) ∧ (3 ∈ [9, 7, 5, 3].ta
 
 end Window
 
+
+/-! v0+54 · why the baseline cannot drift: the untracked PASS lines must equal records/untracked-verdicts.txt as a multiset (check_clean exit 3). Adding a line, or dropping a named one, breaks the counts. -/
+namespace Baseline
+
+/-- the untracked lines u and the named list n agree on every count; then adding any line breaks that -/
+theorem add_breaks {α : Type} [BEq α] [LawfulBEq α] (u n : List α) (h : ∀ x, u.count x = n.count x) (y : α) :
+    ¬ (∀ x, (y :: u).count x = n.count x) := by
+  intro h2
+  have a := h2 y
+  rw [List.count_cons_self, h y] at a
+  omega
+
+/-- erasing a member lowers its count by one (core's count_erase_self uses Classical.choice, so this is proved here by induction) -/
+theorem count_erase_mem {α : Type} [BEq α] [LawfulBEq α] (y : α) :
+    ∀ n : List α, y ∈ n → (n.erase y).count y + 1 = n.count y := by
+  intro n
+  induction n with
+  | nil => intro hy; exact absurd hy List.not_mem_nil
+  | cons b t ih =>
+    intro hy
+    rw [List.erase_cons, List.count_cons]
+    by_cases hb : (b == y) = true
+    · rw [ite_eq_left hb, ite_eq_left hb]
+    · rw [ite_eq_right hb, ite_eq_right hb, List.count_cons, ite_eq_right hb]
+      have ht : y ∈ t := by
+        cases List.mem_cons.mp hy with
+        | inl e => exact absurd (e ▸ beq_self_eq_true y) hb
+        | inr m => exact m
+      have := ih ht
+      omega
+
+/-- and dropping one copy of a named line breaks it too -/
+theorem drop_breaks {α : Type} [BEq α] [LawfulBEq α] (u n : List α) (h : ∀ x, u.count x = n.count x) (y : α) (hy : y ∈ n) :
+    ¬ (∀ x, u.count x = (n.erase y).count x) := by
+  intro h2
+  have a := h2 y
+  have e := count_erase_mem y n hy
+  rw [h y] at a
+  omega
+
+/-- control: order doesn't matter, the same lines in another order agree on every count -/
+theorem order_free : ∀ x ∈ [1, 2, 3], [1, 2, 2].count x = [2, 1, 2].count x := by decide
+
+end Baseline

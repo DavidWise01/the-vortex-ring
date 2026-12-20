@@ -534,6 +534,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+51: the four kinds on ci_watch, machines, mode_policy, kappa_sweep, marked by executed instruction from the first run; first_run and after_fix, built once"
+  },
+  {
+   "file": "mutants-v0p54-kinds\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+54: the four kinds on machines (with its window code) and calls_order, marked by executed instruction; first_run and after_fix, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"
