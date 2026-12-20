@@ -35,3 +35,5 @@
 
 ## GATE
 GATE: PASS, 676 lines. Verdicts, as a multiset: +11 −2, each reviewed (CALLS ORDER v0p54, WITNESS ×4, KINDS4 ×4, the equiv self-test with seven planted reasons and the window self-test under their new text; the two old texts gone). Record 359 → 368. Untracked: 3, all named, none new. On the real log: VERDICTS PASS; both flips caught (exit 1); FRAME, UNTRACKED and TABLE self-tests PASS. Whole-log diff against v0+53: every difference is this turn's. 3b: 672 → 678 = Baseline's 4 + 2 that Lean generated from `omega`.
+
+**[nobody asked] CI never ran on the work commit (099).** ed9a65b's message quoted the skip marker while describing the calls push, and GitHub matches it anywhere in the message. A follow-up commit carries the refreshed witness record (GitHub's log after the work push: the calls at 00:04:42Z, the work at 00:32:43Z, nothing of this turn in between, **W1 held for good**) so CI runs on everything.
