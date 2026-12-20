@@ -798,3 +798,5 @@ SCOREBOARD v0+57: caught by a control 3 (the CI replay, on C2; the units and --e
            · retracted LIT 0 · broken calls C1, C2, K1
 The board cannot see: CI's output check reads only what each command prints, not its children's output; R5 ("a self-test's
            own fixture") is still a class I chose, not a proof; machines' v0+54 outcomes predate its line 11.
+T463 ci        ~~> run 50663356765 on 8e70c8c · two Intel Xeons · GATE PASS · VERDICTS 405 · CI EXPECT PASS and its known-bad PASS
+T464 harvests  ~~> unrun PASS · witness v0p57 held (164 pushes) · ci_watch PASS · machines 78 of 78 runs, 0 disagreements
