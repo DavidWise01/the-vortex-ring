@@ -822,3 +822,5 @@ SCOREBOARD v0+58: caught by a control 3 (the measurement, on F1; the measurement
            · retracted LIT 0 · broken calls F1
 The board cannot see: 4 failure-text survivors wait for a named list of 5 or more lines; "still trips" compares each case's
            exit and expected output, not which row it trips on; one mutant is killed only in a run the gate doesn't repeat.
+T479 CI        ~~> run 50686424790 on 87ee7ad: gate (A) AMD EPYC 9V74 and gate (B) XEON PLATINUM 8573C passed · CI EXPECT
+           ~~> PASS with the self-tests' new words · harvests: unrun PASS, witness v0p58 held (live 167), machines 80 of 80
