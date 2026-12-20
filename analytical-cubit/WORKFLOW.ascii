@@ -764,3 +764,6 @@ SCOREBOARD v0+56: caught by a control 4 (score --equiv on my calls S2/S3; the mu
 The board cannot see: 6 check_clean open gaps (named, not fixed); 37 of known_bad_steps' 47 mutants never run; CI checks
            its check_clean commands by exit code only, so a wrong diagnostic still passes; R5 ("a self-test's own fixture")
            is a class I chose, not a proof.
+T444 ci        ~~> CI run 50643347769 on 36c8a9f: GATE: FAIL on both jobs · E26 printed "cpu names 7" there, 8 here; 4bg pins it (105)
+           ~~> fixed: the record's names only; 4bg repinned; its tracked verdicts unchanged
+SCOREBOARD v0+56 (amended): caught by a control 5 (+ CI's second machine, on my machine-dependent pin)

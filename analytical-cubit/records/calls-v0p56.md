@@ -40,3 +40,6 @@
 
 ## GATE
 GATE: PASS, 765 lines. Verdicts, as a multiset: +13 −2, each reviewed. Added: CALLS ORDER v0p56, WITNESS v0p56, MARKER 5950037, CI NET, EQUIVALENTS, KINDS6 ×5, SCORE SELF-TEST, and the kernel-spreads and shorter self-tests under their new text. Removed: those two lines' old text. The SCORE SELF-TEST's verdict words read "PASS FAIL FAIL" because its detail quotes the split's two classifications. It passes, and the words are tracked. Record 385 → 396. Untracked: 3, all named, none new. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS. Whole-log diff against v0+55: every difference is this turn's. 3b: 682 → 695, all 13 new constants in Centring: my 4, 6 equation lemmas for `num` and `dev`, 2 private match equations, 1 proof aux.
+
+## v0+56 · CI on the work commit
+Run 50643347769 on 36c8a9f: **GATE: FAIL on both jobs** (Intel and AMD). The whole log matched the local one except E26's "cpu names 8" here vs "7" there: E26 counted this machine's own CPU name, and CI's machines are already on record. Gate line 4bg pins that line exactly (105). Fix: E26 counts the record's names only; 4bg repinned; its tracked verdict lines are unchanged (checked against the local log). The fix is its own commit, and it gets its own CI run.

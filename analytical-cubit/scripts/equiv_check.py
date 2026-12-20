@@ -263,9 +263,9 @@ def e26():
     C = calls_of(["kernel_spreads.py", "kernel_variants.py"]); many = sum(len(a) > 1 for _, a in C); mode = sum(any(x in ("--compare", "--write") for x in a) for _, a in C)
     sp = json.load(open(os.path.join(ROOT, "records", "results-v0p21b.json")))["spread"]; odd = sum(len(v) % 2 for v in sp.values())
     names = set(_re.findall(r'"cpu": "([^"]*)"', open(os.path.join(ROOT, "records", "machines.json")).read()))
-    try: names |= {l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")}
-    except OSError: pass
-    colon = sum(":" in n for n in names)
+    try: here = {l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")}
+    except OSError: here = set()
+    colon = sum(":" in n for n in names | here)   # v0+56b: this machine's name is checked but not counted in the printed number (CI's is already on record, so the count moved by machine)
     t = ast.parse(open(os.path.join(ROOT, "tests", "kernel_probe.py")).read())
     loops = [n for n in ast.walk(t) if isinstance(n, (ast.For, ast.comprehension))]
     def lit(x):
