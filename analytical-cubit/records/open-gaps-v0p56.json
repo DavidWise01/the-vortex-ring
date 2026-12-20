@@ -1,0 +1,41 @@
+{
+ "about": "check_clean survivors of the gate AND of CI's own commands, with no class: real gaps, named, not fixed in v0+56",
+ "open": [
+  {
+   "line": 199,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "code": "if body and body[-1] in (\"GATE: PASS\", \"GATE: FAIL\"): body = body[:-1]"
+  },
+  {
+   "line": 206,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "code": "if not m or \"cpu=\" in m.group(1): continue"
+  },
+  {
+   "line": 214,
+   "change": "3 \u2192 2",
+   "kind": "constant",
+   "code": "sv = [\"   \" + w[3:].replace(\" :: \", \": \", 1) for w in rows if w.startswith(\"SV \")]"
+  },
+  {
+   "line": 214,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "code": "sv = [\"   \" + w[3:].replace(\" :: \", \": \", 1) for w in rows if w.startswith(\"SV \")]"
+  },
+  {
+   "line": 214,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "code": "sv = [\"   \" + w[3:].replace(\" :: \", \": \", 1) for w in rows if w.startswith(\"SV \")]"
+  },
+  {
+   "line": 215,
+   "change": "3 \u2192 2",
+   "kind": "constant",
+   "code": "tb = [\"   {}  {}  1x {}  16x {}\".format(*w[3:].replace(\" :: \", \" \").split()) for w in rows if w.startswith(\"TB \")]   # v0+53"
+  }
+ ]
+}

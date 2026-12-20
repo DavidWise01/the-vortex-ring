@@ -5,9 +5,11 @@ they measure), so the second way is a second CPU: the gate prints their operands
   kernel_spreads.py                      print "KERNEL SPREADS cpu=… S2=… S3=…" from records/results-v0p21b.json (gate line 4ao)
   kernel_spreads.py --compare LOG LOG    write records/kernel-spreads-v0p35.json
   kernel_spreads.py --self-test          a planted 2% change must not clear; identical values must"""
-import json, os, re, sys, platform
+import json, math, os, re, sys, platform
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records")
-BAR = {"S2": 3.2196e-14, "S3": 1.6267e-12}   # the binding bars from the drift screen (drift-inputs-v0p35.json)
+# v0+56: the bars are read from the record, not typed. They were typed as 3.2196e-14 and 1.6267e-12; the record's S3 bar is 1.6269208…e-12
+# (a transcription slip since v0+35, found by v0+56's mutation pass; it moved the 1% line by 0.01%, no verdict changed). Graveyard 102.
+BAR = {r["tag"]: r["bar"] for r in json.load(open(os.path.join(REC, "drift-inputs-v0p35.json")))["rows"] if r["scorer"] == "run_calls_v21b" and r["tag"] in ("S2", "S3")}
 def operands(sp):
     s1 = sp["-16000"]["25.75"]; others = [sp["-16000"][f] for f in ("12.0", "20.0", "26.0")]
     m = lambda E: sorted(sp[E].values())[len(sp[E]) // 2] if len(sp[E]) % 2 else sum(sorted(sp[E].values())[len(sp[E]) // 2 - 1:len(sp[E]) // 2 + 1]) / 2
@@ -28,7 +30,13 @@ if __name__ == "__main__":
     if a[:1] == ["--self-test"]:
         x = {"S2": [1e-15, 2e-14], "S3": [1e-13, 2e-13]}; y = {"S2": [1e-15, 2e-14 + 0.02 * BAR["S2"]], "S3": [1e-13, 2e-13]}
         ok = compare(x, x)["S2"]["cleared"] and not compare(x, y)["S2"]["cleared"]
-        print("KERNEL SPREADS SELF-TEST (2% change not cleared, identical cleared):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        # v0+56: the 1% line itself, from both sides — a change of exactly 1% of the bar is not cleared (strict <), one float below it is
+        z = {"S2": [0.0], "S3": [0.0]}; at = 0.01 * BAR["S2"]; below = math.nextafter(at, 0.0)
+        edge = not compare(z, {"S2": [at], "S3": [0.0]})["S2"]["cleared"] and compare(z, {"S2": [below], "S3": [0.0]})["S2"]["cleared"]
+        bars = sorted(BAR) == ["S2", "S3"] and all(v > 0 for v in BAR.values())
+        c = cpu(); name = bool(c) and not c.startswith("model name") and c == c.strip()   # v0+56: split(":", 1)[0] printed "model name" as the cpu and passed
+        ok = ok and edge and bars and name
+        print("KERNEL SPREADS SELF-TEST (2% change not cleared, identical cleared, exactly 1% not cleared, one float under 1% cleared, both bars read, a cpu name not its label):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--compare"]:
         got = []
         for f in a[1:3]:

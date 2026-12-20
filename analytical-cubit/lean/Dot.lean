@@ -1789,3 +1789,38 @@ theorem the_098_shape :
     ([7, 7].all (· == 7) = true ∧ ([5, 7, 7]).all (· == 7) = false) := by decide
 
 end Substr
+
+/-! v0+56 · one-sided centring: why blind_sweep's fit_p centring mutants are equivalent. If Σ(a − m) = 0, then Σ(a − m)(b − c) is the same for every c. -/
+namespace Centring
+
+/-- Σ (a − m) over the pairs -/
+def dev (m : Int) : List (Int × Int) → Int
+  | [] => 0
+  | p :: t => (p.1 - m) + dev m t
+
+/-- the slope's numerator with the second column centred at c: Σ (a − m)(b − c) -/
+def num (m c : Int) : List (Int × Int) → Int
+  | [] => 0
+  | p :: t => (p.1 - m) * (p.2 - c) + num m c t
+
+/-- the numerator splits: Σ (a − m)(b − c) = Σ (a − m)·b − c · Σ (a − m) -/
+theorem num_split (m c : Int) : ∀ L : List (Int × Int), num m c L = num m 0 L - c * dev m L := by
+  intro L
+  induction L with
+  | nil => simp [num, dev]
+  | cons p t ih =>
+    simp only [num, dev, ih, Int.sub_zero]
+    rw [Int.mul_sub, Int.mul_add, Int.mul_comm (p.1 - m) c]
+    omega
+
+/-- one-sided centring: if Σ (a − m) = 0, the centring constant c of the other column changes nothing -/
+theorem numerator_indep (m c c' : Int) (L : List (Int × Int)) (h : dev m L = 0) : num m c L = num m c' L := by
+  rw [num_split m c L, num_split m c' L, h, Int.mul_zero, Int.mul_zero]
+
+/-- control: without Σ (a − m) = 0 the constant does matter. Pairs (1,5),(3,7), m = 0: Σ a = 4 ≠ 0 -/
+theorem depends_without : num 0 0 [(1, 5), (3, 7)] ≠ num 0 1 [(1, 5), (3, 7)] := by decide
+
+/-- and with it: m = 2 centres the first column of the same pairs, and c is free -/
+theorem free_with : num 2 0 [(1, 5), (3, 7)] = num 2 1000 [(1, 5), (3, 7)] := by decide
+
+end Centring

@@ -740,3 +740,27 @@ T428 lean      ~~> Substr: any-line checks never fail by adding lines; every-lin
 SCOREBOARD v0+55: caught by a control 3 (E24 on my own reason; the picture's measured crack; KINDS5's known-bad) · caught by me 0
            · retracted LIT 0 · broken calls K1
 The board cannot see: 4 older scripts not yet broken by kind (known_bad_steps ~5 h); the unrun rule is only as current as its last harvest.
+
+v0+56 (2026-12-20) · the mutation score, the standard way · three older scripts finished · one-sided centring, proved
+T429 calls     ~~> calls-v0p56.md committed alone (5950037), pushed alone [skip ci] · GitHub logged it 12:36:43Z · witness v0p56 held
+T430 score     ~~> score.py: killed ÷ (total − equivalent) per script, from each latest record · 13 of 306 survivors equivalent   S1
+T431 equiv     ~~> every equivalent tag gets a kill attempt: E1x exact per binade, E15 brute, E16 AST, E22 + Lean, E25, E6, EQ-slice
+T432 refuted   ~~> E1 and E6, called data-equivalent, are equivalent (S2 broke; S3 1 of 3) ~~> 101                                 S2 S3
+T433 known-bad ~~> three real data survivors tagged equivalent on purpose: E3 (k = 100, t1 ≈ 4.9e-314 s), E10, the split · 3/3 refuted
+T434 raise     ~~> removing equivalents raises blind_sweep most: +4.0 points                                                        S4
+T435 kernels   ~~> kernel_spreads 9/40 → 28/33 · kernel_variants 6/18 → 9/18 · every survivor E14 or E26                             K1 broke
+T436 typed bar ~~> [nobody asked] kernel_spreads' S3 bar typed 1.6267e-12; the record says 1.6269e-12 ~~> read from the record (102)
+T437 clean     ~~> check_clean 225/331 → 288/438 · unknown modes exit 2 · 8 leaf faults and every tolerance class planted
+T438 ci net    ~~> check_clean's 150 gate survivors through CI's 15 commands: 39 caught there · 6 open gaps, named and pinned
+T439 sample    ~~> known_bad_steps: 10 of 47, seed 56 (a sample) · 5 land in code under test, 4 caught · Wilson 38–96%              K2 broke
+T440 e26       ~~> [nobody asked] E26 printed DEAD on its first run: -4000.0 is not an ast.Constant ~~> literal_eval (103)
+T441 comment   ~~> [nobody asked] my own mid-line comment switched off the record update for 3 runs ~~> moved, counts restored (104)
+T442 lean      ~~> Centring.num_split, numerator_indep (propext, Quot.sound) · depends_without, free_with · KB57 2/2           L190–L192
+T443 page      ~~> [nobody asked] the ocho passed all 12 static gates with its grid broken (one extra </div>); the screenshot caught it
+SCOREBOARD v0+56: caught by a control 4 (score --equiv on my calls S2/S3; the mutation run on the typed bar; E26 on its own
+           literal test; the picture's measured boxes) · caught by me 4 (the E3 known-bad's first k, 1e300, that no caller uses;
+           the page's tautological split check; the stale executed count, 104; the broken grid in the screenshot)
+           · retracted LIT 0 · broken calls S2, S3 (1 of 3), K1, K2
+The board cannot see: 6 check_clean open gaps (named, not fixed); 37 of known_bad_steps' 47 mutants never run; CI checks
+           its check_clean commands by exit code only, so a wrong diagnostic still passes; R5 ("a self-test's own fixture")
+           is a class I chose, not a proof.

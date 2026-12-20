@@ -11,7 +11,7 @@ output is diffed against an unmutated baseline.
   mutate_gate.py             print (gate line 4ax)
   mutate_gate.py --self-test KB: a toy script + a toy gate line: a flipped comparison on the path the line greps is CAUGHT; one in a
                              function nobody calls is SILENT"""
-import ast, collections, os, re, sys, json, shutil, subprocess, tempfile, time
+import ast, random, collections, os, re, sys, json, shutil, subprocess, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REPO = os.path.dirname(ROOT); OUT = os.path.join(ROOT, "records", "mutants-v0p44.json")
 RULE2 = os.environ.get("MUT_RULE2") == "1"
 FLIP = {ast.Lt: ast.GtE, ast.LtE: ast.Gt, ast.Gt: ast.LtE, ast.GtE: ast.Lt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
@@ -433,23 +433,27 @@ def build_full(s):
 OUT11 = os.path.join(ROOT, "records", "mutants-v0p51-kinds.json")
 OUT12 = os.path.join(ROOT, "records", "mutants-v0p54-kinds.json")   # v0+54: machines (with its window code) and calls_order, same rule, a record of their own
 OUT13 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")   # v0+55: blind_sweep, jump_sim, sign_modes, ldx_sweep
-KOUT = OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+OUT14 = os.path.join(ROOT, "records", "mutants-v0p56-kinds.json")   # v0+56: check_clean, kernel_spreads, kernel_variants, and a sample of known_bad_steps
+KOUT = OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+SAMPLE = (int(sys.argv[sys.argv.index("--sample") + 1]), int(sys.argv[sys.argv.index("--sample") + 2])) if "--sample" in sys.argv else None   # v0+56: (n, seed): run only a seeded random n of the mutants; the rest are recorded as not run
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
     path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
     ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
     for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
     executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}) if os.path.exists(tf) else set(); static = spans(src, static_positions(src, path))
-    st = self_test_range(src); rows = []
-    for m in kind_mutants(src) + float_mutants(src):
+    st = self_test_range(src); rows = []; allm = kind_mutants(src) + float_mutants(src)
+    chosen = set(random.Random(SAMPLE[1]).sample(range(len(allm)), SAMPLE[0])) if SAMPLE else None
+    for idx, m in enumerate(allm):
         mt = apply_kind(src, m)
         try: ast.parse(mt)
         except SyntaxError: rows.append(dict(kind=m[3], line=m[4], change=m[5], outcome="NOT VALID", mark="-")); continue
         mark = "T" if st and st[0] <= m[4] <= st[1] else (ins_mark(m[6], static, executed) or "N")
+        if chosen is not None and idx not in chosen: rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome="NOT RUN (sample)")); continue
         open(path, "w").write(mt); mut = run_lines(dst, lines); open(path, "w").write(src)
         rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut)))
     rec = json.load(open(KOUT)) if os.path.exists(KOUT) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
-    e = rec["scripts"].setdefault(s, {}); e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))
+    e = rec["scripts"].setdefault(s, {}); e.update(sample_meta=dict(n=SAMPLE[0], seed=SAMPLE[1], of=len(allm))) if SAMPLE else None; e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))   # v0+56: sample_meta was e["sample"], the key the sample's own rows use, which overwrote it. (This comment first sat mid-line and commented out this update for three runs: tombstone 104.)
     e[tag] = rows; json.dump(rec, open(KOUT, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
     c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
     print(s, tag, f"executed {len(executed)}/{len(static)}", "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
@@ -477,6 +481,41 @@ def check55(s, r):
             "jump_sim.py": {21: "E24", 22: "E24", 31: "E24", 67: "E24", 68: "E24", 36: "E23", 44: "E23"},
             "sign_modes.py": {11: "E14", 16: "E24", 57: "E24", 26: "E23", 31: "E23"},
             "ldx_sweep.py": {19: "E25", 20: "E25", 24: "E23", 34: "E23"}}.get(s, {}).get(L)
+def check56(s, r):
+    """which measured reason backs a v0+56 survivor; None = an open gap (check_clean's are named in records/open-gaps-v0p56.json)"""
+    L = r["line"]
+    if s == "kernel_spreads.py": return {15: "E26", 20: "E26", 30: "E26", 40: "E26"}.get(L)
+    if s == "kernel_variants.py": return {11: "E14", 19: "E26", 26: "E26", 33: "E26"}.get(L)
+    if s == "check_clean.py": return cc_class(r)
+    return None
+_CC = {}
+def cc_class(r):
+    """check_clean's survivors of the gate: caught by CI's own commands (records/ci-net-v0p56.json), or one of five classes read off the source
+    and the callers (check.sh and the workflow), or None"""
+    if not _CC:
+        net = json.load(open(os.path.join(ROOT, "records", "ci-net-v0p56.json"))); _CC["net"] = {(x["line"], x["change"], i): x["caught_by"] for i, x in enumerate(net["rows"])}
+        _CC["rows"] = net["rows"]; _CC["src"] = open(os.path.join(ROOT, "scripts", "check_clean.py")).read().split("\n")
+        callers = open(os.path.join(ROOT, "scripts", "check.sh")).read() + open(os.path.join(ROOT, "..", ".github", "workflows", "analytical-cubit-gate.yml")).read()
+        _CC["calls"] = re.findall(r"check_clean\.py (--[a-z0-9-]+)([^\n;|)]*)", callers)
+    src = _CC["src"]; L = r["line"]; line = src[L - 1]
+    hit = [x for x in _CC["rows"] if x["line"] == L and x["change"] == r["change"] and x["kind"] == r["kind"]]
+    if hit and all(x["caught_by"] for x in hit): return "CI"
+    mode = None
+    for k in range(L - 1, -1, -1):
+        t = src[k]
+        if t.startswith("def ") or t.startswith("rc = check()"): break
+        m = re.match(r'if len\(sys\.argv\) > \d and sys\.argv\[1\] == "(--[a-z0-9-]+)"', t)
+        if m: mode = m.group(1); break
+    used = {f for f, _ in _CC["calls"]}; header = mode is not None and re.match(r"if len\(sys\.argv\)", line)
+    if "sys.argv[2:3]" in line and r["change"] == "3 → 4": return "EQ-slice"            # [2:3] and [2:4] are empty together
+    if mode and mode not in used: return "R1-no-caller"
+    if header and r["change"] == "2 → 1" and all(a.strip() for f, a in _CC["calls"] if f == mode): return "R2-path-always-given"
+    if mode and "self-test" in mode and not header: return "R5-fixture"
+    if "print(" in line and ("FAIL" in line or line.strip().startswith("[print(")): return "R3-failure-text"
+    prec = json.load(open(os.path.join(ROOT, "records", "precision.json")))
+    if line.startswith("RTOL = ") and "rules" in prec: return "R6-precision-file"                                   # RTOL is the fallback when precision.json is missing
+    if 'PREC.get("zero", 0)' in line and r["kind"] == "constant" and "zero" in prec: return "R6-precision-file"    # the default is never taken: the file declares zero
+    return None
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -539,6 +578,25 @@ if __name__ == "__main__":
     if "--self-test-kinds5" in sys.argv:   # v0+55 KB: a survivor at a line no rule covers is a real gap; one that is covered is not
         ok = check55("jump_sim.py", dict(line=30)) is None and check55("ldx_sweep.py", dict(line=19)) == "E25" and check55("blind_sweep.py", dict(line=64)) is None
         print("KINDS5 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--self-test-kinds6" in sys.argv:   # v0+56 KB: an unclassified check_clean survivor is an open gap; a CI-caught one is not; a kernel survivor at an uncovered line is a gap
+        rows = json.load(open(os.path.join(ROOT, "records", "ci-net-v0p56.json")))["rows"]; sig = lambda x: (x["line"], x["change"], x["kind"])
+        caught = next(x for x in rows if all(y["caught_by"] for y in rows if sig(y) == sig(x)))
+        wl = 1 + open(os.path.join(ROOT, "scripts", "check_clean.py")).read().split("\n").index('    return abs(a - b) <= t.get("abs", 0) + t.get("rel", 0) * max(abs(a), abs(b))')
+        ok = check56("kernel_spreads.py", dict(line=13)) is None and check56("kernel_variants.py", dict(line=19)) == "E26" and cc_class(dict(line=caught["line"], change=caught["change"], kind=caught["kind"])) == "CI" \
+             and cc_class(dict(line=wl, change="* → /", kind="arithmetic")) is None   # planted: a survivor in within()'s arithmetic, which no class may cover
+        print("KINDS6 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds6" in sys.argv:   # v0+56: gate line 4bs prints check_clean, kernel_spreads, kernel_variants and what backs each survivor; check_clean's open gaps must equal the named list
+        R = json.load(open(OUT14))["scripts"]; bad = 0; opened = []
+        for s in ("check_clean.py", "kernel_spreads.py", "kernel_variants.py"):
+            v = R[s]; f, a = [r for r in v["first_run"] if r["mark"] == "code"], [r for r in v["after_fix"] if r["mark"] == "code"]
+            sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check56(s, r) for r in sv)
+            if s == "check_clean.py": opened = [dict(line=r["line"], change=r["change"], kind=r["kind"], code=r["code"]) for r in sv if check56(s, r) is None]
+            else: bad += ch.get(None, 0)
+            print(f"KINDS6 {s}: executed {v['executed']}/{v['static']} instructions · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in f)}/{len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{'OPEN' if k is None else k} {n}" for k, n in sorted(ch.items(), key=str)) or "none"))
+        named = json.load(open(os.path.join(ROOT, "records", "open-gaps-v0p56.json")))["open"] if os.path.exists(os.path.join(ROOT, "records", "open-gaps-v0p56.json")) else None
+        if "--write-open" in sys.argv: json.dump(dict(about="check_clean survivors of the gate AND of CI's own commands, with no class: real gaps, named, not fixed in v0+56", open=opened), open(os.path.join(ROOT, "records", "open-gaps-v0p56.json"), "w"), indent=1); named = opened
+        same = named == opened
+        print(f"KINDS6: {'PASS' if bad == 0 and same else 'FAIL'} ({bad} kernel survivors without a check · check_clean open gaps {len(opened)}, every one named in records/open-gaps-v0p56.json: {same})"); sys.exit(0 if bad == 0 and same else 1)
     if "--kinds5" in sys.argv:   # v0+55: gate line 4br prints blind_sweep, jump_sim, sign_modes, ldx_sweep, and the check backing each survivor; a survivor with none fails
         R = json.load(open(OUT13))["scripts"]; bad = 0
         for s, v in sorted(R.items()):

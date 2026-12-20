@@ -20,3 +20,23 @@
 | L190 | `Centring.numerator_indep`: over integer pairs, if Σ(aᵢ − m) = 0 then Σ(aᵢ − m)(bᵢ − c) is the same for every c; by induction, no Mathlib, propext and Quot.sound at most |
 | L191 | control: without Σ(aᵢ − m) = 0, the numerator does depend on c (a concrete case by decide) |
 | L192 | KnownBad57, "the centring constant c changes the numerator": 2 concrete claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 5950037 and pushed alone; GitHub's log: 2026-12-20T12:36:43Z)
+| # | result | measured |
+|---|---|---|
+| S1 | **held** | 13 of 306 survivors are truly equivalent (4.2%), each with a kill attempt that failed (`score.py --equiv`) |
+| S2 | **broke** | no input kills variant_verdict's floor mutant. The `min` runs only over out-of-band variants (`if not (s1/10 <= o <= s1*10)`), where the distance is already positive. 40,000 random and edge-value cases (±0, subnormal, ±inf, NaN) and Lean `Floor.floor_never_binds` agree. My third flag above was wrong: I misread the generator's filter |
+| S3 | **broke** (1 of 3) | E1's 1e-6 edge is equivalent: an exact check of every float spacing from 2^-60 to 2^2 finds no float distance between 1e-6 and its neighbours. E6 is equivalent (S2). Only the `CLEAN: FAIL` split was refuted. The known-bad now plants three survivors that really are data-equivalent: E3 (k = 100 from the ladder, a subnormal run time ≈ 4.94e-314 s, value 1e300: bound 2.71736e-22 vs 2.76677e-22), E10 (K = 9 on a row 9.5× over) and the split (FAIL vs CACHE). All three refuted (101) |
+| S4 | **held** | largest raise: blind_sweep 52.4% → 56.4%, +4.0 points |
+| K1 | **broke** | check_clean's base run is 1.0 s, not over 20 s; kernel_variants' full first run took about 7.7 min, not under 5 |
+| K2 | **broke** | of the 10 sampled (seed 56), only 5 landed in code under test, and 4 of those were caught. The other 5 are in the self-test block (3 caught). Rate 4/5, Wilson 95% 38–96%: **a sample of 10 of 47, not a score** |
+| L190 | **held** | `Centring.num_split` (induction) and `Centring.numerator_indep`: propext and Quot.sound only |
+| L191 | **held** | `Centring.depends_without` (m = 0 on (1,5),(3,7): the numerator moves with c) and `free_with` (m = 2): no axioms |
+| L192 | **held** | KnownBad57: errors 2, by-decide 2 (gate line 2be) |
+
+**Rec 2's three scripts, finished.** kernel_spreads 9/40 → 28/33: its printed operands were unpinned (15 median mutants passed) and its bars were typed by hand. The S3 bar was 1.6267e-12 against the record's 1.6269208e-12, since v0+35 (102). The script now reads the bars from the record. kernel_variants 6/18 → 9/18: the printed bar is pinned. check_clean 225/331 → 288/438: a mode no block claims now exits 2 instead of running a silent full check; the three log self-tests fail when a given log path is ignored; the shorter self-test plants eight leaf faults and moves a value inside and outside every tolerance class. Its 150 gate survivors were replayed through CI's own 15 check_clean commands (`tests/ci_net_v0p56.py`), and 40 die there. Every survivor is now backed: CI, EQ-slice (equivalent), R1 no caller, R2 path always given, R3 failure text only, R5 a self-test's own fixture, R6 precision.json facts. That leaves **6 open gaps, named in records/open-gaps-v0p56.json and pinned**.
+
+**[nobody asked] four of my own slips this turn:** E26's literal test said -4000.0 wasn't a constant (103); my mid-line comment switched off the record update for three runs (104); the page passed all 12 static gates with its grid broken (one extra closing tag, caught in the screenshot); the page's first split check compared a value with itself.
+
+## GATE
+GATE: PASS, 765 lines. Verdicts, as a multiset: +13 −2, each reviewed. Added: CALLS ORDER v0p56, WITNESS v0p56, MARKER 5950037, CI NET, EQUIVALENTS, KINDS6 ×5, SCORE SELF-TEST, and the kernel-spreads and shorter self-tests under their new text. Removed: those two lines' old text. The SCORE SELF-TEST's verdict words read "PASS FAIL FAIL" because its detail quotes the split's two classifications. It passes, and the words are tracked. Record 385 → 396. Untracked: 3, all named, none new. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS. Whole-log diff against v0+55: every difference is this turn's. 3b: 682 → 695, all 13 new constants in Centring: my 4, 6 equation lemmas for `num` and `dev`, 2 private match equations, 1 proof aux.

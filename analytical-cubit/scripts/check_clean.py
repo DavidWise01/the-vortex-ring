@@ -21,6 +21,9 @@ def close(fname, path, a, b):
     cls, t = tol_for(fname, path)
     if t.get("none"): return True
     if abs(a) < PREC.get("zero", 0) and abs(b) < PREC.get("zero", 0): return True
+    return within(t, a, b)
+def within(t, a, b):
+    """v0+56: a class's arithmetic alone, so the self-test can move a value just inside and just outside every declared tolerance"""
     return abs(a - b) <= t.get("abs", 0) + t.get("rel", 0) * max(abs(a), abs(b))
 def diffs(a, b, fname, path=""):
     """every leaf that differs beyond its declared class (not just the first)"""
@@ -78,7 +81,26 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mu
     load_prec(); a = json.load(open(os.path.join(ROOT, "records", "results-v0.json"))); b = json.loads(json.dumps(a)); b["A5"]["st0"] = b["A5"]["st0"][:-1]
     same = diffs(a, json.loads(json.dumps(a)), "results-v0.json", ""); out = diffs(a, b, "results-v0.json", "")
     ok = same == [] and any("st0" in x and "length" in x for x in out)
-    print("SELF-TEST (a record list loses its last entry):", "PASS (caught)" if ok else f"FAIL (missed: {out[:2]}; self-compare {same[:2]})"); sys.exit(0 if ok else 1)
+    # v0+56: seven planted leaf faults, one at a time, each must come back as exactly one diff naming its own kind (the type branches'
+    # and/or survived the mutation run: nothing ever planted a key on one side, a string, a bool, or a list where a dict was)
+    L = {"x": 1.0, "s": "a", "b": True, "l": [1, 2], "d": {"k": 1}, "z": 1e-11, "y": 1e-11}
+    P = [("x", None, ".x: key only on one side"), ("s", "b", ".s: 'a' vs 'b'"), ("b", False, ".b: True vs False"), ("l", {"0": 1}, ".l: type"),
+         ("d", [1], ".d: type"), ("z", 5.0, ".z: 1e-11 vs 5.0"), ("x", 1.5, ".x: 1.0 vs 1.5 [exact]"), ("x", [1], ".x: type")]
+    leaf = diffs(L, json.loads(json.dumps(L)), "results-v0.json") == []
+    for k, v, want in P:
+        M2 = json.loads(json.dumps(L))
+        if v is None: del M2[k]
+        else: M2[k] = v
+        got = diffs(L, M2, "results-v0.json"); leaf = leaf and len(got) == 1 and (got[0] == want if want.endswith("]") else got[0].startswith(want))
+    leaf = leaf and diffs(L, dict(L, y=2e-11), "results-v0.json") == []   # both under the declared zero (precision.json "zero"): equal
+    # v0+56: every class with digits, at 10.0: a move of half its tolerance is within, twice its tolerance is not
+    cls = {c: t for c, t in PREC["classes"].items() if not t.get("none")}; inout = 0
+    for c, t in cls.items():
+        tol = t.get("abs", 0) + t.get("rel", 0) * 10.0; out_d = 2 * tol / (1 - t.get("rel", 0))   # rel is of the larger value, so the outside move must clear rel·(10 + d) too
+        inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)
+    leaf = leaf and inout == len(cls) and len(cls) >= 6
+    ok = ok and leaf
+    print("SELF-TEST (a record list loses its last entry; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides):", "PASS (caught)" if ok else f"FAIL (missed: {out[:2]}; self-compare {same[:2]}; leaf faults {leaf})"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-fold":
     f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()
     try:
@@ -254,6 +276,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-table":
         t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
         rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode; os.unlink(t.name)
         ok &= rc == want; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
+    ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
     print(f"TABLE SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
     # v0+52: a control that must exit 0 and two known-bads that must exit 3 (a new untracked PASS line; a named line gone). With a path: the real log; without: synthetic.
@@ -271,6 +294,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
         t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
         rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode; os.unlink(t.name)
         ok &= rc == want; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
+    ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
     print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
     # v0+51: known-bads that must exit 2, each naming only its own frame part, around a control that must exit 0.
@@ -295,6 +319,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
         good = r.returncode == want_rc and (named == want_parts.split("|") if want_parts else not named)
         ok &= good; out.append(f"{name}: exit {r.returncode}" + (f" ({', '.join(named)})" if named else "") + ("" if good else " ← WRONG"))
     os.unlink(fx)
+    ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
     print(f"FRAME SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict-flip":   # v0+45: blind spot 2 of v0+44, as a log edit
     import tempfile, re; txt = open(sys.argv[2]).read(); new = re.sub(r"(VARIANT VERDICT S1: .*?→ )cleared", r"\1NOT cleared", txt, count=1)
@@ -307,6 +332,8 @@ if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
     t.write(txt.replace("SCORED LIT", "SCORED DEAD", 1)); t.close()
     rc = subprocess.run([sys.executable, __file__, "--verdicts-lines", t.name], capture_output=True, text=True).returncode   # v0+51: a fixture has no frame; exit 1 exactly = the compare caught it
     print("SELF-TEST (one verdict flipped):", "PASS (caught)" if rc == 1 else f"FAIL (exit {rc})"); sys.exit(0 if rc == 1 else 1)
+if len(sys.argv) > 1 and sys.argv[1:] != ["--advisory"]:   # v0+56: a mode no block above claimed is an error, not a silent full check (a dispatch mutant fell through to exit 0)
+    print(f"CHECK CLEAN: unknown mode {' '.join(sys.argv[1:])}"); sys.exit(2)
 rc = check()
 # v0+17: BLOCKING again. Each number is held to its method's declared precision (records/precision.json); --advisory restores v0+16 behaviour
 if rc and "--advisory" in sys.argv: print("   (advisory run)")

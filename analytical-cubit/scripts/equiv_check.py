@@ -254,6 +254,28 @@ def e21():
     nums = C.calls_numbers(); adds = {n: len(C.git(repo, "log", "--diff-filter=A", "--format=%H", "--", f"analytical-cubit/records/calls-v0p{n}.md").split()) for n in nums}
     return sum(v == 1 for v in adds.values()), len(adds), len([n for n in nums if n >= C.FROM])
 
+# ---- v0+56: E26, the survivors of kernel_spreads and kernel_variants (records/mutants-v0p56-kinds.json, after_fix) ----
+def e26():
+    """kernel scripts: the gate calls each with at most one argument and never --compare or --write (a[:1] vs a[:2], a[:0]); every spread row in
+    results-v0p21b.json has an even count (len % 2 vs len % 1 both take the even-median branch); no cpu name this machine or the record has seen
+    holds a second colon (split maxsplit 1 vs 2); the probe's keys are literals that no environment variable reaches (runs[CORES[0]] vs [1], [-1])"""
+    import ast, re as _re
+    C = calls_of(["kernel_spreads.py", "kernel_variants.py"]); many = sum(len(a) > 1 for _, a in C); mode = sum(any(x in ("--compare", "--write") for x in a) for _, a in C)
+    sp = json.load(open(os.path.join(ROOT, "records", "results-v0p21b.json")))["spread"]; odd = sum(len(v) % 2 for v in sp.values())
+    names = set(_re.findall(r'"cpu": "([^"]*)"', open(os.path.join(ROOT, "records", "machines.json")).read()))
+    try: names |= {l.split(":", 1)[1].strip() for l in open("/proc/cpuinfo") if l.startswith("model name")}
+    except OSError: pass
+    colon = sum(":" in n for n in names)
+    t = ast.parse(open(os.path.join(ROOT, "tests", "kernel_probe.py")).read())
+    loops = [n for n in ast.walk(t) if isinstance(n, (ast.For, ast.comprehension))]
+    def lit(x):
+        try: ast.literal_eval(x); return isinstance(x, ast.Tuple)
+        except ValueError: return False
+    literal = all(lit(n.iter) for n in loops)   # (-4000.0, …) is a tuple of unary minus on constants: literal_eval, not isinstance Constant
+    env = any(isinstance(n, ast.Attribute) and n.attr == "environ" for n in ast.walk(t))
+    import kernel_spreads as KS   # kernel_variants L33: the 1% bar printed at 2 digits is the same for 0.01 one float up or down, for both bars on record
+    flips = sum(f"{c * b:.1e}" != f"{0.01 * b:.1e}" for b in KS.BAR.values() for c in (math.nextafter(0.01, 1), math.nextafter(0.01, 0)))
+    return len(C), many, mode, len(sp), odd, len(names), colon, len(loops), literal, env, flips
 # ---- v0+55: E22–E25, the survivors of blind_sweep, jump_sim, sign_modes, ldx_sweep (records/mutants-v0p55-kinds.json) ----
 K55 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")
 def surv55(s, lines):
@@ -368,6 +390,9 @@ if __name__ == "__main__":
     n, many, b = e23(); rows.append(("E23", "the four scripts' gate calls: one argument at most, never --build", many == 0 and b == 0, f"{n} calls · with more than one argument {many} · with --build {b}"))
     same, nsv, pr, fl, row, need = e24(); rows.append(("E24", "jump_sim and sign_modes record facts", same == nsv and all(pr.values()) and all(fl.values()) and row,
                             f"{same} of {nsv} crossing/ksim mutants recompute the record (need {need:.4g}) · JUMP line: " + ", ".join(f"{k} {v}" for k, v in pr.items()) + " · run(): " + ", ".join(f"{k} {v}" for k, v in fl.items()) + f" · and/or pick the same law row: {row}"))
+    nc, many26, mode26, ns, odd, nn, colon, nl, lit26, env26, fl26 = e26(); rows.append(("E26", "kernel scripts: gate calls, spread counts, cpu names, probe keys, the printed bar",
+        many26 == 0 and mode26 == 0 and odd == 0 and colon == 0 and nn >= 2 and nl >= 2 and lit26 and not env26 and fl26 == 0,
+        f"{nc} calls · more than one argument {many26} · --compare/--write {mode26} · spread rows {ns}, odd counts {odd} · cpu names {nn}, with a colon {colon} · probe loops {nl}, all over literals {lit26}, reads the environment {env26} · 1% bar printed differently one float off {fl26} of 4"))
     bad, nf, empty = e25(); rows.append(("E25", "ldx_sweep: ±1 multiply = divide; defaults never taken", bad == 0 and empty == 0 and nf >= 3, f"x·s ≠ x/s for s = ±1 in {bad} of 100000 · self-test fixtures {nf}, without a numeric row {empty}"))
     for i, what, ok, how in rows: print(f"{i} {'LIT ' if ok else 'DEAD'} {what}: {how}")
     print(f"EQUIV CHECK: {'PASS' if all(r[2] for r in rows) else 'FAIL'} ({sum(r[2] for r in rows)} of {len(rows)} reasons hold)")
