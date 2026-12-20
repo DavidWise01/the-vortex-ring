@@ -776,3 +776,25 @@ T448 acks      ~~> ci_watch: run 50643347769 acknowledged with its reason (105) 
 SCOREBOARD v0+56b: caught by a control 1 (MACHINES CHECK, on 106) · caught by me 1 (the hanging import)
 The board cannot see: machines' v0+54 mutation outcomes predate line 11's new text; the verdict record for 4bg and 4bt was
            spliced from single-line runs, not from a full local gate. CI's full gate on this commit is the check on that.
+
+v0+57 (2026-12-20) · the last six holes · stubborn survivors turned into tests · CI reads output · the split, proved
+T449 calls     ~~> calls-v0p57.md committed alone (1e77db9), pushed alone [skip ci] · GitHub logged it 17:23:09Z · witness held
+T450 holes     ~~> 4 of check_clean's 6 open gaps caught by units in the untracked self-test (gate line 4bk)                  C1 broke
+T451 non-holes ~~> [nobody asked] the other 2 were never holes: EQ-cpu, EQ-tb, each with a kill attempt (108)
+T452 output    ~~> tests/ci_expect_v0p57.py: CI compares every check_clean command's exit code and printed lines · workflow step
+T453 one word  ~~> known-bad: one word changed in one message: 15 exits unchanged, the output check names --report       C3
+T454 replay    ~~> 146 survivors through CI's 15 commands, reading output: 40 by exit code, 40 with output · +0 (107)          C2 broke
+T455 jump_sim  ~~> 19 aimed inputs (exact half, one float under, exact 20×, every rung) · 49/80 → 69/80 · 4 EQ-cross           J1
+T456 kappa     ~~> 8 edge inputs with the constants written out (the old edge used K itself) · 20/41 → 31/41                     J2
+T457 aimed     ~~> 0 survivors left on aimed lines (KINDS7)                                                                    J3
+T458 cost      ~~> jump_sim's run 842 s, over the 10 minutes I called; kappa_sweep 25 s                                       K1 broke
+T459 records   ~~> [nobody asked] equiv_check paired kappa_sweep and jump_sim with v0+51/55 records their new source no longer matches
+           ~~> read the v0+57 record for both (E10 now backs 0 mutants: every one it backed is caught)
+T460 witness   ~~> [nobody asked] 4bn failed until I harvested the push log; I repinned before harvesting
+T461 e10 plant ~~> [nobody asked] score's known-bad planted E10, which v0+57's inputs now kill ~~> E4 (drift_screen EPS) instead
+T462 lean      ~~> Split.first_piece, first_piece_any (propext) · zero_differs, it_cuts · KB58 2/2                        L193–L195
+SCOREBOARD v0+57: caught by a control 3 (the CI replay, on C2; the units and --equiv, on the two non-holes; gate line 4bn, on
+           my pin order) · caught by me 2 (the self-test that used K itself; E10 as a planted tag after it was killed)
+           · retracted LIT 0 · broken calls C1, C2, K1
+The board cannot see: CI's output check reads only what each command prints, not its children's output; R5 ("a self-test's
+           own fixture") is still a class I chose, not a proof; machines' v0+54 outcomes predate its line 11.

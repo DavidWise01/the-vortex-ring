@@ -1824,3 +1824,42 @@ theorem depends_without : num 0 0 [(1, 5), (3, 7)] ≠ num 0 1 [(1, 5), (3, 7)] 
 theorem free_with : num 2 0 [(1, 5), (3, 7)] = num 2 1000 [(1, 5), (3, 7)] := by decide
 
 end Centring
+
+/-! v0+57 · Split: the first piece of a split doesn't depend on maxsplit, once maxsplit ≥ 1 (the fact behind E15) -/
+namespace Split
+
+/-- the first cut at separator `s`: the piece before it and the rest after it; none if `s` never appears -/
+def cut (s : Char) : List Char → Option (List Char × List Char)
+  | [] => none
+  | c :: cs => if c = s then some ([], cs) else
+      match cut s cs with
+      | none => none
+      | some (a, b) => some (c :: a, b)
+
+/-- split at most `n` times at `s`, from the left, like Python's `str.split(s, n)` -/
+def splitN (s : Char) : Nat → List Char → List (List Char)
+  | 0, l => [l]
+  | n + 1, l =>
+      match cut s l with
+      | none => [l]
+      | some (a, b) => a :: splitN s n b
+
+/-- for every n ≥ 1, the first piece is the first piece at n = 1 -/
+theorem first_piece (s : Char) (n : Nat) (l : List Char) :
+    (splitN s (n + 1) l).head? = (splitN s 1 l).head? := by
+  cases h : cut s l with
+  | none => simp only [splitN, h]
+  | some p => obtain ⟨a, b⟩ := p; simp only [splitN, h, List.head?_cons]
+
+/-- so any two maxsplits ≥ 1 agree on it -/
+theorem first_piece_any (s : Char) (n m : Nat) (l : List Char) :
+    (splitN s (n + 1) l).head? = (splitN s (m + 1) l).head? := by
+  rw [first_piece s n l, first_piece s m l]
+
+/-- control: at n = 0 nothing is cut, and the first piece can differ -/
+theorem zero_differs : (splitN ';' 0 ['a', ';', 'b']).head? ≠ (splitN ';' 1 ['a', ';', 'b']).head? := by decide
+
+/-- control: the real split does cut (so the theorem isn't about a split that never splits) -/
+theorem it_cuts : splitN ';' 2 ['a', ';', 'b', ';', 'c'] = [['a'], ['b'], ['c']] := by decide
+
+end Split

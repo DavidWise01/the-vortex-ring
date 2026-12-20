@@ -1,0 +1,6 @@
+# 107 · "with CI reading printed output too, at least 10 more of check_clean's survivors are caught" (call C2, v0+57)
+WHAT IT WAS: my prediction for the output check. If CI compared each check_clean command's printed lines, and not only its exit code, the mutants that change only text (the 22 R3 "failure text" survivors, among others) would be caught.
+KILLED BY: tests/ci_net_v0p57.py. It replayed all 146 gate survivors through CI's 15 commands and compared exit code and printed output: caught by exit code 40, by exit code or output 40. Zero more.
+CAUSE: the commands CI runs are self-tests. Each runs its planted failure in a child process, captures that child's output, and prints one verdict line of its own. The failure text a mutant changes lives in the child's output, which never reaches the lines CI reads. I predicted from what the code prints when it fails, not from what CI sees.
+REPLACED BY: the output check stays (tests/ci_expect_v0p57.py, in the workflow), because it does catch a changed word in a message CI sees (C3 held). The 22 failure-text survivors stay backed by R3, and the reason is now stated: their text never reaches CI.
+WHY IT'S KEPT: A second net only catches what passes through it. I should have traced what passes through before predicting the catch.

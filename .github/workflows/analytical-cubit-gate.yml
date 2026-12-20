@@ -62,6 +62,10 @@ jobs:
         run: |
           python3 analytical-cubit/scripts/check_clean.py --report
           python3 analytical-cubit/scripts/check_clean.py --self-test-report
+      - name: CI reads output, not only exit codes (v0+57; every check_clean command above, against records/ci-expect-v0p57.json)
+        run: |
+          python3 analytical-cubit/tests/ci_expect_v0p57.py /tmp/gate.log
+          python3 analytical-cubit/tests/ci_expect_v0p57.py --self-test /tmp/gate.log   # known-bad: one word changed in one printed message
       - name: keep the fingerprint (v0+23; harvested locally by scripts/machines.py, CI has no write access)
         if: always()
         uses: actions/upload-artifact@v4

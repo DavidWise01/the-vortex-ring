@@ -11,7 +11,7 @@ Writes records/kappa-v0p39.json.
   kappa_sweep.py --build DIR_BASE DIR_1e-9 DIR_1e-8 DIR_EPS
   kappa_sweep.py               print the record (gate line 4as)
   kappa_sweep.py --self-test   KB: a δ = 0 run must give κ = 0; a drift 1e3 × the sim bound must not count as covered"""
-import os, sys, json, glob
+import os, sys, json, glob, math
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); REC = os.path.join(ROOT, "records"); OUT = os.path.join(REC, "kappa-v0p39.json")
 EPS = 2.220446049250313e-16; T_STEP = 2e-6; K = 10
 def moves(B, X):
@@ -25,6 +25,17 @@ if __name__ == "__main__":
         B = {"T": [dict(a=1.0, b=2.0, numeric=True)]}; z = moves(B, B)["T"]
         r = dict(D_LD=1e3 * K * 1e-9, kappa=1e6, norm=0.0, N=1.0, D_sim=1e-9)
         ok = z == 0.0 and not judge(r)["sim_cov"] and judge(dict(r, D_LD=K * 1e-9))["sim_cov"]
+        # v0+57: the bounds at their edges, with the constants written out here (the old edge used K itself, so a changed K moved both sides).
+        # sim: 10·D_sim. kappa: 10·κ·ε·(1 + ‖A‖). rec: 10·κ·ε·(N + ‖A‖). Each just at the bound is covered, one float past it is not. And a
+        # verdict with no numeric operand moves 0.0 exactly.
+        e = 2.220446049250313e-16; up = lambda x: math.nextafter(x, math.inf); g = dict(kappa=2.0, norm=0.5, N=3.0, D_sim=1.0)
+        bk, br = 10 * 2.0 * e * (1 + 0.5), 10 * 2.0 * e * (3.0 + 0.5)
+        aimed = [judge(dict(g, D_LD=9.5))["sim_cov"], judge(dict(g, D_LD=10.0))["sim_cov"], not judge(dict(g, D_LD=10.5))["sim_cov"],
+                 judge(dict(g, D_LD=bk))["kappa_cov"], not judge(dict(g, D_LD=up(bk)))["kappa_cov"],
+                 judge(dict(g, D_LD=br))["rec_cov"], not judge(dict(g, D_LD=up(br)))["rec_cov"],
+                 moves({"T": [dict(a=1.0, b=2.0, numeric=False)]}, {})["T"] == 0.0 and str(moves({"T": []}, {})["T"]) == "0.0"]
+        ok = ok and all(aimed)
+        print(f"KAPPA AIMED (v0+57): {sum(aimed)} of {len(aimed)} edge inputs land on the side they must")
         print("KAPPA SELF-TEST (δ = 0 gives κ = 0; a drift 1e3 × the sim bound is not covered, one at the bound is):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         base, d9, d8, de = a[1:5]

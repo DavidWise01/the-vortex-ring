@@ -108,10 +108,14 @@ def calls():
 
 # ---- v0+51: E10–E17, the survivors of ci_watch, machines, mode_policy and kappa_sweep (records/mutants-v0p51-kinds.json) ----
 KREC = os.path.join(ROOT, "records", "mutants-v0p51-kinds.json")
+K57 = os.path.join(ROOT, "records", "mutants-v0p57-kinds.json")
+def latest_rec(s, default):
+    """v0+57: a script re-run in v0+57 (jump_sim, kappa_sweep) is paired with that record; its source changed, so the older one no longer pairs"""
+    return K57 if os.path.exists(K57) and s in json.load(open(K57))["scripts"] else default
 def surv_mutants(s):
     """(row, mutant) for each survivor in code under test, paired with its mutant by position (the record lists them in generation order)"""
     import mutate_gate as M
-    src = open(os.path.join(ROOT, "scripts", s)).read(); rows = json.load(open(KREC))["scripts"][s]["after_fix"]; muts = M.kind_mutants(src) + M.float_mutants(src)
+    src = open(os.path.join(ROOT, "scripts", s)).read(); rows = json.load(open(latest_rec(s, KREC)))["scripts"][s]["after_fix"]; muts = M.kind_mutants(src) + M.float_mutants(src)
     assert len(rows) == len(muts) and all(r["line"] == m[4] and r["change"] == m[5] for r, m in zip(rows, muts)), s + ": record no longer matches the source"
     return src, [(r, m) for r, m in zip(rows, muts) if r["mark"] == "code" and r["outcome"] != "CAUGHT"]
 def load_mutant(s, src, m):
@@ -281,7 +285,7 @@ K55 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")
 def surv55(s, lines):
     """(row, mutant source) for each after-fix survivor in code under test on the given lines, paired with its mutant by position"""
     import mutate_gate as M
-    src = open(os.path.join(ROOT, "scripts", s)).read(); rows = json.load(open(K55))["scripts"][s]["after_fix"]; muts = M.kind_mutants(src) + M.float_mutants(src)
+    src = open(os.path.join(ROOT, "scripts", s)).read(); rows = json.load(open(latest_rec(s, K55)))["scripts"][s]["after_fix"]; muts = M.kind_mutants(src) + M.float_mutants(src)
     assert len(rows) == len(muts) and all(r["line"] == m[4] and r["change"] == m[5] for r, m in zip(rows, muts)), s + ": record no longer matches the source"
     return src, [(r, M.apply_kind(src, m)) for r, m in zip(rows, muts) if r["mark"] == "code" and r["outcome"] != "CAUGHT" and r["line"] in lines]
 def fn_from(src, name, extra=None):

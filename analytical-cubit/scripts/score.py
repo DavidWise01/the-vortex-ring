@@ -16,7 +16,7 @@ def latest():
     """(script, rows, code-under-test key, record) for each script's latest record; machines' v0+51 rows are superseded by v0+54's"""
     out = {}
     for s, v in R("mutants-v0p50-marks.json").items(): out[s] = ([dict(r, mark=r["branch_mark"]) for r in v["rows"]], "v0p50")
-    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56")):
+    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57")):
         if not os.path.exists(os.path.join(ROOT, "records", f)): continue
         for s, v in R(f).items():
             rows = v.get("after_fix") or v.get("first_run") or v.get("sample")
@@ -25,13 +25,18 @@ def latest():
 
 # the survivors that no input can kill: (script, line, change prefix, which occurrence on that line) → how that was shown
 EQUIV = {("drift_screen.py", 23, "1e-6 →", None): "E1x: |b − n| for float b near a nonzero integer n lands only on spacings ≥ 2^-53; no such grid point lies between 1e-6 and either neighbouring float (decided exactly, every binade)",
-         ("machines.py", 14, "1 → 2", "##["): "E15: [0] of a split is the same for maxsplit 1 and 2, for every string",
+         ("machines.py", 14, "1 → 2", '.split("##[", 2)'): "E15: [0] of a split is the same for maxsplit 1 and 2, for every string",
          ("machines.py", 33, "", None): "E16: check() never reads the injected record's rewritten field",
          ("blind_sweep.py", 20, "", None): "E22 + Lean Centring.numerator_indep: a slope needs only one column centred",
          ("blind_sweep.py", 21, "", None): "E22 + Lean Centring.numerator_indep: a slope needs only one column centred",
          ("ldx_sweep.py", 19, "", None): "E25: x·s = x/s for s = ±1, bit for bit",
          ("variant_verdict.py", 17, "0 → -1", None): "E6 + Lean Floor: the min runs over out-of-band variants only, where max(…, 0) = max(…, −1)",
-         ("check_clean.py", "sys.argv[2:3] != []", "3 → 4", None): "EQ-slice: argv[2:3] and argv[2:4] are empty for exactly the same argv (v0+56's own new line)"}
+         ("check_clean.py", "sys.argv[2:3] != []", "3 → 4", None): "EQ-slice: argv[2:3] and argv[2:4] are empty for exactly the same argv (v0+56's own new line)",
+         ("check_clean.py", '"cpu=" in m.group(1)', "1 → 0", None): "EQ-cpu: the match is the label plus leading spaces and a terminator (: or — or (v0), none of which can hold cpu=",
+         ("check_clean.py", 'tb = ["   {}  {}  1x {}  16x {}"', "3 → 2", None): "EQ-tb: every TB row starts 'TB ', so w[2] is a space and split() drops it",
+         ("jump_sim.py", "prev = moves[i - 1] if i else 0.0", "0.0 → ", None): "EQ-cross: the default prev is used only at i = 0, where 'or i == 0' already decides",
+         ("jump_sim.py", "if m >= 0.5 * top and (prev == 0", "0 → -1", "i == -1"): "EQ-cross: at i = 0 prev is 0 and m > 0 (top > 0 is forced), so 'or i == 0' is redundant",
+         ("jump_sim.py", "if m >= 0.5 * top and (prev == 0", "0 → -1", "m > -1"): "EQ-cross: m ≥ top/2 with top ≠ 0 forces top > 0 and so m > 0"}
 
 def paired(s, rows):
     """each record row with its mutant's source, paired by position (the order the record was built in); asserted, not assumed"""
@@ -45,12 +50,12 @@ def tag(s, rows, r, pair=None):
         if isinstance(ln, str):   # matched by the line's text, for code whose line numbers move
             if ss != s or not r["change"].startswith(pre): continue
             src, P = pair or paired(s, rows)
-            if ln in src.split("\n")[r["line"] - 1]: return "equivalent", why
+            if ln in src.split("\n")[r["line"] - 1] and (o is None or o in M.apply_kind(src, P[id(r)]).split("\n")[r["line"] - 1]): return "equivalent", why
             continue
         if ss != s or ln != r["line"] or not r["change"].startswith(pre): continue
-        if o is not None:
+        if o is not None:   # the mutated line must contain o, to tell apart mutants with the same change on one line
             src, P = pair or paired(s, rows); line = M.apply_kind(src, P[id(r)]).split("\n")[ln - 1]
-            if '.split("##[", 2)' not in line: continue
+            if o not in line: continue
         return "equivalent", why
     return "data", None
 
@@ -109,13 +114,15 @@ def kill_e3():
                 t1 = math.nextafter(t1, math.inf)
     return 0.0, 0.0, None, None
 
-def kill_e10():
-    """kappa_sweep L16: K = 10 → 9. A row whose LD move is 9.5× its sim move: covered at K = 10, not at K = 9"""
-    a, b = mutant_src("kappa_sweep.py", 16, "10 → 9")
-    ns_a, ns_b = dict(__file__=os.path.join(HERE, "kappa_sweep.py"), __name__="score"), dict(__file__=os.path.join(HERE, "kappa_sweep.py"), __name__="score")
-    exec(a[:a.index("if __name__")], ns_a); exec(b[:b.index("if __name__")], ns_b)
-    row = dict(kappa=1.0, norm=0.0, N=1, D_sim=1.0, D_LD=9.5)
-    return ns_a["judge"](row)["sim_cov"], ns_b["judge"](row)["sim_cov"]
+def kill_e4():
+    """drift_screen L12: EPS 1.11e-16 → one float up. A measured drift exactly at the mutant's bound for a one-step row: the original's
+    bound is one rounding short, so calibrate() needs k = 10; the mutant's is not, so k = 1. (v0+57: replaces E10, which v0+57's aimed
+    inputs now kill, so it is no longer a survivor to plant a tag on)"""
+    a, b = mutant_src("drift_screen.py", 12, "1.11e-16 → 1.1100000000000002e-16 (next up)")
+    na, nb = dict(__file__=os.path.join(HERE, "drift_screen.py"), __name__="score"), dict(__file__=os.path.join(HERE, "drift_screen.py"), __name__="score")
+    exec(a[:a.index("if __name__")], na); exec(b[:b.index("if __name__")], nb)
+    row = dict(scorer="s", tag="t", t1=1.0, value=1.0, bar=0.0); d = nb["bound"](row, 1, 1); m = [dict(scorer="s", tag="t", R=1, drift=d)]
+    return na["calibrate"]([row], m), nb["calibrate"]([row], m)
 
 def kill_split():
     """machines L14, the CLEAN: FAIL split's maxsplit 1 → 2: a log with the line twice. [1] then stops at the second, and the listing loses a record"""
@@ -123,6 +130,7 @@ def kill_split():
     log = "FINGERPRINT cpu: X · 4 cores\nFINGERPRINT pins: OPENBLAS_CORETYPE=Haswell NPY_ENABLE_CPU_FEATURES=X86_V3\nCLEAN: FAIL, the gate changed tracked records:\n   analytical-cubit/scripts/__pycache__/a.cpython-313.pyc: changed (byte compare)\nCLEAN: FAIL\n   analytical-cubit/records/r.json: changed (value)"
     return fn(a, "classify")(log)["clean"], fn(b, "classify")(log)["clean"]
 
+def SC_tag_eq(s, rows, r): return tag(s, rows, r)[0] == "equivalent"
 def equiv_attempts():
     """for each kind of equivalent survivor: an exact decision or a brute-force search that must find no killing input"""
     out = []
@@ -166,12 +174,45 @@ def equiv_attempts():
     import itertools
     diff = sum((a[2:3] != []) != (a[2:4] != []) for n in range(7) for a in itertools.product(["x", "--y", ""], repeat=n))
     out.append(("EQ-slice", diff == 0, f"argv[2:3] and argv[2:4] disagree on emptiness for {diff} of {sum(3 ** n for n in range(7))} argument lists of length 0–6"))
+    # v0+57: EQ-cpu, EQ-tb (check_clean) and EQ-cross (jump_sim), each by running the real mutants
+    cs = open(os.path.join(HERE, "check_clean.py")).read(); a0 = cs.index("VPAT = "); b0 = cs.index("def fixture_lines(")
+    def cc_ns(text):
+        ns = {}; exec("import os, re, json, sys\nROOT='.'\n" + text[text.index("VPAT = "):text.index("def fixture_lines(")], ns); return ns
+    rowsc = latest()["check_clean.py"][0]; srcc, Pc = paired("check_clean.py", rowsc); base = cc_ns(srcc); diff = tries = 0
+    al = ["   ", "A", "cpu=", ":", " —", " (v0", "x", " ", "PASS", "B1"]
+    for _ in range(20000):
+        ln = "   " + "".join(rnd.choice(al) for _ in range(rnd.randint(1, 9))); tries += 1
+        for r in rowsc:
+            if r["mark"] == "code" and r["outcome"] != "CAUGHT" and '"cpu=" in m.group(1)' in r["code"] and r["change"] == "1 → 0":
+                mns = cc_ns(M.apply_kind(srcc, Pc[id(r)])); diff += base["script_verdicts"]([ln]) != mns["script_verdicts"]([ln]); break
+    out.append(("EQ-cpu", diff == 0, f"{tries} random labelled lines (cpu=, colons, dashes, (v0 mixed in): script_verdicts differs on {diff}"))
+    fx = lambda text: text[text.index("def fixture_lines("):text.index("if len(sys.argv) > 2 and sys.argv[1] == \"--fixture-log\"")]
+    nsa = {"os": os, "re": re, "VPAT": base["VPAT"]}; exec(fx(srcc), nsa); diff = 0
+    tbr = next(r for r in rowsc if r["mark"] == "code" and r["outcome"] != "CAUGHT" and r["code"].startswith('tb = ["   {}  {}  1x {}  16x {}"') and r["change"] == "3 → 2")
+    nsb = {"os": os, "re": re, "VPAT": base["VPAT"]}; exec(fx(M.apply_kind(srcc, Pc[id(tbr)])), nsb)
+    for _ in range(5000):
+        row = "TB " + "".join(rnd.choice("abc_19 ") for _ in range(rnd.randint(1, 8))).strip() + " " + rnd.choice(["t1", "R2", "x"]) + " :: " + rnd.choice(["PASS", "FAIL"]) + " " + rnd.choice(["PASS", "FAIL"])
+        try: x = nsa["fixture_lines"]([row])
+        except Exception as e: x = repr(e)
+        try: y = nsb["fixture_lines"]([row])
+        except Exception as e: y = repr(e)
+        diff += x != y
+    out.append(("EQ-tb", diff == 0, f"5000 random TB rows: fixture_lines differs on {diff}"))
+    rowsj = latest()["jump_sim.py"][0]; srcj, Pj = paired("jump_sim.py", rowsj); ca = fn(srcj, "crossing"); nmj = diff = 0; csl = next(l for l in srcj.split("\n") if l.startswith("CS = ")); exec(csl, ca.__globals__)   # crossing() reads the ladder CS
+    for r in rowsj:
+        if r["mark"] == "code" and r["outcome"] != "CAUGHT" and SC_tag_eq("jump_sim.py", rowsj, r):
+            cb = fn(M.apply_kind(srcj, Pj[id(r)]), "crossing"); nmj += 1; exec(csl, cb.__globals__)
+            for _ in range(20000):
+                mv = [rnd.choice([0.0, 0.0, 1e-3, 0.5, 1.0, 20.0, -0.5, rnd.uniform(-1, 30)]) for _ in range(6)]
+                if max(mv) == 0: continue
+                diff += ca(mv) != cb(mv)
+    out.append(("EQ-cross", diff == 0 and nmj == 4, f"{nmj} surviving crossing() mutants × 20000 random move ladders (zeros, negatives, exact 20× steps): {diff} differ"))
     out.append(("E25", bad == 0 and nm > 0, f"{nm} surviving mutant × 20000 random compare() pairs: {bad} differ (x·s = x/s for s = ±1)"))
     return out
 
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
-        PLANT = {("drift_screen.py", 17, "0.0 → 5e-324", None): "planted", ("kappa_sweep.py", 16, "10 → 9", None): "planted",
+        PLANT = {("drift_screen.py", 17, "0.0 → 5e-324", None): "planted", ("drift_screen.py", 12, "1.11e-16 → 1.1100000000000002e-16", None): "planted",
                  ("machines.py", 14, "1 → 2", "CLEAN: FAIL"): "planted"}
         L = latest()
         def tags_of(extra):
@@ -192,11 +233,11 @@ if __name__ == "__main__":
                     if o is None or o in M.apply_kind((pair or paired(s_, rows))[0], (pair or paired(s_, rows))[1][id(r)]).split("\n")[ln - 1]: return "equivalent", why
             return src_tag(s_, rows, r, pair)
         globals()["tag"] = tag; planted = tags_of(PLANT); globals()["tag"] = src_tag
-        k3, k10, ks = kill_e3(), kill_e10(), kill_split()
-        ok = before == ["data"] * len(before) and planted == ["equivalent"] * len(planted) and len(planted) == 3 and k3[0] != k3[1] and k10[0] != k10[1] and ks[0] != ks[1]
+        k3, k4, ks = kill_e3(), kill_e4(), kill_split()
+        ok = before == ["data"] * len(before) and planted == ["equivalent"] * len(planted) and len(planted) == 3 and k3[0] != k3[1] and k4[0] != k4[1] and ks[0] != ks[1]
         print(f"SCORE SELF-TEST tags: honest {before} · planted {planted} · each planted tag now meets a constructed kill:")
         print("SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input):", "PASS" if ok else "FAIL",
-              f"· E3 with k = {k3[2]} and a subnormal run time ({k3[3]:.3g} s): bound {k3[0]:.6g} vs {k3[1]:.6g} · E10's K = 9 on a row 9.5× over: covered {k10[0]} vs {k10[1]} · CLEAN: FAIL twice: {ks[0]} vs {ks[1]}")
+              f"· E3 with k = {k3[2]} and a subnormal run time ({k3[3]:.3g} s): bound {k3[0]:.6g} vs {k3[1]:.6g} · E4's EPS one float up, a drift at the mutant's bound: calibrated k {k4[0]} vs {k4[1]} · the CLEAN-failure line twice: {ks[0].lower()} vs {ks[1].lower()}")
         sys.exit(0 if ok else 1)
     if "--equiv" in sys.argv:
         bad = 0

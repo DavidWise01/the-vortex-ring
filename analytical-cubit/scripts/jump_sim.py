@@ -40,6 +40,16 @@ if __name__ == "__main__":
         # v0+55 (mutation): the build's numbers recomputed from the committed record, so the ladder CS, crossing() and ksim() meet real data, not only fixtures where 5 / 1 = 5 × 1
         S = json.load(open(OUT)); rc = all(flip_c(j["flips"]) == j["c_flip"] and crossing(j["moves"]) == j["c_shape"] for j in S["jumps"]) and ksim(S["law"]) == (S["k_sim"], S["k_need"])
         ok = ok and rc
+        # v0+57: inputs aimed at the v0+55 survivors. crossing(): a deciding move exactly at half the top, one float under it, a 20× rise exactly at 20×,
+        # a negative previous move (data no build makes, but crossing() accepts). ksim(): a need on and just past every rung of the ladder.
+        u = math.nextafter(5.0, 0.0)
+        aimed = [crossing([0, 5, 0, 0, 0, 10]) == 10, crossing([0, u, 0, 0, 0, 10]) == 100000, crossing([0.1, 1, 20, 0, 0, 0]) == 100,
+                 crossing([0.1, -0.5, 0.6, 0, 0, 0]) is None]
+        rungs = [(0.5, 1), (1, 1), (1.5, 10), (10, 10), (10.5, 100), (100, 100), (100.5, 1000), (1000, 1000), (5000, 10**4), (10**4, 10**4),
+                 (10**4 + 1, 10**5), (10**5, 10**5), (10**5 + 1, 10**6), (10**6, 10**6), (10**6 + 1, None)]
+        aimed += [ksim([dict(D_meas=nd, D_sim=1.0)])[0] == k for nd, k in rungs]
+        ok = ok and all(aimed)
+        print(f"JUMP/SIM AIMED (v0+57): {sum(aimed)} of {len(aimed)} inputs give the expected crossing or rung")
         print("JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         base = "/tmp/o33_1"; LAD = {c: f"/tmp/jl40_{c}" for c in CS}

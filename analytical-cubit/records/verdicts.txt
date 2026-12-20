@@ -246,6 +246,8 @@ SV CALLS ORDER v0p53 :: held
 SV CALLS ORDER v0p54 :: held
 SV CALLS ORDER v0p55 :: held
 SV CALLS ORDER v0p56 :: held
+SV CALLS ORDER v0p57 :: held
+SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
@@ -289,9 +291,13 @@ SV KINDS5 ldx_sweep.py :: caught
 SV KINDS5 sign_modes.py :: caught
 SV KINDS6 :: PASS
 SV KINDS6 SELF-TEST (an uncovered survivor is a gap and a covered one is not) :: PASS
-SV KINDS6 check_clean.py :: caught
 SV KINDS6 kernel_spreads.py :: caught
 SV KINDS6 kernel_variants.py :: caught
+SV KINDS7 :: PASS
+SV KINDS7 SELF-TEST (a survivor on an aimed line is a miss; a mode line is backed; an unknown line is open) :: PASS
+SV KINDS7 check_clean.py :: caught
+SV KINDS7 jump_sim.py :: caught
+SV KINDS7 kappa_sweep.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV KNOWN-BAD STEPS SELF-TEST (planted flip, missing line, the named exception) :: PASS caught
 SV LABELS :: PASS
@@ -302,6 +308,7 @@ SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away count
 SV M5 SCORED DEAD  KNOWN-BAD as first written, no push during pulses :: SILENT
 SV MACHINES CHECK :: PASS
 SV MACHINES ECHO SELF-TEST (a quoted clean-step failure line is not the clean step; a real one is, after a timestamp or bare) :: PASS
+SV MARKER 1e77db9 :: held
 SV MARKER 5950037 :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 8f0f63c :: held
@@ -316,7 +323,7 @@ SV NORMS SELF-TEST (known expm 3.0 and dot5 0.5 reported; hook absent writes not
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
 SV R4 SCORED DEAD  KNOWN-BAD as first written, fit on f ≤ 14 only :: SILENT
-SV SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input) :: PASS FAIL FAIL
+SV SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input) :: PASS
 SV SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared) :: PASS caught
 SV SELF-TEST (a label removed) :: PASS caught
 SV SELF-TEST (a record list loses its last entry; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides) :: PASS caught
@@ -346,6 +353,7 @@ SV WITNESS v0p53 :: broke
 SV WITNESS v0p54 :: held
 SV WITNESS v0p55 :: held
 SV WITNESS v0p56 :: held
+SV WITNESS v0p57 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

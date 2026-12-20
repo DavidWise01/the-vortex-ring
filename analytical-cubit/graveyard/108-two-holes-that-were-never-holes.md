@@ -1,0 +1,6 @@
+# 108 · check_clean's open gaps at line 206 (cpu= filter, group(1) → group(0)) and 215 (TB row, w[3:] → w[2:]) (records/open-gaps-v0p56.json)
+WHAT IT WAS: two of the six "real holes" I named in v0+56 and pinned as open gaps. Call C1 said all six would be caught by the gate after fixes.
+KILLED BY: running each mutant against the new units (it passed them), then the algebra, then score.py --equiv. 20,000 random labelled lines showed no difference for the cpu= filter. 5,000 random TB rows showed none for the slice.
+CAUSE: neither is a hole. The cpu= test reads the label or the whole match, and the whole match only adds leading spaces and a terminator (":", " —", " (v0"), none of which can contain "cpu=". Every TB row starts "TB ", so w[2] is a space, and split() drops it. In v0+56 I filed every survivor I hadn't explained as a gap, without asking whether it could be killed at all.
+REPLACED BY: both tagged equivalent (EQ-cpu, EQ-tb), each with its kill attempt. The other four gaps are caught by units in the gate's untracked self-test. records/open-gaps-v0p57.json is empty.
+WHY IT'S KEPT: An open gap is also a claim, and it can be wrong in the hopeful direction too. "Not yet caught" and "can't be caught" were counted as the same thing.

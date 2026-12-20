@@ -207,10 +207,11 @@ def script_verdicts(lines):
         words = re.findall(SV_WORDS, l[m.end():])
         if words: out.append(f"{m.group(1).strip()} :: {' '.join(words)}")
     return out
-def fixture_lines():
-    """the fewest lines that carry every verdict in records/verdicts.txt (v0+46; a function since v0+51, which also uses it as the frame's floor)"""
+def fixture_lines(rows=None):
+    """the fewest lines that carry every verdict in records/verdicts.txt (v0+46; a function since v0+51, which also uses it as the frame's floor).
+    v0+57: rows may be passed in, so the untracked self-test can feed it rows the record never holds (two " :: " in one row)"""
     import re, collections
-    rows = [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
+    rows = rows if rows is not None else [w for w in open(os.path.join(ROOT, "records", "verdicts.txt")).read().split("\n") if w]
     sv = ["   " + w[3:].replace(" :: ", ": ", 1) for w in rows if w.startswith("SV ")]
     tb = ["   {}  {}  1x {}  16x {}".format(*w[3:].replace(" :: ", " ").split()) for w in rows if w.startswith("TB ")]   # v0+53
     left = collections.Counter(w for w in rows if not w.startswith(("SV ", "TB "))) - collections.Counter(m.group(1) for l in sv for m in [re.match(VPAT, l)] if m)   # an SV line can carry a pattern verdict too
@@ -295,7 +296,12 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
         rc = subprocess.run([sys.executable, __file__, "--verdicts", t.name], capture_output=True, text=True).returncode; os.unlink(t.name)
         ok &= rc == want; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
     ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
-    print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
+    # v0+57: four units for v0+56's open gaps. A log that doesn't end in a GATE line keeps its last line; an empty log is empty; a fixture
+    # line keeps exactly three spaces and turns only the first " :: " into ": " (rows with two are possible in a hand-edited record)
+    units = [untracked_lines(["   planted x PASS"]) == ["planted x PASS"], untracked_lines([]) == [],
+             fixture_lines(["SV A :: PASS"]) == ["   A: PASS"], fixture_lines(["SV A :: PASS :: x"]) == ["   A: PASS :: x"]]
+    ok &= all(units)
+    print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out) + f" · units {sum(units)} of {len(units)}"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
     # v0+51: known-bads that must exit 2, each naming only its own frame part, around a control that must exit 0.
     # With a path: the control is that real gate log (post-gate, CI). Without: a synthetic framed log (inside the gate, whose own log isn't finished).
