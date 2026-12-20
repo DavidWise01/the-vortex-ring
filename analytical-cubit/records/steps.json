@@ -498,6 +498,12 @@
    "nper": "n/a",
    "scorer": "scripts/mutate_gate.py --build-kinds3 SCRIPT first_run|after_fix --v0p54",
    "status": "built once; gate line 4bo prints it"
+  },
+  "mutants-v0p55-kinds.json": {
+   "step": "one traced base run per script, then every mutant through that script's gate lines",
+   "nper": "n/a",
+   "scorer": "scripts/mutate_gate.py --build-kinds3 SCRIPT first_run|after_fix --v0p55",
+   "status": "built once; gate line 4br prints it"
   }
  }
 }

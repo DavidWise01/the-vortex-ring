@@ -254,6 +254,71 @@ def e21():
     nums = C.calls_numbers(); adds = {n: len(C.git(repo, "log", "--diff-filter=A", "--format=%H", "--", f"analytical-cubit/records/calls-v0p{n}.md").split()) for n in nums}
     return sum(v == 1 for v in adds.values()), len(adds), len([n for n in nums if n >= C.FROM])
 
+# ---- v0+55: E22–E25, the survivors of blind_sweep, jump_sim, sign_modes, ldx_sweep (records/mutants-v0p55-kinds.json) ----
+K55 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")
+def surv55(s, lines):
+    """(row, mutant source) for each after-fix survivor in code under test on the given lines, paired with its mutant by position"""
+    import mutate_gate as M
+    src = open(os.path.join(ROOT, "scripts", s)).read(); rows = json.load(open(K55))["scripts"][s]["after_fix"]; muts = M.kind_mutants(src) + M.float_mutants(src)
+    assert len(rows) == len(muts) and all(r["line"] == m[4] and r["change"] == m[5] for r, m in zip(rows, muts)), s + ": record no longer matches the source"
+    return src, [(r, M.apply_kind(src, m)) for r, m in zip(rows, muts) if r["mark"] == "code" and r["outcome"] != "CAUGHT" and r["line"] in lines]
+def fn_from(src, name, extra=None):
+    """one top-level function (and the module constants above it) from a source text, without running its __main__"""
+    ns = dict(__name__="equiv55", __file__=os.path.join(ROOT, "scripts", "x.py")); ns.update(extra or {})
+    head = src[:src.index("if __name__")]; exec(compile(head, "<mutant>", "exec"), ns); return ns[name], ns
+def e22():
+    """blind_sweep: fit_p's centring (L20, L21) — a slope needs only one variable centred, since Σ(a − x̄) = 0 and Σ(b − ȳ) = 0, checked on random data;
+    RS (L18) — an exact power law gives its exponent for any positive RS, and RS reaches nothing else but --build; L29 — the leave-one-out needs avoid every changed candidate"""
+    import random, math, blind_sweep as B
+    rnd = random.Random(55); src, sv = surv55("blind_sweep.py", (18, 20, 21, 29)); worst = 0.0; rs_ok = loo_ok = 0; n_rs = n_loo = n_fit = 0
+    rec = json.load(open(B.OUT))["loo"]; L = B.law_cases()
+    for r, ms in sv:
+        if r["line"] in (20, 21):
+            f, _ = fn_from(ms, "fit_p"); n_fit += 1
+            for _ in range(500):
+                n = rnd.randint(3, 8); rs = sorted(rnd.uniform(0.5, 64) for _ in range(n)); ys = [rnd.uniform(1e-12, 1e-6) for _ in range(n)]
+                a, b = f(rs, ys), B.fit_p(rs, ys); worst = max(worst, abs(a - b) / max(abs(b), 1e-300))
+        elif r["line"] == 18:
+            f, ns = fn_from(ms, "fit_p"); RS = ns["RS"]; n_rs += 1
+            rs_ok += abs(f(RS, [3e-10 * x for x in RS]) - 1) < 1e-9 and abs(f(RS, [3e-10 * math.sqrt(x) for x in RS]) - 0.5) < 1e-9
+        else:
+            f, _ = fn_from(ms, "loo_of", dict(json=json, os=os)); n_loo += 1; loo_ok += f(L) == rec
+    import ast
+    T = ast.parse(open(os.path.join(ROOT, "scripts", "blind_sweep.py")).read())
+    blk = [(n.lineno, n.end_lineno) for n in ast.walk(T) if isinstance(n, ast.If) and "--build" in ast.unparse(n.test)]
+    rs_reads = [n.lineno for n in ast.walk(T) if isinstance(n, ast.Name) and n.id == "RS" and isinstance(n.ctx, ast.Load)]
+    st = [(n.lineno, n.end_lineno) for n in ast.walk(T) if isinstance(n, ast.If) and "--self-test" in ast.unparse(n.test)]
+    rs_elsewhere = [l for l in rs_reads if not any(a <= l <= b for a, b in blk + st)]
+    return dict(fit=(n_fit, worst), rs=(rs_ok, n_rs, rs_elsewhere), loo=(loo_ok, n_loo))
+def e23():
+    """the four scripts' gate calls: at most one argument each, and none passes --build (so a[:1] = a[:2], and a[:0] or a[:2] never meets --build)"""
+    C = calls_of(["blind_sweep.py", "jump_sim.py", "sign_modes.py", "ldx_sweep.py"])
+    return len(C), sum(len(a) > 1 for _, a in C), sum("--build" in a for _, a in C)
+def e24():
+    """record facts behind jump_sim and sign_modes survivors: each mutant of crossing()/ksim() recomputed on the record equals it (L21, L22, L31);
+    the printed JUMP line's touched values coincide (L67, L68); sign_modes: both of run()'s fields differ between modes (L16), and `or` picks the same law row (L57)"""
+    import jump_sim as J, sign_modes as SM
+    S = json.load(open(J.OUT)); src, sv = surv55("jump_sim.py", (21, 22, 31)); same = 0
+    for r, ms in sv:
+        f, ns = fn_from(ms, "crossing", dict(json=json, os=os)); k = ns["ksim"]
+        same += all(f(j["moves"]) == j["c_shape"] for j in S["jumps"]) and k(S["law"]) == (S["k_sim"], S["k_need"])
+    js = S["jumps"]; top1 = max(js, key=lambda j: j["stake"][1]); top2 = max(js, key=lambda j: j["stake"][2])
+    printed = dict(no_flip_at_c_0_1_2=not [j for j in js if j["c_flip"] in (0, 1, 2)], top_same=top1 is top2)   # L68's three mutants live inside the c_flip == 1 list, empty on the record; L67 picks the top by stake[2], the same verdict
+    # (v0+55: my first draft also claimed top10's stake[0] and stake[2] equal its stake[1]; E24 printed DEAD, both false, and neither backs a survivor)
+    f1, r1, p1 = SM.run("fixed"), SM.run("random"), SM.run("plus")
+    fields = dict(field0_differs=r1[0] != f1[0] and p1[0] != f1[0], field1_differs=str(r1[1]) != str(f1[1]) and str(p1[1]) != str(f1[1]))
+    L = json.load(open(SM.OUT))["law"]; a = next(x for x in L if x["scorer"] == "run_calls_v5" and x["tag"] == "S1"); o = next(x for x in L if x["scorer"] == "run_calls_v5" or x["tag"] == "S1")
+    return same, len(sv), printed, fields, a is o, S["k_need"]
+def e25():
+    """ldx_sweep: multiplying by ±1 equals dividing by ±1, bit for bit (L19); compare()'s defaults (L20) are never taken: every self-test fixture has a numeric row"""
+    import random, ldx_sweep as LX
+    rnd = random.Random(55); bad = 0
+    for _ in range(100000):
+        x = rnd.uniform(-1e6, 1e6) * 10 ** rnd.randint(-30, 30); s = rnd.choice((1, -1)); bad += (x * s) != (x / s)
+    src = open(os.path.join(ROOT, "scripts", "ldx_sweep.py")).read(); st = src[src.index('if a[:1] == ["--self-test"]:'):src.index('if a[:1] == ["--build"]:')]
+    fixtures = re.findall(r'\{"T": \[(.*?)\]\}', st); empty = sum("numeric=True" not in f for f in fixtures)
+    return bad, len(fixtures), empty
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--self-test"]:
         b1, n1 = e1(edge=1e-6, other=(1.0000001e-6,))     # planted false reason: "1e-6 and 1.0000001e-6 always agree"
@@ -297,6 +362,13 @@ if __name__ == "__main__":
     a, b, pe = e19(); rows.append(("E19", "index substitutes land on values of the same truth", a == b and pe, f"{a} of {b} swaps keep their truth · the two printed control fields equal: {pe}"))
     k, t, rb, ra = e20(); rows.append(("E20", "test inputs keep their case on the same side", k == t and rb and ra, f"window fixture: {k} of {t} date mutants keep (3 of 3, reached) and (2, cut) · k3 with nn 2 still breaks rule (b): {rb} · k2's rule (a) reads no nn: {ra}"))
     o, n, u = e21(); rows.append(("E21", "history: each calls file added once, ≥ 2 under the rule", o == n and u >= 2, f"added once: {o} of {n} · under the rule: {u}"))
+    # v0+55
+    d = e22(); rows.append(("E22", "blind_sweep: fit_p centring, RS, leave-one-out candidates", d["fit"][1] < 1e-9 and d["rs"][0] == d["rs"][1] and not d["rs"][2] and d["loo"][0] == d["loo"][1],
+                            f"{d['fit'][0]} fit_p mutants on 500 random fits each: worst relative change {d['fit'][1]:.1e} · {d['rs'][0]} of {d['rs'][1]} RS mutants keep p 1 and 0.5 · RS read outside --build/--self-test: {d['rs'][2]} · {d['loo'][0]} of {d['loo'][1]} candidate mutants recompute the recorded leave-one-out"))
+    n, many, b = e23(); rows.append(("E23", "the four scripts' gate calls: one argument at most, never --build", many == 0 and b == 0, f"{n} calls · with more than one argument {many} · with --build {b}"))
+    same, nsv, pr, fl, row, need = e24(); rows.append(("E24", "jump_sim and sign_modes record facts", same == nsv and all(pr.values()) and all(fl.values()) and row,
+                            f"{same} of {nsv} crossing/ksim mutants recompute the record (need {need:.4g}) · JUMP line: " + ", ".join(f"{k} {v}" for k, v in pr.items()) + " · run(): " + ", ".join(f"{k} {v}" for k, v in fl.items()) + f" · and/or pick the same law row: {row}"))
+    bad, nf, empty = e25(); rows.append(("E25", "ldx_sweep: ±1 multiply = divide; defaults never taken", bad == 0 and empty == 0 and nf >= 3, f"x·s ≠ x/s for s = ±1 in {bad} of 100000 · self-test fixtures {nf}, without a numeric row {empty}"))
     for i, what, ok, how in rows: print(f"{i} {'LIT ' if ok else 'DEAD'} {what}: {how}")
     print(f"EQUIV CHECK: {'PASS' if all(r[2] for r in rows) else 'FAIL'} ({sum(r[2] for r in rows)} of {len(rows)} reasons hold)")
     sys.exit(0 if all(r[2] for r in rows) else 1)

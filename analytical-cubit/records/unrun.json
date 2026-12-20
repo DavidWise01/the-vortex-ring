@@ -1,0 +1,45 @@
+{
+ "about": "push heads since v0+54's calls commit: calls or work, inside the workflow's path filter or not, with a dot-gate push run or not (push_rules.py --unrun)",
+ "heads": [
+  {
+   "head": "6e248c04416f48c9a2dddabeaf94d3138b26c971",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-20T01:28:54Z",
+   "calls": true,
+   "in_filter": true,
+   "run": false
+  },
+  {
+   "head": "5b5e28569f773b0d16dc5d1b306d17ad632565be",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-20T01:18:52Z",
+   "calls": false,
+   "in_filter": true,
+   "run": true
+  },
+  {
+   "head": "409093017ece5ba2a92f06d0b3e220621d712d7c",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-20T00:42:45Z",
+   "calls": false,
+   "in_filter": true,
+   "run": true
+  },
+  {
+   "head": "ed9a65b6c472b84709c74c2c280fd73f6ee6be43",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-20T00:32:43Z",
+   "calls": false,
+   "in_filter": true,
+   "run": false
+  },
+  {
+   "head": "8f0f63c41beeccfee6f5c2c1d8d7c4ff2d013d02",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-20T00:04:42Z",
+   "calls": true,
+   "in_filter": true,
+   "run": false
+  }
+ ]
+}

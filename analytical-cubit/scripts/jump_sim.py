@@ -37,7 +37,10 @@ if __name__ == "__main__":
         ok = crossing([1e-3, 1e-3, 1e-3, 1e-3, 1e-3, 1e-3]) == 1 and crossing([0, 0, 5e-4, 5e-4, 5e-4, 5e-4]) == 100 and crossing([0] * 6) is None
         ok = ok and flip_c([True, True, True, True, True, True]) == 1 and flip_c([False, False, True, True, True, True]) == 100 and flip_c([False] * 6) is None
         ok = ok and ksim([dict(D_meas=1e3, D_sim=1.0)])[0] not in (1, 10, 100) and ksim([dict(D_meas=5.0, D_sim=1.0)])[0] == 10
-        print("JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        # v0+55 (mutation): the build's numbers recomputed from the committed record, so the ladder CS, crossing() and ksim() meet real data, not only fixtures where 5 / 1 = 5 × 1
+        S = json.load(open(OUT)); rc = all(flip_c(j["flips"]) == j["c_flip"] and crossing(j["moves"]) == j["c_shape"] for j in S["jumps"]) and ksim(S["law"]) == (S["k_sim"], S["k_need"])
+        ok = ok and rc
+        print("JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         base = "/tmp/o33_1"; LAD = {c: f"/tmp/jl40_{c}" for c in CS}
         K = json.load(open(os.path.join(REC, "kappa-v0p39.json")))["rows"]; NRM = json.load(open(os.path.join(REC, "norms-v0p38.json")))["scorers"]

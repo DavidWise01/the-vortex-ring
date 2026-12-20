@@ -27,7 +27,10 @@ if __name__ == "__main__":
         ok = f["flipped"] and f["stake"] >= 1 and f["stake_toward"] >= 1 and not compare(D, D, "x")[0]["flipped"] and compare(D, D, "x")[0]["stake"] == 0
         away = compare(D, {"T": [dict(op="Lt", a=0.0, b=2.0, numeric=True, result=True)]}, "x")[0]   # moved AWAY from the bar by the whole gap
         ok = ok and away["stake"] >= 1 and away["stake_toward"] == 0 and not away["flipped"]
-        print("LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+        # v0+55 (mutation): a base gap of 0.5, not 1, so dividing by it and multiplying by it differ; the exact numbers, not only ≥ 1
+        h = compare({"T": [dict(op="Lt", a=1.5, b=2.0, numeric=True, result=True)]}, {"T": [dict(op="Lt", a=2.6, b=2.0, numeric=True, result=False)]}, "x")[0]
+        ok = ok and abs(h["drift"] - 1.1) < 1e-12 and abs(h["stake"] - 2.2) < 1e-12 and abs(h["stake_toward"] - 2.2) < 1e-12 and h["flipped"]
+        print("LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if a[:1] == ["--build"]:
         R, dd, ldirs = int(a[1]), a[2], a[3:]; rows = []
         for d in ldirs:

@@ -432,7 +432,8 @@ def build_full(s):
 # ---- v0+51: the four kinds on four more scripts, marked by executed instruction from the first run (no line marks) ----
 OUT11 = os.path.join(ROOT, "records", "mutants-v0p51-kinds.json")
 OUT12 = os.path.join(ROOT, "records", "mutants-v0p54-kinds.json")   # v0+54: machines (with its window code) and calls_order, same rule, a record of their own
-KOUT = OUT12 if "--v0p54" in sys.argv else OUT11
+OUT13 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")   # v0+55: blind_sweep, jump_sim, sign_modes, ldx_sweep
+KOUT = OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
     path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
@@ -469,6 +470,13 @@ def check54(s, r):
         if L in (52, 100): return "E18" if k == "logic" else "E19"
         return {32: "E21", 51: "E20", 54: "E19", 126: "E21"}.get(L)
     return None
+def check55(s, r):
+    """which measured reason (scripts/equiv_check.py) backs a v0+55 survivor; None = a real gap"""
+    L = r["line"]
+    return {"blind_sweep.py": {18: "E22", 20: "E22", 21: "E22", 29: "E22"},
+            "jump_sim.py": {21: "E24", 22: "E24", 31: "E24", 67: "E24", 68: "E24", 36: "E23", 44: "E23"},
+            "sign_modes.py": {11: "E14", 16: "E24", 57: "E24", 26: "E23", 31: "E23"},
+            "ldx_sweep.py": {19: "E25", 20: "E25", 24: "E23", 34: "E23"}}.get(s, {}).get(L)
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -528,6 +536,16 @@ if __name__ == "__main__":
         fake = dict(line=11, change="and → or (1 ×)", kind="logic", mark="code", outcome="SILENT"); known = dict(line=14, change="1 → 2", kind="constant", mark="code", outcome="SILENT")
         ok = check51("machines.py", fake) is None and check51("machines.py", known) == "E15" and check51("mode_policy.py", dict(line=11, change="1000 → 1001")) is None
         print("KINDS3 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--self-test-kinds5" in sys.argv:   # v0+55 KB: a survivor at a line no rule covers is a real gap; one that is covered is not
+        ok = check55("jump_sim.py", dict(line=30)) is None and check55("ldx_sweep.py", dict(line=19)) == "E25" and check55("blind_sweep.py", dict(line=64)) is None
+        print("KINDS5 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds5" in sys.argv:   # v0+55: gate line 4br prints blind_sweep, jump_sim, sign_modes, ldx_sweep, and the check backing each survivor; a survivor with none fails
+        R = json.load(open(OUT13))["scripts"]; bad = 0
+        for s, v in sorted(R.items()):
+            f, a = [r for r in v["first_run"] if r["mark"] == "code"], [r for r in v["after_fix"] if r["mark"] == "code"]
+            sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check55(s, r) for r in sv); bad += ch.get(None, 0)
+            print(f"KINDS5 {s}: executed {v['executed']}/{v['static']} instructions · code under test caught: first run {sum(r['outcome'] == 'CAUGHT' for r in f)}/{len(f)} · after fixes {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{k} {n}" for k, n in sorted(ch.items(), key=str)) or "none"))
+        print(f"KINDS5: {'PASS' if bad == 0 else 'FAIL'} ({bad} survivors without a check)"); sys.exit(0 if bad == 0 else 1)
     if "--self-test-kinds4" in sys.argv:   # v0+54 KB: a survivor at a line no rule covers is a real gap; one that is covered is not
         ok = check54("calls_order.py", dict(line=24, kind="constant")) is None and check54("calls_order.py", dict(line=52, kind="logic")) == "E18" and check54("machines.py", dict(line=25, kind="logic")) is None
         print("KINDS4 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)

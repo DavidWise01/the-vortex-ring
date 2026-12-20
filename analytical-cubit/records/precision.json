@@ -540,6 +540,12 @@
    "path": ".",
    "class": "exact",
    "why": "v0+54: the four kinds on machines (with its window code) and calls_order, marked by executed instruction; first_run and after_fix, built once"
+  },
+  {
+   "file": "mutants-v0p55-kinds\\.json$",
+   "path": ".",
+   "class": "exact",
+   "why": "v0+55: the four kinds on blind_sweep, jump_sim, sign_modes, ldx_sweep, marked by executed instruction; first_run and after_fix, built once"
   }
  ],
  "zero_why": "both values below 1e-10 in magnitude: double-precision zero for O(1) quantities after ~1e6 operations (v0+17b, CI: A4, E1, curve, B6b)"

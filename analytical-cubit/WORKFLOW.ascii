@@ -727,3 +727,16 @@ SCOREBOARD v0+54: caught by a control 3 (the offline witness check, on the empty
            mutation, on 098) · caught by me 1 (reading "0 pushes") · retracted LIT 0 · broken calls none
 The board cannot see: 8 scripts not yet broken by kind; the witness reads GitHub's log, so it is only as good as that log;
            the work push hasn't happened when the gate runs, so W1 is "so far" until v0+54b.
+
+v0+55 (2026-12-20) · every pushed work commit gets a CI run · four older scripts broken by kind · why 098 happened
+T421 calls     ~~> calls pushed alone again (6e248c0, GitHub 01:28:54Z) · witness v0p55 held
+T422 markers   ~~> push_rules --markers: the skip marker only on calls commits since v0+54 · ed9a65b flagged, acknowledged    P1
+T423 unrun     ~~> push_rules --unrun: GitHub's push log + run list · every work head has a run but ed9a65b (acknowledged)      P2 P3
+T424 kinds     ~~> blind_sweep, jump_sim, sign_modes, ldx_sweep: 79/169 first · real gaps in all 4                             K1 broke · K2
+T425 fixes     ~~> 4bq pins every printed line · jump_sim recomputes from the record · ldx a half-unit gap · 110/177            K3
+T426 reasons   ~~> E22–E25: mostly true equivalences (one-sided centring, ±1, exact power laws) · 27 of 27 hold
+T427 refuted   ~~> [nobody asked] E24's first reason (equal stakes) printed DEAD; the real reasons were simpler (100)
+T428 lean      ~~> Substr: any-line checks never fail by adding lines; every-line checks can · KB56 2/2                      L187–L189
+SCOREBOARD v0+55: caught by a control 3 (E24 on my own reason; the picture's measured crack; KINDS5's known-bad) · caught by me 0
+           · retracted LIT 0 · broken calls K1
+The board cannot see: 4 older scripts not yet broken by kind (known_bad_steps ~5 h); the unrun rule is only as current as its last harvest.

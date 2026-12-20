@@ -1766,3 +1766,26 @@ theorem drop_breaks {α : Type} [BEq α] [LawfulBEq α] (u n : List α) (h : ∀
 theorem order_free : ∀ x ∈ [1, 2, 3], [1, 2, 2].count x = [2, 1, 2].count x := by decide
 
 end Baseline
+
+/-! v0+55 · why 098 happened: an any-line check never turns from pass to fail when lines are added; an every-line check can. -/
+namespace Substr
+
+/-- an "any line" check: some line of the log passes p. Adding a line at the front never turns it from true to false -/
+theorem any_monotone_cons {α : Type} (p : α → Bool) (x : α) (L : List α) (h : L.any p = true) : (x :: L).any p = true := by
+  rw [List.any_cons, h, Bool.or_true]
+
+/-- nor at the end -/
+theorem any_monotone_append {α : Type} (p : α → Bool) (L M : List α) (h : L.any p = true) : (L ++ M).any p = true := by
+  rw [List.any_append, h, Bool.true_or]
+
+/-- an "every line" check: one added line that fails p turns it false, whatever the rest was -/
+theorem all_breaks {α : Type} (p : α → Bool) (x : α) (L : List α) (hx : p x = false) : (x :: L).all p = false := by
+  rw [List.all_cons, hx, Bool.false_and]
+
+/-- control, the shape of 098: a log where one line already says "caught" stays passing for an any-check even when a FAIL line is added;
+    the every-line check sees it -/
+theorem the_098_shape :
+    ([3, 7].any (· == 7) = true ∧ ([5, 3, 7]).any (· == 7) = true) ∧
+    ([7, 7].all (· == 7) = true ∧ ([5, 7, 7]).all (· == 7) = false) := by decide
+
+end Substr
