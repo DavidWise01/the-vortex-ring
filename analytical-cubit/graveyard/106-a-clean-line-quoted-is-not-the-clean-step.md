@@ -1,0 +1,6 @@
+# 106 · `"CLEAN: FAIL" in log` (machines.classify, v0+24b to v0+56)
+WHAT IT WAS: machines.py's fallback for a run with no "N tracked file(s) rewritten" count. If the text "CLEAN: FAIL" appeared anywhere in the job log, the run was recorded as the machine disagreeing with the records.
+KILLED BY: the v0+56b harvest. MACHINES CHECK failed on run 50643347769, naming the Intel runner as a disagreement. That run's gate failed (105) before the CLEAN step ever ran. Its log's only "CLEAN: FAIL" sat inside score.py's self-test line ("CLEAN: FAIL twice: FAIL vs CACHE"), which the gate echoes.
+CAUSE: a substring test on a whole log, the same shape as 098. Any line that quotes the phrase counts.
+REPLACED BY: a CLEAN line of its own, at the start of a line (bare or after CI's timestamp). tests/machines_echo_v0p56.py is the known-bad: the quoted line reads as nothing, while a real one, timestamped or bare, reads as a failure. Gate line 4bt. The edit adds no mutable token, so machines' v0+54 mutation record still pairs line for line, though its outcomes predate this line's text.
+WHY IT'S KEPT: My own self-test's wording fooled a checker written 32 versions earlier. Text one tool prints is input to every tool that reads the log.

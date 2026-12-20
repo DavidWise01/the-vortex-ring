@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); PIN = "78d2a
 def classify(log):
     cpu = re.search(r"FINGERPRINT cpu: ([^·\n]+)", log); clean = re.search(r"CLEAN: (PASS|FAIL)[^\n]*?(\d+) tracked file\(s\) rewritten", log)
     rew = int(clean.group(2)) if clean else None
-    if not clean and "CLEAN: FAIL" in log:   # v0+24b: a value-check failure prints no file count; it is a disagreement
+    if not clean and re.search(r"(?m)^(?:\S+Z )?CLEAN: FAIL", log):   # v0+24b: a value-check failure prints no file count; it is a disagreement. v0+56b: only a CLEAN line of its own counts; one quoted inside another line (score.py's self-test echoed by the gate) is not the CLEAN step
         # v0+43: unless every file it lists is compiled-Python cache (run 50327748393: four .pyc files committed by mistake). Those
         # say nothing about the machine's arithmetic; recorded as clean="CACHE", neither a reproduction nor a disagreement.
         listed = re.findall(r"(\S+): changed \(", log.split("CLEAN: FAIL", 1)[1].split("##[", 1)[0])

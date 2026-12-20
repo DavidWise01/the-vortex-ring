@@ -43,3 +43,9 @@ GATE: PASS, 765 lines. Verdicts, as a multiset: +13 −2, each reviewed. Added: 
 
 ## v0+56 · CI on the work commit
 Run 50643347769 on 36c8a9f: **GATE: FAIL on both jobs** (Intel and AMD). The whole log matched the local one except E26's "cpu names 8" here vs "7" there: E26 counted this machine's own CPU name, and CI's machines are already on record. Gate line 4bg pins that line exactly (105). Fix: E26 counts the record's names only; 4bg repinned; its tracked verdict lines are unchanged (checked against the local log). The fix is its own commit, and it gets its own CI run.
+
+## v0+56b · CI
+Run 50645643431 on af460fd (the fix; its message has no skip marker, checked before committing): gate (A) on AMD EPYC 7763, gate (B) on AMD EPYC 9V74, both success. In each job's log: GATE: PASS; VERDICTS: PASS (396); MARKERS: PASS; UNRUN: PASS; KINDS6: PASS; EQUIVALENTS: PASS; WITNESS v0p56: held.
+Harvests afterwards: unrun — 10 push heads since v0+54's calls, only the acknowledged ed9a65b without a run; witness — v0p56 held, live compare matches (161 pushes); ci_watch — run 50643347769's two failed jobs acknowledged with their reason (105), then PASS.
+**machines — the harvest first FAILED.** It read run 50643347769 as an Intel disagreement, from a "CLEAN: FAIL" quoted inside score.py's self-test line. The run's gate had failed before the CLEAN step ran (106). Fixed: only a CLEAN line of its own counts (known-bad tests/machines_echo_v0p56.py, gate line 4bt). After the fix: MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 76 of 76 runs since the pin).
+The verdict record gains 4bt's line (396 → 397). It was spliced from single-line runs of 4bg and 4bt into v0+56's gate log, and checked with --verdicts on the splice; this commit's own CI run is the full check.

@@ -767,3 +767,12 @@ The board cannot see: 6 check_clean open gaps (named, not fixed); 37 of known_ba
 T444 ci        ~~> CI run 50643347769 on 36c8a9f: GATE: FAIL on both jobs · E26 printed "cpu names 7" there, 8 here; 4bg pins it (105)
            ~~> fixed: the record's names only; 4bg repinned; its tracked verdicts unchanged
 SCOREBOARD v0+56 (amended): caught by a control 5 (+ CI's second machine, on my machine-dependent pin)
+T445 ci ok     ~~> fix af460fd: run 50645643431 · gate (A) AMD EPYC 7763, gate (B) AMD EPYC 9V74 · both GATE: PASS, VERDICTS 396
+T446 machines  ~~> [nobody asked] the harvest read the failed run as an Intel disagreement: a quoted "CLEAN: FAIL" in my own
+           self-test line (106) ~~> only a CLEAN line of its own counts · known-bad 4bt · MACHINES CHECK PASS, 76 of 76 runs
+T447 import    ~~> [nobody asked] my first 4bt test imported machines.py, whose import runs a live harvest; it hung, and I
+           stopped it ~~> the test executes classify() alone
+T448 acks      ~~> ci_watch: run 50643347769 acknowledged with its reason (105) · unrun PASS · witness v0p56 held, live match
+SCOREBOARD v0+56b: caught by a control 1 (MACHINES CHECK, on 106) · caught by me 1 (the hanging import)
+The board cannot see: machines' v0+54 mutation outcomes predate line 11's new text; the verdict record for 4bg and 4bt was
+           spliced from single-line runs, not from a full local gate. CI's full gate on this commit is the check on that.

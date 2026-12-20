@@ -301,6 +301,7 @@ SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away count
 SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly) :: PASS
 SV M5 SCORED DEAD  KNOWN-BAD as first written, no push during pulses :: SILENT
 SV MACHINES CHECK :: PASS
+SV MACHINES ECHO SELF-TEST (a quoted clean-step failure line is not the clean step; a real one is, after a timestamp or bare) :: PASS
 SV MARKER 5950037 :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 8f0f63c :: held
