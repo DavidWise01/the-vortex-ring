@@ -39,3 +39,6 @@
 
 ## GATE
 GATE: PASS, 660 lines. Verdicts, as a multiset: +7, −0 (CALLS ORDER ×6, the TABLE self-test), each reviewed; record 352 → 359 (the 25 TB rows went in before the gate, from v0+52's log, so the gate's own self-tests could be built from records that already followed the rule). Untracked: 3, all named, none new. On the real log: VERDICTS PASS, both flips caught (exit 1), FRAME, UNTRACKED and TABLE self-tests PASS, round trip through a scratch path. Whole-log diff against v0+52: every difference is this turn's. 3b: 668 → 672 = Window's 3 + 1 that Lean generated from `omega` (`prefix_holds_since_pin._proof_1_1`).
+
+## v0+53b · CI
+Run 50554676793 on 430dfff (pushed together with 902f72f, so CI ran once): gate (A) on AMD EPYC 9V74, gate (B) on Intel Xeon 6975P-C, both success. In each job's log: GATE: PASS; VERDICTS: PASS (359); TABLE SELF-TEST on the real log gate.log: PASS; **CALLS ORDER v0p53: held**, read from full history (fetch-depth 0). **C1 held in CI.** ci_watch: PASS. Harvest afterwards: read 69 of 69 runs since the pin, 136 jobs, 7 CPU models, 0 disagreements; --check PASS. This commit's subject starts `analytical-cubit v0+53`: it is the parent that v0+54's calls commit must sit on.
