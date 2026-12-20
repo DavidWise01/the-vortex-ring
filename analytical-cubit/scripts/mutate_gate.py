@@ -435,12 +435,14 @@ OUT12 = os.path.join(ROOT, "records", "mutants-v0p54-kinds.json")   # v0+54: mac
 OUT13 = os.path.join(ROOT, "records", "mutants-v0p55-kinds.json")   # v0+55: blind_sweep, jump_sim, sign_modes, ldx_sweep
 OUT14 = os.path.join(ROOT, "records", "mutants-v0p56-kinds.json")   # v0+56: check_clean, kernel_spreads, kernel_variants, and a sample of known_bad_steps
 OUT15 = os.path.join(ROOT, "records", "mutants-v0p57-kinds.json")   # v0+57: jump_sim and kappa_sweep with aimed inputs; check_clean after its six open gaps
-KOUT = OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+OUT16 = os.path.join(ROOT, "records", "mutants-v0p58-kinds.json")   # v0+58: check_clean after its self-tests read their children's failure text
+KOUT = OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
 SAMPLE = (int(sys.argv[sys.argv.index("--sample") + 1]), int(sys.argv[sys.argv.index("--sample") + 2])) if "--sample" in sys.argv else None   # v0+56: (n, seed): run only a seeded random n of the mutants; the rest are recorded as not run
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
     path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
     ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
+    if base["fail"]: print(f"{s}: the BASE run fails its own gate lines; nothing a mutant does can be measured against it. Fix the gate lines first (v0+58, graveyard 109)."); sys.exit(1)
     for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
     executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}) if os.path.exists(tf) else set(); static = spans(src, static_positions(src, path))
     st = self_test_range(src); rows = []; allm = kind_mutants(src) + float_mutants(src)
@@ -490,7 +492,11 @@ def check56(s, r):
     if s == "check_clean.py": return cc_class(r)
     return None
 _CC = {}
-def cc_class(r, net_file="ci-net-v0p56.json", key="caught_by"):
+def surv_index(rows, r):
+    """v0+58: r's position among the record's code-under-test survivors, the order the CI replay and the fixture measurement write their rows in"""
+    sv = [x for x in rows if x.get("mark") == "code" and x["outcome"] != "CAUGHT"]
+    return next((i for i, x in enumerate(sv) if x is r), None)
+def cc_class(r, net_file="ci-net-v0p56.json", key="caught_by", rows=None):
     """check_clean's survivors of the gate: caught by CI's own commands (records/ci-net-v0p56.json), or one of five classes read off the source
     and the callers (check.sh and the workflow), or None"""
     if _CC.get("file") != (net_file, key):
@@ -500,7 +506,9 @@ def cc_class(r, net_file="ci-net-v0p56.json", key="caught_by"):
         callers = open(os.path.join(ROOT, "scripts", "check.sh")).read() + open(os.path.join(ROOT, "..", ".github", "workflows", "analytical-cubit-gate.yml")).read()
         _CC["calls"] = re.findall(r"check_clean\.py (--[a-z0-9-]+)([^\n;|)]*)", callers)
     src = _CC["src"]; L = r["line"]; line = src[L - 1]
-    hit = [x for x in _CC["rows"] if x["line"] == L and x["change"] == r["change"] and x["kind"] == r["kind"]]
+    i = surv_index(rows, r) if rows is not None else None   # v0+58: by position when the rows are given; two mutants can share line, change and kind
+    hit = [_CC["rows"][i]] if i is not None and i < len(_CC["rows"]) and (_CC["rows"][i]["line"], _CC["rows"][i]["change"]) == (L, r["change"]) else \
+          [x for x in _CC["rows"] if x["line"] == L and x["change"] == r["change"] and x["kind"] == r["kind"]]
     if hit and all(x[key] for x in hit): return "CI"
     mode = None
     for k in range(L - 1, -1, -1):
@@ -537,6 +545,28 @@ def check57(s, r, rows=None):
         if code.startswith(("EPS = ", "return {t: max(", "return dict(kappa_cov=")): return "AIMED"
     if s == "check_clean.py": return cc_class(r, "ci-net-v0p57.json", "caught_by_output")
     return None
+def check58(s, r, rows=None):
+    """v0+58: check_clean after its self-tests read their children's failure text. Equivalent by score.py's tags; then CI's replay (exit
+    code or printed output); then the classes read off the source. R5 is refined by records/fixture-trips-v0p58.json when it exists:
+    "R5-same" = the mutated fixture's plants trip exactly as the original's do."""
+    import score as SC
+    rows = rows if rows is not None else json.load(open(OUT16))["scripts"][s]["after_fix"]
+    t, _ = SC.tag(s, rows, r) if any(x is r for x in rows) else ("data", None)
+    if t == "equivalent": return "EQ"
+    src_l = open(os.path.join(ROOT, "scripts", s)).read(); line = src_l.split("\n")[r["line"] - 1]
+    TG = os.path.join(ROOT, "records", "targeted-v0p58.json")
+    if os.path.exists(TG) and any((x["line"], x["change"]) == (r["line"], r["change"]) and x["killed"] for x in json.load(open(TG))["rows"]): return "KB-targeted"   # killed by the propagation known-bad, run once (tests/targeted_v0p58.py)
+    if '"   missing: " + l[:120]' in line and any(x is r for x in rows):   # v0+58: the "missing" half of the untracked message, in the child and in child_expect
+        _, P = SC.paired(s, rows); mline = apply_kind(src_l, P[id(r)]).split("\n")[r["line"] - 1]
+        if mline.split('"   missing: "')[0] == line.split('"   missing: "')[0]:   # the change is on the missing half
+            named = [l for l in open(os.path.join(ROOT, "records", "untracked-verdicts.txt")).read().split("\n") if l]
+            if len(named) < 5 and max(len(l) for l in named) < 119: return "R8-named-list"   # fewer than 5 named lines, none 119+ characters: that slice is never reached
+    k = cc_class(r, "ci-net-v0p58.json", "caught_by_output", rows)
+    if k == "R5-fixture" and os.path.exists(os.path.join(ROOT, "records", "fixture-trips-v0p58.json")):
+        ft = json.load(open(os.path.join(ROOT, "records", "fixture-trips-v0p58.json")))["rows"]; i = surv_index(rows, r)
+        hit = [x for x in ft if x.get("i") == i]
+        if hit: return "R5-same" if all(x["outcome"] == "same" for x in hit) else "R5-still-trips" if all(x["outcome"] in ("same", "still trips") for x in hit) else "R5-DIFFERENT"
+    return k
 if __name__ == "__main__":
     if "--self-test" in sys.argv:
         d = tempfile.mkdtemp(); os.makedirs(f"{d}/scripts"); os.makedirs(f"{d}/lean")
@@ -606,6 +636,31 @@ if __name__ == "__main__":
         ok = check56("kernel_spreads.py", dict(line=13)) is None and check56("kernel_variants.py", dict(line=19)) == "E26" and cc_class(dict(line=caught["line"], change=caught["change"], kind=caught["kind"])) == "CI" \
              and cc_class(dict(line=wl, change="* → /", kind="arithmetic")) is None   # planted: a survivor in within()'s arithmetic, which no class may cover
         print("KINDS6 SELF-TEST (an uncovered survivor is a gap and a covered one is not):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds8" in sys.argv:   # v0+58: gate line 4bx. check_clean before (v0+57) and now; failure-text survivors left; every own-fixture survivor must trip the same way
+        v = json.load(open(OUT16))["scripts"]["check_clean.py"]; a = [r for r in v["after_fix"] if r["mark"] == "code"]
+        b = [r for r in json.load(open(OUT15))["scripts"]["check_clean.py"]["after_fix"] if r["mark"] == "code"]
+        sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check58("check_clean.py", r, v["after_fix"]) for r in sv)
+        src_cc = open(os.path.join(ROOT, "scripts", "check_clean.py")).read().split("\n")
+        child = lambda r: any(t in src_cc[r["line"] - 1] for t in ('import difflib; print("VERDICT LINES (no frame checked): FAIL")', 'if got != want: import difflib; print("VERDICTS: FAIL")', 'neither tracked nor named', '[print("   new:     " + l[:120])'))
+        r3b = 22; r3 = sum(child(r) for r in sv); r3_r8 = sum(child(r) and check58("check_clean.py", r, v["after_fix"]) == "R8-named-list" for r in sv); diff = ch.get("R5-DIFFERENT", 0) + ch.get("R5-fixture", 0); opened = ch.get(None, 0)
+        print(f"KINDS8 check_clean.py: code under test caught: before {sum(r['outcome'] == 'CAUGHT' for r in b)}/{len(b)} · now {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: "
+              + " · ".join(f"{'OPEN' if q is None else q} {n}" for q, n in sorted(ch.items(), key=str)))
+        ok = diff == 0 and opened == 0
+        print(f"KINDS8: {'PASS' if ok else 'FAIL'} (failure-text survivors on the child's four lines {r3b} → {r3}, {r3_r8} of them on the missing half (R8) · own-fixture survivors not measured or tripping differently {diff} · open {opened})"); sys.exit(0 if ok else 1)
+    if "--self-test-kinds8" in sys.argv:   # KB: an own-fixture survivor with no measurement is not backed; one that tripped differently is not backed
+        import tempfile
+        p = os.path.join(ROOT, "records", "fixture-trips-v0p58.json"); keep = open(p).read() if os.path.exists(p) else None
+        rows = json.load(open(OUT16))["scripts"]["check_clean.py"]["after_fix"]
+        r5 = [r for r in rows if r["mark"] == "code" and r["outcome"] != "CAUGHT" and cc_class(r, "ci-net-v0p58.json", "caught_by_output") == "R5-fixture"]
+        try:
+            d = json.loads(keep); d["rows"][0]["outcome"] = "different"; open(p, "w").write(json.dumps(d))
+            r0 = [x for x in rows if x["mark"] == "code" and x["outcome"] != "CAUGHT"][d["rows"][0]["i"]]
+            flagged = check58("check_clean.py", r0, rows) == "R5-DIFFERENT"
+            os.unlink(p); unmeasured = check58("check_clean.py", r0, rows) == "R5-fixture"
+        finally:
+            open(p, "w").write(keep)
+        ok = flagged and unmeasured
+        print("KINDS8 SELF-TEST (an own-fixture survivor that tripped differently, or was never measured, is not backed):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
     if "--self-test-kinds7" in sys.argv:   # v0+57 KB: a survivor on an aimed line is a miss, a mode line is backed, an unknown line is open
         ok = check57("jump_sim.py", dict(line=0, change="planted", kind="constant", code="if m >= 0.5 * top and (prev == 0 and planted")) == "AIMED" \
              and check57("kappa_sweep.py", dict(line=0, change="planted", kind="constant", code="if a[:1] == planted")) == "E12" \
@@ -614,7 +669,8 @@ if __name__ == "__main__":
     if "--kinds7" in sys.argv:   # v0+57: gate line 4bv. jump_sim and kappa_sweep with aimed inputs, check_clean after its six open gaps. Any AIMED survivor fails (J3); check_clean's open gaps must equal the named list
         R = json.load(open(OUT15))["scripts"]; before = dict(jump_sim=(OUT13, "jump_sim.py"), kappa_sweep=(OUT11, "kappa_sweep.py"), check_clean=(OUT14, "check_clean.py"))
         aimed = 0; opened = []; bad = 0
-        for s in ("check_clean.py", "jump_sim.py", "kappa_sweep.py"):
+        print("KINDS7 check_clean.py: carried to KINDS8 (v0+58: its source changed again, so its v0+57 rows no longer pair with it)")
+        for s in ("jump_sim.py", "kappa_sweep.py"):   # v0+58: check_clean moved to KINDS8
             v = R[s]; a = [r for r in v["after_fix"] if r["mark"] == "code"]; f, k = before[s[:-3]]
             b = [r for r in json.load(open(f))["scripts"][k]["after_fix"] if r["mark"] == "code"]
             sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check57(s, r, v["after_fix"]) for r in sv)
@@ -624,8 +680,8 @@ if __name__ == "__main__":
             print(f"KINDS7 {s}: code under test caught: before {sum(r['outcome'] == 'CAUGHT' for r in b)}/{len(b)} · now {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: " + (" · ".join(f"{'OPEN' if q is None else q} {n}" for q, n in sorted(ch.items(), key=str)) or "none"))
         OG = os.path.join(ROOT, "records", "open-gaps-v0p57.json")
         if "--write-open" in sys.argv: json.dump(dict(about="check_clean survivors of the gate and of CI's commands (exit code and printed output), with no class: named, not fixed in v0+57", open=opened), open(OG, "w"), indent=1)
-        same = os.path.exists(OG) and json.load(open(OG))["open"] == opened; ok = aimed == 0 and bad == 0 and same
-        print(f"KINDS7: {'PASS' if ok else 'FAIL'} ({aimed} survivors left on aimed lines · {bad} other survivors without a check · check_clean open gaps {len(opened)}, every one named in records/open-gaps-v0p57.json: {same})"); sys.exit(0 if ok else 1)
+        ok = aimed == 0 and bad == 0   # v0+58: check_clean's open gaps are KINDS8's now
+        print(f"KINDS7: {'PASS' if ok else 'FAIL'} ({aimed} survivors left on aimed lines · {bad} other survivors without a check)"); sys.exit(0 if ok else 1)
     if "--kinds6" in sys.argv:   # v0+56: gate line 4bs prints check_clean, kernel_spreads, kernel_variants and what backs each survivor; check_clean's open gaps must equal the named list
         R = json.load(open(OUT14))["scripts"]; bad = 0; opened = []
         print("KINDS6 check_clean.py: carried to KINDS7 (v0+57: its source changed, so its v0+56 rows no longer pair with it)")

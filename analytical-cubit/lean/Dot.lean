@@ -1863,3 +1863,28 @@ theorem zero_differs : (splitN ';' 0 ['a', ';', 'b']).head? ≠ (splitN ';' 1 ['
 theorem it_cuts : splitN ';' 2 ['a', ';', 'b', ';', 'c'] = [['a'], ['b'], ['c']] := by decide
 
 end Split
+
+/-! v0+58 · Observe: a check sees only what it observes. If two programs look the same through the observation, no test of that
+    observation can tell them apart (the propagation step of reach–infect–propagate). -/
+namespace Observe
+
+/-- two programs, one observation: if obs ∘ p = obs ∘ q pointwise, every test of the observation agrees on them -/
+theorem indistinguishable {α β γ : Type} (p q : α → β) (obs : β → γ)
+    (h : ∀ x, obs (p x) = obs (q x)) (t : γ → Bool) (x : α) : t (obs (p x)) = t (obs (q x)) := by
+  rw [h x]
+
+/-- a run's output: the verdict line and a failure message (a number standing for the text) -/
+def verdict (o : Bool × Nat) : Bool := o.1
+
+/-- two programs that agree on the verdict and differ only in the failure message -/
+def progA (n : Nat) : Bool × Nat := (n == 0, n)
+def progB (n : Nat) : Bool × Nat := (n == 0, n + 7)
+
+/-- reading the verdict alone, no test can separate them -/
+theorem verdict_blind (t : Bool → Bool) (n : Nat) : t (verdict (progA n)) = t (verdict (progB n)) :=
+  indistinguishable progA progB verdict (fun _ => rfl) t n
+
+/-- control: observing the message too, a test does separate them -/
+theorem message_sees : (fun o : Bool × Nat => o.2 == 3) (progA 3) ≠ (fun o : Bool × Nat => o.2 == 3) (progB 3) := by decide
+
+end Observe

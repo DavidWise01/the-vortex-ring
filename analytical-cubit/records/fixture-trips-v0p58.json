@@ -1,0 +1,845 @@
+{
+ "about": "v0+58: each own-fixture survivor's self-test run with CC_DETAIL=1 and compared with the unmutated one's",
+ "log": "gate_v57_keep.txt",
+ "survivors": 79,
+ "counts": {
+  "same": 72,
+  "still trips": 7
+ },
+ "modes": [
+  "--self-test-frame",
+  "--self-test-shorter",
+  "--self-test-table",
+  "--self-test-untracked",
+  "--self-test-verdict"
+ ],
+ "base": {
+  "--self-test-shorter": [
+   "  detail: plant x: 1 diff \u00b7 .x: key only on one side",
+   "  detail: plant s: 1 diff \u00b7 .s: 'a' vs 'b'",
+   "  detail: plant b: 1 diff \u00b7 .b: True vs False",
+   "  detail: plant l: 1 diff \u00b7 .l: type",
+   "  detail: plant d: 1 diff \u00b7 .d: type",
+   "  detail: plant z: 1 diff \u00b7 .z: # vs # [exact]",
+   "  detail: plant x: 1 diff \u00b7 .x: # vs # [exact]",
+   "  detail: plant x: 1 diff \u00b7 .x: type",
+   "  detail: class exact: inside True \u00b7 outside False",
+   "  detail: class optimizer: inside True \u00b7 outside False",
+   "  detail: class fit: inside True \u00b7 outside False",
+   "  detail: class fit-slope: inside True \u00b7 outside False",
+   "  detail: class optimum-value: inside True \u00b7 outside False",
+   "  detail: class probe: inside True \u00b7 outside False",
+   "  detail: class residual: inside True \u00b7 outside False"
+  ],
+  "--self-test-table": [
+   "  detail: --verdicts exit 0 \u00b7 1 lines \u00b7 VERDICTS: PASS (405 verdict lines identical to records/verdicts.txt; 3 \u00b7 as expected True",
+   "  detail: --verdicts exit 1 \u00b7 10 lines \u00b7 VERDICTS: FAIL \u00b7 as expected True",
+   "  detail: --verdicts exit 1 \u00b7 11 lines \u00b7 VERDICTS: FAIL \u00b7 as expected True"
+  ],
+  "--self-test-untracked": [
+   "  detail: --verdicts exit 0 \u00b7 1 lines \u00b7 VERDICTS: PASS (405 verdict lines identical to records/verdicts.txt; 3 \u00b7 as expected True",
+   "  detail: --verdicts exit 3 \u00b7 2 lines \u00b7 VERDICTS: FAIL (PASS lines neither tracked nor named: 1 \u00b7 named lines  \u00b7 as expected True",
+   "  detail: --verdicts exit 3 \u00b7 2 lines \u00b7 VERDICTS: FAIL (PASS lines neither tracked nor named: 0 \u00b7 named lines  \u00b7 as expected True",
+   "  detail: --verdicts exit 3 \u00b7 6 lines \u00b7 VERDICTS: FAIL (PASS lines neither tracked nor named: 7 \u00b7 named lines  \u00b7 as expected True"
+  ],
+  "--self-test-frame": [
+   "FRAME SELF-TEST on the real log gate_v57_keep.txt: PASS \u00b7 control: exit 0 \u00b7 the fixture log: exit 2 (first line, last line, under the floor) \u00b7 first line dropped: exit 2 (first line) \u00b7 last line made GATE: FAIL: exit 2 (last line) \u00b7 verdicts only, inside the true frame: exit 2 (under the floor)"
+  ],
+  "--self-test-verdict": [
+   "  detail: --verdicts-lines exit 1 \u00b7 10 lines \u00b7 VERDICT LINES (no frame checked): FAIL \u00b7 as expected True",
+   "  detail: --verdicts-lines exit 1 \u00b7 11 lines \u00b7 VERDICT LINES (no frame checked): FAIL \u00b7 as expected True"
+  ]
+ },
+ "rows": [
+  {
+   "i": 5,
+   "line": 81,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 6,
+   "line": 81,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 7,
+   "line": 83,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 8,
+   "line": 83,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 9,
+   "line": 86,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 10,
+   "line": 86,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 11,
+   "line": 86,
+   "change": "2 \u2192 3",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 12,
+   "line": 86,
+   "change": "2 \u2192 1",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 13,
+   "line": 86,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 14,
+   "line": 86,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 15,
+   "line": 87,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 16,
+   "line": 87,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 17,
+   "line": 88,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 18,
+   "line": 88,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 19,
+   "line": 88,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 20,
+   "line": 88,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 21,
+   "line": 94,
+   "change": "0 \u2192 -1",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 22,
+   "line": 94,
+   "change": "0 \u2192 -1",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 23,
+   "line": 94,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 24,
+   "line": 96,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 25,
+   "line": 100,
+   "change": "2 \u2192 3",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 26,
+   "line": 101,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 27,
+   "line": 101,
+   "change": "2 \u2192 3",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 28,
+   "line": 101,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 29,
+   "line": 101,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 30,
+   "line": 103,
+   "change": "6 \u2192 7",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 31,
+   "line": 103,
+   "change": "6 \u2192 5",
+   "kind": "constant",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 32,
+   "line": 103,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 33,
+   "line": 104,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 73,
+   "line": 303,
+   "change": "2 \u2192 3",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 75,
+   "line": 304,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 76,
+   "line": 304,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-table",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 77,
+   "line": 304,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 78,
+   "line": 304,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 79,
+   "line": 306,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 80,
+   "line": 307,
+   "change": "6 \u2192 7",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 81,
+   "line": 307,
+   "change": "6 \u2192 5",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 82,
+   "line": 307,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 83,
+   "line": 310,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-table",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 89,
+   "line": 323,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 90,
+   "line": 323,
+   "change": "1 \u2192 0",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 91,
+   "line": 324,
+   "change": "130 \u2192 131",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 92,
+   "line": 324,
+   "change": "130 \u2192 129",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 93,
+   "line": 324,
+   "change": "7 \u2192 8",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 94,
+   "line": 324,
+   "change": "7 \u2192 6",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 100,
+   "line": 326,
+   "change": "3 \u2192 4",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 101,
+   "line": 326,
+   "change": "3 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 102,
+   "line": 330,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 103,
+   "line": 331,
+   "change": "3 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-untracked",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 104,
+   "line": 331,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 110,
+   "line": 352,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-frame",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 111,
+   "line": 352,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-frame",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 112,
+   "line": 359,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-frame",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 122,
+   "line": 371,
+   "change": "1 \u2192 2",
+   "kind": "constant",
+   "mode": "--self-test-verdict",
+   "outcome": "still trips",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 123,
+   "line": 372,
+   "change": "5 \u2192 6",
+   "kind": "constant",
+   "mode": "--self-test-verdict",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 124,
+   "line": 372,
+   "change": "5 \u2192 4",
+   "kind": "constant",
+   "mode": "--self-test-verdict",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 125,
+   "line": 373,
+   "change": "and \u2192 or (3 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-verdict",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 130,
+   "line": 86,
+   "change": "1e-11 \u2192 9.999999999999999e-11 (\u00d710)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 131,
+   "line": 86,
+   "change": "1e-11 \u2192 1e-12 (/10)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 132,
+   "line": 86,
+   "change": "1e-11 \u2192 1.0000000000000001e-11 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 133,
+   "line": 86,
+   "change": "1e-11 \u2192 9.999999999999998e-12 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 134,
+   "line": 88,
+   "change": "5.0 \u2192 5.000000000000001 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 135,
+   "line": 100,
+   "change": "10.0 \u2192 10.000000000000002 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 136,
+   "line": 100,
+   "change": "10.0 \u2192 9.999999999999998 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 137,
+   "line": 101,
+   "change": "10.0 \u2192 10.000000000000002 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 138,
+   "line": 101,
+   "change": "10.0 \u2192 9.999999999999998 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 139,
+   "line": 101,
+   "change": "10.0 \u2192 10.000000000000002 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 140,
+   "line": 101,
+   "change": "10.0 \u2192 9.999999999999998 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 141,
+   "line": 101,
+   "change": "10.0 \u2192 100.0 (\u00d710)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 142,
+   "line": 101,
+   "change": "10.0 \u2192 1.0 (/10)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 143,
+   "line": 101,
+   "change": "10.0 \u2192 10.000000000000002 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 144,
+   "line": 101,
+   "change": "10.0 \u2192 9.999999999999998 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 145,
+   "line": 96,
+   "change": "2e-11 \u2192 2e-12 (/10)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 146,
+   "line": 96,
+   "change": "2e-11 \u2192 2.0000000000000002e-11 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 147,
+   "line": 96,
+   "change": "2e-11 \u2192 1.9999999999999996e-11 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 148,
+   "line": 101,
+   "change": "10.0 \u2192 100.0 (\u00d710)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 149,
+   "line": 101,
+   "change": "10.0 \u2192 1.0 (/10)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 150,
+   "line": 101,
+   "change": "10.0 \u2192 10.000000000000002 (next up)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  },
+  {
+   "i": 151,
+   "line": 101,
+   "change": "10.0 \u2192 9.999999999999998 (next down)",
+   "kind": "float",
+   "mode": "--self-test-shorter",
+   "outcome": "same",
+   "exit": 0,
+   "detail": null
+  }
+ ]
+}

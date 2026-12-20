@@ -4,13 +4,13 @@
   "--verdicts <LOG>": {
    "exit": 0,
    "out": [
-    "VERDICTS: PASS (405 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
+    "VERDICTS: PASS (412 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
    ]
   },
   "--self-test-verdict <LOG>": {
    "exit": 0,
    "out": [
-    "SELF-TEST (one verdict flipped): PASS (caught)"
+    "SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line): PASS (caught)"
    ]
   },
   "--self-test-verdict-flip <LOG>": {
@@ -28,13 +28,13 @@
   "--self-test-untracked <LOG>": {
    "exit": 0,
    "out": [
-    "UNTRACKED SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 a planted lowercase PASS line: exit 3 \u00b7 a named line removed: exit 3 \u00b7 units 4 of 4"
+    "UNTRACKED SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 a planted lowercase PASS line: exit 3 \u00b7 a named line removed: exit 3 \u00b7 units 4 of 4 \u00b7 child output matched: 4 of 4"
    ]
   },
   "--self-test-table <LOG>": {
    "exit": 0,
    "out": [
-    "TABLE SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 one row's 16x PASS made FAIL: exit 1"
+    "TABLE SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 one row's 16x PASS made FAIL: exit 1 \u00b7 six rows made FAIL: exit 1 \u00b7 child output matched: 3 of 3"
    ]
   },
   "": {

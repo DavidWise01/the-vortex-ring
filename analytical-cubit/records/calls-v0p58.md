@@ -16,3 +16,20 @@
 | L196 | `Observe.indistinguishable`: if obs ∘ p = obs ∘ q, every test t : γ → Bool of the observation gives the same answer for p and q; no Mathlib, no axioms beyond propext |
 | L197 | control: an observation of (verdict, message) tells two programs apart that the verdict alone can't (by decide) |
 | L198 | KnownBad59, "a check that reads only the verdict line sees every changed failure message": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 09449f1 and pushed alone; GitHub's log: 2026-12-20T21:13:02Z)
+| # | result | measured |
+|---|---|---|
+| P1 | **held** (18 of 22) | the verdict, table and untracked self-tests now run their child through `run_child`, which compares its printed lines with `child_expect`, an independent copy of what `--verdicts` and `--verdicts-lines` must print. 18 of the 22 failure-text survivors are caught. The 4 left are on the "missing" half (R8): it lists at most 5 lines of 120 characters, and the record names 3 short lines, so its slice is never reached |
+| P2 | **held** (4 of 4) | tests/propagate_v0p58.py changes one word in each of the four failure messages, in a copy; each makes the self-test that reads it fail, and the unchanged copy passes all four |
+| F1 | **broke** | there were 79 own-fixture survivors, not 63: the new fixtures add mutants of their own. Under `CC_DETAIL=1`, 72 observe exactly what the original observes; 7 still trip, with every case's exit code and expected output, but on another row or at another size. None became harmless. The 7 are backed as "still trips", named in records/fixture-trips-v0p58.json (110) |
+| F2 | **held** (3 of 3) | the x 1.0 → 1.5 plant made 1.0 → 1.0, a class's outside move made its inside move, and the untracked PASS made "pass": each self-test fails; the control passes |
+| K1 | **held** | check_clean's after-fix run: 847 s. An earlier run of 818 s was wasted: its base failed three gate lines whose pins I hadn't updated, so every mutant looked caught. The harness now stops when its base fails (109) |
+| L196 | **held** | `Observe.indistinguishable` (by `rw [h x]`): no axioms |
+| L197 | **held** | `Observe.verdict_blind` (progA and progB give the same verdict everywhere) and `Observe.message_sees` (their messages differ at 3, by decide): no axioms |
+| L198 | **held** | KnownBad59: errors 2, by-decide 2 (gate line 2bg) |
+
+**[nobody asked]** Matching survivors across records by (line, change, kind) put two different mutants on line 303 under one key; they are now matched by position (111). The fixture measurement and its known-bad wrote the same copy's name at once; each process now names its own copy. One mutant in run_child (line 290, `and → or`) reaches no gate line's output: tests/targeted_v0p58.py kills it with the propagation known-bad, once, in a copy.
+
+## GATE
+GATE: PASS, 800 lines. Verdicts, as a multiset: +10 −3, each reviewed. Added: CALLS ORDER v0p58, WITNESS v0p58, MARKER 09449f1, PROPAGATE SELF-TEST, FIXTURE TRIPS SELF-TEST, KINDS8 with its self-test and check_clean row, and the verdict and table self-tests under their new words. Removed: KINDS7 check_clean (moved to KINDS8) and the old words of those two self-tests. Record 405 → 412. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (412 lines), REPORT: no number moved, LABELS PASS (84). Whole-log diff against v0+57: every difference is this turn's, plus the gate machine's clock speed (2.10 → 2.30 GHz) in three kernel lines, whose numbers didn't change. 3b: 706 → 709, Observe's 3.

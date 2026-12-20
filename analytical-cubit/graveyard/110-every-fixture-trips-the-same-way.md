@@ -1,0 +1,6 @@
+# 110 · "every own-fixture survivor observes the same failure as the original" (call F1, v0+58)
+WHAT IT WAS: my call on check_clean's own-fixture survivors. These are mutants inside a self-test's planted inputs, and the self-test still passes with them. I called that under CC_DETAIL=1 each would show exactly the original's failures.
+KILLED BY: tests/fixture_trips_v0p58.py. Of 79, 72 trip exactly as the original and 7 don't. The table test's flipped-row index, its six-row count, the untracked test's seven long lines and the verdict test's five flips each pick a different row or a different number of lines. Every case still exits as it must and still matches its expected output.
+CAUSE: some fixture constants don't decide whether a plant trips, only where and how big. Passing told me the plant tripped. It never told me it tripped in the same place.
+REPLACED BY: three outcomes. Same; still trips (every case's exit code as before, and every child's output as its expectation says, while the row or size moved); trips differently. The first two back a survivor, the third doesn't. A known-bad (F2) shows three edits that make a plant harmless each fail their self-test.
+WHY IT'S KEPT: "The test still passes" and "the test still tests the same thing" are different claims. My call treated them as one.

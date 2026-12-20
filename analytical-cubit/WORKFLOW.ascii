@@ -800,3 +800,25 @@ The board cannot see: CI's output check reads only what each command prints, not
            own fixture") is still a class I chose, not a proof; machines' v0+54 outcomes predate its line 11.
 T463 ci        ~~> run 50663356765 on 8e70c8c · two Intel Xeons · GATE PASS · VERDICTS 405 · CI EXPECT PASS and its known-bad PASS
 T464 harvests  ~~> unrun PASS · witness v0p57 held (164 pushes) · ci_watch PASS · machines 78 of 78 runs, 0 disagreements
+
+v0+58 (2026-12-20) · self-tests read their children · every own fixture measured · what a check can't see, proved
+T465 calls     ~~> calls-v0p58.md committed alone (09449f1), pushed alone [skip ci] · GitHub logged it 21:13:02Z · witness held
+T466 children  ~~> child_expect + run_child: the verdict, table and untracked self-tests compare their child's stdout line for line
+T467 windows   ~~> six table rows, five verdicts, seven long lines planted, so the 10-line diff and the 5-line list are full
+T468 caught    ~~> failure-text survivors on the child's four lines 22 → 4; the 4 are on the "missing" half (R8)              P1
+T469 one word  ~~> one word changed in each of the four messages: 4 of 4 self-tests fail, the unchanged copy passes          P2
+T470 wasted    ~~> [nobody asked] first check_clean run (818 s) measured against a failing base: three pins not updated (109)
+           ~~> pins updated, lines run alone first · the harness now stops when its base fails
+T471 rerun     ~~> check_clean 360/512 (v0+57: 293/439) · 847 s                                                            K1
+T472 replay    ~~> 152 survivors through CI's 15 commands: 42 caught (exit code or output)
+T473 fixtures  ~~> CC_DETAIL: 79 own-fixture survivors measured: 72 trip exactly as before, 7 still trip on another row (110) F1 broke
+T474 harmless  ~~> three harmless fixture edits each fail their self-test                                                    F2
+T475 the join  ~~> [nobody asked] line 303's two "2 → 3" mutants shared a key; survivors now matched by position (111)
+T476 race      ~~> [nobody asked] the measurement and its known-bad wrote the same copy's name at once ~~> one name per process
+T477 targeted  ~~> run_child's `and → or` reaches no gate line; the propagation known-bad kills it, run once in a copy
+T478 lean      ~~> Observe.indistinguishable, verdict_blind, message_sees (no axioms) · KB59 2/2                       L196–L198
+SCOREBOARD v0+58: caught by a control 3 (the measurement, on F1; the measurement's one "different" row, on the join; the
+           harness's own base_fail field, read late, on 109) · caught by me 2 (the race; "for years" in the ad, which wasn't true)
+           · retracted LIT 0 · broken calls F1
+The board cannot see: 4 failure-text survivors wait for a named list of 5 or more lines; "still trips" compares each case's
+           exit and expected output, not which row it trips on; one mutant is killed only in a run the gate doesn't repeat.
