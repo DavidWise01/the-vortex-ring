@@ -18,3 +18,23 @@
 | L199 | `Refine.finer_sees`: if obs₁ = f ∘ obs₂ and some test of obs₁ separates p and q at x, some test of obs₂ does too; no axioms |
 | L200 | control: the reverse fails. The full output separates progA and progB at 3, and no test of the verdict does |
 | L201 | KnownBad60, "a coarser observation catches something the finer one misses": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 9066d90 and pushed alone; GitHub's log: 2026-12-20T22:42:51Z)
+| # | result | measured |
+|---|---|---|
+| R1 | **held** (8 of 8) | the untracked self-test plants a named list (the record's 3 lines + 6 of 130 characters) in a .named temp file and points the child at it through CC_NAMED. All 8 survivors on the two "missing" slices (5 → 4, 5 → 6, 120 → 119, 120 → 121, in the child and in child_expect) are caught, and so are the 8 on the "new" halves of the same lines |
+| R2 | **held** | tests/reach_v0p59.py: a copy slicing the missing list at 4, and one cutting its lines at 119, each fail the untracked self-test; the unchanged copy passes |
+| R3 | **held** | a copy that honours CC_NAMED from any path fails it too. The fence itself changed on the way. The calls said "under the temp directory"; the first mutation run stopped at its base because the harness's own copy of the tree lives under /tmp. It is now a .named file directly in the temp directory (112) |
+| W1 | **held** (7 of 7) | each self-test case now checks the rows its plant moved: (left, arrived, new, missing). All 7 of v0+58's "still trips" mutants are caught: i − 1, i + 2, i + 0 in the table flip, range(6) and range(8) for the long lines, cases[2] for cases[3], and two flips for one. 0 left to name |
+| W2 | **held** | tests/fixture_trips_v0p59.py --self-test: six other rows flipped (rows16[1:7]): the self-test still passes; v0+59's detail calls it **different**, v0+58's **same**; the unmutated one is the same as itself |
+| W3 | **broke** | the first measurement of the new survivors found 3 tripping differently. Two removed a different named line (named[-2], named[0]) and still moved exactly (0, 0, 0, 1): a count says how many, not which (113). The third read argv twice in the table self-test and tested the synthetic log while naming the real one. Fixed: the untracked cases now check which line moved, and the table reads argv once. A fourth case (a row flipped and a line planted) kills rows_moved's `and → or`. Final measurement: 70 of 70 trip exactly as the original |
+| K1 | **broke** | not on the first try. The first run stopped at its base (112). The next three took 1072 s, 1065 s and 1104 s, each under 20 minutes; two were superseded by the fixes above |
+| L199 | **held** | `Refine.finer_sees`: no axioms |
+| L200 | **held** | `Refine.coarser_misses`: the full output separates progA and progB at 3, and no test of the verdict does; no axioms |
+| L201 | **held** | KnownBad60: errors 2, by-decide 2 (gate line 2bh) |
+
+**[nobody asked]** One run_child mutant (line 320, `and → or`, the same line as v0+58's 290) reaches no gate line's output. tests/targeted_v0p59.py kills it once, with the propagation known-bad, in a copy. v0+58's harmless-edit known-bad named its edit by the planted line's text, which the new table case also plants, so the edit now names the untracked case by its context. The REACH SELF-TEST's verdict line is cut at the first ": " inside its parenthesis ("the missing half"). It is still tracked and pinned, but the name is short.
+
+## GATE
+GATE: PASS, 813 lines. Verdicts, as a multiset: +9 −4, each reviewed. Added: CALLS ORDER v0p59, WITNESS v0p59, MARKER 9066d90, REACH SELF-TEST, FIXTURE TRIPS v0+59 SELF-TEST, KINDS9 with its self-test and check_clean row, and the verdict self-test under its new words. Removed: the three KINDS8 rows (carried to KINDS9) and the old words. Record 412 → 417. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (417), REPORT: no number moved, LABELS PASS (84). Whole-log diff against v0+58: every difference is this turn's. 3b: 709 → 711, Refine's 2. check_clean's score: 560 / (694 − 5) = 81.3% (v0+58: 71.0%).
+records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files against this gate's log: CI EXPECT PASS, its self-test PASS.

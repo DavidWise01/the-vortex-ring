@@ -36,7 +36,7 @@ if __name__ == "__main__":
         src = open(CC).read()
         EDITS = [("the x 1.0 → 1.5 plant made 1.0 → 1.0", '("x", 1.5, ".x: 1.0 vs 1.5 [exact]")', '("x", 1.0, ".x: 1.0 vs 1.5 [exact]")', ["--self-test-shorter"]),
                  ("a class's outside move made its inside move", "and not within(t, 10.0, 10.0 + out_d)", "and not within(t, 10.0, 10.0 + tol / 2)", ["--self-test-shorter"]),
-                 ("the untracked plant's PASS made 'pass'", '["   planted row 1x PASS"]', '["   planted row 1x pass"]', ["--self-test-untracked"])]
+                 ("the untracked plant's PASS made 'pass'", 'base[:-1] + ["   planted row 1x PASS"] + base[-1:]', 'base[:-1] + ["   planted row 1x pass"] + base[-1:]', ["--self-test-untracked"])]   # v0+59: the table self-test plants the same line, so the third edit names the untracked one
         res = []
         for name, old, new, args in EDITS:
             assert src.count(old) == 1, f"the fixture moved: {old}"

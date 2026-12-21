@@ -1888,3 +1888,25 @@ theorem verdict_blind (t : Bool → Bool) (n : Nat) : t (verdict (progA n)) = t 
 theorem message_sees : (fun o : Bool × Nat => o.2 == 3) (progA 3) ≠ (fun o : Bool × Nat => o.2 == 3) (progB 3) := by decide
 
 end Observe
+
+/-! v0+59 · Refine: a finer observation never sees less. If obs₁ = f ∘ obs₂, a test that separates two programs through obs₁ is,
+composed with f, a test that separates them through obs₂. The reverse fails: the full output (finer) separates progA and progB at 3, and no
+test of the verdict (coarser) does. This is why the v0+59 self-tests read the rows a plant moved and not just its exit code. -/
+namespace Refine
+open Observe
+
+/-- a finer observation never sees less -/
+theorem finer_sees {α β γ δ : Type} (p q : α → β) (obs₂ : β → γ) (f : γ → δ) (x : α)
+    (h : ∃ t : δ → Bool, t (f (obs₂ (p x))) ≠ t (f (obs₂ (q x)))) : ∃ t : γ → Bool, t (obs₂ (p x)) ≠ t (obs₂ (q x)) := by
+  obtain ⟨t, ht⟩ := h
+  exact ⟨fun c => t (f c), ht⟩
+
+/-- control: the reverse fails. The verdict is a function of the full output (verdict = verdict ∘ id), the full output separates
+progA and progB at 3, and no test of the verdict separates them there -/
+theorem coarser_misses :
+    (∃ t : Bool × Nat → Bool, t (progA 3) ≠ t (progB 3)) ∧ ¬ (∃ t : Bool → Bool, t (verdict (progA 3)) ≠ t (verdict (progB 3))) := by
+  refine ⟨⟨fun o => o.2 == 3, by decide⟩, ?_⟩
+  rintro ⟨t, ht⟩
+  exact ht (verdict_blind t 3)
+
+end Refine

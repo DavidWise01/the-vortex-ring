@@ -1,0 +1,15 @@
+{
+ "about": "v0+59: one mutant the gate lines can't reach, run against the known-bad that can. check_clean, the same line as v0+58's 290, run_child's",
+ "rows": [
+  {
+   "line": 320,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "control_exit": 0,
+   "mutant_exit": 1,
+   "control": "PROPAGATE SELF-TEST (one word changed in each of the four failure messages): PASS \u00b7 caught 4 of 4 \u00b7 the unchanged copy passes all four: True \u00b7 --self-test-verdict exit 1 \u00b7 --self-test-table exit 1 \u00b7 --self-test-untracked exit 1 \u00b7 --self-test-untracked exit 1",
+   "mutant": "PROPAGATE SELF-TEST (one word changed in each of the four failure messages): FAIL \u00b7 caught 0 of 4 \u00b7 the unchanged copy passes all four: True \u00b7 --self-test-verdict exit 0 \u00b7 --self-test-table exit 0 \u00b7 --self-test-untracked exit 0 \u00b7 --self-test-untracked exit 0",
+   "killed": true
+  }
+ ]
+}

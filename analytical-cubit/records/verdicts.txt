@@ -248,6 +248,7 @@ SV CALLS ORDER v0p55 :: held
 SV CALLS ORDER v0p56 :: held
 SV CALLS ORDER v0p57 :: held
 SV CALLS ORDER v0p58 :: held
+SV CALLS ORDER v0p59 :: held
 SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
 SV DRIFT SCREEN :: PASS cleared
@@ -265,6 +266,7 @@ SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
 SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
+SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
 SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
@@ -299,9 +301,9 @@ SV KINDS7 :: PASS
 SV KINDS7 SELF-TEST (a survivor on an aimed line is a miss; a mode line is backed; an unknown line is open) :: PASS
 SV KINDS7 jump_sim.py :: caught
 SV KINDS7 kappa_sweep.py :: caught
-SV KINDS8 :: PASS
-SV KINDS8 SELF-TEST (an own-fixture survivor that tripped differently, or was never measured, is not backed) :: PASS
-SV KINDS8 check_clean.py :: caught
+SV KINDS9 :: PASS
+SV KINDS9 SELF-TEST (an own-fixture survivor that moved different rows, or was never measured, is not backed; an unknown line is open) :: PASS
+SV KINDS9 check_clean.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV KNOWN-BAD STEPS SELF-TEST (planted flip, missing line, the named exception) :: PASS caught
 SV LABELS :: PASS
@@ -317,6 +319,7 @@ SV MARKER 1e77db9 :: held
 SV MARKER 5950037 :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 8f0f63c :: held
+SV MARKER 9066d90 :: held
 SV MARKERS :: PASS
 SV MODE POLICY (k = 1000) :: cleared cleared cleared
 SV MODE POLICY SELF-TEST :: PASS NOT cleared
@@ -329,6 +332,7 @@ SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
 SV R4 SCORED DEAD  KNOWN-BAD as first written, fit on f ≤ 14 only :: SILENT
+SV REACH SELF-TEST (the missing half :: PASS caught
 SV SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input) :: PASS
 SV SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared) :: PASS caught
 SV SELF-TEST (a label removed) :: PASS caught
@@ -337,7 +341,7 @@ SV SELF-TEST (fabricated flip, uncertified hold, certified hold) :: PASS
 SV SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read, pick read, order) :: PASS
 SV SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run) :: PASS caught
 SV SELF-TEST (one injected disagreement counted and named) :: PASS caught
-SV SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line) :: PASS caught
+SV SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line; the rows moved counted) :: PASS caught
 SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record) :: PASS
 SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record) :: PASS
 SV SILENT   jump_sim.py :: CAUGHT
@@ -361,6 +365,7 @@ SV WITNESS v0p55 :: held
 SV WITNESS v0p56 :: held
 SV WITNESS v0p57 :: held
 SV WITNESS v0p58 :: held
+SV WITNESS v0p59 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

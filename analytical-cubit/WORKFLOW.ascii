@@ -824,3 +824,23 @@ The board cannot see: 4 failure-text survivors wait for a named list of 5 or mor
            exit and expected output, not which row it trips on; one mutant is killed only in a run the gate doesn't repeat.
 T479 CI        ~~> run 50686424790 on 87ee7ad: gate (A) AMD EPYC 9V74 and gate (B) XEON PLATINUM 8573C passed · CI EXPECT
            ~~> PASS with the self-tests' new words · harvests: unrun PASS, witness v0p58 held (live 167), machines 80 of 80
+
+v0+59 (2026-12-20) · the missing half reached · every plant counts and names the rows it moved · a finer view never sees less
+T480 calls     ~~> calls-v0p59.md committed alone (9066d90), pushed alone [skip ci] · GitHub logged it 22:42:51Z · witness held
+T481 reach     ~~> named_lines: CC_NAMED names a planted list (record's 3 + 6 x 130 chars) ~~> 8 of 8 missing-slice survivors caught R1
+T482 fence     ~~> "under the temp dir" honoured the known-bad's file inside the harness's /tmp copy ~~> base-fail stop (109) ~~> 112
+           ~~> now: a .named file directly in the temp dir · REACH: 3 of 3 copies fail                                  R2 R3
+T483 rows      ~~> rows_moved: (left, arrived, new, missing) per case · CC_DETAIL prints which rows                       W1
+T484 count     ~~> first measurement: 3 different · named[-2] / named[0] moved (0,0,0,1) too ~~> a count is not a name (113) W3 broke
+           ~~> untracked cases check which line · table reads argv once · a flipped-plus-planted case kills and → or
+T485 shifted   ~~> six other rows: different under v0+59's detail, same under v0+58's                                     W2
+T486 cost      ~~> four mutation passes: one stopped at base, two superseded, final 1104 s · three replays · three measurements  K1 broke
+T487 targeted  ~~> run_child line 320 and → or, killed once by the propagation known-bad
+T488 [nobody asked] v0+58's harmless-edit string matched twice once the table planted the same line ~~> named by context
+T489 lean      ~~> Refine.finer_sees, Refine.coarser_misses (no axioms) · KB60 2/2                                     L199–L201
+T490 gate      ~~> PASS 813 lines · verdicts 412 → 417 · check_clean 560/694 = 81.3% · KINDS9 open 0
+SCOREBOARD v0+59: caught by a control 3 (the base-fail stop on 112; the row measurement on 113; the 4bw known-bad's
+           own assert on its doubled string) · caught by me 1 (the case column overflowing on the page) · retracted LIT 0
+           · broken calls W3, K1
+The board cannot see: the 70 "same" own-fixture survivors are the same on the fixtures we have, not on every fixture;
+           and REACH's verdict name is cut at its first ": ", so two reach self-tests with the same opening would share a row.
