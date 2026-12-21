@@ -2,6 +2,54 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50712807167,
+   "job": "gate (B)",
+   "commit": "9416b04",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50712807167,
+   "job": "gate (A)",
+   "commit": "9416b04",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50703754324,
+   "job": "gate (A)",
+   "commit": "5db50b5",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50703754324,
+   "job": "gate (B)",
+   "commit": "5db50b5",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50699673433,
    "job": "gate (B)",
    "commit": "4fe165f",
@@ -1969,7 +2017,7 @@
   "disagreed": []
  },
  "window": {
-  "runs_since_pin": 82,
+  "runs_since_pin": 84,
   "reached_before_pin": true,
   "limit": 1000
  }

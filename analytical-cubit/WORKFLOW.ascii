@@ -865,3 +865,5 @@ SCOREBOARD v0+60: caught by a control 2 (the shorter self-test on the 1000.0 pla
            label, 115) · caught by me 1 (a time word on the page) · retracted LIT 0 · broken calls K1
 The board cannot see: the 2 apart survivors are named, not killed; the 74 "data" survivors are data by their mutant's
            kind, not by reading each line; and a second fixture can't, by construction, test the first fixture's own values.
+T504 CI        ~~> run 50712807167 on 9416b04: both jobs (Xeon 6975P-C, Xeon Platinum 8370C) passed · VERDICT NAMES PASS in
+           ~~> both, 161 names, 0 collisions (N3 held) · harvests: unrun PASS, witness v0p60 held (live 173), machines 84 of 84

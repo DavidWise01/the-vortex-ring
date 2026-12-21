@@ -2,6 +2,30 @@
  "about": "push heads since v0+54's calls commit: calls or work, inside the workflow's path filter or not, with a dot-gate push run or not (push_rules.py --unrun)",
  "heads": [
   {
+   "head": "9416b042a2a48d38d6ed9cc32173aad877e0f499",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-21T02:13:55Z",
+   "calls": false,
+   "in_filter": true,
+   "run": true
+  },
+  {
+   "head": "5e3a64d9772a7975805e5fe38a5e04e0c9447d1f",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-21T01:22:12Z",
+   "calls": true,
+   "in_filter": true,
+   "run": false
+  },
+  {
+   "head": "5db50b59e0701dea3a474337c18e5cd78f6764e9",
+   "ref": "refs/heads/main",
+   "timestamp": "2026-12-21T00:52:52Z",
+   "calls": false,
+   "in_filter": true,
+   "run": true
+  },
+  {
    "head": "4fe165fab1e7db597356272b45666f2fcfc43086",
    "ref": "refs/heads/main",
    "timestamp": "2026-12-21T00:15:47Z",
