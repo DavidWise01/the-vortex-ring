@@ -965,3 +965,5 @@ SCOREBOARD v0+65: caught by a control 2 (z3's counterexample, on the domain as a
            · broken calls 0
 The board cannot see: the proof is over the reals and the code runs in floats; a twin is found by text likeness, which is a guess;
            and 5 named twins in older rounds are not yet read.
+T562 CI        ~~> run 50921380754 on e42d83c: both jobs (AMD EPYC 9V45, Xeon Platinum 8573C) passed, z3 5.5.0.0 on each
+           ~~> CLASS PROOFS and DROPPED PASS on each machine · harvests: unrun PASS, witness v0p65 held (live 188), machines 95 of 95

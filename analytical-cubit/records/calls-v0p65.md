@@ -38,3 +38,11 @@
 | L219 | **held** | KnownBad66: errors 2, by-decide 2 (gate line 2bn) |
 
 **[nobody asked]** Over the reals, 2 of the 32 caught mutants on the class lines are the original: line 104 and line 109 `tol / 2 → tol / 1`, a move of the whole tolerance, which is exactly on the boundary and so inside. The gate catches them only because float rounding pushes a few classes' full-tolerance move just outside (exact and optimizer at 0.5, fit-slope at 0.5, residual at 10). A change in rounding would let them go. **[nobody asked]** My first counterpart rule paired lines by position inside a rewritten block and named 15 false losses (124).
+
+## GATE
+GATE: PASS, 965 lines, on the first run (1114 s). Verdicts, as a multiset: +16 −0, each reviewed. Added: CALLS ORDER v0p65, WITNESS v0p65, MARKER 64270cb, CLASS PROOFS v0+65 and its self-test, CAUGHT BY ROUNDING, DROPPED v0+65 and its self-test, and the eight DROPPED HISTORY rows. Record 458 → 474. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (474), REPORT: no number moved, LABELS PASS (84); VERDICT NAMES PASS (212 names, 0 collisions, 4 cut names listed). 3b: 727 → 731, Denom's 4. check_clean unchanged: 719 / (928 − 5) = 77.9%; no mutation run.
+records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files (the workflow included) against this gate's log: CI EXPECT PASS, its self-test PASS.
+
+## v0+65b · CI
+Run 50921380754 on e42d83c (message checked for skip markers before committing: none). Both jobs passed, on AMD EPYC 9V45 96-Core Processor and INTEL(R) XEON(R) PLATINUM 8573C, each with z3-solver 5.5.0.0 installed. In each job's log: GATE: PASS; VERDICTS: PASS (474); CLASS PROOFS v0+65: PASS; DROPPED v0+65: PASS; KINDS14: PASS; VERDICT NAMES: PASS; CI EXPECT: PASS; MACHINES CHECK: PASS; UNRUN: PASS; WITNESS v0p65: held.
+Harvests afterwards: unrun — 37 push heads since v0+54's calls, only the acknowledged ed9a65b without a run. Witness — v0p65 held, and the live compare matches (188 pushes). ci_watch PASS. MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 95 of 95 runs since the pin).
