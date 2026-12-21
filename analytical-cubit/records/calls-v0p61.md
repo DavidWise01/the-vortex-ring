@@ -37,3 +37,7 @@
 ## GATE
 GATE: PASS, 840 lines. Verdicts, as a multiset: +8 −3, each reviewed. Added: CALLS ORDER v0p61, WITNESS v0p61, MARKER 19fe6f7, the conjuncts self-test, the follow line, KINDS11 with its self-test and check_clean row. Removed: the three KINDS10 rows (carried to KINDS11). Record 423 → 428. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (428), REPORT: no number moved, LABELS PASS (84); VERDICT NAMES PASS (166 names, 0 collisions, 4 cut names listed). Whole-log diff against v0+60: every difference is this turn's. 3b: 714 → 717, Reach's 3. check_clean's score: 661 / (828 − 5) = 80.3% (v0+60: 80.0%).
 records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files against this gate's log: CI EXPECT PASS, its self-test PASS.
+
+## v0+61b · CI
+Run 50726143379 on 112034b (message checked for skip markers before committing: none). Both jobs passed, on AMD EPYC 9V74 80-Core Processor and Intel(R) Xeon(R) 6975P-C. In each job's log: GATE: PASS; VERDICTS: PASS (428); KINDS11: PASS; VERDICT NAMES: PASS (166 names, 0 collisions); CI EXPECT: PASS; MACHINES CHECK: PASS; UNRUN: PASS; WITNESS v0p61: held.
+Harvests afterwards: unrun — 25 push heads since v0+54's calls, only the acknowledged ed9a65b without a run. Witness — v0p61 held, and the live compare matches (176 pushes). ci_watch PASS. MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 86 of 86 runs since the pin).

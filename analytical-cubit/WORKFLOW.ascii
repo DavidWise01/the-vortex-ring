@@ -883,3 +883,5 @@ SCOREBOARD v0+61: caught by a control 2 (the two-fixture measurement's apart row
            'neither' rows, on 117) · caught by me 1 (my flagged count of arithmetic survivors, 7, was 6) · retracted LIT 0 · broken calls 0
 The board cannot see: a 'named' survivor is explained, not tested; a kill by output depends on CI reading that line;
            and 7 fault slots fall on runs no self-test checks.
+T515 CI        ~~> run 50726143379 on 112034b: both jobs (AMD EPYC 9V74, Xeon 6975P-C) passed · VERDICT NAMES 166, 0 collisions
+           ~~> harvests: unrun PASS, witness v0p61 held (live 176), machines 86 of 86
