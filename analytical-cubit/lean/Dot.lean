@@ -1972,3 +1972,19 @@ theorem agree_iff (a b : Bool) : (a && b) = (a || b) ↔ a = b := by
   cases a <;> cases b <;> decide
 
 end AndOr
+
+/-! v0+63 · Family: the limit of a fault family. Model a family by the (part a, part b) values each of its faults produces on one line.
+If every fault changes the two parts together (a = b), then `a && b` and `a || b` agree on every member (AndOr.agree_iff), so nothing
+in the family tells an `and` from an `or` on that line. That's graveyard 119: which@k put an extra row into every list, so every part it
+touched went False together. The control: a family holding one fault that changes a single part has a member where they differ. -/
+namespace Family
+
+/-- a family whose every fault keeps the two parts equal can't tell and from or -/
+theorem blind (fam : List (Bool × Bool)) (h : ∀ p ∈ fam, p.1 = p.2) : ∀ p ∈ fam, (p.1 && p.2) = (p.1 || p.2) := by
+  intro p hp
+  exact (AndOr.agree_iff p.1 p.2).mpr (h p hp)
+
+/-- control: one fault with unequal parts is enough -/
+theorem one_part_sees : ∃ p ∈ [(true, true), (true, false)], (p.1 && p.2) ≠ (p.1 || p.2) := by decide
+
+end Family

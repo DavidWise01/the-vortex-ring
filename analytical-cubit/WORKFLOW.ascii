@@ -906,3 +906,18 @@ The board cannot see: 12 (mode, run) pairs don't read every list of rows; a clai
            fault; and the score fell because each new check brings mutants of its own.
 T526 CI        ~~> run 50816305940 on 0fca805: both jobs (AMD EPYC 9V74, Xeon Platinum 8573C) passed · CLAIMS PASS on each machine
            ~~> harvests: unrun PASS, witness v0p62 held (live 179), machines 89 of 89 · the scheduled run on b819799 passed too
+
+v0+63 (2026-12-21) · no blind runs left · a slot counts only where its own test looks · a family's limit, proved
+T527 calls     ~~> calls-v0p63.md committed alone (a07e103), pushed alone [skip ci] · GitHub logged it 16:02:53Z · witness held
+T528 blind     ~~> untracked runs 1–4: no verdict row moved, nothing else moved · table run 5: paired, no untracked line        B3
+T529 comment   ~~> [nobody asked] the first edit's comment swallowed moved_ok's statement ~~> PASS beside '4 of 7' ~~> 4bk's pin (120)
+T530 strict    ~~> a (mode, slot) pair counts only in its own mode ~~> 112 pairs, 0 unseen                                  B1 S2
+T531 known-bad ~~> run 2 ignoring the verdict rows: left@2 unseen · v0+62's own source: 12 unseen, fails                   B2 S1
+T532 measure   ~~> 42 logic survivors: 29 killed (21 exit, 8 output), 13 claimed, 0 unbacked · KINDS13 open 0                S3
+T533 cost      ~~> 916 mutants, 1756 s                                                                                           K1
+T534 lean      ~~> Family.blind (through AndOr.agree_iff), one_part_sees (no axioms) · KB64 2/2                             L211–L213
+T535 gate      ~~> PASS 868 lines, first run · verdicts 434 → 440 · check_clean 715/916 = 78.5%
+SCOREBOARD v0+63: caught by a control 1 (4bk's pinned printed line, on 120) · caught by me 1 (propext in Family.blind's first
+           proof) · retracted LIT 0 · broken calls 0
+The board cannot see: a fault family is only as wide as the faults written into it; 'seen' compares one run's exit and output,
+           not every downstream reader; and the score keeps falling as each new check brings mutants of its own.

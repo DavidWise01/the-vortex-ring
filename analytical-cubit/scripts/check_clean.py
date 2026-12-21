@@ -360,7 +360,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-table":
                                      ("a row flipped and a line planted", both, 1, (1, 1, 0, 0), first)):
         rc, same, counts = run_child(body, "--verdicts"); rr = LAST_MOVED[0] == wl and rows_paired(" PASS", " FAIL"); matched += same; moved_ok += counts == mv and rr   # v0+62: and which rows
         ok &= rc == want and same and counts == mv and rr; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
-    rc, same, counts = run_child(flipped2, "--verdicts", tag="[f2] "); right = LAST_MOVED[0] == ["TB " + [x for x in table_verdicts(base) if x.endswith(" PASS")][-1]]   # v0+61: the expected row read from the log's table, not from rows16 (graveyard 116)
+    rc, same, counts = run_child(flipped2, "--verdicts", tag="[f2] "); right = LAST_MOVED[0] == ["TB " + [x for x in table_verdicts(base) if x.endswith(" PASS")][-1]] and rows_paired(" PASS", " FAIL")   # v0+61: the expected row read from the log's table, not from rows16 (graveyard 116); v0+63: and what arrived pairs with it, and no untracked line moved
     matched += same; moved_ok += counts == (1, 1, 0, 0) and right; ok &= rc == 1 and same and counts == (1, 1, 0, 0) and right; out.append(f"the last row's 16x PASS made FAIL: exit {rc}" + ("" if rc == 1 else " ← WRONG"))
     out.append(f"child output matched: {matched} of 5 · rows moved as planted: {moved_ok} of 5")
     ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
@@ -381,10 +381,10 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
     out = []; ok = True; matched = 0; moved_ok = 0
     which = [[], ["planted row 1x PASS"], [named[-1]]]   # v0+59: and WHICH line: the planted one new, the last named one missing
     for (name, body, want, mv), w in zip(cases[:3], which):
-        rc, same, counts = run_child(body, "--verdicts"); right = (LAST_MOVED[2] + LAST_MOVED[3]) == w; matched += same; moved_ok += counts == mv and right
+        rc, same, counts = run_child(body, "--verdicts"); right = (LAST_MOVED[2] + LAST_MOVED[3]) == w and not LAST_MOVED[0] + LAST_MOVED[1]; matched += same; moved_ok += counts == mv and right   # v0+63: and no verdict row moved
         ok &= rc == want and same and counts == mv and right; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
     gone0 = next(i for i, l in enumerate(base) if l.strip() == named[0])   # v0+60, fixture 2: another named line, the first
-    rc2, same2, counts2 = run_child(base[:gone0] + base[gone0 + 1:], "--verdicts", tag="[f2] "); right2 = LAST_MOVED[3] == [named[0]]
+    rc2, same2, counts2 = run_child(base[:gone0] + base[gone0 + 1:], "--verdicts", tag="[f2] "); right2 = LAST_MOVED[3] == [named[0]] and not LAST_MOVED[0] + LAST_MOVED[1] + LAST_MOVED[2]   # v0+63: and nothing else moved
     matched += same2; moved_ok += counts2 == (0, 0, 0, 1) and right2; ok &= rc2 == 3 and same2 and counts2 == (0, 0, 0, 1) and right2; out.append(f"the first named line removed: exit {rc2}" + ("" if rc2 == 3 else " ← WRONG"))
     rc, same, counts = run_child(cases[3][1], "--verdicts"); r5 = LAST_MOVED[2] == sorted(l.strip() for l in set(cases[3][1]) - set(base)) and not LAST_MOVED[0] + LAST_MOVED[1] + LAST_MOVED[3]   # v0+62: which lines, from the body against the base
     matched += same; moved_ok += counts == cases[3][3] and r5; ok &= rc == 3 and same and counts == (0, 0, 7, 0) and r5
