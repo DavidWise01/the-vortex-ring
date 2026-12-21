@@ -921,3 +921,5 @@ SCOREBOARD v0+63: caught by a control 1 (4bk's pinned printed line, on 120) · c
            proof) · retracted LIT 0 · broken calls 0
 The board cannot see: a fault family is only as wide as the faults written into it; 'seen' compares one run's exit and output,
            not every downstream reader; and the score keeps falling as each new check brings mutants of its own.
+T536 CI        ~~> run 50856475649 on 78b6d74: both jobs (AMD EPYC 9V45, AMD EPYC 9V74) passed · KINDS13 and CLAIMS PASS on each
+           ~~> harvests: unrun PASS, witness v0p63 held (live 182), machines 91 of 91
