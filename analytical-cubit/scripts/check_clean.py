@@ -354,7 +354,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-table":
                                  ("a row flipped and a line planted", both, 1, (1, 1, 0, 0))):
         rc, same, counts = run_child(body, "--verdicts"); matched += same; moved_ok += counts == mv
         ok &= rc == want and same and counts == mv; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
-    rc, same, counts = run_child(flipped2, "--verdicts", tag="[f2] "); right = LAST_MOVED[0] == ["TB " + x for x in table_verdicts([base[last]])]
+    rc, same, counts = run_child(flipped2, "--verdicts", tag="[f2] "); right = LAST_MOVED[0] == ["TB " + [x for x in table_verdicts(base) if x.endswith(" PASS")][-1]]   # v0+61: the expected row read from the log's table, not from rows16 (graveyard 116)
     matched += same; moved_ok += counts == (1, 1, 0, 0) and right; ok &= rc == 1 and same and counts == (1, 1, 0, 0) and right; out.append(f"the last row's 16x PASS made FAIL: exit {rc}" + ("" if rc == 1 else " ← WRONG"))
     out.append(f"child output matched: {matched} of 5 · rows moved as planted: {moved_ok} of 5")
     ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI

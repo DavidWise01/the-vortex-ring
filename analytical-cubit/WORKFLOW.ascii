@@ -867,3 +867,19 @@ The board cannot see: the 2 apart survivors are named, not killed; the 74 "data"
            kind, not by reading each line; and a second fixture can't, by construction, test the first fixture's own values.
 T504 CI        ~~> run 50712807167 on 9416b04: both jobs (Xeon 6975P-C, Xeon Platinum 8370C) passed · VERDICT NAMES PASS in
            ~~> both, 161 names, 0 collisions (N3 held) · harvests: unrun PASS, witness v0p60 held (live 173), machines 84 of 84
+
+v0+61 (2026-12-21) · the two that came apart, caught · every logic survivor against one broken part · a value never read changes nothing
+T505 calls     ~~> calls-v0p61.md committed alone (19fe6f7), pushed alone [skip ci] · GitHub logged it 03:17:58Z · witness held
+T506 the row   ~~> fixture 2's expected row read from table_verdicts(base), not rows16 (116) ~~> rows16[-2], rows16[0] CAUGHT A1 A2
+T507 faults    ~~> one fault on the k-th child run: output@k, counts@k, which@k; and frame, length, zero
+T508 first     ~~> first measurement: 4 neither ~~> zero fault edited the line under test; exit-only (117) ~~> retired
+T509 measure   ~~> 28 logic survivors: 15 killed (12 exit, 3 output) · 13 named · 0 neither                           C1 C2
+T510 arith     ~~> 6 arithmetic (I flagged 7): 0 killed, each named                                                     C3
+T511 follow    ~~> [nobody asked] v0+60's 104: 17 caught now · 87 alive · 0 not found
+T512 cost      ~~> 828 mutants, 1562 s                                                                                   K1
+T513 lean      ~~> Reach.unread, unread_any, read_sees (no axioms) · KB62 2/2                                        L205–L207
+T514 gate      ~~> PASS 840 lines · verdicts 423 → 428 · check_clean 661/828 = 80.3% · KINDS11 open 0
+SCOREBOARD v0+61: caught by a control 2 (the two-fixture measurement's apart rows, on 116; the fault measurement's own
+           'neither' rows, on 117) · caught by me 1 (my flagged count of arithmetic survivors, 7, was 6) · retracted LIT 0 · broken calls 0
+The board cannot see: a 'named' survivor is explained, not tested; a kill by output depends on CI reading that line;
+           and 7 fault slots fall on runs no self-test checks.

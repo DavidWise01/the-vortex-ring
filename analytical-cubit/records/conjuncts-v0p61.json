@@ -1,0 +1,572 @@
+{
+ "about": "v0+61: each logic survivor of check_clean against one-part faults; killed = the self-test passes with the fault and the mutant, fails with the fault alone",
+ "log": "gate_v60_keep.txt",
+ "survivors": 28,
+ "counts": {
+  "killed": 15,
+  "named": 13,
+  "neither": 0
+ },
+ "by_fault": {
+  "exit": 12,
+  "output": 3
+ },
+ "faults_noticed": true,
+ "unused_faults": [
+  "counts@7",
+  "counts@8",
+  "output@8",
+  "which@5",
+  "which@6",
+  "which@7",
+  "which@8"
+ ],
+ "noticed": {
+  "output@1 --self-test-shorter": false,
+  "counts@1 --self-test-shorter": false,
+  "which@1 --self-test-shorter": false,
+  "output@2 --self-test-shorter": false,
+  "counts@2 --self-test-shorter": false,
+  "which@2 --self-test-shorter": false,
+  "output@3 --self-test-shorter": false,
+  "counts@3 --self-test-shorter": false,
+  "which@3 --self-test-shorter": false,
+  "output@4 --self-test-shorter": false,
+  "counts@4 --self-test-shorter": false,
+  "which@4 --self-test-shorter": false,
+  "output@5 --self-test-shorter": false,
+  "counts@5 --self-test-shorter": false,
+  "which@5 --self-test-shorter": false,
+  "output@6 --self-test-shorter": false,
+  "counts@6 --self-test-shorter": false,
+  "which@6 --self-test-shorter": false,
+  "output@7 --self-test-shorter": false,
+  "counts@7 --self-test-shorter": false,
+  "which@7 --self-test-shorter": false,
+  "output@8 --self-test-shorter": false,
+  "counts@8 --self-test-shorter": false,
+  "which@8 --self-test-shorter": false,
+  "frame --self-test-shorter": false,
+  "length --self-test-shorter": true,
+  "zero --self-test-shorter": true,
+  "output@1 --self-test-table": true,
+  "counts@1 --self-test-table": true,
+  "which@1 --self-test-table": false,
+  "output@2 --self-test-table": true,
+  "counts@2 --self-test-table": true,
+  "which@2 --self-test-table": false,
+  "output@3 --self-test-table": true,
+  "counts@3 --self-test-table": true,
+  "which@3 --self-test-table": false,
+  "output@4 --self-test-table": true,
+  "counts@4 --self-test-table": true,
+  "which@4 --self-test-table": false,
+  "output@5 --self-test-table": true,
+  "counts@5 --self-test-table": true,
+  "output@1 --self-test-untracked": true,
+  "counts@1 --self-test-untracked": true,
+  "which@1 --self-test-untracked": true,
+  "output@2 --self-test-untracked": true,
+  "counts@2 --self-test-untracked": true,
+  "which@2 --self-test-untracked": true,
+  "output@3 --self-test-untracked": true,
+  "counts@3 --self-test-untracked": true,
+  "which@3 --self-test-untracked": true,
+  "output@4 --self-test-untracked": true,
+  "counts@4 --self-test-untracked": true,
+  "which@4 --self-test-untracked": true,
+  "output@5 --self-test-untracked": true,
+  "counts@5 --self-test-untracked": true,
+  "which@5 --self-test-untracked": false,
+  "output@6 --self-test-untracked": true,
+  "counts@6 --self-test-untracked": true,
+  "which@6 --self-test-untracked": false,
+  "output@7 --self-test-untracked": true,
+  "output@1 --self-test-frame": false,
+  "counts@1 --self-test-frame": false,
+  "which@1 --self-test-frame": false,
+  "output@2 --self-test-frame": false,
+  "counts@2 --self-test-frame": false,
+  "which@2 --self-test-frame": false,
+  "output@3 --self-test-frame": false,
+  "counts@3 --self-test-frame": false,
+  "which@3 --self-test-frame": false,
+  "output@4 --self-test-frame": false,
+  "counts@4 --self-test-frame": false,
+  "which@4 --self-test-frame": false,
+  "output@5 --self-test-frame": false,
+  "counts@5 --self-test-frame": false,
+  "which@5 --self-test-frame": false,
+  "output@6 --self-test-frame": false,
+  "counts@6 --self-test-frame": false,
+  "which@6 --self-test-frame": false,
+  "output@7 --self-test-frame": false,
+  "counts@7 --self-test-frame": false,
+  "which@7 --self-test-frame": false,
+  "output@8 --self-test-frame": false,
+  "counts@8 --self-test-frame": false,
+  "which@8 --self-test-frame": false,
+  "frame --self-test-frame": true,
+  "output@1 --self-test-verdict": true
+ },
+ "rows": [
+  {
+   "i": 7,
+   "line": 83,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "ok = same == [] and any(\"st0\" in x and \"length\" in x for x in out)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "its two parts can't be false alone: a diff that lies on equal records (same != []) also breaks every leaf check downstream, and a missing 'length' breaks out2's check on the next line too"
+  },
+  {
+   "i": 8,
+   "line": 83,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "ok = same == [] and any(\"st0\" in x and \"length\" in x for x in out)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "its two parts can't be false alone: a diff that lies on equal records (same != []) also breaks every leaf check downstream, and a missing 'length' breaks out2's check on the next line too"
+  },
+  {
+   "i": 11,
+   "line": 85,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "ok = ok and any(\"st0\" in x and \"length\" in x for x in out2)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "the 'length' fault falsifies this part and line 83's together, so the result is False either way"
+  },
+  {
+   "i": 12,
+   "line": 85,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "ok = ok and any(\"st0\" in x and \"length\" in x for x in out2)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "the 'length' fault falsifies this part and line 83's together, so the result is False either way"
+  },
+  {
+   "i": 27,
+   "line": 97,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "got = diffs(L, M2, \"results-v0.json\"); leaf = leaf and len(got) == 1 and (got[0] == want if want.endswith(\"]\") else got[0].startswith(want))",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "len(got) == 1 and its message match are made by the same diffs call; a fault that changes one changes the other"
+  },
+  {
+   "i": 28,
+   "line": 99,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "leaf = leaf and diffs(L, dict(L, y=2e-11), \"results-v0.json\") == []   # both under the declared zero (precision.json \"zero\"): equal",
+   "killed_by": "zero (exit)",
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": null
+  },
+  {
+   "i": 30,
+   "line": 104,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "+ \u2192 \u2212: within takes |a \u2212 b|, so 10 + d and 10 \u2212 d are the same move (equivalent). and \u2192 or: to make the inside check False and the outside one True for one class, the inside move itself must change, and that move is written on this same line, so any such fault edits the line the mutant edits; no fault elsewhere does it"
+  },
+  {
+   "i": 32,
+   "line": 104,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "+ \u2192 \u2212: within takes |a \u2212 b|, so 10 + d and 10 \u2212 d are the same move (equivalent). and \u2192 or: to make the inside check False and the outside one True for one class, the inside move itself must change, and that move is written on this same line, so any such fault edits the line the mutant edits; no fault elsewhere does it"
+  },
+  {
+   "i": 33,
+   "line": 104,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "+ \u2192 \u2212: within takes |a \u2212 b|, so 10 + d and 10 \u2212 d are the same move (equivalent). and \u2192 or: to make the inside check False and the outside one True for one class, the inside move itself must change, and that move is written on this same line, so any such fault edits the line the mutant edits; no fault elsewhere does it"
+  },
+  {
+   "i": 34,
+   "line": 108,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "tol2 = t.get(\"abs\", 0) + t.get(\"rel\", 0) * 0.5; out2_d = 2 * tol2 / (1 - t.get(\"rel\", 0))",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "arithmetic: a sign flip or 2/x on the outside move only makes the outside move bigger or mirrored, and an outside move only has to be at least twice the tolerance"
+  },
+  {
+   "i": 36,
+   "line": 108,
+   "change": "* \u2192 /",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "tol2 = t.get(\"abs\", 0) + t.get(\"rel\", 0) * 0.5; out2_d = 2 * tol2 / (1 - t.get(\"rel\", 0))",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "arithmetic: a sign flip or 2/x on the outside move only makes the outside move bigger or mirrored, and an outside move only has to be at least twice the tolerance"
+  },
+  {
+   "i": 37,
+   "line": 109,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "inout2 += within(t, 0.5, 0.5 + tol2 / 2) and not within(t, 0.5, 0.5 + out2_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "the same as line 104, at 0.5"
+  },
+  {
+   "i": 39,
+   "line": 109,
+   "change": "+ \u2192 -",
+   "kind": "arithmetic",
+   "mode": "--self-test-shorter",
+   "code": "inout2 += within(t, 0.5, 0.5 + tol2 / 2) and not within(t, 0.5, 0.5 + out2_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "the same as line 104, at 0.5"
+  },
+  {
+   "i": 40,
+   "line": 109,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "inout2 += within(t, 0.5, 0.5 + tol2 / 2) and not within(t, 0.5, 0.5 + out2_d)",
+   "killed_by": null,
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": "the same as line 104, at 0.5"
+  },
+  {
+   "i": 43,
+   "line": 111,
+   "change": "and \u2192 or (3 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "leaf = leaf and inout == len(cls) and inout2 == len(cls) and len(cls) >= 6",
+   "killed_by": "zero (exit)",
+   "tried": [
+    "length",
+    "zero"
+   ],
+   "reason": null
+  },
+  {
+   "i": 44,
+   "line": 112,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-shorter",
+   "code": "ok = ok and leaf",
+   "killed_by": "length (exit)",
+   "tried": [
+    "length"
+   ],
+   "reason": null
+  },
+  {
+   "i": 85,
+   "line": 356,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-table",
+   "code": "ok &= rc == want and same and counts == mv; out.append(f\"{name}: exit {rc}\" + (\"\" if rc == want else \" \u2190 WRONG\"))",
+   "killed_by": "output@1 (exit)",
+   "tried": [
+    "output@1"
+   ],
+   "reason": null
+  },
+  {
+   "i": 86,
+   "line": 358,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-table",
+   "code": "matched += same; moved_ok += counts == (1, 1, 0, 0) and right; ok &= rc == 1 and same and counts == (1, 1, 0, 0) and right; out.append(f\"the last row's 16x PASS",
+   "killed_by": "counts@5 (output)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "output@2",
+    "counts@2",
+    "output@3",
+    "counts@3",
+    "output@4",
+    "counts@4",
+    "output@5",
+    "counts@5"
+   ],
+   "reason": null
+  },
+  {
+   "i": 87,
+   "line": 358,
+   "change": "and \u2192 or (3 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-table",
+   "code": "matched += same; moved_ok += counts == (1, 1, 0, 0) and right; ok &= rc == 1 and same and counts == (1, 1, 0, 0) and right; out.append(f\"the last row's 16x PASS",
+   "killed_by": "output@5 (exit)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "output@2",
+    "counts@2",
+    "output@3",
+    "counts@3",
+    "output@4",
+    "counts@4",
+    "output@5"
+   ],
+   "reason": null
+  },
+  {
+   "i": 98,
+   "line": 378,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "rc, same, counts = run_child(body, \"--verdicts\"); right = (LAST_MOVED[2] + LAST_MOVED[3]) == w; matched += same; moved_ok += counts == mv and right",
+   "killed_by": "counts@1 (output)",
+   "tried": [
+    "output@1",
+    "counts@1"
+   ],
+   "reason": null
+  },
+  {
+   "i": 99,
+   "line": 379,
+   "change": "and \u2192 or (3 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "ok &= rc == want and same and counts == mv and right; out.append(f\"{name}: exit {rc}\" + (\"\" if rc == want else \" \u2190 WRONG\"))",
+   "killed_by": "output@1 (exit)",
+   "tried": [
+    "output@1"
+   ],
+   "reason": null
+  },
+  {
+   "i": 100,
+   "line": 382,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "matched += same2; moved_ok += counts2 == (0, 0, 0, 1) and right2; ok &= rc2 == 3 and same2 and counts2 == (0, 0, 0, 1) and right2; out.append(f\"the first named ",
+   "killed_by": "counts@4 (output)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "which@1",
+    "output@2",
+    "counts@2",
+    "which@2",
+    "output@3",
+    "counts@3",
+    "which@3",
+    "output@4",
+    "counts@4"
+   ],
+   "reason": null
+  },
+  {
+   "i": 101,
+   "line": 382,
+   "change": "and \u2192 or (3 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "matched += same2; moved_ok += counts2 == (0, 0, 0, 1) and right2; ok &= rc2 == 3 and same2 and counts2 == (0, 0, 0, 1) and right2; out.append(f\"the first named ",
+   "killed_by": "output@4 (exit)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "which@1",
+    "output@2",
+    "counts@2",
+    "which@2",
+    "output@3",
+    "counts@3",
+    "which@3",
+    "output@4"
+   ],
+   "reason": null
+  },
+  {
+   "i": 102,
+   "line": 383,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "rc, same, counts = run_child(cases[3][1], \"--verdicts\"); matched += same; moved_ok += counts == cases[3][3]; ok &= rc == 3 and same and counts == (0, 0, 7, 0)",
+   "killed_by": "output@5 (exit)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "which@1",
+    "output@2",
+    "counts@2",
+    "which@2",
+    "output@3",
+    "counts@3",
+    "which@3",
+    "output@4",
+    "counts@4",
+    "which@4",
+    "output@5"
+   ],
+   "reason": null
+  },
+  {
+   "i": 105,
+   "line": 390,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "rc, same, counts = run_child(base, \"--verdicts\", env={\"CC_NAMED\": nf.name}); matched += same; moved_ok += counts == (0, 0, 0, 6); ok &= rc == 3 and same and cou",
+   "killed_by": "output@6 (exit)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "which@1",
+    "output@2",
+    "counts@2",
+    "which@2",
+    "output@3",
+    "counts@3",
+    "which@3",
+    "output@4",
+    "counts@4",
+    "which@4",
+    "output@5",
+    "counts@5",
+    "output@6"
+   ],
+   "reason": null
+  },
+  {
+   "i": 106,
+   "line": 391,
+   "change": "and \u2192 or (2 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-untracked",
+   "code": "rco, sameo, countso = run_child(base, \"--verdicts\", env={\"CC_NAMED\": outside}); matched += sameo; moved_ok += countso == (0, 0, 0, 0); ok &= rco == 0 and sameo ",
+   "killed_by": "output@7 (exit)",
+   "tried": [
+    "output@1",
+    "counts@1",
+    "which@1",
+    "output@2",
+    "counts@2",
+    "which@2",
+    "output@3",
+    "counts@3",
+    "which@3",
+    "output@4",
+    "counts@4",
+    "which@4",
+    "output@5",
+    "counts@5",
+    "output@6",
+    "counts@6",
+    "output@7"
+   ],
+   "reason": null
+  },
+  {
+   "i": 116,
+   "line": 422,
+   "change": "and \u2192 or (1 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-frame",
+   "code": "good = r.returncode == want_rc and (named == want_parts.split(\"|\") if want_parts else not named)",
+   "killed_by": "frame (exit)",
+   "tried": [
+    "frame"
+   ],
+   "reason": null
+  },
+  {
+   "i": 126,
+   "line": 437,
+   "change": "and \u2192 or (8 \u00d7)",
+   "kind": "logic",
+   "mode": "--self-test-verdict",
+   "code": "ok = rc == 1 and same and rc5 == 1 and same5 and c1 == (1, 1, 0, 0) and c5 == (5, 5, 0, 0) and rc2 == 1 and same2 and c2 == (2, 2, 0, 0)   # v0+59: exactly the ",
+   "killed_by": "output@1 (exit)",
+   "tried": [
+    "output@1"
+   ],
+   "reason": null
+  }
+ ]
+}

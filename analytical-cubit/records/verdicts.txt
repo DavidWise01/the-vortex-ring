@@ -250,8 +250,10 @@ SV CALLS ORDER v0p57 :: held
 SV CALLS ORDER v0p58 :: held
 SV CALLS ORDER v0p59 :: held
 SV CALLS ORDER v0p60 :: held
+SV CALLS ORDER v0p61 :: held
 SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
+SV CONJUNCTS SELF-TEST (rows16[-2] in the table; the table's ok &= with its second and made or, under the counts fault) :: PASS
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -270,15 +272,16 @@ SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
 SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
 SV FIXTURE TRIPS v0+60 SELF-TEST (the same on fixture 1, other rows on fixture 2) :: PASS
 SV FIXTURE TRIPS v0+60 · v0+59's 70 followed :: caught
+SV FIXTURE TRIPS v0+61 · v0+60's 104 followed :: caught
 SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV KAPPA SELF-TEST (δ = 0 gives κ = 0; a drift 1e3 × the sim bound is not covered, one at the bound is) :: PASS
 SV KERNEL SPREADS SELF-TEST (2% change not cleared, identical cleared, exactly 1% not cleared, one float under 1% cleared, both bars read, a cpu name not its label) :: PASS
 SV KERNEL VARIANTS SELF-TEST (planted 2% not cleared, identical cleared) :: PASS
-SV KINDS10 :: PASS
-SV KINDS10 SELF-TEST (an own-fixture survivor that came apart on the second fixture and isn't named, or was never measured, is not backed; the named ones are) :: PASS
-SV KINDS10 check_clean.py :: caught
+SV KINDS11 :: PASS
+SV KINDS11 SELF-TEST (a logic survivor with no killing fault and no reason is not backed; one killed by a fault is) :: PASS
+SV KINDS11 check_clean.py :: caught
 SV KINDS2 drift_screen.py :: caught
 SV KINDS2 norms.py :: caught
 SV KINDS2 superseded.py :: caught
@@ -318,6 +321,7 @@ SV M5 SCORED DEAD  KNOWN-BAD as first written, no push during pulses :: SILENT
 SV MACHINES CHECK :: PASS
 SV MACHINES ECHO SELF-TEST (a quoted clean-step failure line is not the clean step; a real one is, after a timestamp or bare) :: PASS
 SV MARKER 09449f1 :: held
+SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
 SV MARKER 5950037 :: held
 SV MARKER 5e3a64d :: held
@@ -372,6 +376,7 @@ SV WITNESS v0p57 :: held
 SV WITNESS v0p58 :: held
 SV WITNESS v0p59 :: held
 SV WITNESS v0p60 :: held
+SV WITNESS v0p61 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

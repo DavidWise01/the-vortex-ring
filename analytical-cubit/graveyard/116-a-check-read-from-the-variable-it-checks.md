@@ -1,0 +1,6 @@
+# 116 · `right = LAST_MOVED[0] == ["TB " + x for x in table_verdicts([base[last]])]` (check_clean --self-test-table, v0+60)
+WHAT IT WAS: the which-row check on the table self-test's second plant. The plant flips `base[last]`, with `last = rows16[-1]`, and the check expected the row that left to be `base[last]`'s verdict.
+KILLED BY: the two-fixture measurement in v0+60, which named two survivors that came apart. One was `rows16[-1]` made `rows16[-2]`, the other made `rows16[0]`. Each flipped a different row, the check expected that same different row, and the self-test passed. Then v0+61's known-bad, a copy with `rows16[-2]`.
+CAUSE: the expectation was read from the same variable that made the plant, so it moved with the plant. That's 113's mistake (a count read from what it counts) in another form. A check built from the thing it checks can only confirm it.
+REPLACED BY: the expected row read from the log's own table: the last table verdict in `table_verdicts(base)` whose 16x word is PASS. It never touches `rows16`. Both mutants now fail the self-test.
+WHY IT'S KEPT: two tombstones in a row for the same shape. The next time an expectation is computed, the first question is where it was read from.

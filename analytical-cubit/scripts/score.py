@@ -16,7 +16,7 @@ def latest():
     """(script, rows, code-under-test key, record) for each script's latest record; machines' v0+51 rows are superseded by v0+54's"""
     out = {}
     for s, v in R("mutants-v0p50-marks.json").items(): out[s] = ([dict(r, mark=r["branch_mark"]) for r in v["rows"]], "v0p50")
-    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60")):
+    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61")):
         if not os.path.exists(os.path.join(ROOT, "records", f)): continue
         for s, v in R(f).items():
             rows = v.get("after_fix") or v.get("first_run") or v.get("sample")

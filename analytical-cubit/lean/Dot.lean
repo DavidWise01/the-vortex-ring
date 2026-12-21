@@ -1934,3 +1934,20 @@ theorem count_blind (t : Nat → Bool) (n : Nat) : t (count (removeLast n)) = t 
 theorem rows_see : (fun r : List Nat => r == [3]) (removeLast 3) ≠ (fun r : List Nat => r == [3]) (removeSecondLast 3) := by decide
 
 end Chain
+
+/-! v0+61 · Reach: a value the test never reads can't change its answer. Model a self-test's input as a pair (fixture 1, fixture 2) and a
+test that reads only fixture 2. Changing fixture 1, however far, leaves the answer where it was. That's why v0+60's second fixture couldn't
+catch the 74 survivors that change fixture 1's own values: the second fixture's check never reads them. The control: a test that does
+read fixture 1 answers differently when fixture 1 changes. -/
+namespace Reach
+
+/-- a test of fixture 2 alone can't see a change to fixture 1 -/
+theorem unread {α β : Type} (g : β → Bool) (f₁ f₁' : α) (f₂ : β) : (fun p : α × β => g p.2) (f₁, f₂) = (fun p : α × β => g p.2) (f₁', f₂) := rfl
+
+/-- and the same for any test that factors through fixture 2 -/
+theorem unread_any {α β γ : Type} (t : α × β → γ) (h : ∀ a a' b, t (a, b) = t (a', b)) (f₁ f₁' : α) (f₂ : β) : t (f₁, f₂) = t (f₁', f₂) := h f₁ f₁' f₂
+
+/-- control: a test that reads fixture 1 sees it change (130 long lines made 131) -/
+theorem read_sees : (fun p : Nat × Nat => p.1 == 130) (130, 6) ≠ (fun p : Nat × Nat => p.1 == 130) (131, 6) := by decide
+
+end Reach
