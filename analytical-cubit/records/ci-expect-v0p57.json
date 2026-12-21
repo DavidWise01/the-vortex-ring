@@ -4,7 +4,7 @@
   "--verdicts <LOG>": {
    "exit": 0,
    "out": [
-    "VERDICTS: PASS (428 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
+    "VERDICTS: PASS (434 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
    ]
   },
   "--self-test-verdict <LOG>": {

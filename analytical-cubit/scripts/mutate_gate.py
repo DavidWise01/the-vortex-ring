@@ -439,7 +439,8 @@ OUT16 = os.path.join(ROOT, "records", "mutants-v0p58-kinds.json")   # v0+58: che
 OUT17 = os.path.join(ROOT, "records", "mutants-v0p59-kinds.json")   # v0+59: check_clean after its self-tests count the rows each plant moved, and reach the missing half
 OUT18 = os.path.join(ROOT, "records", "mutants-v0p60-kinds.json")   # v0+60: check_clean with a second planted case in every self-test mode
 OUT19 = os.path.join(ROOT, "records", "mutants-v0p61-kinds.json")   # v0+61: check_clean with fixture 2's row checked against the log's table
-KOUT = OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+OUT20 = os.path.join(ROOT, "records", "mutants-v0p62-kinds.json")   # v0+62: check_clean with rows checked on every child run
+KOUT = OUT20 if "--v0p62" in sys.argv else OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
 SAMPLE = (int(sys.argv[sys.argv.index("--sample") + 1]), int(sys.argv[sys.argv.index("--sample") + 2])) if "--sample" in sys.argv else None   # v0+56: (n, seed): run only a seeded random n of the mutants; the rest are recorded as not run
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
@@ -629,8 +630,62 @@ def check61(s, r, rows=None):
             return "R5-same-logic"   # a logic survivor with no fault and no reason: not backed
         if hit: return "R5-APART" if any(x["outcome"] == "apart" for x in hit) else "R5-DIFFERENT"
     return k
+def check62(s, r, rows=None):
+    """v0+62: check_clean with rows checked on every child run. As check61, on v0+62's records; a logic survivor no one-part fault kills
+    is backed only by a claim that runs and holds (records/conjuncts-v0p62.json: mask, together or classes): R5-logic-claimed. A claim
+    that doesn't hold, or no claim, leaves it R5-same-logic, not backed."""
+    import score as SC
+    rows = rows if rows is not None else json.load(open(OUT20))["scripts"][s]["after_fix"]
+    t, _ = SC.tag(s, rows, r) if any(x is r for x in rows) else ("data", None)
+    if t == "equivalent": return "EQ"
+    TG = os.path.join(ROOT, "records", "targeted-v0p62.json")
+    if os.path.exists(TG) and any((x["line"], x["change"]) == (r["line"], r["change"]) and x["killed"] for x in json.load(open(TG))["rows"]): return "KB-targeted"
+    k = cc_class(r, "ci-net-v0p62.json", "caught_by_output", rows)
+    FT = os.path.join(ROOT, "records", "fixture-trips-v0p62.json"); i = surv_index(rows, r)
+    if k == "R5-fixture" and os.path.exists(FT):
+        hit = [x for x in json.load(open(FT))["rows"] if x.get("i") == i]
+        if hit and all(x["outcome"] == "same" for x in hit):
+            if all(x["data"] for x in hit): return "R5-same-data"
+            CJ = os.path.join(ROOT, "records", "conjuncts-v0p62.json")
+            cj = [x for x in json.load(open(CJ))["rows"] if x["i"] == i] if os.path.exists(CJ) else []
+            if cj and all(x["killed_by"] for x in cj): return "KB-conjunct"
+            if cj and all(x["killed_by"] or x["claim_holds"] for x in cj): return "R5-logic-claimed"
+            return "R5-same-logic"
+        if hit: return "R5-APART" if any(x["outcome"] == "apart" for x in hit) else "R5-DIFFERENT"
+    if k is None:   # v0+62: a survivor in rows_paired, the helper every self-test calls: backed only if a one-part fault kills it
+        CJ = os.path.join(ROOT, "records", "conjuncts-v0p62.json")
+        cj = [x for x in json.load(open(CJ))["rows"] if x["i"] == i and x.get("helper")] if os.path.exists(CJ) else []
+        if cj and all(x["killed_by"] for x in cj): return "KB-conjunct"
+        if cj and all(x["killed_by"] or x["claim_holds"] for x in cj): return "R5-logic-claimed"
+    return k
 CHILD_LINES = ('import difflib; print("VERDICT LINES (no frame checked): FAIL")', 'if got != want: import difflib; print("VERDICTS: FAIL")', 'neither tracked nor named', '[print("   new:     " + l[:120])')
 if __name__ == "__main__":
+    if "--kinds12" in sys.argv:   # v0+62: gate line 4cd. check_clean before (v0+61) and now; no survivor apart, different, unmeasured, unclaimed, or open
+        v = json.load(open(OUT20))["scripts"]["check_clean.py"]; a = [r for r in v["after_fix"] if r["mark"] == "code"]
+        b = [r for r in json.load(open(OUT19))["scripts"]["check_clean.py"]["after_fix"] if r["mark"] == "code"]
+        sv = [r for r in a if r["outcome"] != "CAUGHT"]; ch = collections.Counter(check62("check_clean.py", r, v["after_fix"]) for r in sv)
+        bad = sum(ch.get(q, 0) for q in ("R5-APART", "R5-DIFFERENT", "R5-fixture", "R5-same-logic")); opened = ch.get(None, 0)
+        print(f"KINDS12 check_clean.py: code under test caught: before {sum(r['outcome'] == 'CAUGHT' for r in b)}/{len(b)} · now {sum(r['outcome'] == 'CAUGHT' for r in a)}/{len(a)} · survivors {len(sv)}, each backed by: "
+              + " · ".join(f"{'OPEN' if q is None else q} {n}" for q, n in sorted(ch.items(), key=str)))
+        ok = bad == 0 and opened == 0
+        print(f"KINDS12: {'PASS' if ok else 'FAIL'} (logic survivors killed by a one-part fault {ch.get('KB-conjunct', 0)} · backed by a claim that holds {ch.get('R5-logic-claimed', 0)} · "
+              f"own-fixture survivors apart, different, unmeasured or unclaimed {bad} · open {opened})"); sys.exit(0 if ok else 1)
+    if "--self-test-kinds12" in sys.argv:   # KB: a claimed survivor whose claim stops holding is not backed
+        p = os.path.join(ROOT, "records", "conjuncts-v0p62.json"); keep = open(p).read(); d = json.loads(keep)
+        rows = json.load(open(OUT20))["scripts"]["check_clean.py"]["after_fix"]; sv = [x for x in rows if x["mark"] == "code" and x["outcome"] != "CAUGHT"]
+        j = next((k for k, x in enumerate(d["rows"]) if not x["killed_by"] and x["claim_holds"]), None)
+        if j is None: print("KINDS12 SELF-TEST: FAIL (no claimed survivor to plant on)"); sys.exit(1)
+        r0 = sv[d["rows"][j]["i"]]
+        try:
+            before = check62("check_clean.py", r0, rows) == "R5-logic-claimed"
+            d["rows"][j]["claim_holds"] = False; open(p, "w").write(json.dumps(d)); broken = check62("check_clean.py", r0, rows) == "R5-same-logic"
+        finally: open(p, "w").write(keep)
+        ok = before and broken
+        print("KINDS12 SELF-TEST (a claimed survivor whose claim stops holding is not backed):", "PASS" if ok else "FAIL"); sys.exit(0 if ok else 1)
+    if "--kinds11" in sys.argv:   # v0+62: check_clean's source changed again; its v0+61 rows no longer pair with it
+        print("KINDS11 check_clean.py: carried to KINDS12 (v0+62: its source changed again, so its v0+61 rows no longer pair with it)"); sys.exit(0)
+    if "--self-test-kinds11" in sys.argv:
+        print("KINDS11 SELF-TEST: carried to KINDS12 SELF-TEST (v0+62)"); sys.exit(0)
     if "--kinds11" in sys.argv:   # v0+61: gate line 4cc. check_clean before (v0+60) and now; no survivor apart, different, unmeasured, an unbacked logic one, or open
         v = json.load(open(OUT19))["scripts"]["check_clean.py"]; a = [r for r in v["after_fix"] if r["mark"] == "code"]
         b = [r for r in json.load(open(OUT18))["scripts"]["check_clean.py"]["after_fix"] if r["mark"] == "code"]

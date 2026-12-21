@@ -52,7 +52,7 @@ if __name__ == "__main__":
             b = run(src, ["--self-test-table"]); m = run(src.replace(old, new), ["--self-test-table"])
         finally: os.unlink(fx)
         now, then, ctl = classify(b[1], m[0], m[1]), classify(b[1], m[0], m[1], old=True), classify(b[1], b[0], b[1])
-        ok = now == "different" and then == "same" and ctl == "same" and m[0] == 0
+        ok = ctl == "same" and ((now == "different" and then == "same" and m[0] == 0) or m[0] != 0)   # v0+62: the table now checks WHICH six rows, so this edit fails the self-test outright, which is stronger than being seen as different
         print(f"FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one): {'PASS' if ok else 'FAIL'} · "
               f"the self-test still passes: {m[0] == 0} · v0+59's detail: {now} · v0+58's detail: {then} · the unmutated one against itself: {ctl}")
         sys.exit(0 if ok else 1)

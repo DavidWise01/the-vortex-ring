@@ -1951,3 +1951,24 @@ theorem unread_any {α β γ : Type} (t : α × β → γ) (h : ∀ a a' b, t (a
 theorem read_sees : (fun p : Nat × Nat => p.1 == 130) (130, 6) ≠ (fun p : Nat × Nat => p.1 == 130) (131, 6) := by decide
 
 end Reach
+
+/-! v0+62 · AndOr: the fact behind the one-part faults. A conjunction's `and` and `or` give the same answer when both parts are true, and
+different answers when exactly one is false. So a mutant that turns `and` into `or` can only be told apart on a run with exactly one part
+false, which is what each fault in tests/conjuncts_v0p6x.py builds. The control: with both parts false they agree again, so a fault that
+falsifies both parts at once can never kill it. That's the "falls together" claim on lines 83 and 85. -/
+namespace AndOr
+
+theorem agree_both_true : (true && true) = (true || true) := rfl
+
+/-- exactly one part false: and and or differ -/
+theorem differ_one_false (a b : Bool) (h : a ≠ b) : (a && b) ≠ (a || b) := by
+  revert h; cases a <;> cases b <;> decide
+
+/-- control: both parts false, they agree again -/
+theorem agree_both_false : (false && false) = (false || false) := rfl
+
+/-- so they agree exactly when the parts are equal -/
+theorem agree_iff (a b : Bool) : (a && b) = (a || b) ↔ a = b := by
+  cases a <;> cases b <;> decide
+
+end AndOr

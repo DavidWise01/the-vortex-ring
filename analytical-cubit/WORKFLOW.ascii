@@ -885,3 +885,22 @@ The board cannot see: a 'named' survivor is explained, not tested; a kill by out
            and 7 fault slots fall on runs no self-test checks.
 T515 CI        ~~> run 50726143379 on 112034b: both jobs (AMD EPYC 9V74, Xeon 6975P-C) passed · VERDICT NAMES 166, 0 collisions
            ~~> harvests: unrun PASS, witness v0p61 held (live 176), machines 86 of 86
+
+v0+62 (2026-12-21) · every reason a claim that runs · every child run checks its rows · and versus or, proved
+T516 calls     ~~> calls-v0p62.md committed alone (a8f2655), pushed alone [skip ci] · GitHub logged it 12:20:53Z · witness held
+T517 rows      ~~> rows_paired + a rows check on every child run that only counted: table 1–4, untracked 5–7, verdict, verdict-flip
+           ~~> each read from the log's table, the planted body, the .named file, or by pairing, never from the plant's own variable
+T518 claims    ~~> mask-83, mask-85, together-97, classes-104/108/109, implied-322: printed parts under every fault, run live by 4cd R1 R3
+T519 known-bad ~~> 'len' on the first length diff only ~~> mask-83 broken ~~> KINDS12 unbacked                                     R2
+T520 one list  ~~> which@k broke all four lists at once (119) ~~> left@k, arrived@k, new@k, missing@k ~~> 26 killed, 13 claimed, 0 neither
+T521 slots     ~~> full matrix: 49 slots, 112 pairs, k ≤ 7: 0 land on nothing (118) · 12 pairs unseen in their own mode, named    S1 S2
+T522 follow    ~~> v0+61's 102: 16 caught now · 81 alive · 5 on edited lines                                                     S3
+T523 cost      ~~> 898 mutants, 1691 s                                                                                           K1
+T524 lean      ~~> AndOr.agree_both_true, differ_one_false, agree_both_false, agree_iff (no axioms) · KB63 2/2               L208–L210
+T525 gate      ~~> first run FAIL on 4by: v0+59's six-row known-bad now fails the table self-test outright ~~> accepts it ~~> rerun PASS 854
+           ~~> verdicts 428 → 434 · check_clean 706/898 = 79.1% · KINDS12 open 0
+SCOREBOARD v0+62: caught by a control 4 (the fault measurement's 'neither' rows, on 119; the full slot matrix, on 118; the claim's
+           own call count, on implied-322; the full gate, on 4by) · caught by me 1 (propext in a first Lean proof) · retracted LIT 0
+           · broken calls 0
+The board cannot see: 12 (mode, run) pairs don't read every list of rows; a claim holds for the faults in its family, not for every
+           fault; and the score fell because each new check brings mutants of its own.

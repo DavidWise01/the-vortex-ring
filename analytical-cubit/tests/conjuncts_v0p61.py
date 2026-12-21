@@ -25,7 +25,7 @@ CC = os.path.join(AC, "scripts", "check_clean.py"); OUT = os.path.join(AC, "reco
 import fixture_trips_v0p59 as F59
 GOT = '    got = r.stdout.rstrip("\\n").split("\\n"); same = r.returncode == want[0] and got == want[1]'
 CNT = "counts = tuple(len(x) for x in moved); LAST_MOVED[:] = moved"
-COUNTER = [("LAST_MOVED = []\ndef run_child(", "LAST_MOVED = []\nRC_N = [0]\ndef run_child(")]
+COUNTER = [("\ndef run_child(", "\nRC_N = [0]\ndef run_child(")]   # v0+62: anchored on run_child alone (v0+62 put rows_paired between it and LAST_MOVED)
 def at(k):
     """three faults, each on the k-th child run of a self-test only, so one part of one conjunction is False and the rest True"""
     tick = GOT.replace("    got =", "    RC_N[0] += 1; got =")
@@ -72,8 +72,8 @@ if __name__ == "__main__":
         fx = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log").name; subprocess.run([sys.executable, CC, "--fixture-log", fx], capture_output=True)
         src = open(CC).read(); ctl = run(src, ["--self-test-table"])
         a2 = run(src.replace("last = rows16[-1];", "last = rows16[-2];"), ["--self-test-table"])
-        L = next(i for i, l in enumerate(src.split("\n"), 1) if l.strip().startswith("ok &= rc == want and same and counts == mv;"))
-        m = [x for x in M.kind_mutants(src) if x[4] == L and x[5] == "and → or (2 ×)"]
+        L = next(i for i, l in enumerate(src.split("\n"), 1) if l.strip().startswith("ok &= rc == want and same and counts == mv"))   # v0+62: the line gained "and rr"; its second and is still the one
+        m = [x for x in M.kind_mutants(src) if x[4] == L and x[5].startswith("and → or (")]   # v0+62: "(n ×)" counts the ands it flips, all at once; the line now has three
         fs = apply(src, FAULTS["counts@2"]); f_alone = run(fs, ["--self-test-table"]); f_mut = run(apply(M.apply_kind(src, m[0]), FAULTS["counts@2"]), ["--self-test-table"]) if m else None   # run 2: "one row's 16x PASS made FAIL"
         os.unlink(fx)
         ok = ctl == 0 and a2 != 0 and len(m) == 1 and f_alone != 0 and f_mut == 0
