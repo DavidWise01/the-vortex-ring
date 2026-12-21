@@ -2015,3 +2015,32 @@ theorem witness_global : ([0, 1].any (fun n => n == 1)) = true := by decide
 theorem witness_not_local : ((0 : Nat) == 1) = false := by decide
 
 end Locality
+
+/-! v0+65 · Denom: the denominator effect. A score of k caught out of n is lowered by adding m new mutants, a of them caught, when
+(k + a)/(n + m) < k/n. Written without division (n > 0, n + m > 0): (k + a)·n < k·(n + m). Expanding both sides, that is
+k·n + a·n < k·n + k·m, so exactly a·n < k·m: the new mutants are caught at a lower rate than the old ones were. v0+64's headline fell
+from 716/913 on the shared mutants to 719/928 on all of them: 15 new, 3 caught, and 3·913 = 2739 < 716·15 = 10740. -/
+namespace Denom
+
+/-- adding m mutants, a of them caught, lowers k/n -/
+def lowers (k n a m : Nat) : Prop := (k + a) * n < k * (n + m)
+
+instance (k n a m : Nat) : Decidable (lowers k n a m) := inferInstanceAs (Decidable (_ < _))
+
+/-- it lowers the score exactly when the new ones are caught at a lower rate -/
+theorem lowers_iff (k n a m : Nat) : lowers k n a m ↔ a * n < k * m := by
+  have e : (k + a) * n = k * n + a * n := by   -- Nat.add_mul uses propext; through mul_comm and mul_add it needs none
+    rw [Nat.mul_comm, Nat.mul_add, Nat.mul_comm n k, Nat.mul_comm n a]
+  unfold lowers
+  rw [e, Nat.mul_add]
+  exact ⟨Nat.lt_of_add_lt_add_left, fun h => Nat.add_lt_add_left h (k * n)⟩
+
+/-- control: v0+64's numbers -/
+theorem this_turn : lowers 716 913 3 15 := by decide
+theorem this_turn_rate : 3 * 913 < 716 * 15 := by decide
+
+/-- and the converse case: new mutants caught at least as often never lower it -/
+theorem no_lower_of_rate (k n a m : Nat) (h : k * m ≤ a * n) : ¬ lowers k n a m := fun hl =>
+  Nat.lt_irrefl _ (Nat.lt_of_lt_of_le ((lowers_iff k n a m).mp hl) h)
+
+end Denom

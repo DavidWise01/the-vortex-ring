@@ -1,0 +1,6 @@
+# 123 · "every valid class (abs ≥ 0, 0 ≤ rel < 1)" (the domain classes-104 and classes-109 were to be proved over, v0+65 as asked)
+WHAT IT WAS: the domain the class claims were to hold on: every class whose two loosenesses are not negative, with rel below 1.
+KILLED BY: z3, asked for a class in that domain where a claimed mutant's boolean differs from the original's. For both `and → or` mutants it answered abs = 0, rel = 0. Python, run on that class, agrees: the original counts it as not passing (an outside move of 0 is still inside), and the mutant counts it as passing.
+CAUSE: a class with no looseness at all has no "inside" and no "outside": every move of 0 is both. The sweep never meets such a class, because precision.json marks its tolerance-free class `none` and the sweep skips it, and the 62-class grid skipped (0, 0) too (`if a or r`). So the sample and the stated domain disagreed at one point, and nobody had looked at that point.
+REPLACED BY: the domain abs ≥ 0, 0 ≤ rel < 1, abs + rel > 0: every class that has a tolerance. All six claimed mutants are proved there (unsat), and the four `+ → -` hold on the wider domain too.
+WHY IT'S KEPT: a proof checks the domain as well as the claim. The 62 samples couldn't have found this point, because the grid was built without it.

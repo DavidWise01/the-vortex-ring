@@ -22,3 +22,19 @@
 | L217 | `Denom.lowers_iff`: (k + a)·n < k·(n + m) ↔ a·n < k·m; no axioms |
 | L218 | control `Denom.this_turn`: 716/913 → 719/928 lowers (by decide), and 3·913 < 716·15 |
 | L219 | KnownBad66, "adding mutants never lowers the score": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 64270cb and pushed alone; GitHub's log: 2026-12-21T22:42:10Z)
+| # | result | measured |
+|---|---|---|
+| P1 | **held** | the 6 claimed mutants, read from check_clean and its mutants, proved over abs ≥ 0, 0 ≤ rel < 1, abs + rel > 0 (a class may leave either field out): 6 unsat, z3 5.5.0 |
+| P2 | **held** | over the domain as first stated, both `and → or` are sat at abs = rel = 0, and Python replays it (original False, mutant True); the four `+ → -` still unsat |
+| P3 | **held** | rel allowed to reach 1: sat 4 (the outside moves and both `and → or`), proved 2 (the inside moves) |
+| P4 | **held** | all six proofs together under a second; the 62-class grid agrees with each |
+| D1 | **held** | v0+63 → v0+64: 3 caught mutants dropped, all on line 101, each with a caught counterpart on the rewritten line |
+| D2 | **held** | one counterpart (line 101, drop not) made to survive in a copy of v0+64's record: named, fails |
+| D3 | **held** (AMBER call) | named: v0+57 → v0+58 4 surviving, 4 none; v0+58 → v0+59 1 surviving, 6 none; v0+61 → v0+62 24 surviving, 8 none. The 24 read: tuple zeros became list indices (124); the other 5 surviving not read |
+| L217 | **held** | `Denom.lowers_iff`: no axioms. The first proof used Nat.add_mul, which carries propext; it now goes through mul_comm and mul_add |
+| L218 | **held** | `Denom.this_turn` and `this_turn_rate` by decide: 719·913 = 656447 < 716·928 = 664448, and 3·913 = 2739 < 716·15 = 10740 |
+| L219 | **held** | KnownBad66: errors 2, by-decide 2 (gate line 2bn) |
+
+**[nobody asked]** Over the reals, 2 of the 32 caught mutants on the class lines are the original: line 104 and line 109 `tol / 2 → tol / 1`, a move of the whole tolerance, which is exactly on the boundary and so inside. The gate catches them only because float rounding pushes a few classes' full-tolerance move just outside (exact and optimizer at 0.5, fit-slope at 0.5, residual at 10). A change in rounding would let them go. **[nobody asked]** My first counterpart rule paired lines by position inside a rewritten block and named 15 false losses (124).

@@ -232,7 +232,62 @@ def fixed_line(tag0, tag1, new_rows=None):
     f = fixed(cc_rows(tag0), new_rows if new_rows is not None else cc_rows(tag1)); ok = not f["lost"] and f["now"] >= f["then"]
     return ok, f, (f"{tag0} → {tag1}: last turn's {f['of']} code mutants, {f['matched']} on unchanged lines · caught then {f['then']} · now {f['now']} "
                    f"(gained {len(f['gained'])}, lost {len(f['lost'])}) · on that set then {100 * f['then'] / f['matched']:.1f}% now {100 * f['now'] / f['matched']:.1f}% · new mutants {f['new']}")
+
+# v0+65: the fixed set's blind spot. A caught mutant on a line that changed has no exact twin, so it drops out of the fixed set, and a
+# rewrite could hide a loss there. Each such mutant needs a counterpart: old and new lines aligned by their text (difflib, over the lines
+# that carry mutants; inside a rewritten block, each old line to the new line most like it, at least 60% alike), then on the aligned new line the mutant with the same change and the same place among that line's mutants with
+# that change. No counterpart, or one that survives, is named and fails.
+def lines_of(rows):
+    seen = {}
+    for r in rows: seen.setdefault(r["line"], r["code"].strip())
+    return sorted(seen.items())
+def dropped(old_rows, new_rows):
+    import difflib
+    a, b = keyed(old_rows), keyed(new_rows); lo, ln = lines_of(old_rows), lines_of(new_rows); m = {}
+    for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, [t for _, t in lo], [t for _, t in ln], autojunk=False).get_opcodes():
+        if op == "equal":
+            for k in range(i2 - i1): m[lo[i1 + k][0]] = ln[j1 + k][0]
+        if op == "replace":   # inside a rewritten block, each old line goes to the new line most like it, if any is at least 60% alike (not by position)
+            for i in range(i1, i2):
+                best = max(range(j1, j2), key=lambda j: difflib.SequenceMatcher(None, lo[i][1], ln[j][1]).ratio())
+                if difflib.SequenceMatcher(None, lo[i][1], ln[best][1]).ratio() >= 0.6: m[lo[i][0]] = ln[best][0]
+    def place(rows, r):   # its place among the rows on its line with the same change
+        return [x for x in rows if x["line"] == r["line"] and x["change"] == r["change"]].index(r)
+    out = []
+    for k, r in a.items():
+        if k in b or r["outcome"] != "CAUGHT": continue
+        nl = m.get(r["line"]); cand = [x for x in new_rows if x["line"] == nl and x["change"] == r["change"]] if nl else []
+        p = place(old_rows, r); c = cand[p] if p < len(cand) else None
+        st = "none" if c is None else "caught" if c.get("mark") == "code" and c["outcome"] == "CAUGHT" else "survives"
+        out.append(dict(line=r["line"], new_line=nl, change=r["change"], status=st, code=r["code"].strip()[:80]))
+    return out
+def dropped_line(tag0, tag1, new_rows=None):
+    d = dropped(cc_rows(tag0), new_rows if new_rows is not None else cc_rows(tag1)); bad = [x for x in d if x["status"] != "caught"]
+    return not bad, d, (f"{tag0} → {tag1}: caught mutants dropped from the fixed set because their line changed: {len(d)}"
+                        + (f", on line{'s' if len({x['line'] for x in d}) > 1 else ''} {', '.join(str(l) for l in sorted({x['line'] for x in d}))}" if d else "")
+                        + f" · each with a caught counterpart on the rewritten line: {sum(x['status'] == 'caught' for x in d)} · surviving {sum(x['status'] == 'survives' for x in d)} · none {sum(x['status'] == 'none' for x in d)}")
 if __name__ == "__main__":
+    if "--dropped" in sys.argv:   # v0+65: gate line 4cg. Every caught mutant that left the fixed set has a caught counterpart
+        ok, d, line = dropped_line("v0p63", "v0p64"); print(f"DROPPED v0+65: {'PASS' if ok else 'FAIL'} · {line}")
+        for x in d:
+            if x["status"] != "caught": print(f"   named: line {x['line']} → {x['new_line']} {x['change']}: counterpart {x['status']} · {x['code']}")
+        sys.exit(0 if ok else 1)
+    if "--dropped-history" in sys.argv:   # every turn since v0+56, named where a dropped caught mutant has no caught counterpart (a record, not a gate)
+        for x, y in zip(HISTORY, HISTORY[1:]):
+            ok, d, line = dropped_line(x, y); print(f"DROPPED HISTORY {line}")
+            for z in d:
+                if z["status"] != "caught": print(f"   named: line {z['line']} → {z['new_line']} {z['change']}: counterpart {z['status']}")
+        sys.exit(0)
+    if "--self-test-dropped" in sys.argv:   # KB: a rewrite whose counterpart survives is named and fails
+        rows = json.loads(json.dumps(cc_rows("v0p64"))); d0 = dropped(cc_rows("v0p63"), rows)
+        x = d0[0]; c = [r for r in rows if r["line"] == x["new_line"] and r["change"] == x["change"]]
+        old = [r for r in cc_rows("v0p63") if r["line"] == x["line"] and r["change"] == x["change"]]
+        k = [r for r in old if r["outcome"] == "CAUGHT" and keyed([r]) and True]; c[0]["outcome"] = "SILENT"
+        ok1, d1, _ = dropped_line("v0p63", "v0p64", rows); ok0, _, _ = dropped_line("v0p63", "v0p64")
+        named = [z for z in d1 if z["status"] == "survives"]
+        ok = ok0 and not ok1 and len(named) >= 1 and named[0]["new_line"] == x["new_line"]
+        print(f"DROPPED SELF-TEST (a rewrite whose counterpart survives): {'PASS' if ok else 'FAIL'} · unchanged: passes · planted on line {x['new_line']} ({x['change']}): "
+              f"named {len(named)}, {'fails' if not ok1 else 'passes'}"); sys.exit(0 if ok else 1)
     if "--fixed" in sys.argv:   # v0+64: gate line 4cf. Last turn's mutants on this turn's code: none lost, the score on them doesn't fall
         ok, f, line = fixed_line("v0p63", "v0p64"); head = [l for l in scores()[0] if l.startswith("SCORE check_clean.py")]
         print(f"FIXED v0+64 check_clean.py: {'PASS' if ok else 'FAIL'} · {line}"); print("FIXED v0+64 · the headline, all code: " + head[0].split(": ", 1)[1].split(" · raw")[0])
