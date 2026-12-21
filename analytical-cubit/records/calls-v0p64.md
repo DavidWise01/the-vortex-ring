@@ -1,0 +1,30 @@
+# v0+64 calls · committed alone and pushed alone, before any run
+
+## Flags first
+- **Two kinds of family.** Four claims are about a FAULT family: mask-83, mask-85 and together-97 (the shorter self-test's family: length, zero, lies) and implied-322 (the one-list faults on the table's and the verdict's runs). Three are about a DATA family: classes-104, classes-108 and classes-109 say a mutated statement counts the same as the original "for every class in precision.json", which is 7 classes. For those, the targeted input is a class, not a fault in check_clean.
+- **The targeted fault for each claim** makes that claim's two parts differ and nothing else:
+  - mask-83: `len-first`, the first length difference is named "len" (line 83's second part False, line 85's still True). This is v0+62's known-bad, now put into the family.
+  - mask-85: `len-second`, only the second length difference is named "len" (line 85's second part False, line 83's still True).
+  - together-97: `msg-one`, the "key only on one side" difference is worded otherwise, so a plant still gives exactly one difference but its message no longer matches.
+  - implied-322: `tail#k`, on run k the first row that left has its last character changed. It no longer ends in the old verdict, but cutting the verdict off and adding the new one still gives the same arrived row.
+  - classes-104, -108, -109: a grid of synthetic classes, abs and rel each from a short list running from 0 to large (rel below 1), every pair except both zero.
+- **"Still holds"** means it holds under its old family AND its targeted input. A claim that breaks backs nothing. Each survivor it backed must then be killed by that targeted input (exit or printed output, compared with the targeted input alone), or it is open.
+- **If a data claim breaks, the fix goes into check_clean itself.** The breaking classes join the self-test's class sweeps, so the gate kills those mutants, not only the measurement.
+- **The fixed denominator.** A mutant this turn matches one of last turn's if its line's text, its change and its place among rows with the same text and change are all equal. Both turns' outcomes are read on that matched set only, so the two scores share one denominator. A changed line's old mutants drop out of it.
+- **The Lean model.** A fault lands on run r; `seen` says which runs notice it. Local: `seen r`. Global: some run in the list notices it.
+
+## Calls
+| # | call |
+|---|---|
+| T1 | under its targeted input, mask-83, mask-85, together-97, implied-322 and classes-108 break; classes-104 and classes-109 still hold |
+| T2 | every survivor a broken claim backed is killed: the four on lines 83 and 85 by len-first and len-second, the one in rows_paired by a tail#k fault, and the two on line 108 by the gate itself once the breaking classes join the sweep |
+| T3 | known-bad: the claims run with the family alone all hold, and with the targeted inputs added mask-83 breaks; on v0+63's own source (from git), classes-108 holds over precision.json's classes and breaks over the grid. Control: classes-104 holds over the grid |
+| T4 | KINDS14 open 0, unbacked 0, and no survivor rests on a claim that a targeted input breaks |
+| F1 | fixed denominator: no mutant caught last turn, on an unchanged line, survives this turn (lost 0), and the score on that set does not fall; it rises by at least 2 |
+| F2 | known-bad: the same comparison, on a copy of this turn's record with one matched caught mutant made to survive, reports lost 1 and fails |
+| F3 | the headline (all code) score lands between 78.0% and 79.5% (AMBER: the new class line brings mutants I can't count before the run) |
+| F4 | history (AMBER): from v0+56 to v0+63, no turn lost a caught mutant on an unchanged line |
+| K1 | check_clean's mutation run finishes in under 35 minutes, on the first try |
+| L214 | `Locality.local_global`: a fault seen on the run it landed on is seen by some run; no axioms |
+| L215 | `Locality.global_not_local`: the reverse fails (runs [0, 1], seen only on run 1, landing on run 0); no axioms |
+| L216 | KnownBad65, "seen somewhere means seen where it landed": 2 claims, both rejected by decide |
