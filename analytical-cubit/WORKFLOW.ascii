@@ -945,3 +945,5 @@ SCOREBOARD v0+64: caught by a control 2 (the fixed-score history, on the follow'
            me 1 (my first class tally counted data survivors and called classes-104 broken) · retracted LIT 2 · broken calls 1 (F3)
 The board cannot see: a targeted input is aimed by me, at the parts I chose to name; a claim that holds over 62 classes holds over
            those 62; and a mutant on a changed line drops out of the fixed set, so a rewritten line can hide a loss.
+T550 CI        ~~> run 50899270077 on fcccba2: both jobs (AMD EPYC 9V74, Xeon Platinum 8573C) passed · KINDS14, CLAIMS, FIXED PASS on each
+           ~~> harvests: unrun PASS, witness v0p64 held (live 185), machines 93 of 93 · the v0+63b records run on 8462f0c passed too

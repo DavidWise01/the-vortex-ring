@@ -46,3 +46,11 @@
 | L216 | **held** | KnownBad65: errors 2, by-decide 2 (gate line 2bm) |
 
 **[nobody asked]** The fixed score's history said 0 mutants gained from v0+61 to v0+62 and from v0+62 to v0+63. The two-fixture follow had reported 16 and 17 own-fixture survivors "caught by the gate now" in those turns, so both couldn't be true. The follow keyed a mutant by its place among the old turn's survivors but among all rows on the new side, and so it followed survivors onto caught twins. Recounted with one rule: 0 and 0. Those two LIT numbers are retracted (graveyard 122), and the follow is fixed: v0+63 → v0+64, 4 caught, the same 4 the fixed score gained.
+
+## GATE
+GATE: PASS, 894 lines, on the first run (1134 s). Verdicts, as a multiset: +21 −3, each reviewed. Added: CALLS ORDER v0p64, WITNESS v0p64, MARKER f6b2102, CLAIMS v0+64, CONJUNCTS v0+64 and its self-test, the follow line, KINDS14 with its self-test and check_clean row, FIXED v0+64, its self-test, FIXED HISTORY and its eight rows. Removed: the three KINDS13 rows (carried to KINDS14). Record 440 → 458. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (458), REPORT: no number moved, LABELS PASS (84); VERDICT NAMES PASS (196 names, 0 collisions, 4 cut names listed). 3b: 723 → 727, Locality's 4. check_clean: 719 / (928 − 5) = 77.9% headline, 78.4% on the fixed set.
+records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files against this gate's log: CI EXPECT PASS, its self-test PASS.
+
+## v0+64b · CI
+Run 50899270077 on fcccba2 (message checked for skip markers before committing: none). Both jobs passed, on AMD EPYC 9V74 80-Core Processor and INTEL(R) XEON(R) PLATINUM 8573C. In each job's log: GATE: PASS; VERDICTS: PASS (458); KINDS14: PASS; CLAIMS v0+64: PASS; FIXED v0+64: PASS; VERDICT NAMES: PASS; CI EXPECT: PASS; MACHINES CHECK: PASS; UNRUN: PASS; WITNESS v0p64: held. The v0+63b records commit's own run (50861925898 on 8462f0c) had passed too.
+Harvests afterwards: unrun — 34 push heads since v0+54's calls, only the acknowledged ed9a65b without a run. Witness — v0p64 held, and the live compare matches (185 pushes). ci_watch PASS. MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 93 of 93 runs since the pin).
