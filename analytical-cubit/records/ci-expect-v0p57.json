@@ -4,13 +4,13 @@
   "--verdicts <LOG>": {
    "exit": 0,
    "out": [
-    "VERDICTS: PASS (417 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
+    "VERDICTS: PASS (423 verdict lines identical to records/verdicts.txt; 3 untracked PASS lines, each named in records/untracked-verdicts.txt)"
    ]
   },
   "--self-test-verdict <LOG>": {
    "exit": 0,
    "out": [
-    "SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line; the rows moved counted): PASS (caught)"
+    "SELF-TEST (one verdict flipped, five flipped, two flipped; the child's diff read line for line; the rows moved counted): PASS (caught)"
    ]
   },
   "--self-test-verdict-flip <LOG>": {
@@ -22,19 +22,19 @@
   "--self-test-frame <LOG>": {
    "exit": 0,
    "out": [
-    "FRAME SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 the fixture log: exit 2 (first line, last line, under the floor) \u00b7 first line dropped: exit 2 (first line) \u00b7 last line made GATE: FAIL: exit 2 (last line) \u00b7 verdicts only, inside the true frame: exit 2 (under the floor)"
+    "FRAME SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 the fixture log: exit 2 (first line, last line, under the floor) \u00b7 first line dropped: exit 2 (first line) \u00b7 last line made GATE: FAIL: exit 2 (last line) \u00b7 verdicts only, inside the true frame: exit 2 (under the floor) \u00b7 first two lines dropped [f2]: exit 2 (first line)"
    ]
   },
   "--self-test-untracked <LOG>": {
    "exit": 0,
    "out": [
-    "UNTRACKED SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 a planted lowercase PASS line: exit 3 \u00b7 a named line removed: exit 3 \u00b7 six long named lines missing: exit 3 \u00b7 a named list outside the temp dir: exit 0 \u00b7 units 4 of 4 \u00b7 child output matched: 6 of 6 \u00b7 rows moved as planted: 6 of 6"
+    "UNTRACKED SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 a planted lowercase PASS line: exit 3 \u00b7 a named line removed: exit 3 \u00b7 the first named line removed: exit 3 \u00b7 six long named lines missing: exit 3 \u00b7 a named list outside the temp dir: exit 0 \u00b7 units 4 of 4 \u00b7 child output matched: 7 of 7 \u00b7 rows moved as planted: 7 of 7"
    ]
   },
   "--self-test-table <LOG>": {
    "exit": 0,
    "out": [
-    "TABLE SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 one row's 16x PASS made FAIL: exit 1 \u00b7 six rows made FAIL: exit 1 \u00b7 a row flipped and a line planted: exit 1 \u00b7 child output matched: 4 of 4 \u00b7 rows moved as planted: 4 of 4"
+    "TABLE SELF-TEST on the real log <LOG>: PASS \u00b7 control: exit 0 \u00b7 one row's 16x PASS made FAIL: exit 1 \u00b7 six rows made FAIL: exit 1 \u00b7 a row flipped and a line planted: exit 1 \u00b7 the last row's 16x PASS made FAIL: exit 1 \u00b7 child output matched: 5 of 5 \u00b7 rows moved as planted: 5 of 5"
    ]
   },
   "": {

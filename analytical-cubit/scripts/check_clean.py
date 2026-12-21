@@ -81,6 +81,9 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mu
     load_prec(); a = json.load(open(os.path.join(ROOT, "records", "results-v0.json"))); b = json.loads(json.dumps(a)); b["A5"]["st0"] = b["A5"]["st0"][:-1]
     same = diffs(a, json.loads(json.dumps(a)), "results-v0.json", ""); out = diffs(a, b, "results-v0.json", "")
     ok = same == [] and any("st0" in x and "length" in x for x in out)
+    b2 = json.loads(json.dumps(a)); b2["A5"]["st0"] = b2["A5"]["st0"][:-2]; out2 = diffs(a, b2, "results-v0.json", "")   # v0+60, fixture 2: two short
+    ok = ok and any("st0" in x and "length" in x for x in out2)
+    if os.environ.get("CC_DETAIL"): print(f"  detail: [f2] list two short: {len(out2)} diff · " + " | ".join(__import__("re").sub(r"-?\d[\d.e+-]*", "#", g) for g in out2))
     # v0+56: seven planted leaf faults, one at a time, each must come back as exactly one diff naming its own kind (the type branches'
     # and/or survived the mutation run: nothing ever planted a key on one side, a string, a bool, or a list where a dict was)
     L = {"x": 1.0, "s": "a", "b": True, "l": [1, 2], "d": {"k": 1}, "z": 1e-11, "y": 1e-11}
@@ -100,9 +103,14 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mu
         tol = t.get("abs", 0) + t.get("rel", 0) * 10.0; out_d = 2 * tol / (1 - t.get("rel", 0))   # rel is of the larger value, so the outside move must clear rel·(10 + d) too
         inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)
         if os.environ.get("CC_DETAIL"): print(f"  detail: class {c}: inside {within(t, 10.0, 10.0 + tol / 2)} · outside {within(t, 10.0, 10.0 + out_d)}")
-    leaf = leaf and inout == len(cls) and len(cls) >= 6
+    inout2 = 0   # v0+60, fixture 2: the same classes at 0.5. (1000.0 was tried first: there residual's abs 1e-14 is under one float step, 1.1e-13, so no move of twice it exists)
+    for c, t in cls.items():
+        tol2 = t.get("abs", 0) + t.get("rel", 0) * 0.5; out2_d = 2 * tol2 / (1 - t.get("rel", 0))
+        inout2 += within(t, 0.5, 0.5 + tol2 / 2) and not within(t, 0.5, 0.5 + out2_d)
+        if os.environ.get("CC_DETAIL"): print(f"  detail: [f2] class {c}: inside {within(t, 0.5, 0.5 + tol2 / 2)} · outside {within(t, 0.5, 0.5 + out2_d)}")
+    leaf = leaf and inout == len(cls) and inout2 == len(cls) and len(cls) >= 6
     ok = ok and leaf
-    print("SELF-TEST (a record list loses its last entry; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides):", "PASS (caught)" if ok else f"FAIL (missed: {out[:2]}; self-compare {same[:2]}; leaf faults {leaf})"); sys.exit(0 if ok else 1)
+    print("SELF-TEST (a record list loses its last entry, and its last two; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides, at 10 and at 0.5):", "PASS (caught)" if ok else f"FAIL (missed: {out[:2]}; self-compare {same[:2]}; leaf faults {leaf})"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-fold":
     f = os.path.join(ROOT, "records", "results-v0p16.json"); orig = open(f).read()
     try:
@@ -307,7 +315,7 @@ def rows_moved(path, mode):
         new, mis = sorted((un - nm).elements()), sorted((nm - un).elements())
     return left, came, new, mis
 LAST_MOVED = []
-def run_child(body_or_path, mode, text=None, env=None):
+def run_child(body_or_path, mode, text=None, env=None, tag=""):
     """v0+58: run the child on a temp log; return (rc, whether its stdout matched child_expect line for line). CC_DETAIL=1 prints both."""
     import tempfile
     t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write(text if text is not None else "\n".join(body_or_path) + "\n"); t.close()
@@ -321,7 +329,7 @@ def run_child(body_or_path, mode, text=None, env=None):
     counts = tuple(len(x) for x in moved); LAST_MOVED[:] = moved   # v0+59: the rows themselves, for a case that must say WHICH row moved
     if os.environ.get("CC_DETAIL"):   # v0+59: and WHERE it tripped: the rows that left (−), arrived (+), the untracked lines new (n) and missing (m)
         where = " | ".join([f"-{x[:48]}" for x in moved[0]] + [f"+{x[:48]}" for x in moved[1]] + [f"n{x[:48]}" for x in moved[2]] + [f"m{x[:48]}" for x in moved[3]])
-        print(f"  detail: {mode} exit {r.returncode} · {len(got)} lines · {got[0][:70]} · as expected {same} · moved {counts} · rows {where}")
+        print(f"  detail: {tag}{mode} exit {r.returncode} · {len(got)} lines · {got[0][:70]} · as expected {same} · moved {counts} · rows {where}")
     return r.returncode, same, counts
 def synthetic_log(heads, summ):
     """v0+51 (+ v0+52: the named untracked lines, so a control built from records alone passes all three checks)"""
@@ -340,12 +348,15 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-table":
     rows16 = [k for k, l in enumerate(base) if re.match(TABLE_ROW, l) and "16x PASS" in l]; many = list(base)   # v0+58: enough rows flipped that the diff fills its 10-line window
     for k in rows16[:6]: many[k] = many[k].replace("16x PASS", "16x FAIL", 1)
     moved_ok = 0
+    last = rows16[-1]; flipped2 = base[:last] + [base[last].replace("16x PASS", "16x FAIL", 1)] + base[last + 1:]   # v0+60, fixture 2: another row
     both = flipped[:-1] + ["   planted row 1x PASS"] + flipped[-1:]   # v0+59: a row flipped AND an untracked line planted: the child exits at the verdicts, so the untracked line is never counted
     for name, body, want, mv in (("control", base, 0, (0, 0, 0, 0)), ("one row's 16x PASS made FAIL", flipped, 1, (1, 1, 0, 0)), ("six rows made FAIL", many, 1, (6, 6, 0, 0)),
                                  ("a row flipped and a line planted", both, 1, (1, 1, 0, 0))):
         rc, same, counts = run_child(body, "--verdicts"); matched += same; moved_ok += counts == mv
         ok &= rc == want and same and counts == mv; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
-    out.append(f"child output matched: {matched} of 4 · rows moved as planted: {moved_ok} of 4")
+    rc, same, counts = run_child(flipped2, "--verdicts", tag="[f2] "); right = LAST_MOVED[0] == ["TB " + x for x in table_verdicts([base[last]])]
+    matched += same; moved_ok += counts == (1, 1, 0, 0) and right; ok &= rc == 1 and same and counts == (1, 1, 0, 0) and right; out.append(f"the last row's 16x PASS made FAIL: exit {rc}" + ("" if rc == 1 else " ← WRONG"))
+    out.append(f"child output matched: {matched} of 5 · rows moved as planted: {moved_ok} of 5")
     ok &= kind.startswith("the real log") == (sys.argv[2:3] != [])   # v0+56: a log path given but the synthetic log used (an argv-length mutant) passed in CI
     print(f"TABLE SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out)); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
@@ -366,6 +377,9 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
     for (name, body, want, mv), w in zip(cases[:3], which):
         rc, same, counts = run_child(body, "--verdicts"); right = (LAST_MOVED[2] + LAST_MOVED[3]) == w; matched += same; moved_ok += counts == mv and right
         ok &= rc == want and same and counts == mv and right; out.append(f"{name}: exit {rc}" + ("" if rc == want else " ← WRONG"))
+    gone0 = next(i for i, l in enumerate(base) if l.strip() == named[0])   # v0+60, fixture 2: another named line, the first
+    rc2, same2, counts2 = run_child(base[:gone0] + base[gone0 + 1:], "--verdicts", tag="[f2] "); right2 = LAST_MOVED[3] == [named[0]]
+    matched += same2; moved_ok += counts2 == (0, 0, 0, 1) and right2; ok &= rc2 == 3 and same2 and counts2 == (0, 0, 0, 1) and right2; out.append(f"the first named line removed: exit {rc2}" + ("" if rc2 == 3 else " ← WRONG"))
     rc, same, counts = run_child(cases[3][1], "--verdicts"); matched += same; moved_ok += counts == cases[3][3]; ok &= rc == 3 and same and counts == (0, 0, 7, 0)
     # v0+59: the "missing" half, reached. The child reads a planted named list (the record's lines + 6 of 130 characters) from a temp file,
     # so 6 named lines are missing and its slice of 5 lines, 120 characters each, is exercised. And CC_NAMED outside the temp dir is ignored.
@@ -383,7 +397,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-untracked":
     units = [untracked_lines(["   planted x PASS"]) == ["planted x PASS"], untracked_lines([]) == [],
              fixture_lines(["SV A :: PASS"]) == ["   A: PASS"], fixture_lines(["SV A :: PASS :: x"]) == ["   A: PASS :: x"]]
     ok &= all(units)
-    print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out) + f" · units {sum(units)} of {len(units)} · child output matched: {matched} of 6 · rows moved as planted: {moved_ok} of 6"); sys.exit(0 if ok else 1)
+    print(f"UNTRACKED SELF-TEST on {kind}: " + ("PASS" if ok else "FAIL") + " · " + " · ".join(out) + f" · units {sum(units)} of {len(units)} · child output matched: {matched} of 7 · rows moved as planted: {moved_ok} of 7"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
     # v0+51: known-bads that must exit 2, each naming only its own frame part, around a control that must exit 0.
     # With a path: the control is that real gate log (post-gate, CI). Without: a synthetic framed log (inside the gate, whose own log isn't finished).
@@ -398,7 +412,8 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-frame":
         base = synthetic_log(heads, summ); kind = "a synthetic framed log"
     cases = [("control", base, 0, ""), ("the fixture log", summ, 2, "first line|last line|under the floor"),
              ("first line dropped", base[1:], 2, "first line"), ("last line made GATE: FAIL", base[:-1] + ["GATE: FAIL"], 2, "last line"),
-             ("verdicts only, inside the true frame", [base[0]] + summ + [base[-1]], 2, "under the floor")]
+             ("verdicts only, inside the true frame", [base[0]] + summ + [base[-1]], 2, "under the floor"),
+             ("first two lines dropped [f2]", base[2:], 2, "first line")]   # v0+60, fixture 2: another size
     out = []; ok = True
     for name, body, want_rc, want_parts in cases:
         t = tempfile.NamedTemporaryFile("w", delete=False, suffix=".log"); t.write("\n".join(body) + "\n"); t.close()
@@ -417,9 +432,10 @@ if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict-flip":   # v0+45: b
 if len(sys.argv) > 2 and sys.argv[1] == "--self-test-verdict":
     txt = open(sys.argv[2]).read()
     rc, same, c1 = run_child(None, "--verdicts-lines", text=txt.replace("SCORED LIT", "SCORED DEAD", 1))   # v0+51: a fixture has no frame; exit 1 exactly = the compare caught it
-    rc5, same5, c5 = run_child(None, "--verdicts-lines", text=txt.replace("SCORED LIT", "SCORED DEAD", 5))   # v0+58: five flipped, so the diff fills its 10-line window
-    ok = rc == 1 and same and rc5 == 1 and same5 and c1 == (1, 1, 0, 0) and c5 == (5, 5, 0, 0)   # v0+59: exactly the rows flipped, no more
-    print("SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line; the rows moved counted):", "PASS (caught)" if ok else f"FAIL (exit {rc}, {rc5}; output matched {same}, {same5}; moved {c1}, {c5})"); sys.exit(0 if ok else 1)
+    rc5, same5, c5 = run_child(None, "--verdicts-lines", text=txt.replace("SCORED LIT", "SCORED DEAD", 5))
+    rc2, same2, c2 = run_child(None, "--verdicts-lines", text=txt.replace("SCORED LIT", "SCORED DEAD", 2), tag="[f2] ")   # v0+60, fixture 2: another size   # v0+58: five flipped, so the diff fills its 10-line window
+    ok = rc == 1 and same and rc5 == 1 and same5 and c1 == (1, 1, 0, 0) and c5 == (5, 5, 0, 0) and rc2 == 1 and same2 and c2 == (2, 2, 0, 0)   # v0+59: exactly the rows flipped, no more
+    print("SELF-TEST (one verdict flipped, five flipped, two flipped; the child's diff read line for line; the rows moved counted):", "PASS (caught)" if ok else f"FAIL (exit {rc}, {rc5}, {rc2}; output matched {same}, {same5}, {same2}; moved {c1}, {c5}, {c2})"); sys.exit(0 if ok else 1)
 if len(sys.argv) > 1 and sys.argv[1:] != ["--advisory"]:   # v0+56: a mode no block above claimed is an error, not a silent full check (a dispatch mutant fell through to exit 0)
     print(f"CHECK CLEAN: unknown mode {' '.join(sys.argv[1:])}"); sys.exit(2)
 rc = check()

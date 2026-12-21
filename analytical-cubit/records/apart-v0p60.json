@@ -1,0 +1,22 @@
+{
+ "about": "v0+60: own-fixture survivors of check_clean that came apart on the second fixture, named (call S2), not killed",
+ "why": "fixture 2's own choice of row: rows16[-1] made rows16[-2] or rows16[0]. The table self-test flips that other row, and its which-row check reads the same variable, so it still passes: the same on fixture 1, other rows on fixture 2. A data mutant of fixture 2 itself. Not killed in v0+60: the fix (check the chosen row against the label 'the last row') changes check_clean, which costs another mutation pass; it is the first recommendation for v0+61",
+ "rows": [
+  {
+   "i": 81,
+   "line": 351,
+   "change": "1 \u2192 2",
+   "code": "last = rows16[-1]; flipped2 = base[:last] + [base[last].replace(\"16x PASS\", \"16x FAIL\", 1)] + base[last + 1:]   # v0+60, fixture 2: another row",
+   "fixture1": "same",
+   "fixture2": "different"
+  },
+  {
+   "i": 82,
+   "line": 351,
+   "change": "1 \u2192 0",
+   "code": "last = rows16[-1]; flipped2 = base[:last] + [base[last].replace(\"16x PASS\", \"16x FAIL\", 1)] + base[last + 1:]   # v0+60, fixture 2: another row",
+   "fixture1": "same",
+   "fixture2": "different"
+  }
+ ]
+}

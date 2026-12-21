@@ -21,6 +21,6 @@ for name, old, new in EDITS:
     assert src.count(old) == 1, f"the line moved: {old[:50]}"
     res.append((name, run(src.replace(old, new))))
 caught = sum(rc != 0 for _, rc in res); ok = ctl == 0 and caught == len(EDITS)
-print(f"REACH SELF-TEST (the missing half: sliced at 4, cut at 119, a named list read from outside the temp dir): {'PASS' if ok else 'FAIL'} · "
+print(f"REACH SELF-TEST (the missing half, sliced at 4 or cut at 119, and a named list read from outside the temp dir): {'PASS' if ok else 'FAIL'} · "
       f"caught {caught} of {len(EDITS)} · the unchanged copy: exit {ctl} · " + " · ".join(f"{n}: exit {rc}" for n, rc in res))
 sys.exit(0 if ok else 1)

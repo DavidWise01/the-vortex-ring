@@ -249,6 +249,7 @@ SV CALLS ORDER v0p56 :: held
 SV CALLS ORDER v0p57 :: held
 SV CALLS ORDER v0p58 :: held
 SV CALLS ORDER v0p59 :: held
+SV CALLS ORDER v0p60 :: held
 SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
 SV DRIFT SCREEN :: PASS cleared
@@ -267,12 +268,17 @@ SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
 SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
 SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
+SV FIXTURE TRIPS v0+60 SELF-TEST (the same on fixture 1, other rows on fixture 2) :: PASS
+SV FIXTURE TRIPS v0+60 · v0+59's 70 followed :: caught
 SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV KAPPA SELF-TEST (δ = 0 gives κ = 0; a drift 1e3 × the sim bound is not covered, one at the bound is) :: PASS
 SV KERNEL SPREADS SELF-TEST (2% change not cleared, identical cleared, exactly 1% not cleared, one float under 1% cleared, both bars read, a cpu name not its label) :: PASS
 SV KERNEL VARIANTS SELF-TEST (planted 2% not cleared, identical cleared) :: PASS
+SV KINDS10 :: PASS
+SV KINDS10 SELF-TEST (an own-fixture survivor that came apart on the second fixture and isn't named, or was never measured, is not backed; the named ones are) :: PASS
+SV KINDS10 check_clean.py :: caught
 SV KINDS2 drift_screen.py :: caught
 SV KINDS2 norms.py :: caught
 SV KINDS2 superseded.py :: caught
@@ -301,9 +307,6 @@ SV KINDS7 :: PASS
 SV KINDS7 SELF-TEST (a survivor on an aimed line is a miss; a mode line is backed; an unknown line is open) :: PASS
 SV KINDS7 jump_sim.py :: caught
 SV KINDS7 kappa_sweep.py :: caught
-SV KINDS9 :: PASS
-SV KINDS9 SELF-TEST (an own-fixture survivor that moved different rows, or was never measured, is not backed; an unknown line is open) :: PASS
-SV KINDS9 check_clean.py :: caught
 SV KNOWN-BAD STEPS :: PASS
 SV KNOWN-BAD STEPS SELF-TEST (planted flip, missing line, the named exception) :: PASS caught
 SV LABELS :: PASS
@@ -317,6 +320,7 @@ SV MACHINES ECHO SELF-TEST (a quoted clean-step failure line is not the clean st
 SV MARKER 09449f1 :: held
 SV MARKER 1e77db9 :: held
 SV MARKER 5950037 :: held
+SV MARKER 5e3a64d :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 8f0f63c :: held
 SV MARKER 9066d90 :: held
@@ -332,23 +336,23 @@ SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
 SV R4 SCORED DEAD  KNOWN-BAD as first written, fit on f ≤ 14 only :: SILENT
-SV REACH SELF-TEST (the missing half :: PASS caught
+SV REACH SELF-TEST (the missing half, sliced at 4 or cut at 119, and a named list read from outside the temp dir) :: PASS caught
 SV SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input) :: PASS
 SV SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared) :: PASS caught
 SV SELF-TEST (a label removed) :: PASS caught
-SV SELF-TEST (a record list loses its last entry; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides) :: PASS caught
+SV SELF-TEST (a record list loses its last entry, and its last two; eight planted leaf faults, each named once; two values under zero equal; every class's tolerance from both sides, at 10 and at 0.5) :: PASS caught
 SV SELF-TEST (fabricated flip, uncertified hold, certified hold) :: PASS
 SV SELF-TEST (flip, uncertified, certified, exact-match, tie verdict read, pick read, order) :: PASS
 SV SELF-TEST (one failed job is loud; acknowledged it is quiet; the checkpoint stops before a pending run) :: PASS caught
 SV SELF-TEST (one injected disagreement counted and named) :: PASS caught
-SV SELF-TEST (one verdict flipped; five flipped; the child's diff read line for line; the rows moved counted) :: PASS caught
+SV SELF-TEST (one verdict flipped, five flipped, two flipped; the child's diff read line for line; the rows moved counted) :: PASS caught
 SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record) :: PASS
 SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record) :: PASS
 SV SILENT   jump_sim.py :: CAUGHT
 SV SUPERSEDED :: PASS
 SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS caught
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
-SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL
+SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL PASS FAIL
 SV UNRUN :: PASS
 SV UNTRACKED SELF-TEST on a synthetic framed log :: PASS PASS
 SV VARIANT VERDICT S1 :: kept kept cleared
@@ -356,6 +360,7 @@ SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
 SV VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two :: cleared held cleared PASS
 SV VERDICT LINES (no frame checked) :: PASS
+SV VERDICT NAMES SELF-TEST (two labels sharing an opening before a colon, a new cut name, a listed one changed, a control) :: PASS
 SV WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check) :: PASS caught FAIL
 SV WITNESS :: PASS
 SV WITNESS SELF-TEST (made-up logs :: PASS kept
@@ -366,6 +371,7 @@ SV WITNESS v0p56 :: held
 SV WITNESS v0p57 :: held
 SV WITNESS v0p58 :: held
 SV WITNESS v0p59 :: held
+SV WITNESS v0p60 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

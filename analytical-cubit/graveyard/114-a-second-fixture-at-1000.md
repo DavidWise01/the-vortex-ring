@@ -1,0 +1,6 @@
+# 114 · "fixture 2: every class's tolerance at 1000.0" (check_clean --self-test-shorter, v0+60, first draft)
+WHAT IT WAS: the shorter self-test's second fixture. Every precision class is moved just inside and just outside its tolerance around 10.0. The second fixture was to repeat that at 1000.0, a size where a relative tolerance outweighs an absolute one.
+KILLED BY: the self-test itself, on its first run. For the residual class, the move of twice the tolerance landed inside it. The detail said `[f2] class residual: inside True · outside True`.
+CAUSE: residual's tolerance is an absolute 1e-14. Near 1000.0, one float step is 1.1e-13, so 1000.0 + 2e-14 is exactly 1000.0. No move of twice the tolerance exists at that size. The class can't be tested from both sides there, and it can't be held to that tolerance there either. Its records all sit near 1.0, where a step is 2.2e-16.
+REPLACED BY: the second fixture at 0.5, where a float step is 1.1e-16. Every class, residual included, is inside at half its tolerance and outside at twice it.
+WHY IT'S KEPT: this is the first thing a second fixture found that the first one couldn't. It wasn't a weak test. It was a tolerance that stops meaning anything past a certain size. If residual's numbers ever grow past about 50 (where a step reaches 1e-14), the fixed tolerance can't be met, and this tombstone says where to look.

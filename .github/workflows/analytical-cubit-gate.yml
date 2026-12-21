@@ -66,6 +66,10 @@ jobs:
         run: |
           python3 analytical-cubit/tests/ci_expect_v0p57.py /tmp/gate.log
           python3 analytical-cubit/tests/ci_expect_v0p57.py --self-test /tmp/gate.log   # known-bad: one word changed in one printed message
+      - name: verdict names (v0+60; no two labels cut to one name, and every cut name listed in records/cut-names.txt)
+        run: |
+          python3 analytical-cubit/scripts/verdict_names.py --check /tmp/gate.log
+          python3 analytical-cubit/scripts/verdict_names.py --self-test   # known-bads: two labels sharing an opening before a colon; a new cut name
       - name: keep the fingerprint (v0+23; harvested locally by scripts/machines.py, CI has no write access)
         if: always()
         uses: actions/upload-artifact@v4

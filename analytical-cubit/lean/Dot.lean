@@ -1910,3 +1910,27 @@ theorem coarser_misses :
   exact ht (verdict_blind t 3)
 
 end Refine
+
+/-! v0+60 · Chain: refinement composes. If v₁ = f ∘ v₂ and v₂ = g ∘ v₃, a test that separates two programs through v₁ gives one through
+v₃. The self-tests' oracles form such a chain: an exit code is made from a count of the rows moved, and that count from the rows
+themselves. The control is the case graveyard 113 records: two programs that remove different named lines (the last one, the second last)
+move the same NUMBER of rows, so no test of the count separates them, while a test of the rows does. -/
+namespace Chain
+
+/-- refinement composes: the finest view sees whatever the coarsest one does -/
+theorem finer_sees_trans {α β γ δ ε : Type} (p q : α → β) (v₃ : β → γ) (g : γ → δ) (f : δ → ε) (x : α)
+    (h : ∃ t : ε → Bool, t (f (g (v₃ (p x)))) ≠ t (f (g (v₃ (q x))))) : ∃ t : γ → Bool, t (v₃ (p x)) ≠ t (v₃ (q x)) :=
+  Refine.finer_sees p q v₃ (fun c => f (g c)) x h
+
+/-- the rows a plant moved, as the list of named lines missing (lines named by number) -/
+def removeLast (n : Nat) : List Nat := [n]          -- removed the last named line, n
+def removeSecondLast (n : Nat) : List Nat := [n - 1] -- removed the one before it
+def count (rows : List Nat) : Nat := rows.length
+
+/-- control: the count can't tell them apart; any test of the count answers the same -/
+theorem count_blind (t : Nat → Bool) (n : Nat) : t (count (removeLast n)) = t (count (removeSecondLast n)) := rfl
+
+/-- and the rows can, for three named lines (the record's three) -/
+theorem rows_see : (fun r : List Nat => r == [3]) (removeLast 3) ≠ (fun r : List Nat => r == [3]) (removeSecondLast 3) := by decide
+
+end Chain

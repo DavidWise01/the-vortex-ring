@@ -20,3 +20,24 @@
 | L202 | `Chain.finer_sees_trans`: if v₁ = f ∘ v₂ and v₂ = g ∘ v₃, a test separating p and q through v₁ gives one through v₃; no axioms |
 | L203 | control: two programs that move the same number of rows but different rows (named[-1] vs named[-2]) give the same count and different rows (by decide) |
 | L204 | KnownBad61, "a count tells which row moved": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 5e3a64d and pushed alone; GitHub's log: 2026-12-21T01:22:12Z)
+| # | result | measured |
+|---|---|---|
+| N1 | **held** | REACH reworded ("the missing half, sliced at 4 or cut at 119, and a named list read from outside the temp dir"): its verdict name is now its whole label. scripts/verdict_names.py --check on v0+60's real log: 161 names, 0 collisions, 4 cut names, each listed in records/cut-names.txt. On v0+59's log it fails, naming REACH |
+| N2 | **held** | the name check's self-test: two labels sharing an opening before a colon (1 collision, 2 unlisted cut names), one new cut name, a listed whole label changed: each fails; the control passes. Run on a log holding its own first label, it named that label too: cut at a quoted colon (115) |
+| N3 | scored after CI | (v0+60b below) |
+| S1 | **held**, at the floor | v0+59's 70 followed into the new record by line text and change: 10 caught by the gate now, 56 still alive, 4 not found. The 4 sit on two lines I edited to add the second case's conditions (the shorter's `leaf` line, the verdict self-test's `ok` line), so their mutants are new ones |
+| S2 | **held** (2) | 104 own-fixture survivors, each measured on both fixtures: 102 the same on both, 2 apart, 0 different on both. Both apart rows are fixture 2's own choice of row: `rows16[-1]` made `rows16[-2]` or `rows16[0]`. The table flips that other row, and its which-row check reads the same variable, so the test still passes. Named with the reason in records/apart-v0p60.json, not killed |
+| S3 | **held** | tests/fixture_trips_v0p60.py --self-test: a row that is the same on fixture 1 and has other rows on fixture 2 is "apart"; the original against itself is "same"; different on both is "different" |
+| S4 | **held** | of the 102 same on both: 74 data (constants and floats: a fixture's own value or size), 28 logic (arithmetic and logic operators, mostly `and → or` in conjunctions that are all true on a passing run) |
+| K1 | **broke** | 826 mutants took 1522 s, over 20 minutes. The second cases add 132 mutants (694 → 826), and every mutant runs them |
+| L202 | **held** | `Chain.finer_sees_trans`: no axioms (by Refine.finer_sees with f ∘ g) |
+| L203 | **held** | `Chain.count_blind` (by rfl) and `Chain.rows_see` (by decide): no axioms |
+| L204 | **held** | KnownBad61: errors 2, by-decide 2 (gate line 2bi) |
+
+**[nobody asked]** The first second-fixture for the shorter self-test planted every precision class at 1000.0. Residual's tolerance (an absolute 1e-14) is under one float step there (1.1e-13), so a move of twice it doesn't exist and the self-test failed. Moved to 0.5 (114). check_clean's adjusted score fell from 81.3% to 80.0%: the second cases add mutants faster than they kill old ones.
+
+## GATE
+GATE: PASS, 827 lines. Verdicts, as a multiset: +13 −7, each reviewed. Added: CALLS ORDER v0p60, WITNESS v0p60, MARKER 5e3a64d, the name check's self-test, the two-fixture measurement's self-test and its follow line, KINDS10 with its self-test and check_clean row, and REACH, the shorter, the verdict and the table self-tests under their new words. Removed: the three KINDS9 rows (carried to KINDS10) and those four self-tests' old words. Record 417 → 423. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (423), REPORT: no number moved, LABELS PASS (84); VERDICT NAMES PASS. Whole-log diff against v0+59: every difference is this turn's. 3b: 711 → 714, Chain's 3. check_clean's score: 657 / (826 − 5) = 80.0%.
+records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files (the workflow included) against this gate's log: CI EXPECT PASS, its self-test PASS, COVER PASS.

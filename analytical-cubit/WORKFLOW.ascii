@@ -846,3 +846,22 @@ The board cannot see: the 70 "same" own-fixture survivors are the same on the fi
            and REACH's verdict name is cut at its first ": ", so two reach self-tests with the same opening would share a row.
 T491 CI        ~~> run 50699673433 on 4fe165f: both jobs (AMD EPYC 7763, AMD EPYC 9V45) passed · CI EXPECT PASS
            ~~> v0+58b's own run 50689271184 passed too · harvests: unrun PASS, witness v0p59 held (live 170), machines 82 of 82
+
+v0+60 (2026-12-21) · no two names cut to one · every fault planted twice · the chain, proved
+T492 calls     ~~> calls-v0p60.md committed alone (5e3a64d), pushed alone [skip ci] · GitHub logged it 01:22:12Z · witness held
+T493 names     ~~> verdict_names.py: 161 names · 0 collisions · 4 cut names listed · REACH reworded, whole again          N1 N2
+T494 itself    ~~> the name check's own first label held a quoted colon ~~> it named itself (115) ~~> reworded
+T495 CI step   ~~> the workflow runs the name check on /tmp/gate.log, and its self-test                                N3 (b)
+T496 plant 2   ~~> every self-test mode plants a second case, tagged [f2]: last row · first named line · two flips ·
+           ~~> first two lines · a list two short, every class at 0.5
+T497 1000      ~~> [nobody asked] classes at 1000.0: residual's 1e-14 under one float step (1.1e-13) ~~> 0.5 (114)
+T498 follow    ~~> v0+59's 70: 10 caught by the gate now · 56 alive · 4 on lines I edited                            S1
+T499 measure   ~~> 104 own-fixture survivors on two fixtures: 102 same (74 data, 28 logic) · 2 apart, named · 0 different S2 S4
+T500 known-bad ~~> same on fixture 1, other rows on fixture 2 ~~> 'apart'                                              S3
+T501 cost      ~~> 826 mutants, 1522 s ~~> over the 20 min I called                                                   K1 broke
+T502 lean      ~~> Chain.finer_sees_trans, count_blind, rows_see (no axioms) · KB61 2/2                             L202–L204
+T503 gate      ~~> PASS 827 lines · verdicts 417 → 423 · check_clean 657/826 = 80.0% · KINDS10 open 0
+SCOREBOARD v0+60: caught by a control 2 (the shorter self-test on the 1000.0 plant, 114; the name check on its own
+           label, 115) · caught by me 1 (a time word on the page) · retracted LIT 0 · broken calls K1
+The board cannot see: the 2 apart survivors are named, not killed; the 74 "data" survivors are data by their mutant's
+           kind, not by reading each line; and a second fixture can't, by construction, test the first fixture's own values.
