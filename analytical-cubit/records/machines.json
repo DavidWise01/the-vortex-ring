@@ -2,6 +2,78 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 50816305940,
+   "job": "gate (A)",
+   "commit": "0fca805",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50816305940,
+   "job": "gate (B)",
+   "commit": "0fca805",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50795562097,
+   "job": "gate (B)",
+   "commit": "b819799",
+   "event": "schedule",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50795562097,
+   "job": "gate (A)",
+   "commit": "b819799",
+   "event": "schedule",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50729163955,
+   "job": "gate (B)",
+   "commit": "b819799",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 50729163955,
+   "job": "gate (A)",
+   "commit": "b819799",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 50726143379,
    "job": "gate (B)",
    "commit": "112034b",
@@ -2065,7 +2137,7 @@
   "disagreed": []
  },
  "window": {
-  "runs_since_pin": 86,
+  "runs_since_pin": 89,
   "reached_before_pin": true,
   "limit": 1000
  }

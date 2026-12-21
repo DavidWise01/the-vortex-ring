@@ -904,3 +904,5 @@ SCOREBOARD v0+62: caught by a control 4 (the fault measurement's 'neither' rows,
            · broken calls 0
 The board cannot see: 12 (mode, run) pairs don't read every list of rows; a claim holds for the faults in its family, not for every
            fault; and the score fell because each new check brings mutants of its own.
+T526 CI        ~~> run 50816305940 on 0fca805: both jobs (AMD EPYC 9V74, Xeon Platinum 8573C) passed · CLAIMS PASS on each machine
+           ~~> harvests: unrun PASS, witness v0p62 held (live 179), machines 89 of 89 · the scheduled run on b819799 passed too
