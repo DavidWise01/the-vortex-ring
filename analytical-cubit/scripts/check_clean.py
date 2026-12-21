@@ -98,7 +98,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mu
         if os.environ.get("CC_DETAIL"): print(f"  detail: plant {k}: {len(got)} diff · " + " | ".join(__import__("re").sub(r"-?\d[\d.e+-]*", "#", g) for g in got))
     leaf = leaf and diffs(L, dict(L, y=2e-11), "results-v0.json") == []   # both under the declared zero (precision.json "zero"): equal
     # v0+56: every class with digits, at 10.0: a move of half its tolerance is within, twice its tolerance is not
-    cls = {c: t for c, t in PREC["classes"].items() if not t.get("none")}; inout = 0
+    cls = {**{c: t for c, t in PREC["classes"].items() if not t.get("none")}, "syn-half": {"abs": 0.005, "rel": 0.01}, "syn-big": {"abs": 4.0}}; inout = 0   # v0+64: two classes no declared one is: abs = rel/2 (a mutant that subtracts rel/2 makes its tolerance 0) and abs above 1 (a mutant that divides by the tolerance makes its outside move small)
     for c, t in cls.items():
         tol = t.get("abs", 0) + t.get("rel", 0) * 10.0; out_d = 2 * tol / (1 - t.get("rel", 0))   # rel is of the larger value, so the outside move must clear rel·(10 + d) too
         inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)

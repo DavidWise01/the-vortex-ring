@@ -28,3 +28,21 @@
 | L214 | `Locality.local_global`: a fault seen on the run it landed on is seen by some run; no axioms |
 | L215 | `Locality.global_not_local`: the reverse fails (runs [0, 1], seen only on run 1, landing on run 0); no axioms |
 | L216 | KnownBad65, "seen somewhere means seen where it landed": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as f6b2102 and pushed alone; GitHub's log: 2026-12-21T19:51:33Z)
+| # | result | measured |
+|---|---|---|
+| T1 | **held** | widened, on this turn's source: mask-83 broken by len-first, mask-85 by len-first and len-second, together-97 by msg-one, implied-322 by tail#1–3; classes-104 and classes-109 hold over the 62-class grid. classes-108 breaks over the grid on v0+63's source; on this turn's it backs nothing, because its survivors are caught |
+| T2 | **held** | killed: 83's two and 85's first by len-first, 85's second by len-second, rows_paired's by tail#1 (all by exit); line 108's two (`+ → -` and `2 * tol2 → 2 / tol2`) caught by the gate with the classes abs = rel/2 and abs = 4 in the sweeps |
+| T3 | **held** | family alone: every fault claim holds; widened: mask-83 broken by len-first; v0+63's source (78b6d74): classes-108 holds over precision.json, broken over the grid; control classes-104 holds over the grid |
+| T4 | **held** | KINDS14: 40 logic survivors, 34 killed by a one-part fault (5 by a targeted input), 6 backed by a claim that holds widened, resting on a broken claim 0, unbacked 0, open 0 |
+| F1 | **held** | last turn's 916 code mutants, 913 on unchanged lines: caught then 712, now 716, gained 4, lost 0; 78.0% → 78.4% on that set |
+| F2 | **held** | one matched caught mutant (line 18, and → or) made to survive in a copy of the record: lost 1, FIXED fails |
+| F3 | **broke** | the headline is 719 / (928 − 5) = 77.9%, under the 78.0% floor I called. The new class line brought 15 mutants and only 3 are caught; the 2 synthetic classes are test data, and most changes to test data's own values survive |
+| F4 | **held** | v0+56 → v0+63, seven turns, lost 0 in each (and v0+63 → v0+64 too) |
+| K1 | **held** | 928 mutants in 1893 s, under 35 minutes, on the first try |
+| L214 | **held** | `Locality.local_global`: no axioms, by recursion on membership, first try |
+| L215 | **held** | `Locality.global_not_local`: no axioms |
+| L216 | **held** | KnownBad65: errors 2, by-decide 2 (gate line 2bm) |
+
+**[nobody asked]** The fixed score's history said 0 mutants gained from v0+61 to v0+62 and from v0+62 to v0+63. The two-fixture follow had reported 16 and 17 own-fixture survivors "caught by the gate now" in those turns, so both couldn't be true. The follow keyed a mutant by its place among the old turn's survivors but among all rows on the new side, and so it followed survivors onto caught twins. Recounted with one rule: 0 and 0. Those two LIT numbers are retracted (graveyard 122), and the follow is fixed: v0+63 → v0+64, 4 caught, the same 4 the fixed score gained.

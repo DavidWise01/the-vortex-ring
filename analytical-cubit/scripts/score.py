@@ -16,7 +16,7 @@ def latest():
     """(script, rows, code-under-test key, record) for each script's latest record; machines' v0+51 rows are superseded by v0+54's"""
     out = {}
     for s, v in R("mutants-v0p50-marks.json").items(): out[s] = ([dict(r, mark=r["branch_mark"]) for r in v["rows"]], "v0p50")
-    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63")):
+    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63"), ("mutants-v0p64-kinds.json", "v0p64")):
         if not os.path.exists(os.path.join(ROOT, "records", f)): continue
         for s, v in R(f).items():
             rows = v.get("after_fix") or v.get("first_run") or v.get("sample")
@@ -210,7 +210,45 @@ def equiv_attempts():
     out.append(("E25", bad == 0 and nm > 0, f"{nm} surviving mutant × 20000 random compare() pairs: {bad} differ (x·s = x/s for s = ±1)"))
     return out
 
+
+# v0+64: the score on a FIXED denominator. New checks bring new mutants, so the headline can fall while nothing that was caught got
+# loose. A mutant this turn matches one of last turn's if its line's text, its change and its place among rows with that text and
+# change are equal; both turns' outcomes are read on that matched set only. A changed line's old mutants drop out of it.
+HISTORY = ["v0p56", "v0p57", "v0p58", "v0p59", "v0p60", "v0p61", "v0p62", "v0p63", "v0p64"]
+def keyed(rows):
+    """each code-under-test row keyed by (its line's text, its change, its place among rows with that text and change)"""
+    seen = collections.Counter(); out = {}
+    for r in rows:
+        if r.get("mark") != "code" or r["outcome"] in ("NOT VALID", "NOT RUN (sample)"): continue
+        k0 = (r["code"].strip(), r["change"]); seen[k0] += 1; out[k0 + (seen[k0],)] = r
+    return out
+def fixed(old_rows, new_rows):
+    a, b = keyed(old_rows), keyed(new_rows); both = [k for k in a if k in b]
+    return dict(of=len(a), matched=len(both), then=sum(a[k]["outcome"] == "CAUGHT" for k in both), now=sum(b[k]["outcome"] == "CAUGHT" for k in both),
+                lost=[k for k in both if a[k]["outcome"] == "CAUGHT" and b[k]["outcome"] != "CAUGHT"],
+                gained=[k for k in both if a[k]["outcome"] != "CAUGHT" and b[k]["outcome"] == "CAUGHT"], new=len(b) - len(both))
+def cc_rows(tag): return R(f"mutants-{tag}-kinds.json")["check_clean.py"]["after_fix"]
+def fixed_line(tag0, tag1, new_rows=None):
+    f = fixed(cc_rows(tag0), new_rows if new_rows is not None else cc_rows(tag1)); ok = not f["lost"] and f["now"] >= f["then"]
+    return ok, f, (f"{tag0} → {tag1}: last turn's {f['of']} code mutants, {f['matched']} on unchanged lines · caught then {f['then']} · now {f['now']} "
+                   f"(gained {len(f['gained'])}, lost {len(f['lost'])}) · on that set then {100 * f['then'] / f['matched']:.1f}% now {100 * f['now'] / f['matched']:.1f}% · new mutants {f['new']}")
 if __name__ == "__main__":
+    if "--fixed" in sys.argv:   # v0+64: gate line 4cf. Last turn's mutants on this turn's code: none lost, the score on them doesn't fall
+        ok, f, line = fixed_line("v0p63", "v0p64"); head = [l for l in scores()[0] if l.startswith("SCORE check_clean.py")]
+        print(f"FIXED v0+64 check_clean.py: {'PASS' if ok else 'FAIL'} · {line}"); print("FIXED v0+64 · the headline, all code: " + head[0].split(": ", 1)[1].split(" · raw")[0])
+        sys.exit(0 if ok else 1)
+    if "--fixed-history" in sys.argv:
+        bad = 0
+        for x, y in zip(HISTORY, HISTORY[1:]):
+            ok, f, line = fixed_line(x, y); bad += not ok; print(f"FIXED HISTORY {line}")
+        print(f"FIXED HISTORY: {'PASS' if bad == 0 else 'FAIL'} ({len(HISTORY) - 1} turns, {bad} with a caught mutant lost on an unchanged line)"); sys.exit(1 if bad else 0)
+    if "--self-test-fixed" in sys.argv:   # KB: this turn's record with one matched caught mutant made to survive must report lost 1 and fail
+        rows = json.loads(json.dumps(cc_rows("v0p64"))); a0 = keyed(cc_rows("v0p63")); b0 = keyed(rows)
+        k = next(k for k in a0 if k in b0 and a0[k]["outcome"] == "CAUGHT" and b0[k]["outcome"] == "CAUGHT"); b0[k]["outcome"] = "SILENT"
+        ok1, f1, _ = fixed_line("v0p63", "v0p64", rows); ok0, f0, _ = fixed_line("v0p63", "v0p64")
+        ok = ok0 and not ok1 and len(f1["lost"]) == 1 and f1["lost"][0] == k
+        print(f"FIXED SELF-TEST (one matched caught mutant made to survive): {'PASS' if ok else 'FAIL'} · unchanged: lost {len(f0['lost'])} · planted on line {b0[k]['line']} ({k[1]}): lost {len(f1['lost'])}, "
+              f"{'fails' if not ok1 else 'passes'}"); sys.exit(0 if ok else 1)
     if "--self-test" in sys.argv:
         PLANT = {("drift_screen.py", 17, "0.0 → 5e-324", None): "planted", ("drift_screen.py", 12, "1.11e-16 → 1.1100000000000002e-16", None): "planted",
                  ("machines.py", 14, "1 → 2", "CLEAN: FAIL"): "planted"}

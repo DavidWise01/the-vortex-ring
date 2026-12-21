@@ -1988,3 +1988,30 @@ theorem blind (fam : List (Bool × Bool)) (h : ∀ p ∈ fam, p.1 = p.2) : ∀ p
 theorem one_part_sees : ∃ p ∈ [(true, true), (true, false)], (p.1 && p.2) ≠ (p.1 || p.2) := by decide
 
 end Family
+
+/-! v0+64 · Locality: seen where it landed versus seen somewhere. A fault lands on run `r`; `seen` says which runs notice it. The strict
+slot rule (v0+63) asks for `seen r`, the local form; the old rule asked only that some run in the list notice it, the global form.
+Local gives global. The reverse fails: a fault landing on run 0 that only run 1 notices is seen globally and not locally, which is
+exactly the kind of pair the old rule let through (12 of them, in v0+62's source). -/
+namespace Locality
+
+/-- seen on the run it landed on, so seen by some run in the list -/
+theorem local_global : ∀ (runs : List Nat) (seen : Nat → Bool) (r : Nat), r ∈ runs → seen r = true → runs.any seen = true
+  | _ :: as, seen, r, .head _, hs => by
+      show (seen r || as.any seen) = true
+      rw [hs]; rfl
+  | b :: as, seen, r, .tail _ hm, hs => by
+      show (seen b || as.any seen) = true
+      rw [local_global as seen r hm hs]; cases seen b <;> rfl
+
+/-- the reverse fails: runs 0 and 1, the fault lands on run 0, only run 1 notices it -/
+theorem global_not_local : ¬ (∀ (runs : List Nat) (seen : Nat → Bool) (r : Nat), r ∈ runs → runs.any seen = true → seen r = true) := by
+  intro h
+  have h0 : ((0 : Nat) == 1) = true := h [0, 1] (fun n => n == 1) 0 (List.Mem.head _) rfl
+  exact absurd h0 (by decide)
+
+/-- control: the counterexample's two halves, each by decide -/
+theorem witness_global : ([0, 1].any (fun n => n == 1)) = true := by decide
+theorem witness_not_local : ((0 : Nat) == 1) = false := by decide
+
+end Locality

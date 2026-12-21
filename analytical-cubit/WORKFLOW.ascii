@@ -923,3 +923,25 @@ The board cannot see: a fault family is only as wide as the faults written into 
            not every downstream reader; and the score keeps falling as each new check brings mutants of its own.
 T536 CI        ~~> run 50856475649 on 78b6d74: both jobs (AMD EPYC 9V45, AMD EPYC 9V74) passed · KINDS13 and CLAIMS PASS on each
            ~~> harvests: unrun PASS, witness v0p63 held (live 182), machines 91 of 91
+
+v0+64 (2026-12-21) · every claim aimed at · the score on a fixed denominator · local gives global, not back
+T537 calls     ~~> calls-v0p64.md committed alone (f6b2102), pushed alone [skip ci] · GitHub logged it 19:51:33Z · witness held
+T538 aim       ~~> one targeted input per claim: len-first, len-second, msg-one, tail#1–5, a 62-class grid                 T1 T3
+T539 broke     ~~> mask-83, mask-85, together-97, implied-322 break widened · classes-108 breaks on v0+63's source (121)    T1
+T540 held      ~~> classes-104, classes-109 hold over 62 synthetic classes                                                  T1
+T541 kills     ~~> 83 ×2 and 85 by len-first, 85 by len-second, rows_paired by tail#1 · 108 ×2 caught by the gate         T2
+           ~~> check_clean's class sweeps carry abs = rel/2 and abs = 4 (and catch 2 data survivors on 104, 109 too)
+T542 measure   ~~> 40 logic survivors: 34 killed (5 by a targeted input), 6 claimed widened, 0 on a broken claim · KINDS14 open 0 T4
+T543 fixed     ~~> 913 of v0+63's 916 on unchanged lines: caught 712 then, 716 now, lost 0 · 78.0% → 78.4%              F1 F2
+T544 history   ~~> v0+56 → v0+64, eight turns, lost 0 in every one                                                        F4
+T545 headline  ~~> 719 / (928 − 5) = 77.9%, under my called 78.0% · 15 new mutants, 3 caught                       F3 BROKE
+T546 follow    ~~> [nobody asked] the fixed history says 0 gained v0+61 → v0+63; the follow said 16 and 17 caught ~~> it keyed
+           ~~> survivors among survivors, new rows among all rows ~~> recounted 0 and 0 ~~> fixed: 4 caught, the fixed score's 4 (122)
+T547 cost      ~~> 928 mutants, 1893 s                                                                                           K1
+T548 lean      ~~> Locality.local_global (recursion on membership), global_not_local, two witnesses (no axioms) · KB65 2/2  L214–L216
+T549 gate      ~~> PASS 894 lines, first run · verdicts 440 → 458 · check_clean 719/928 = 77.9%, 78.4% on the fixed set
+RETRACTED LIT: v0+62 "v0+61's 102 followed: 16 caught now" → 0 · v0+63 "v0+62's 123 followed: 17 caught now" → 0 (122)
+SCOREBOARD v0+64: caught by a control 2 (the fixed-score history, on the follow's 16 and 17; the grid, on classes-108) · caught by
+           me 1 (my first class tally counted data survivors and called classes-104 broken) · retracted LIT 2 · broken calls 1 (F3)
+The board cannot see: a targeted input is aimed by me, at the parts I chose to name; a claim that holds over 62 classes holds over
+           those 62; and a mutant on a changed line drops out of the fixed set, so a rewritten line can hide a loss.
