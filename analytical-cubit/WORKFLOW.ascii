@@ -844,3 +844,5 @@ SCOREBOARD v0+59: caught by a control 3 (the base-fail stop on 112; the row meas
            · broken calls W3, K1
 The board cannot see: the 70 "same" own-fixture survivors are the same on the fixtures we have, not on every fixture;
            and REACH's verdict name is cut at its first ": ", so two reach self-tests with the same opening would share a row.
+T491 CI        ~~> run 50699673433 on 4fe165f: both jobs (AMD EPYC 7763, AMD EPYC 9V45) passed · CI EXPECT PASS
+           ~~> v0+58b's own run 50689271184 passed too · harvests: unrun PASS, witness v0p59 held (live 170), machines 82 of 82
