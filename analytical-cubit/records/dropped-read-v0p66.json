@@ -1,0 +1,196 @@
+{
+ "about": "v0+66: every named loss in the history (a dropped caught mutant whose counterpart survives), read by hand from the two sources; the verdict must agree with the rule in tests/dropped_read_v0p66.py",
+ "readings": [
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u2192 374 \u00b7 1 \u2192 2 \u00b7 old row 551",
+   "verdict": "role change",
+   "reading": "v0+58 moved the exit check `rc == 1` out of the print line into `ok = rc == 1 and same and rc5 == 1 and same5` (line 373), where all four of its 1-mutants are caught. The 1s left on line 374 are sys.exit's own exit code, another role."
+  },
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u2192 374 \u00b7 1 \u2192 0 \u00b7 old row 552",
+   "verdict": "role change",
+   "reading": "v0+58 moved the exit check `rc == 1` out of the print line into `ok = rc == 1 and same and rc5 == 1 and same5` (line 373), where all four of its 1-mutants are caught. The 1s left on line 374 are sys.exit's own exit code, another role."
+  },
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u2192 374 \u00b7 1 \u2192 2 \u00b7 old row 555",
+   "verdict": "role change",
+   "reading": "v0+58 moved the exit check `rc == 1` out of the print line into `ok = rc == 1 and same and rc5 == 1 and same5` (line 373), where all four of its 1-mutants are caught. The 1s left on line 374 are sys.exit's own exit code, another role."
+  },
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u2192 374 \u00b7 1 \u2192 0 \u00b7 old row 556",
+   "verdict": "role change",
+   "reading": "v0+58 moved the exit check `rc == 1` out of the print line into `ok = rc == 1 and same and rc5 == 1 and same5` (line 373), where all four of its 1-mutants are caught. The 1s left on line 374 are sys.exit's own exit code, another role."
+  },
+  {
+   "key": "v0p58 \u2192 v0p59 \u00b7 line 328 \u2192 366 \u00b7 3 \u2192 4 \u00b7 old row 540",
+   "verdict": "role change",
+   "reading": "`for \u2026 in cases[:3]` became `for \u2026 in zip(cases[:3], which)`. `which` has three entries, so zip stops at three whatever the slice says; `cases[:4]` changes nothing. The three cases still run and still check; the mutant became equivalent through zip's truncation."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 796",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 798",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 800",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 806",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 808",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 390 \u2192 398 \u00b7 0 \u2192 1 \u00b7 old row 810",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and the new row check r6 (list indices into LAST_MOVED) on line 398, and the old checks `counts == (0, 0, 0, 6)` and `rc == 3`, intact, on line 399, where all their 0- and 6-mutants are caught. The matcher paired the old line with 398."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 815",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 816",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 817",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 818",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 819",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 820",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 821",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 822",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 823",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 824",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 825",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 826",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 827",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 828",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 829",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 830",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 1 \u00b7 old row 831",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  },
+  {
+   "key": "v0p61 \u2192 v0p62 \u00b7 line 391 \u2192 400 \u00b7 0 \u2192 -1 \u00b7 old row 832",
+   "verdict": "role change",
+   "reading": "v0+62 split the line: the run and r7 (all four LAST_MOVED lists empty, indexed by 0\u20133) on line 400, and the old checks `rco == 0` and `countso == (0, 0, 0, 0)`, intact, on line 401, where all 18 of their 0-mutants are caught. The matcher paired the old line with 400."
+  }
+ ],
+ "moved": [
+  {
+   "pair": "v0p64 \u2192 v0p66",
+   "line": 104,
+   "change": "/ \u2192 *",
+   "twin": {
+    "line": 103,
+    "change": "/ \u2192 *",
+    "place": 1
+   },
+   "reading": "v0+66 named the inside move once, `d_in = tol / 2` on line 103, so `tol / 2` left line 104. The twin is the same / \u2192 * on that `/` (place 1 among line 103's), caught."
+  },
+  {
+   "pair": "v0p64 \u2192 v0p66",
+   "line": 104,
+   "change": "2 \u2192 1",
+   "twin": {
+    "line": 103,
+    "change": "2 \u2192 1",
+    "place": 1
+   },
+   "reading": "v0+66 named the inside move once, `d_in = tol / 2` on line 103, so `tol / 2` left line 104. The twin is the same 2 \u2192 1 on that `2` (place 1 among line 103's), caught."
+  },
+  {
+   "pair": "v0p64 \u2192 v0p66",
+   "line": 109,
+   "change": "/ \u2192 *",
+   "twin": {
+    "line": 108,
+    "change": "/ \u2192 *",
+    "place": 1
+   },
+   "reading": "v0+66 named the inside move once, `d2_in = tol2 / 2` on line 108, so `tol2 / 2` left line 109. The twin is the same / \u2192 * on that `/` (place 1 among line 108's), caught."
+  },
+  {
+   "pair": "v0p64 \u2192 v0p66",
+   "line": 109,
+   "change": "2 \u2192 1",
+   "twin": {
+    "line": 108,
+    "change": "2 \u2192 1",
+    "place": 1
+   },
+   "reading": "v0+66 named the inside move once, `d2_in = tol2 / 2` on line 108, so `tol2 / 2` left line 109. The twin is the same 2 \u2192 1 on that `2` (place 1 among line 108's), caught."
+  }
+ ]
+}

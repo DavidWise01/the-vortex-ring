@@ -100,13 +100,13 @@ if len(sys.argv) > 1 and sys.argv[1] == "--self-test-shorter":   # v0+44: the mu
     # v0+56: every class with digits, at 10.0: a move of half its tolerance is within, twice its tolerance is not
     cls = {**{c: t for c, t in PREC["classes"].items() if not t.get("none")}, "syn-half": {"abs": 0.005, "rel": 0.01}, "syn-big": {"abs": 4.0}}; inout = 0   # v0+64: two classes no declared one is: abs = rel/2 (a mutant that subtracts rel/2 makes its tolerance 0) and abs above 1 (a mutant that divides by the tolerance makes its outside move small)
     for c, t in cls.items():
-        tol = t.get("abs", 0) + t.get("rel", 0) * 10.0; out_d = 2 * tol / (1 - t.get("rel", 0))   # rel is of the larger value, so the outside move must clear rel·(10 + d) too
-        inout += within(t, 10.0, 10.0 + tol / 2) and not within(t, 10.0, 10.0 + out_d)
+        tol = t.get("abs", 0) + t.get("rel", 0) * 10.0; out_d = 2 * tol / (1 - t.get("rel", 0)); d_in = tol / 2   # rel is of the larger value, so the outside move must clear rel·(10 + d) too
+        inout += within(t, 10.0, 10.0 + d_in) and within(t, 10.0, 10.0 + 1.5 * d_in) and not within(t, 10.0, 10.0 + out_d)   # v0+66: 1.5·d_in is 0.75·tol, inside; were d_in the whole tol it would be 1.5·tol, past it on purpose
         if os.environ.get("CC_DETAIL"): print(f"  detail: class {c}: inside {within(t, 10.0, 10.0 + tol / 2)} · outside {within(t, 10.0, 10.0 + out_d)}")
     inout2 = 0   # v0+60, fixture 2: the same classes at 0.5. (1000.0 was tried first: there residual's abs 1e-14 is under one float step, 1.1e-13, so no move of twice it exists)
     for c, t in cls.items():
-        tol2 = t.get("abs", 0) + t.get("rel", 0) * 0.5; out2_d = 2 * tol2 / (1 - t.get("rel", 0))
-        inout2 += within(t, 0.5, 0.5 + tol2 / 2) and not within(t, 0.5, 0.5 + out2_d)
+        tol2 = t.get("abs", 0) + t.get("rel", 0) * 0.5; out2_d = 2 * tol2 / (1 - t.get("rel", 0)); d2_in = tol2 / 2
+        inout2 += within(t, 0.5, 0.5 + d2_in) and within(t, 0.5, 0.5 + 1.5 * d2_in) and not within(t, 0.5, 0.5 + out2_d)   # v0+66: the same margin probe at 0.5
         if os.environ.get("CC_DETAIL"): print(f"  detail: [f2] class {c}: inside {within(t, 0.5, 0.5 + tol2 / 2)} · outside {within(t, 0.5, 0.5 + out2_d)}")
     leaf = leaf and inout == len(cls) and inout2 == len(cls) and len(cls) >= 6
     ok = ok and leaf

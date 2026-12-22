@@ -967,3 +967,24 @@ The board cannot see: the proof is over the reals and the code runs in floats; a
            and 5 named twins in older rounds are not yet read.
 T562 CI        ~~> run 50921380754 on e42d83c: both jobs (AMD EPYC 9V45, Xeon Platinum 8573C) passed, z3 5.5.0.0 on each
            ~~> CLASS PROOFS and DROPPED PASS on each machine · harvests: unrun PASS, witness v0p65 held (live 188), machines 95 of 95
+
+v0+66 (2026-12-22) · one step past the line, on purpose · every named loss read · the corner, proved
+T563 calls     ~~> calls-v0p66.md committed alone (60f51f9), pushed alone [skip ci] · GitHub logged it 00:06:54Z · witness held
+T564 margin    ~~> d_in = tol / 2 named once; within(1.5 · d_in) added at 10 and at 0.5; no line moved
+T565 logic     ~~> tol / 2 → tol / 1 (now lines 103, 108): caught, the exact Fraction count differs, z3 differs                M1
+T566 known-bad ~~> v0+65's source: the same two mutants equal the original exactly and over the reals                          M2
+T567 rounding  ~~> 0 of 60 caught mutants on the class lines rest on rounding                                                   M3
+T568 proofs    ~~> 8 survivors on classes-104/109 proved for every class with a tolerance                                       M4
+T569 twins     ~~> fixed set 844 matched, 671 → 671, lost 0 · the twin rule: 44 of 48 ~~> 4 moved to the line above (126) M5 BROKE
+           ~~> read, the same token, caught on lines 103 and 108 (dropped_read --current)
+T570 read      ~~> 29 named losses, 29 read, rule and reading agree, loss 0 · KB: planted loss reads LOSS, control role R1 R2 R3
+T571 retract   ~~> [nobody asked] v0+65's 24: the checks moved one line down intact, not into list indices (125)
+T572 cost      ~~> 956 mutants, 2024 s                                                                                          K1
+T573 lean      ~~> Corner.agree, differ_at_zero, sample (no axioms; mul_assoc avoided); clearing checked by z3 · KB67 2/2 L220–L222
+T574 gate      ~~> PASS 1019 lines, first run · verdicts 474 → 485 · check_clean 731/956 = 76.9%
+RETRACTED: v0+65's explanation of v0+61 → v0+62's 24 named losses ("tuple zeros became list indices"); the verdict (not a loss) stands (125)
+SCOREBOARD v0+66: caught by a control 2 (the twin rule's own run, on my rewrite's 4 moved twins; the reading rule, on v0+65's
+           explanation) · caught by me 2 (a planted rewrite too near its token; propext in Corner's first proof) · retracted 1
+           explanation · broken calls 1 (M5)
+The board cannot see: the twin rule still looks on one line, and reading covers what it misses; "caught by logic" is exact over
+           the declared and two synthetic classes, not every class; and the headline keeps falling as checks add mutants.

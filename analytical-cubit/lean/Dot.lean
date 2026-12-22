@@ -2044,3 +2044,49 @@ theorem no_lower_of_rate (k n a m : Nat) (h : k * m ≤ a * n) : ¬ lowers k n a
   Nat.lt_irrefl _ (Nat.lt_of_lt_of_le ((lowers_iff k n a m).mp hl) h)
 
 end Denom
+
+/-! v0+66 · Corner: the tolerance-free class, formally. A class is abs = A/D and rel = R/D (naturals, D > 0, R < D). Its tolerance
+at 10 is T/D with T = A + 10·R. With denominators cleared (checked against the rational statements by z3, tests/class_logic_v0p66.py),
+the inside probe (a move of T/(2D)) is within exactly when T·D ≤ 2·T·D + R·T, and the outside probe (a move of 2T/(D − R)) is within
+exactly when 2·T ≤ T. The original counts a class when it is inside and not outside; `and → or` counts it when it is inside or not
+outside. They agree whenever T > 0 and differ at T = 0, the class with no tolerance (graveyard 123). -/
+namespace Corner
+
+def T (A R : Nat) : Nat := A + 10 * R
+def inside (A R D : Nat) : Bool := decide (T A R * D ≤ 2 * T A R * D + R * T A R)
+def outsideWithin (A R : Nat) : Bool := decide (2 * T A R ≤ T A R)
+def original (A R D : Nat) : Bool := inside A R D && !outsideWithin A R
+def mutantOr (A R D : Nat) : Bool := inside A R D || !outsideWithin A R
+
+theorem inside_true (A R D : Nat) : inside A R D = true := by
+  unfold inside
+  apply decide_eq_true
+  have e : 2 * T A R * D = T A R * D + T A R * D := by   -- Nat.mul_assoc uses propext; two_mul, mul_comm and mul_add need none
+    rw [Nat.two_mul, Nat.mul_comm (T A R + T A R) D, Nat.mul_add, Nat.mul_comm D]
+  rw [e]
+  exact Nat.le_trans (Nat.le_add_right _ _) (Nat.le_add_right _ _)
+
+theorem outside_false (A R : Nat) (h : 0 < T A R) : outsideWithin A R = false := by
+  unfold outsideWithin
+  apply decide_eq_false
+  intro hle
+  have e : 2 * T A R = T A R + T A R := Nat.two_mul _
+  rw [e] at hle
+  exact Nat.lt_irrefl _ (Nat.lt_of_lt_of_le (Nat.lt_add_of_pos_right h) hle)
+
+/-- every class with a tolerance: the two agree -/
+theorem agree (A R D : Nat) (h : 0 < T A R) : original A R D = mutantOr A R D := by
+  unfold original mutantOr
+  rw [inside_true, outside_false A R h]; rfl
+
+/-- the class with no tolerance: they differ, for every D -/
+theorem differ_at_zero (D : Nat) : original 0 0 D ≠ mutantOr 0 0 D := by
+  unfold original mutantOr
+  rw [inside_true]
+  have : outsideWithin 0 0 = true := by unfold outsideWithin; apply decide_eq_true; exact Nat.le_refl _
+  rw [this]; decide
+
+/-- control: abs 1/200, rel 1/100 -/
+theorem sample : original 1 2 200 = mutantOr 1 2 200 := by decide
+
+end Corner

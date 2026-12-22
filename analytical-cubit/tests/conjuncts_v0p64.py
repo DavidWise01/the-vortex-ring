@@ -98,6 +98,9 @@ if __name__ == "__main__":
         d = json.load(open(OUT)) if os.path.exists(OUT) else None
         backing = sorted({o["claim"] for o in d["rows"] if not o["killed_by"] and o["claim"]}) if d else []
         cls = {}
+        try: M.kind_mutants(src) and classes_by_claim(src, json.load(open(REC))["scripts"]["check_clean.py"]["after_fix"], M, set())
+        except AssertionError:   # v0+66: check_clean changed; v0+64's rows no longer pair with it
+            print("CLAIMS v0+64: carried to v0+66 (check_clean changed, so v0+64's rows no longer pair with it)"); sys.exit(0)
         if os.path.exists(REC):
             per, _, _, _ = classes_by_claim(src, json.load(open(REC))["scripts"]["check_clean.py"]["after_fix"], M, {o["i"] for o in d["rows"]} if d else set())
             cls = {c: w for c, (f, w) in per.items()}

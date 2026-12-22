@@ -16,7 +16,7 @@ def latest():
     """(script, rows, code-under-test key, record) for each script's latest record; machines' v0+51 rows are superseded by v0+54's"""
     out = {}
     for s, v in R("mutants-v0p50-marks.json").items(): out[s] = ([dict(r, mark=r["branch_mark"]) for r in v["rows"]], "v0p50")
-    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63"), ("mutants-v0p64-kinds.json", "v0p64")):
+    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63"), ("mutants-v0p64-kinds.json", "v0p64"), ("mutants-v0p66-kinds.json", "v0p66")):
         if not os.path.exists(os.path.join(ROOT, "records", f)): continue
         for s, v in R(f).items():
             rows = v.get("after_fix") or v.get("first_run") or v.get("sample")
@@ -215,6 +215,7 @@ def equiv_attempts():
 # loose. A mutant this turn matches one of last turn's if its line's text, its change and its place among rows with that text and
 # change are equal; both turns' outcomes are read on that matched set only. A changed line's old mutants drop out of it.
 HISTORY = ["v0p56", "v0p57", "v0p58", "v0p59", "v0p60", "v0p61", "v0p62", "v0p63", "v0p64"]
+HISTORY66 = HISTORY + ["v0p66"]   # v0+66: v0+65 changed no code under test, so it has no record
 def keyed(rows):
     """each code-under-test row keyed by (its line's text, its change, its place among rows with that text and change)"""
     seen = collections.Counter(); out = {}
@@ -259,7 +260,8 @@ def dropped(old_rows, new_rows):
         nl = m.get(r["line"]); cand = [x for x in new_rows if x["line"] == nl and x["change"] == r["change"]] if nl else []
         p = place(old_rows, r); c = cand[p] if p < len(cand) else None
         st = "none" if c is None else "caught" if c.get("mark") == "code" and c["outcome"] == "CAUGHT" else "survives"
-        out.append(dict(line=r["line"], new_line=nl, change=r["change"], status=st, code=r["code"].strip()[:80]))
+        out.append(dict(line=r["line"], new_line=nl, change=r["change"], status=st, code=r["code"].strip()[:80],
+                        o_index=next(i for i, x in enumerate(old_rows) if x is r), c_index=None if c is None else next(i for i, x in enumerate(new_rows) if x is c)))
     return out
 def dropped_line(tag0, tag1, new_rows=None):
     d = dropped(cc_rows(tag0), new_rows if new_rows is not None else cc_rows(tag1)); bad = [x for x in d if x["status"] != "caught"]
@@ -267,6 +269,15 @@ def dropped_line(tag0, tag1, new_rows=None):
                         + (f", on line{'s' if len({x['line'] for x in d}) > 1 else ''} {', '.join(str(l) for l in sorted({x['line'] for x in d}))}" if d else "")
                         + f" · each with a caught counterpart on the rewritten line: {sum(x['status'] == 'caught' for x in d)} · surviving {sum(x['status'] == 'survives' for x in d)} · none {sum(x['status'] == 'none' for x in d)}")
 if __name__ == "__main__":
+    if "--fixed66" in sys.argv:   # v0+66: gate line 4ch. v0+64's mutants on v0+66's code (v0+65 changed no code under test)
+        ok, f, line = fixed_line("v0p64", "v0p66"); head = [l for l in scores()[0] if l.startswith("SCORE check_clean.py")]
+        print(f"FIXED v0+66 check_clean.py: {'PASS' if ok else 'FAIL'} · {line}"); print("FIXED v0+66 · the headline, all code: " + head[0].split(": ", 1)[1].split(" · raw")[0])
+        sys.exit(0 if ok else 1)
+    if "--dropped66" in sys.argv:
+        ok, d, line = dropped_line("v0p64", "v0p66"); print(f"DROPPED v0+66: {'PASS' if ok else 'FAIL'} · {line}")
+        for x in d:
+            if x["status"] != "caught": print(f"   named: line {x['line']} → {x['new_line']} {x['change']}: counterpart {x['status']}")
+        sys.exit(0 if ok else 1)
     if "--dropped" in sys.argv:   # v0+65: gate line 4cg. Every caught mutant that left the fixed set has a caught counterpart
         ok, d, line = dropped_line("v0p63", "v0p64"); print(f"DROPPED v0+65: {'PASS' if ok else 'FAIL'} · {line}")
         for x in d:
