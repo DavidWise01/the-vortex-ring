@@ -988,3 +988,5 @@ SCOREBOARD v0+66: caught by a control 2 (the twin rule's own run, on my rewrite'
            explanation · broken calls 1 (M5)
 The board cannot see: the twin rule still looks on one line, and reading covers what it misses; "caught by logic" is exact over
            the declared and two synthetic classes, not every class; and the headline keeps falling as checks add mutants.
+T575 CI        ~~> run 50944187838 on 5be3da9: both jobs (AMD EPYC 9V74, Xeon Platinum 8573C) passed · EXACT, DROPPED READ, KINDS15
+           ~~> PASS on each · harvests: unrun PASS, witness v0p66 held (live 191), machines 97 of 97 · ad00889's run passed too

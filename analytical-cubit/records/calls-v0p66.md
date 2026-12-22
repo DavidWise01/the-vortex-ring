@@ -41,3 +41,11 @@
 | L222 | **held** | KnownBad67: errors 2, by-decide 2 (gate line 2bo) |
 
 **[nobody asked]** Re-reading v0+65's 24 showed its explanation was wrong though its verdict stands. The tuple checks didn't become list indices; v0+62 moved them, intact, to the next line, where all their mutants are caught (125). The headline is 731 / (956 − 5) = 76.9%, down from 77.9%, while the fixed set holds: 112 new mutants, 60 of them caught.
+
+## GATE
+GATE: PASS, 1019 lines, on the first run (1215 s). Verdicts, as a multiset: +18 −7, each reviewed. Added: CALLS ORDER v0p66, WITNESS v0p66, MARKER 60f51f9, CLASS PROOFS v0+66, EXACT v0+66, CAUGHT BY ROUNDING v0+66, CLEARING v0+66, DROPPED v0+66, DROPPED READ v0+66 and its self-test, CLAIMS v0+66, CONJUNCTS v0+66 and its self-test, FIXED v0+66, the follow line, KINDS15 with its self-test and check_clean row. Removed: the three KINDS14 rows (carried to KINDS15), CLAIMS v0+64, and v0+65's class-proof lines (carried to v0+66). Record 474 → 485. Untracked: 3, all named. On the real log: VERDICTS PASS; both flips caught; FRAME, UNTRACKED and TABLE self-tests PASS; the fixture log round-trips (485), REPORT: no number moved, LABELS PASS (84); VERDICT NAMES PASS (223 names, 0 collisions, 4 cut names listed). 3b: 731 → 736, Corner's 5. check_clean: 731 / (956 − 5) = 76.9% headline; on v0+64's mutants on unchanged lines 671 / 844 both turns.
+records/ci-expect-v0p57.json was rewritten in a clean checkout of this commit's files against this gate's log: CI EXPECT PASS, its self-test PASS.
+
+## v0+66b · CI
+Run 50944187838 on 5be3da9 (message checked for skip markers before committing: none). Both jobs passed, on AMD EPYC 9V74 80-Core Processor and INTEL(R) XEON(R) PLATINUM 8573C. In each job's log: GATE: PASS; VERDICTS: PASS (485); EXACT v0+66: PASS; CLEARING v0+66: PASS; DROPPED READ v0+66: PASS; KINDS15: PASS; VERDICT NAMES: PASS; CI EXPECT: PASS; MACHINES CHECK: PASS; UNRUN: PASS; WITNESS v0p66: held. The v0+65b records commit's own run (on ad00889) had passed too.
+Harvests afterwards: unrun — 40 push heads since v0+54's calls, only the acknowledged ed9a65b without a run. Witness — v0p66 held, and the live compare matches (191 pushes). ci_watch PASS. MACHINES CHECK: PASS (7 CPU models reproduced, 0 disagreements, read 97 of 97 runs since the pin).
