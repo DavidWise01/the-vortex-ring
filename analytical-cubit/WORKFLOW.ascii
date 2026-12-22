@@ -1056,3 +1056,5 @@ SCOREBOARD v0+69: caught by a control 3 (the uncaught-mutant control, against my
            · retracted 1 (v0+68's early-stop timing) · broken calls 2 (H3, C3)
 The board cannot see: whether the sample's order stays best when check_clean changes, or how much of any time this board reports is the
            machine, unless the uncaught control is read beside it.
+T607 CI        ~~> run 51144247900 on 0dfa4b5: both jobs (EPYC 9V74 twice) passed · GATE ORDER VS RUN, CARRY, NORMKEY, NEAR PASS on each
+           ~~> harvests: unrun PASS, witness v0p69 held (live 200), machines 103 of 103, 0 disagreements

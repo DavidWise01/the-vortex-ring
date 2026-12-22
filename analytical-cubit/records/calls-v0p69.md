@@ -40,3 +40,6 @@
 
 # GATE · appended
 GATE: PASS · 1127 lines · 1084 s (the first attempt failed at line 0: no Lean on its path; rerun with it) · verdicts 524 → 549 (added 25, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 549 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 287, collisions 0
+
+# v0+69b · CI
+Run 51144247900 on 0dfa4b5: both jobs passed (gate A, gate B; both on AMD EPYC 9V74) · GATE ORDER VS RUN, CARRY v0+69, NORMKEY v0+69, NEAR CLEARING v0+69 PASS on each · harvests: unrun PASS, witness v0p69 held (live 200 pushes), CI watch PASS, machines 103 of 103, 0 disagreements
