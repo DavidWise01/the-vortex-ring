@@ -1081,3 +1081,5 @@ SCOREBOARD v0+70: caught by a control 2 (the gate itself, against the shared exi
            line instead) · retracted 0 · broken calls 1 (C2)
 The board cannot see: whether two workers stay safe if a gate line someday writes a fixed path outside its copy; the check
            that no line does is a reading of today's six lines, not a test.
+T615 CI        ~~> run 51171476165 on ce45c49: both jobs (EPYC 7763 twice) passed, 41 min each (v0+69: 26 min on EPYC 9V74)
+           ~~> the forced clash ran live on both runners · harvests: unrun PASS, witness v0p70 held (live 203), machines 105 of 105

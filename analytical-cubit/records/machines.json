@@ -2,6 +2,54 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 51171476165,
+   "job": "gate (B)",
+   "commit": "ce45c49",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51171476165,
+   "job": "gate (A)",
+   "commit": "ce45c49",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51151343534,
+   "job": "gate (A)",
+   "commit": "a8504cb",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51151343534,
+   "job": "gate (B)",
+   "commit": "a8504cb",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 51144247900,
    "job": "gate (B)",
    "commit": "0dfa4b5",
@@ -2473,7 +2521,7 @@
   "disagreed": []
  },
  "window": {
-  "runs_since_pin": 103,
+  "runs_since_pin": 105,
   "reached_before_pin": true,
   "limit": 1000
  }

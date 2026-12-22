@@ -38,3 +38,6 @@
 
 # GATE · appended
 GATE: PASS · 1140 lines · 1084 s (the first start was stopped by me after gate line 4cl failed inside it: tombstone 133) · verdicts 549 → 559 (added 10, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 559 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 297, collisions 0
+
+# v0+70b · CI
+Run 51171476165 on ce45c49: both jobs passed (gate A, gate B; both on AMD EPYC 7763), 41 minutes each against v0+69's 26 on EPYC 9V74 · WORKERS SELF-TEST, WORKERS v0+70, ORDER DRIFT v0+70 PASS on each (the forced clash ran live on both runners) · harvests: unrun PASS, witness v0p70 held (live 203 pushes), CI watch PASS, machines 105 of 105, 0 disagreements
