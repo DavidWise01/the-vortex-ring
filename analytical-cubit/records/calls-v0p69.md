@@ -21,3 +21,22 @@
 | L229 | `Near.caught_iff`: for T > 0, the (1+ε) probe's within equals `Near.rule e f k q R D`, which is (f + e)·q·D ≤ f·k·D + e·k·R; no axioms |
 | L230 | controls: ε = 1/5 catches a tenth at rel = 1/2; ε = 2/9 catches it exactly at the boundary (equality); `Near.rule 1 4 = Loose.rule` |
 | L231 | KnownBad70: "ε = 1/5 catches a tenth at rel = 0" and "ε = 1/4 catches a tenth at rel = 1/2", both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 72011bc and pushed alone; GitHub's log: 2026-12-22T18:12:22Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | check_clean.py byte-equal to v0+68's; 1283 rows against 1283, rows that differ 0 (kind, line, change, text, mark, outcome, line_sha); CAUGHT 752 · SILENT 531 · VISIBLE 0 |
+| H2 | **held** | six lines, only the last fails: the early runner catches it (by z6), a runner without the last line misses it. Real: line 236 `0 → 1`, caught only by 4ba, which is 6th of 6 in the new order, stays CAUGHT |
+| H3 | **broke** | 0 of the 4 lines are comment-only: 292 (`]` → `,`), 338 and 386 (counts inside f-strings), 363 (`and rows_paired(...)` inserted) are code edits, and their 30 caught mutants still drop and still find caught twins. A different line was comment-only: 420 in v0+59 → v0+60 (now 435, its comment cut), 2 caught mutants back in the fixed set. Lost 0 in all 12 rounds |
+| H4 | **held** | a comment added to line 18: the normalized key drops 0, the whole line drops 1 of 1. Line 115, a string's character 142 changed: the first 140 characters unchanged, the normalized key drops 2 of 2 caught, both with caught twins |
+| C1 | **held** (and the AMBER part) | 1110 s wall, 18.5 minutes; rows 1078 s against v0+68's 1788 s. But see the flag below: most of the drop is the machine |
+| C2 | **held** | the sample predicted 1143 s for 1283 rows; the run's rows took 1078 s; off by 6.0% |
+| C3 | **DEAD** | 4ay stays first: it is the cheapest line (0.041 s) and catches 18 of 200 alone. 4bk catches the most (52 of 200 in the sample, 363 of 752 in the run), not 4ba (21; and 4ba goes last) |
+| L229 | **held** | `Near.caught_iff`: no axioms |
+| L230 | **held** | `fifth_tenth_half`, `boundary_two_ninths` (220 = 198 + 22, equality), `quarter_is_loose` (= `Loose.rule`): no axioms; z3: within = cleared form, cleared = rule for T > 0, rule = K(1 − rel) ≥ (1 + ε)(1 − K·rel), in 1.6 s |
+| L231 | **held** | KnownBad70: errors 2, by-decide 2 (gate line 2br) |
+
+**The flag that matters: the order did a tenth, the machine did the rest.** Mutants that no line catches run all six lines in any order. On the same 531 mutants they took 1.96 s each in v0+68 and 1.32 s now: a ratio of 0.67, which is this machine running faster, not the order. Scale v0+68's 1788 s by it (0.674) and you get 1205 s; the new order took that to 1078 s, a saving of 127 s (11%), 18% of the whole 710 s drop. The sample predicted the same 10% (1269 s → 1143 s) before the run. At v0+68's machine speed, this run would have taken about 1600 s, 26.7 minutes: not under 25. v0+68's own "38.7 → 30.7 minutes" was never checked against a control like this; tombstone 131. **[nobody asked]** The difflib alignment paired old line 420 with new line 436; the normalized key found its real match at 435.
+
+# GATE · appended
+GATE: PASS · 1127 lines · 1084 s (the first attempt failed at line 0: no Lean on its path; rerun with it) · verdicts 524 → 549 (added 25, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 549 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 287, collisions 0

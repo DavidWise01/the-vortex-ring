@@ -1034,3 +1034,25 @@ The board cannot see: a line's hash says it changed, not whether the change matt
            and a within loosened by less than a quarter still passes.
 T598 CI        ~~> run 51074397093 on 8d6f08f: both jobs (EPYC 7763, Xeon Platinum 8573C) passed · FULLKEY, SWEEP SKIP, LOOSE CLEARING, KINDS17 PASS on each
            ~~> harvests: unrun PASS, witness v0p68 held (live 197), machines 101 of 101, 0 disagreements
+
+v0+69 (2026-12-22) · the gate lines in a measured order · the machine timed too · comments no longer count · a probe closer to the edge
+T599 calls     ~~> calls-v0p69.md committed alone (72011bc), pushed alone [skip ci] · GitHub logged it 18:12:22Z · witness held
+           ~~> flag first: the uncaught run all six lines in any order; only the caught could get cheaper
+T600 sample    ~~> 200 of 1283 rows (seed 69), each gate line alone, timed: 4ay 0.041 s catches 18 · 4bk 0.380 s catches 52 · 4ba 0.263 s catches 21
+           ~~> greedy order 4ay 4bk 4bl 4bi 4ac 4ba · predicted 1269 s → 1143 s                                                  C3 DEAD
+T601 run       ~~> mutate_gate --v0p69 in that order: 1110 s wall, 1078 s of rows · predicted off by 6.0%                       C1, C2
+           ~~> 1283 rows equal to v0+68's on seven fields · so KINDS17, CI net, fixtures, conjuncts, targeted carry, not rerun     H1
+T602 known-bad ~~> only the last line fails: caught by the early runner, missed without it · line 236, only 4ba (6th of 6), caught   H2
+T603 control   ~~> the uncaught: 1.96 s then, 1.32 s now, same lines · ratio 0.674 · the order saved 127 s of 710 (131, 132)
+           ~~> RETRACTED: v0+68's "38.7 → 30.7 minutes" for the early stop was never checked against this control (131)
+T604 normkey   ~~> rows keyed on code tokens (scripts/linekey.py) · 12 rounds, lost 0 · back in the fixed set 2 (line 420, a comment)
+           ~~> the 4 past-140 edits were code, not comments                                                                   H3 broke
+           ~~> a comment added: dropped 0 · a string's character 142 changed: dropped 2, both twinned                          H4
+T605 lean      ~~> Near.caught_iff, quarter_is_loose, fifth_tenth_half, boundary_two_ninths (no axioms) · z3 equal · KB70 2/2  L229–L231
+T606 gate      ~~> PASS 1127 lines (second try; the first had no Lean on its path) · verdicts 524 → 549
+           ~~> check_clean 752 / (998 − 5 equivalent) = 75.7%, raw 75.4% · fixed set 998 → 998, lost 0
+SCOREBOARD v0+69: caught by a control 3 (the uncaught-mutant control, against my own C1 attribution; the normalized key, against my H3;
+           the gate's first line, against a run with no Lean) · caught by me 1 (the rounded 0.67 ratio gave 126 s; exact 0.674 gives 127)
+           · retracted 1 (v0+68's early-stop timing) · broken calls 2 (H3, C3)
+The board cannot see: whether the sample's order stays best when check_clean changes, or how much of any time this board reports is the
+           machine, unless the uncaught control is read beside it.

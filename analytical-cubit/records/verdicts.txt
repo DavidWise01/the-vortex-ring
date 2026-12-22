@@ -258,6 +258,9 @@ SV CALLS ORDER v0p65 :: held
 SV CALLS ORDER v0p66 :: held
 SV CALLS ORDER v0p67 :: held
 SV CALLS ORDER v0p68 :: held
+SV CALLS ORDER v0p69 :: held
+SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
+SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
 SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
@@ -278,6 +281,7 @@ SV CONJUNCTS v0+67 SELF-TEST (the family alone against the widened model; v0+63'
 SV CONJUNCTS v0+68 :: broke
 SV CONJUNCTS v0+68 SELF-TEST (the family alone against the widened model; v0+63's own source over precision.json and over the grid) :: PASS broke broke
 SV COST v0+68 :: PASS caught caught
+SV COST v0+69 :: caught caught caught
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -320,6 +324,7 @@ SV FIXED v0+64 check_clean.py :: PASS caught
 SV FIXED v0+66 check_clean.py :: PASS caught
 SV FIXED v0+67 check_clean.py :: PASS caught
 SV FIXED v0+68 check_clean.py :: PASS caught
+SV FIXED v0+69 check_clean.py :: PASS caught
 SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
 SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
 SV FIXTURE TRIPS v0+60 SELF-TEST (the same on fixture 1, other rows on fixture 2) :: PASS
@@ -338,6 +343,9 @@ SV FULLKEY v0p57 → v0p58 :: caught caught
 SV FULLKEY v0p58 → v0p59 :: caught caught
 SV FULLKEY v0p59 → v0p60 :: caught caught
 SV FULLKEY v0p62 → v0p63 :: caught caught
+SV GATE ORDER SELF-TEST (the last line only) :: PASS caught caught caught caught CAUGHT
+SV GATE ORDER VS RUN :: PASS caught
+SV GATE ORDER v0+69 :: PASS caught
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV KAPPA SELF-TEST (δ = 0 gives κ = 0; a drift 1e3 × the sim bound is not covered, one at the bound is) :: PASS
@@ -395,6 +403,7 @@ SV MARKER 5e3a64d :: held
 SV MARKER 60f51f9 :: held
 SV MARKER 64270cb :: held
 SV MARKER 6e248c0 :: held
+SV MARKER 72011bc :: held
 SV MARKER 8f0f63c :: held
 SV MARKER 9066d90 :: held
 SV MARKER a07e103 :: held
@@ -407,6 +416,21 @@ SV MUTATE GATE 2nd :: CAUGHT NO SITE SILENT VISIBLE CAUGHT NO SITE SILENT VISIBL
 SV MUTATE GATE 2nd after fixes :: CAUGHT NO SITE
 SV MUTATE GATE :: CAUGHT
 SV MUTATE GATE SELF-TEST :: PASS SILENT CAUGHT
+SV NEAR CLEARING v0+69 :: PASS cleared cleared caught caught caught caught
+SV NORMKEY SELF-TEST (comment-only and code past 140) :: PASS caught caught caught
+SV NORMKEY v0+69 :: PASS caught caught
+SV NORMKEY v0p56 → v0p57 :: caught
+SV NORMKEY v0p57 → v0p58 :: caught
+SV NORMKEY v0p58 → v0p59 :: caught
+SV NORMKEY v0p59 → v0p60 :: caught
+SV NORMKEY v0p60 → v0p61 :: caught
+SV NORMKEY v0p61 → v0p62 :: caught
+SV NORMKEY v0p62 → v0p63 :: caught
+SV NORMKEY v0p63 → v0p64 :: caught
+SV NORMKEY v0p64 → v0p66 :: caught
+SV NORMKEY v0p66 → v0p67 :: caught
+SV NORMKEY v0p67 → v0p68 :: caught
+SV NORMKEY v0p68 → v0p69 :: caught
 SV NORMS SELF-TEST (known expm 3.0 and dot5 0.5 reported; hook absent writes nothing) :: PASS
 SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :: PASS caught
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
@@ -473,6 +497,7 @@ SV WITNESS v0p65 :: held
 SV WITNESS v0p66 :: held
 SV WITNESS v0p67 :: held
 SV WITNESS v0p68 :: held
+SV WITNESS v0p69 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

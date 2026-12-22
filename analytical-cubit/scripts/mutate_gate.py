@@ -12,6 +12,7 @@ output is diffed against an unmutated baseline.
   mutate_gate.py --self-test KB: a toy script + a toy gate line: a flipped comparison on the path the line greps is CAUGHT; one in a
                              function nobody calls is SILENT"""
 import hashlib, ast, random, collections, os, re, sys, json, shutil, subprocess, tempfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import linekey as LK   # v0+69
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE); REPO = os.path.dirname(ROOT); OUT = os.path.join(ROOT, "records", "mutants-v0p44.json")
 RULE2 = os.environ.get("MUT_RULE2") == "1"
 FLIP = {ast.Lt: ast.GtE, ast.LtE: ast.Gt, ast.Gt: ast.LtE, ast.GtE: ast.Lt, ast.Eq: ast.NotEq, ast.NotEq: ast.Eq}
@@ -52,7 +53,8 @@ def run_lines(root, lines, timeout=1500, early=False):
     t0 = time.time()
     try: p = subprocess.run(["bash", "-c", sh], cwd=root, capture_output=True, text=True, timeout=timeout, env=ENV); out = p.stdout + p.stderr
     except subprocess.TimeoutExpired: return dict(fail=True, out="TIMEOUT", s=time.time() - t0)
-    return dict(fail="__FAIL=1" in out, out=out.replace("__FAIL=0", "").replace("__FAIL=1", ""), s=time.time() - t0)
+    heads = [h for h in (re.match(r'echo "(\S+)', l) for l in lines) if h]; seen = [h.group(1) for h in heads if re.search(r"^" + re.escape(h.group(1)) + r" ", p.stdout, re.M)]
+    return dict(fail="__FAIL=1" in out, out=out.replace("__FAIL=0", "").replace("__FAIL=1", ""), s=time.time() - t0, by=seen[-1] if early and "__FAIL=1" in out and seen else None)   # v0+69: by = the line it stopped after
 def score(base, mut):
     if mut["fail"] and not base["fail"]: return "CAUGHT"
     return "VISIBLE" if mut["out"] != base["out"] else "SILENT"
@@ -448,17 +450,24 @@ OUT22 = os.path.join(ROOT, "records", "mutants-v0p64-kinds.json")   # v0+64: che
 OUT23 = os.path.join(ROOT, "records", "mutants-v0p66-kinds.json")   # v0+66: check_clean whose class sweeps probe past the tolerance on purpose
 OUT24 = os.path.join(ROOT, "records", "mutants-v0p67-kinds.json")   # v0+67: check_clean whose class sweeps also probe just outside the edge
 OUT25 = os.path.join(ROOT, "records", "mutants-v0p68-kinds.json")   # v0+68: check_clean whose class sweeps stop at the first failing class; rows timed and hashed
-EARLY = "--v0p68" in sys.argv   # v0+68: the early stop, and the per-row seconds and hash, from this record on
-KOUT = OUT25 if "--v0p68" in sys.argv else OUT24 if "--v0p67" in sys.argv else OUT23 if "--v0p66" in sys.argv else OUT22 if "--v0p64" in sys.argv else OUT21 if "--v0p63" in sys.argv else OUT20 if "--v0p62" in sys.argv else OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+OUT26 = os.path.join(ROOT, "records", "mutants-v0p69-kinds.json")   # v0+69: the same check_clean, its gate lines in the order records/gate-order-v0p69.json measured
+V69 = "--v0p69" in sys.argv
+EARLY = "--v0p68" in sys.argv or V69   # v0+68: the early stop, and the per-row seconds and hash, from this record on
+def ordered(lines):
+    """v0+69: the gate lines in the measured order (records/gate-order-v0p69.json); every line kept, none added"""
+    want = json.load(open(os.path.join(ROOT, "records", "gate-order-v0p69.json")))["order"]; lab = lambda l: re.match(r'echo "(\S+)', l).group(1)
+    out = sorted(lines, key=lambda l: want.index(lab(l))); assert sorted(map(lab, out)) == sorted(want) and len(out) == len(lines); return out
+KOUT = OUT26 if V69 else OUT25 if "--v0p68" in sys.argv else OUT24 if "--v0p67" in sys.argv else OUT23 if "--v0p66" in sys.argv else OUT22 if "--v0p64" in sys.argv else OUT21 if "--v0p63" in sys.argv else OUT20 if "--v0p62" in sys.argv else OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
 SAMPLE = (int(sys.argv[sys.argv.index("--sample") + 1]), int(sys.argv[sys.argv.index("--sample") + 2])) if "--sample" in sys.argv else None   # v0+56: (n, seed): run only a seeded random n of the mutants; the rest are recorded as not run
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
     path = os.path.join(dst, "scripts", s); src = open(path).read(); lines = gate_lines(s, os.path.join(dst, "scripts", "check.sh")); tf = os.path.join(work, "ins.txt")
+    if V69: lines = ordered(lines)
     ENV.update(MUT_TRACE_SCRIPT=s, MUT_TRACE_OUT=tf, PYTHONPATH=tdir); base = run_lines(dst, lines)
     if base["fail"]: print(f"{s}: the BASE run fails its own gate lines; nothing a mutant does can be measured against it. Fix the gate lines first (v0+58, graveyard 109)."); sys.exit(1)
     for k in ("MUT_TRACE_SCRIPT", "MUT_TRACE_OUT", "PYTHONPATH"): ENV.pop(k, None)
     executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}) if os.path.exists(tf) else set(); static = spans(src, static_positions(src, path))
-    st = self_test_range(src); rows = []; allm = kind_mutants(src) + float_mutants(src)
+    st = self_test_range(src); rows = []; allm = kind_mutants(src) + float_mutants(src); NL = LK.norm_lines(src)
     chosen = set(random.Random(SAMPLE[1]).sample(range(len(allm)), SAMPLE[0])) if SAMPLE else None
     for idx, m in enumerate(allm):
         mt = apply_kind(src, m)
@@ -469,6 +478,7 @@ def build_kinds3(s, tag):
         open(path, "w").write(mt); mut = run_lines(dst, lines, early=EARLY); open(path, "w").write(src)
         row = dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut))
         if EARLY: row.update(s=round(mut["s"], 3), line_sha=hashlib.sha256(src.split("\n")[m[4] - 1].strip().encode()).hexdigest())   # v0+68: its own seconds, and its whole line's hash
+        if V69: row.update(line_nsha=LK.nsha(NL.get(m[4], "")), by=mut["by"])   # v0+69: the normalized line's hash, and the gate line that caught it
         rows.append(row)
     rec = json.load(open(KOUT)) if os.path.exists(KOUT) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
     e = rec["scripts"].setdefault(s, {}); e.update(sample_meta=dict(n=SAMPLE[0], seed=SAMPLE[1], of=len(allm))) if SAMPLE else None; e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))   # v0+56: sample_meta was e["sample"], the key the sample's own rows use, which overwrote it. (This comment first sat mid-line and commented out this update for three runs: tombstone 104.)

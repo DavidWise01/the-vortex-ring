@@ -2143,3 +2143,29 @@ theorem quarter_half : rule 5 4 1 2 = true := by decide
 theorem tenth_half : rule 11 10 1 2 = false := by decide
 
 end Loose
+
+/-! v0+69 · Near: the probe at (1 + ε)·edge, ε = e/f. With K = k/q, rel = R/D and T = A + 10·R, the loosened within at
+x = 10 + (1 + ε)·T/(D − R) holds exactly when T·((f + e)·q·D) ≤ T·(f·k·D + e·k·R) (cleared by hand: multiply by f·q·D·(D − R);
+tests/near_v0p69.py checks it in z3). For T > 0 that is the rule (f + e)·q·D ≤ f·k·D + e·k·R, which is
+K·(1 − rel) ≥ (1 + ε)·(1 − K·rel) with the denominators cleared. At e = 1, f = 4 it is Loose.rule. -/
+namespace Near
+
+def probeWithin (T e f k q R D : Nat) : Bool := decide (T * ((f + e) * q * D) ≤ T * (f * k * D + e * k * R))
+def rule (e f k q R D : Nat) : Bool := decide ((f + e) * q * D ≤ f * k * D + e * k * R)
+
+/-- for T > 0, the (1 + ε) probe sees the loosened within exactly when the rule holds -/
+theorem caught_iff (T e f k q R D : Nat) (hT : 0 < T) : probeWithin T e f k q R D = rule e f k q R D := by
+  unfold probeWithin rule   -- by cases, as Loose.caught_iff (decide_eq_decide carries propext)
+  by_cases h : (f + e) * q * D ≤ f * k * D + e * k * R
+  · rw [decide_eq_true h, decide_eq_true (Nat.mul_le_mul_left T h)]
+  · rw [decide_eq_false h, decide_eq_false (fun h' => h (Nat.le_of_mul_le_mul_left h' hT))]
+
+/-- at ε = 1/4 the rule is v0+68's -/
+theorem quarter_is_loose (k q R D : Nat) : rule 1 4 k q R D = Loose.rule k q R D := by
+  unfold rule Loose.rule; rw [Nat.one_mul]
+
+/-- controls: ε = 1/5 catches a tenth too loose at rel = 1/2; ε = 2/9 catches it exactly, with equality -/
+theorem fifth_tenth_half : rule 1 5 11 10 1 2 = true := by decide
+theorem boundary_two_ninths : (9 + 2) * 10 * 2 = 9 * 11 * 2 + 2 * 11 * 1 ∧ rule 2 9 11 10 1 2 = true := ⟨by decide, by decide⟩
+
+end Near
