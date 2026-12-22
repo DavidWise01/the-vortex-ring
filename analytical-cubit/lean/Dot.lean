@@ -2169,3 +2169,75 @@ theorem fifth_tenth_half : rule 1 5 11 10 1 2 = true := by decide
 theorem boundary_two_ninths : (9 + 2) * 10 * 2 = 9 * 11 * 2 + 2 * 11 * 1 ∧ rule 2 9 11 10 1 2 = true := ⟨by decide, by decide⟩
 
 end Near
+
+/-! v0+70 · Mono: a probe closer to the edge never catches less. With ε = e/f, P = q·D, Q = k·R, A = k·D, the rule is
+f·P + e·P ≤ f·A + e·Q. If P ≤ Q, every ε catches (R < D gives Q ≤ A). Otherwise P = Q + B with B > 0, the rule forces P ≤ A, so
+A = P + C, and the rule is e·B ≤ f·C, which a smaller e/f keeps. Proved without omega (propext, Quot.sound), Nat.mul_assoc or
+Nat.right_distrib (propext): massoc and rdist are by induction and by commuting. The hypotheses are needed: KnownBad71 shows
+R past D breaks it. -/
+namespace Mono
+
+theorem massoc (a b : Nat) : ∀ c : Nat, a * b * c = a * (b * c)
+  | 0 => rfl
+  | c + 1 => by
+    show a * b * c + a * b = a * (b * c + b)
+    rw [massoc a b c, Nat.left_distrib]
+
+theorem rdist (a b c : Nat) : (a + b) * c = a * c + b * c := by
+  rw [Nat.mul_comm (a + b) c, Nat.left_distrib, Nat.mul_comm c a, Nat.mul_comm c b]
+
+theorem cancel_add : ∀ (c : Nat) {a b : Nat}, a + c ≤ b + c → a ≤ b
+  | 0, _, _, h => h
+  | c + 1, _, _, h => cancel_add c (Nat.le_of_succ_le_succ h)
+
+theorem cancel_add_l (c : Nat) {a b : Nat} (h : c + a ≤ c + b) : a ≤ b := by
+  rw [Nat.add_comm c a, Nat.add_comm c b] at h; exact cancel_add c h
+
+/-- the core, in P = q·D, Q = k·R, A = k·D -/
+theorem core (e f e' f' P Q A : Nat) (hf : 0 < f) (hQA : Q ≤ A) (he : e' * f ≤ e * f')
+    (h : f * P + e * P ≤ f * A + e * Q) : f' * P + e' * P ≤ f' * A + e' * Q := by
+  by_cases hPQ : P ≤ Q
+  · exact Nat.add_le_add (Nat.mul_le_mul_left f' (Nat.le_trans hPQ hQA)) (Nat.mul_le_mul_left e' hPQ)
+  · have hQP : Q ≤ P := Nat.le_of_lt (Nat.lt_of_not_le hPQ)
+    obtain ⟨B, hB⟩ := Nat.le.dest hQP
+    have hEP : e * P = e * Q + e * B := by rw [← hB, Nat.left_distrib]
+    rw [hEP, Nat.add_comm (e * Q) (e * B), ← Nat.add_assoc] at h
+    have h1 : f * P + e * B ≤ f * A := cancel_add (e * Q) h
+    have hPA : P ≤ A := Nat.le_of_mul_le_mul_left (Nat.le_trans (Nat.le_add_right _ _) h1) hf
+    obtain ⟨C, hC⟩ := Nat.le.dest hPA
+    have hFA : f * A = f * P + f * C := by rw [← hC, Nat.left_distrib]
+    rw [hFA] at h1
+    have h2 : e * B ≤ f * C := cancel_add_l (f * P) h1
+    have h3 : f * (e' * B) ≤ f * (f' * C) := by
+      have a1 : f * (e' * B) = e' * f * B := by rw [← massoc f e' B, Nat.mul_comm f e']
+      have a2 : e * f' * B = f' * (e * B) := by rw [Nat.mul_comm e f', massoc f' e B]
+      have a3 : f' * (f * C) = f * (f' * C) := by rw [← massoc f' f C, Nat.mul_comm f' f, massoc f f' C]
+      rw [a1, ← a3]
+      exact Nat.le_trans (Nat.mul_le_mul_right B he) (a2 ▸ Nat.mul_le_mul_left f' h2)
+    have h4 : e' * B ≤ f' * C := Nat.le_of_mul_le_mul_left h3 hf
+    have hEP' : e' * P = e' * Q + e' * B := by rw [← hB, Nat.left_distrib]
+    have hFA' : f' * A = f' * P + f' * C := by rw [← hC, Nat.left_distrib]
+    calc f' * P + e' * P = f' * P + (e' * Q + e' * B) := by rw [hEP']
+      _ = f' * P + e' * Q + e' * B := (Nat.add_assoc _ _ _).symm
+      _ ≤ f' * P + e' * Q + f' * C := Nat.add_le_add_left h4 _
+      _ = f' * P + f' * C + e' * Q := Nat.add_right_comm _ _ _
+      _ = f' * A + e' * Q := by rw [hFA']
+
+/-- smaller ε never catches less: for 0 < f and R < D -/
+theorem smaller_catches (e f e' f' k q R D : Nat) (hf : 0 < f) (hR : R < D) (he : e' * f ≤ e * f')
+    (h : Near.rule e f k q R D = true) : Near.rule e' f' k q R D = true := by
+  unfold Near.rule at *
+  have h0 := of_decide_eq_true h
+  apply decide_eq_true
+  have n1 : ∀ x : Nat, (x * q) * D = x * (q * D) := fun x => massoc x q D
+  have n2 : ∀ x : Nat, x * k * D = x * (k * D) := fun x => massoc x k D
+  have n3 : ∀ x : Nat, x * k * R = x * (k * R) := fun x => massoc x k R
+  rw [n1, n2, n3, rdist] at h0
+  rw [n1, n2, n3, rdist]
+  exact core e f e' f' (q * D) (k * R) (k * D) hf (Nat.mul_le_mul_left k (Nat.le_of_lt hR)) he h0
+
+/-- control: ε = 1/10 catches a tenth at rel = 1/2, from ε = 1/5 through the theorem (1·5 ≤ 1·10), not by decide on the goal -/
+theorem tenth_tenth_half : Near.rule 1 10 11 10 1 2 = true :=
+  smaller_catches 1 5 1 10 11 10 1 2 (by decide) (by decide) (by decide) Near.fifth_tenth_half
+
+end Mono

@@ -1058,3 +1058,26 @@ The board cannot see: whether the sample's order stays best when check_clean cha
            machine, unless the uncaught control is read beside it.
 T607 CI        ~~> run 51144247900 on 0dfa4b5: both jobs (EPYC 9V74 twice) passed · GATE ORDER VS RUN, CARRY, NORMKEY, NEAR PASS on each
            ~~> harvests: unrun PASS, witness v0p69 held (live 200), machines 103 of 103, 0 disagreements
+
+v0+70 (2026-12-22) · two workers, two copies · the order re-checked on fresh mutants · a smaller ε never catches less
+T608 calls     ~~> calls-v0p70.md committed alone (9747562), pushed alone [skip ci] · GitHub logged it 20:36:19Z · witness held
+           ~~> flags first: the copy clash forced by a barrier; the machine control from this sitting; "order differs" judged by cost
+T609 drift     ~~> 50 fresh rows (seed 70), each line alone, serially: their greedy order 4ay 4bk 4bl 4ba 4bi 4ac
+           ~~> the order in use costs +0.1% against it (limit 5%) · not identical, the tail moved                     H3 (AMBER broke)
+           ~~> known-bad: 4ay and 4bk costs swapped: all six named, +7.4%                                             H4
+T610 workers   ~~> mutate_gate --v0p70, two copies, two threads: 576 s wall · this sitting's one worker 1097 s · 0.53     C1
+           ~~> 1283 rows equal to v0+69's on nine fields · the survivors' backing carries                             H1
+           ~~> each not-caught row +6% under two workers, not +10% to +60%                                         C2 broke
+T611 known-bad ~~> 5 CAUGHT/SILENT pairs, written before either runs: one shared copy 5 wrong, two copies 0           H2
+           ~~> [nobody asked] the first version let the writes race; the wrong row changed run to run; now ordered
+T612 control   ~~> [nobody asked] 4cl failed inside the gate, passed outside: nested runs shared the gate's EXF (133)
+           ~~> mutate_gate drops EXF from what it hands each run
+T613 lean      ~~> Mono.smaller_catches, tenth_tenth_half, core, massoc, rdist (no axioms; omega, Nat.mul_assoc,
+           ~~> Nat.right_distrib each pull propext) · KB71 2/2                                                     L232–L234
+T614 gate      ~~> PASS 1140 lines (second start) · verdicts 549 → 559
+           ~~> check_clean 752 / (998 − 5 equivalent) = 75.7%, raw 75.4% · fixed set 998 → 998, lost 0
+SCOREBOARD v0+70: caught by a control 2 (the gate itself, against the shared exit record; the known-bad's pin, against its own
+           race) · caught by me 1 (the 50's extrapolation biased by 32 of 50 uncaught; C1 judged on every row's own catching
+           line instead) · retracted 0 · broken calls 1 (C2)
+The board cannot see: whether two workers stay safe if a gate line someday writes a fixed path outside its copy; the check
+           that no line does is a reading of today's six lines, not a test.

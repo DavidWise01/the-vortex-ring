@@ -259,6 +259,7 @@ SV CALLS ORDER v0p66 :: held
 SV CALLS ORDER v0p67 :: held
 SV CALLS ORDER v0p68 :: held
 SV CALLS ORDER v0p69 :: held
+SV CALLS ORDER v0p70 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -325,6 +326,7 @@ SV FIXED v0+66 check_clean.py :: PASS caught
 SV FIXED v0+67 check_clean.py :: PASS caught
 SV FIXED v0+68 check_clean.py :: PASS caught
 SV FIXED v0+69 check_clean.py :: PASS caught
+SV FIXED v0+70 check_clean.py :: PASS caught
 SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
 SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
 SV FIXTURE TRIPS v0+60 SELF-TEST (the same on fixture 1, other rows on fixture 2) :: PASS
@@ -406,6 +408,7 @@ SV MARKER 6e248c0 :: held
 SV MARKER 72011bc :: held
 SV MARKER 8f0f63c :: held
 SV MARKER 9066d90 :: held
+SV MARKER 9747562 :: held
 SV MARKER a07e103 :: held
 SV MARKER a8f2655 :: held
 SV MARKER f6b2102 :: held
@@ -432,6 +435,8 @@ SV NORMKEY v0p66 → v0p67 :: caught
 SV NORMKEY v0p67 → v0p68 :: caught
 SV NORMKEY v0p68 → v0p69 :: caught
 SV NORMS SELF-TEST (known expm 3.0 and dot5 0.5 reported; hook absent writes nothing) :: PASS
+SV ORDER DRIFT SELF-TEST (4ay's and 4bk's costs swapped) :: PASS
+SV ORDER DRIFT v0+70 :: PASS
 SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :: PASS caught
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
@@ -455,6 +460,7 @@ SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
 SV SWEEP SKIP v0+68 :: PASS caught
 SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL PASS FAIL
+SV THIS SITTING, ONE WORKER :: caught caught
 SV TWINS HISTORY :: PASS
 SV TWINS HISTORY v0p56 → v0p57 :: caught caught
 SV TWINS HISTORY v0p57 → v0p58 :: caught caught
@@ -498,6 +504,10 @@ SV WITNESS v0p66 :: held
 SV WITNESS v0p67 :: held
 SV WITNESS v0p68 :: held
 SV WITNESS v0p69 :: held
+SV WITNESS v0p70 :: held
+SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
+SV WORKERS v0+70 :: PASS
+SV WORKERS v0+70 · each row under two workers :: caught broke caught
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

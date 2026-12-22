@@ -20,3 +20,21 @@
 | L232 | `Mono.smaller_catches`: for 0 < f, R < D and e′·f ≤ e·f′, `rule e f k q R D = true → rule e′ f′ k q R D = true`; no axioms |
 | L233 | control: ε = 1/10 catches a tenth at rel = 1/2, derived from `fifth_tenth_half` through the theorem, not by decide |
 | L234 | KnownBad71: "ε = 1/4 catches whatever 1/5 does" (a tenth at rel 1/2) and "R past D is fine" (k = 1, q = 2, D = 1, R = 3, ε = 1 → ε = 0), both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 9747562 and pushed alone; GitHub's log: 2026-12-22T20:36:19Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | 1283 rows against v0+69's 1283, rows that differ 0 on nine fields (kind, line, change, text, mark, outcome, line_sha, line_nsha, by) |
+| H2 | **held** | one shared copy: 5 rows wrong, one per pair (the CAUGHT mutant, run on its SILENT partner: lines 18, 150, 268, 344, 366); two copies: 0 |
+| H3 | **held** (the AMBER part broke) | the order in use costs +0.1% against the 50 fresh rows' own greedy order (limit 5%). Not identical: their order is 4ay 4bk 4bl 4ba 4bi 4ac; the last three moved |
+| H4 | **held** | 4ay's and 4bk's costs swapped: greedy order 4bk 4bl 4ay 4ba 4bi 4ac, all six named as moved, the order in use costs 7.4% over it |
+| C1 | **held** (and the AMBER part) | two workers: 576 s wall (9.6 minutes); this sitting's one-worker prediction 1097 s (the 50 fresh rows' line costs, v0+69's catching lines); ratio 0.53 |
+| C2 | **broke** | each not-caught row took 1.390 s under two workers against this sitting's serial 1.307 s: +6%, under the +10% I called. The two cores barely compete |
+| L232 | **held** | `Mono.smaller_catches`: no axioms. omega, Nat.mul_assoc and Nat.right_distrib all pull in propext, so `massoc` is by induction and `rdist` by commuting |
+| L233 | **held** | `Mono.tenth_tenth_half` from `Near.fifth_tenth_half` through the theorem (1·5 ≤ 1·10): no axioms |
+| L234 | **held** | KnownBad71: errors 2, by-decide 2 (gate line 2bs) |
+
+**[nobody asked]** The first run of gate line 4cl failed inside the gate and passed outside it. The workers' known-bad starts gate lines from inside the gate, and those nested runs inherited the gate's exit record (EXF), so their own failures were written into, and cleared from, the gate's file. mutate_gate now drops EXF from the environment it hands to every run it starts; each bash makes its own (tombstone 133). **[nobody asked]** The known-bad's first version let the two writes race, so which row of a pair came out wrong changed between runs and broke its pin. The CAUGHT mutant now writes first, every time. **The 50's own extrapolation is biased:** 32 of its 50 rows are caught by no line, against 531 of 1283 in the record, so "for 1283 rows 1334 s" overstates. C1 is judged on 1097 s, which uses this sitting's line costs with every row's own catching line.
+
+# GATE · appended
+GATE: PASS · 1140 lines · 1084 s (the first start was stopped by me after gate line 4cl failed inside it: tombstone 133) · verdicts 549 → 559 (added 10, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 559 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 297, collisions 0

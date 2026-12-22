@@ -45,6 +45,7 @@ def mutate(src, site):
 def gate_lines(script, check):
     return [l for l in open(check).read().split("\n") if f"scripts/{script}" in l and "|| fail=1" in l]
 ENV = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", OPENBLAS_CORETYPE="Haswell", NPY_ENABLE_CPU_FEATURES="X86_V3", PATH=os.path.expanduser("~/.elan/bin") + ":" + os.environ["PATH"])
+ENV.pop("EXF", None)   # v0+70: a run started from inside the gate must not share the gate's exit record; each bash makes its own (gate_lib.sh)
 def run_lines(root, lines, timeout=1500, early=False):
     # v0+68: early=True stops at the first gate line that fails. A caught mutant is CAUGHT whichever line catches it; VISIBLE and SILENT
     # need every line's output and happen only when no line fails, so no outcome changes. Only the mutant runs of build_kinds3 use it.
@@ -451,13 +452,15 @@ OUT23 = os.path.join(ROOT, "records", "mutants-v0p66-kinds.json")   # v0+66: che
 OUT24 = os.path.join(ROOT, "records", "mutants-v0p67-kinds.json")   # v0+67: check_clean whose class sweeps also probe just outside the edge
 OUT25 = os.path.join(ROOT, "records", "mutants-v0p68-kinds.json")   # v0+68: check_clean whose class sweeps stop at the first failing class; rows timed and hashed
 OUT26 = os.path.join(ROOT, "records", "mutants-v0p69-kinds.json")   # v0+69: the same check_clean, its gate lines in the order records/gate-order-v0p69.json measured
-V69 = "--v0p69" in sys.argv
+V70 = "--v0p70" in sys.argv   # v0+70: two workers, each in its own copy of the folder
+OUT27 = os.path.join(ROOT, "records", "mutants-v0p70-kinds.json")
+V69 = "--v0p69" in sys.argv or V70
 EARLY = "--v0p68" in sys.argv or V69   # v0+68: the early stop, and the per-row seconds and hash, from this record on
 def ordered(lines):
     """v0+69: the gate lines in the measured order (records/gate-order-v0p69.json); every line kept, none added"""
     want = json.load(open(os.path.join(ROOT, "records", "gate-order-v0p69.json")))["order"]; lab = lambda l: re.match(r'echo "(\S+)', l).group(1)
     out = sorted(lines, key=lambda l: want.index(lab(l))); assert sorted(map(lab, out)) == sorted(want) and len(out) == len(lines); return out
-KOUT = OUT26 if V69 else OUT25 if "--v0p68" in sys.argv else OUT24 if "--v0p67" in sys.argv else OUT23 if "--v0p66" in sys.argv else OUT22 if "--v0p64" in sys.argv else OUT21 if "--v0p63" in sys.argv else OUT20 if "--v0p62" in sys.argv else OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
+KOUT = OUT27 if V70 else OUT26 if V69 else OUT25 if "--v0p68" in sys.argv else OUT24 if "--v0p67" in sys.argv else OUT23 if "--v0p66" in sys.argv else OUT22 if "--v0p64" in sys.argv else OUT21 if "--v0p63" in sys.argv else OUT20 if "--v0p62" in sys.argv else OUT19 if "--v0p61" in sys.argv else OUT18 if "--v0p60" in sys.argv else OUT17 if "--v0p59" in sys.argv else OUT16 if "--v0p58" in sys.argv else OUT15 if "--v0p57" in sys.argv else OUT14 if "--v0p56" in sys.argv else OUT13 if "--v0p55" in sys.argv else OUT12 if "--v0p54" in sys.argv else OUT11
 SAMPLE = (int(sys.argv[sys.argv.index("--sample") + 1]), int(sys.argv[sys.argv.index("--sample") + 2])) if "--sample" in sys.argv else None   # v0+56: (n, seed): run only a seeded random n of the mutants; the rest are recorded as not run
 def build_kinds3(s, tag):
     work, dst, tdir = workdir("mut51k_"); open(os.path.join(tdir, "sitecustomize.py"), "w").write(TRACER_INS)
@@ -469,20 +472,38 @@ def build_kinds3(s, tag):
     executed = spans(src, {tuple(map(int, l.split())) for l in open(tf) if l.strip()}) if os.path.exists(tf) else set(); static = spans(src, static_positions(src, path))
     st = self_test_range(src); rows = []; allm = kind_mutants(src) + float_mutants(src); NL = LK.norm_lines(src)
     chosen = set(random.Random(SAMPLE[1]).sample(range(len(allm)), SAMPLE[0])) if SAMPLE else None
+    pool = None; t_wall = time.time()
+    if V70:   # v0+70: a second copy; each worker writes its mutant into its own copy only, and puts the source back before taking the next
+        import queue, concurrent.futures as CF
+        work2, dst2, _ = workdir("mut70b_"); pool = queue.Queue(); pool.put(dst); pool.put(dst2); jobs = {}
+        def one(mt):
+            d = pool.get(); pth = os.path.join(d, "scripts", s)
+            try:
+                open(pth, "w").write(mt); r = run_lines(d, lines, early=EARLY); open(pth, "w").write(src); assert open(pth).read() == src, "a copy kept its mutant"; return r
+            finally: pool.put(d)
+        ex = CF.ThreadPoolExecutor(max_workers=2)
+        for idx, m in enumerate(allm):
+            mt = apply_kind(src, m)
+            try: ast.parse(mt)
+            except SyntaxError: continue
+            jobs[idx] = ex.submit(one, mt)
     for idx, m in enumerate(allm):
         mt = apply_kind(src, m)
         try: ast.parse(mt)
         except SyntaxError: rows.append(dict(kind=m[3], line=m[4], change=m[5], outcome="NOT VALID", mark="-")); continue
         mark = "T" if st and st[0] <= m[4] <= st[1] else (ins_mark(m[6], static, executed) or "N")
         if chosen is not None and idx not in chosen: rows.append(dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome="NOT RUN (sample)")); continue
-        open(path, "w").write(mt); mut = run_lines(dst, lines, early=EARLY); open(path, "w").write(src)
+        if pool is not None: mut = jobs[idx].result()
+        else: open(path, "w").write(mt); mut = run_lines(dst, lines, early=EARLY); open(path, "w").write(src)
         row = dict(kind=m[3], line=m[4], change=m[5], code=src.split("\n")[m[4] - 1].strip()[:140], mark=mark, outcome=score(base, mut))
         if EARLY: row.update(s=round(mut["s"], 3), line_sha=hashlib.sha256(src.split("\n")[m[4] - 1].strip().encode()).hexdigest())   # v0+68: its own seconds, and its whole line's hash
         if V69: row.update(line_nsha=LK.nsha(NL.get(m[4], "")), by=mut["by"])   # v0+69: the normalized line's hash, and the gate line that caught it
         rows.append(row)
     rec = json.load(open(KOUT)) if os.path.exists(KOUT) else dict(rule="the four kinds of v0+49 (arithmetic, int constants, logic, floats); marks from the first run by executed instruction (v0+50's rule): T self-test block, N no executed instruction inside the mutated expression, code otherwise", scripts={})
     e = rec["scripts"].setdefault(s, {}); e.update(sample_meta=dict(n=SAMPLE[0], seed=SAMPLE[1], of=len(allm))) if SAMPLE else None; e.update(gate_lines=[re.match(r'echo "(\S+)', l).group(1) for l in lines if re.match(r'echo "(\S+)', l)], base_fail=base["fail"], self_test=st, executed=len(executed), static=len(static))   # v0+56: sample_meta was e["sample"], the key the sample's own rows use, which overwrote it. (This comment first sat mid-line and commented out this update for three runs: tombstone 104.)
-    e[tag] = rows; json.dump(rec, open(KOUT, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
+    e[tag] = rows
+    if V70: e.update(workers=2, wall=round(time.time() - t_wall, 1)); shutil.rmtree(work2, ignore_errors=True)   # v0+70: the mutant runs' wall time, both workers
+    json.dump(rec, open(KOUT, "w"), indent=1); shutil.rmtree(work, ignore_errors=True)
     c = lambda rr: f"{sum(r['outcome'] == 'CAUGHT' for r in rr)}/{len(rr)}"
     print(s, tag, f"executed {len(executed)}/{len(static)}", "marks", dict(collections.Counter(r["mark"] for r in rows)), "· code:", {k: c([r for r in rows if r["kind"] == k and r["mark"] == "code"]) for k in ("arithmetic", "constant", "logic", "float")}, flush=True)
 def check51(s, r):
