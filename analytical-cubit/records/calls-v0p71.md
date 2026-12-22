@@ -22,3 +22,21 @@
 
 # GATE · appended
 GATE: PASS · 1151 lines · 1216 s, through scripts/ts_tee.py (a first full run, 1168 s, gave records/gate-times-v0p71.json, before the CI-time known-bad was added to 4cn) · verdicts 559 → 566 (added 7, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 566 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 304, collisions 0
+
+# Scores · appended after the runs and the harvest (the calls above were committed alone as c7c786c and pushed alone; GitHub's log: 2026-12-22T22:04:01Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | each of the six lines alone in its own copy, TMPDIR and HOME: 0 paths written under /tmp, /root or the real repo, here and on both CI runners |
+| H2 | **held** | the planted line: /tmp/isolate_planted_v0p71 named (with /tmp itself, whose time a new entry changes); 4ay beside it: 0 |
+| H3 | **held** | synthetic CI at scale 1.58, ±10% jitter: no line stands out without a sleep; a 30 s sleep stands out in 166 of 166 placements |
+| H4 | **held** (the AMBER part broke) | run 51190611973: 2 lines stand out on each job, the same 2 on both: 4ai (known-bad steps at 1x and 16x: 502 s against 412 expected on A, 397 against 313 on B) and 4d (simulator calls v0+3: 58 against 35, 52 against 26) |
+| C1 | **held** (AMBER) | neither runner was EPYC 7763: gate A on Xeon Platinum 8573C, scale 1.18; gate B on Xeon 6973P-C, scale 0.90 (both within 0.8–1.4) |
+| C2 | **held** | scaled local times against each job's gate total: A predicted 1367 s, measured 1488 (+8.8%); B predicted 1040, measured 1192 (+14.6%, inside 15% by 0.4) |
+| L235 | **held** | `Closed.factor`, `Closed.closed`: no axioms |
+| L236 | **held** | `Closed.boundary`: 220 = 11·20 through the closed form, no axioms; z3: the rule equals the closed form, and the closed form equals K ≥ (1 + ε)/(1 + ε·rel); K* = 11/10 at ε = 2/9, 12/11 at ε = 1/5 and rel = 1/2, 6/5 at rel = 0 |
+| L237 | **held** | KnownBad72: errors 2, by-decide 2 (gate line 2bt) |
+
+**What H4 shows: one workload can't scale every line.** The two lines that stand out are the same on both runners, and both are numeric simulators (numpy and scipy). 4cm's workload is Python starts and a pure-Python loop. Against their scaled times, 4ai ran 1.22× on A and 1.27× on B, and 4d 1.66× and 2.0×: a different kind of work, not a planted sleep. **The workload is also too small:** 4cm takes 0.25 s here, so the scale rests on a quarter-second gap between two log lines. **[nobody asked]** The search first reported /root/.ccr-cache-drop, which the workspace's network proxy writes on its own; /root/.ccr* is now left out with the harness's folders. **[nobody asked]** A gate line whose header prints after its work (the Lean known-bad lines print "2 known-bad … errors=2" once Lean has run) gets the next gap, not its own. The same shift happens here and in CI, so the comparison holds, but those lines' times sit one line late.
+
+# v0+71b · CI
+Run 51190611973 on 5c107db: both jobs passed (gate A on Xeon Platinum 8573C, 25 min; gate B on Xeon 6973P-C, 21 min) · ISOLATE v0+71 PASS on each (0 paths outside on both runners) · the harvest (records/ci-time-v0p71.json): scale A 1.18, B 0.90; predicted against measured +8.8% and +14.6%; 4ai and 4d stand out on both · harvests: unrun PASS, witness v0p71 held (live 206 pushes), CI watch PASS, machines 107 of 107, 0 disagreements · the ocho, the index row and WORKFLOW T616–T622 ride in this commit, after the harvest they report

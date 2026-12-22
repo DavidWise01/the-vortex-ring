@@ -1,0 +1,41 @@
+{
+ "run": "51190611973",
+ "jobs": {
+  "gate (A)": {
+   "scale": 1.179,
+   "lines": 167,
+   "predicted": 1367.4,
+   "actual": 1488.2,
+   "stand": [
+    {
+     "line": "4ai",
+     "ci": 502.2,
+     "expected": 411.8
+    },
+    {
+     "line": "4d",
+     "ci": 58.3,
+     "expected": 34.9
+    }
+   ]
+  },
+  "gate (B)": {
+   "scale": 0.897,
+   "lines": 167,
+   "predicted": 1040.3,
+   "actual": 1192.1,
+   "stand": [
+    {
+     "line": "4ai",
+     "ci": 396.8,
+     "expected": 313.3
+    },
+    {
+     "line": "4d",
+     "ci": 51.5,
+     "expected": 26.5
+    }
+   ]
+  }
+ }
+}

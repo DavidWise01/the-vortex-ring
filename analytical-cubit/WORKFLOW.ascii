@@ -1083,3 +1083,25 @@ The board cannot see: whether two workers stay safe if a gate line someday write
            that no line does is a reading of today's six lines, not a test.
 T615 CI        ~~> run 51171476165 on ce45c49: both jobs (EPYC 7763 twice) passed, 41 min each (v0+69: 26 min on EPYC 9V74)
            ~~> the forced clash ran live on both runners · harvests: unrun PASS, witness v0p70 held (live 203), machines 105 of 105
+
+v0+71 (2026-12-22) · writes outside a copy, tested · CI time per gate line against its runner · the closed-form threshold
+T616 calls     ~~> calls-v0p71.md committed alone (c7c786c), pushed alone [skip ci] · GitHub logged it 22:04:01Z · witness held
+T617 isolate   ~~> each of the six lines alone in its own copy, TMPDIR, HOME; find newer than a stamp under /tmp, /root, the repo
+           ~~> 0 paths outside, here and on both CI runners                                                           H1
+           ~~> known-bad: a planted fixed /tmp write named                                                             H2
+           ~~> [nobody asked] the proxy's /root/.ccr-cache-drop showed first; left out with the harness's folders
+           ~~> the inside counts flickered with the stamp's tick; no longer printed (134)
+T618 timing    ~~> scripts/ts_tee.py timestamps the local gate · 4cm, a fixed workload, gives each machine's scale
+           ~~> synthetic CI, a 30 s sleep in each line in turn: 166 of 166 stand out, 0 without                        H3
+T619 harvest   ~~> run 51190611973: A Xeon 8573C scale 1.18, +8.8% · B Xeon 6973P-C scale 0.90, +14.6%                   C1, C2
+           ~~> 2 lines stand out on both: 4ai and 4d, numeric simulators, not sleeps                                  H4 (AMBER broke)
+T620 lean      ~~> Closed.factor, closed, boundary (no axioms) · z3: rule = K ≥ (1 + ε)/(1 + ε·rel) · KB72 2/2         L235–L237
+T621 gate      ~~> PASS 1151 lines (a first run, 1168 s, recorded the local times) · verdicts 559 → 566
+           ~~> check_clean 752 / (998 − 5 equivalent) = 75.7%, raw 75.4% · no mutation run this turn: no code under test changed
+SCOREBOARD v0+71: caught by a control 2 (the isolation search, against the proxy's cache file; 4cn's pin, against the flickering
+           inside counts) · caught by me 1 (headers printed after their work shift a line's time one line late) · retracted 0
+           · broken calls 0 (AMBER parts missed: H4's "none")
+The board cannot see: a numeric line's real speed on a runner. One Python workload scales the Python lines; the numpy lines ran
+           1.2x to 2x their scaled time, and the 20 s rule only holds for lines short enough that the gap stays under it.
+T622 CI        ~~> run 51190611973 on 5c107db: both jobs passed (A Xeon 8573C 25 min · B Xeon 6973P-C 21 min) · harvest recorded
+           ~~> harvests: unrun PASS, witness v0p71 held (live 206), machines 107 of 107, 0 disagreements
