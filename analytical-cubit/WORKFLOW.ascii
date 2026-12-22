@@ -1032,3 +1032,5 @@ SCOREBOARD v0+68: caught by a control 2 (#print axioms on caught_iff's first pro
            127's cause) · broken calls 0 · AMBER missed 1 (C1, under 25)
 The board cannot see: a line's hash says it changed, not whether the change matters; the stopwatch times this machine, not CI's;
            and a within loosened by less than a quarter still passes.
+T598 CI        ~~> run 51074397093 on 8d6f08f: both jobs (EPYC 7763, Xeon Platinum 8573C) passed · FULLKEY, SWEEP SKIP, LOOSE CLEARING, KINDS17 PASS on each
+           ~~> harvests: unrun PASS, witness v0p68 held (live 197), machines 101 of 101, 0 disagreements

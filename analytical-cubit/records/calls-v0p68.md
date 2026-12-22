@@ -39,3 +39,6 @@
 
 # GATE · appended
 GATE: PASS · 1098 lines · 1595 s · verdicts 508 → 524 (added 23, removed 7: the v0+67 names carried forward to v0+68) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 524 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 262, collisions 0
+
+# v0+68b · CI
+Run 51074397093 on 8d6f08f: both jobs passed (gate A, gate B; AMD EPYC 7763 and Xeon Platinum 8573C) · FULLKEY v0+68, SWEEP SKIP v0+68, LOOSE CLEARING v0+68, KINDS17 PASS on each · harvests: unrun PASS, witness v0p68 held (live 197 pushes), CI watch PASS, machines 101 of 101, 0 disagreements
