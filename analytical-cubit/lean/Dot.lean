@@ -2241,3 +2241,18 @@ theorem tenth_tenth_half : Near.rule 1 10 11 10 1 2 = true :=
   smaller_catches 1 5 1 10 11 10 1 2 (by decide) (by decide) (by decide) Near.fifth_tenth_half
 
 end Mono
+
+/-! v0+71 · Closed: the rule in closed form. f·k·D + e·k·R = k·(f·D + e·R), so a probe at (1 + ε)·edge, ε = e/f, catches the
+loosened within exactly when (f + e)·q·D ≤ k·(f·D + e·R): K ≥ (1 + ε)/(1 + ε·rel). Reuses Mono.massoc (Nat.mul_assoc pulls propext). -/
+namespace Closed
+
+theorem factor (e f k R D : Nat) : f * k * D + e * k * R = k * (f * D + e * R) := by
+  rw [Nat.left_distrib, ← Mono.massoc k f D, ← Mono.massoc k e R, Nat.mul_comm k f, Nat.mul_comm k e]
+
+theorem closed (e f k q R D : Nat) : Near.rule e f k q R D = decide ((f + e) * q * D ≤ k * (f * D + e * R)) := by
+  unfold Near.rule; rw [factor]
+
+/-- control: ε = 2/9 catches a tenth too loose at rel = 1/2 with equality, through the closed form: (9 + 2)·10·2 = 220 = 11·(9·2 + 2·1) -/
+theorem boundary : (9 + 2) * 10 * 2 = 11 * (9 * 2 + 2 * 1) ∧ Near.rule 2 9 11 10 1 2 = true := ⟨by decide, by rw [closed]; decide⟩
+
+end Closed

@@ -19,3 +19,6 @@
 | L235 | `Closed.closed`: `Near.rule e f k q R D = decide ((f + e) * q * D ≤ k * (f * D + e * R))`; no axioms |
 | L236 | control: `Closed.boundary`: ε = 2/9 catches a tenth at rel = 1/2 with equality, 220 = 11·20, through the closed form; z3: the rule equals K ≥ (1 + ε)/(1 + ε·rel) |
 | L237 | KnownBad72: "the threshold is 1 + ε at every rel" (ε = 1/5, a tenth, rel = 1/2) and "rel doesn't matter" (rel = 0 against rel = 1/2), both rejected by decide |
+
+# GATE · appended
+GATE: PASS · 1151 lines · 1216 s, through scripts/ts_tee.py (a first full run, 1168 s, gave records/gate-times-v0p71.json, before the CI-time known-bad was added to 4cn) · verdicts 559 → 566 (added 7, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 566 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 304, collisions 0
