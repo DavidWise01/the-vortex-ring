@@ -1,0 +1,6 @@
+# 130 · keying a mutant by its line's first 140 characters (the fixed set and the twin search, v0+63 to v0+67)
+WHAT IT WAS: the "code" field of every mutation record holds a line's first 140 characters, stripped. score.keyed, SC.dropped and the twin search all matched mutants across rounds on that field.
+KILLED BY: v0+68's whole-line keys. Re-keyed on each line's full text from that round's source, 4 lines across ten rounds were edited only past character 140: 292 in v0+58, 338 in v0+59, 386 in v0+60 and 363 in v0+63. Their 30 caught mutants had been compared as if those lines were unchanged. Each now drops out and needs a twin. All 30 find one, caught, on the same line, and lost stays 0 in every round.
+CAUSE: a field cut short for display was used as an identity. Two different lines that start the same way get the same key.
+REPLACED BY: tests/fullkey_v0p68.py, which keys every round on whole lines, and from v0+68 on a line_sha (SHA-256 of the whole stripped line) on every row, checked against the source. The 140-character tools keep their pinned history.
+WHY IT'S KEPT: nothing was lost this time. The comparison was only right because the edits past character 140 happened not to break anything; the key itself would not have noticed if they had.

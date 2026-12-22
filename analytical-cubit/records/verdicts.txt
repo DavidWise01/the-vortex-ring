@@ -257,13 +257,14 @@ SV CALLS ORDER v0p64 :: held
 SV CALLS ORDER v0p65 :: held
 SV CALLS ORDER v0p66 :: held
 SV CALLS ORDER v0p67 :: held
-SV CAUGHT BY ROUNDING v0+67 :: caught
+SV CALLS ORDER v0p68 :: held
+SV CAUGHT BY ROUNDING v0+68 :: caught
 SV CI EXPECT COVER :: PASS caught
 SV CI NET check_clean.py :: caught
 SV CLAIMS v0+62 :: PASS
 SV CLAIMS v0+63 :: PASS
-SV CLAIMS v0+67 :: PASS
-SV CLASS PROOFS v0+67 :: PASS
+SV CLAIMS v0+68 :: PASS
+SV CLASS PROOFS v0+68 :: PASS
 SV CLEARING v0+66 :: PASS
 SV CONJUNCTS SELF-TEST (rows16[-2] in the table; the table's ok &= with its second and made or, under the counts fault) :: PASS
 SV CONJUNCTS v0+62 SELF-TEST (a fault making only line 83's second part False; an untracked self-test ignoring run 6's rows) :: PASS broke
@@ -274,6 +275,9 @@ SV CONJUNCTS v0+66 :: broke
 SV CONJUNCTS v0+66 SELF-TEST (the family alone against the widened model; v0+63's own source over precision.json and over the grid) :: PASS broke broke
 SV CONJUNCTS v0+67 :: broke
 SV CONJUNCTS v0+67 SELF-TEST (the family alone against the widened model; v0+63's own source over precision.json and over the grid) :: PASS broke broke
+SV CONJUNCTS v0+68 :: broke
+SV CONJUNCTS v0+68 SELF-TEST (the family alone against the widened model; v0+63's own source over precision.json and over the grid) :: PASS broke broke
+SV COST v0+68 :: PASS caught caught
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -296,7 +300,7 @@ SV E9 LIT  drift_screen L193/L194 guarded pair :: PASS PASS PASS PASS
 SV EQUIV CHECK :: PASS
 SV EQUIV CHECK SELF-TEST (seven planted false reasons must be refuted) :: PASS PASS
 SV EQUIVALENTS :: PASS
-SV EXACT v0+67 :: PASS CAUGHT CAUGHT CAUGHT CAUGHT
+SV EXACT v0+68 :: PASS CAUGHT CAUGHT CAUGHT CAUGHT
 SV EXIT PATH every reached sys.exit :: CAUGHT
 SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
@@ -315,6 +319,7 @@ SV FIXED SELF-TEST (one matched caught mutant made to survive) :: PASS
 SV FIXED v0+64 check_clean.py :: PASS caught
 SV FIXED v0+66 check_clean.py :: PASS caught
 SV FIXED v0+67 check_clean.py :: PASS caught
+SV FIXED v0+68 check_clean.py :: PASS caught
 SV FIXTURE TRIPS SELF-TEST (three edits that make a plant harmless) :: PASS PASS
 SV FIXTURE TRIPS v0+59 SELF-TEST (six other rows flipped, the same count shifted by one) :: PASS
 SV FIXTURE TRIPS v0+60 SELF-TEST (the same on fixture 1, other rows on fixture 2) :: PASS
@@ -325,15 +330,22 @@ SV FIXTURE TRIPS v0+63 · v0+62's 123 followed :: caught
 SV FIXTURE TRIPS v0+64 · v0+63's 132 followed :: caught
 SV FIXTURE TRIPS v0+66 · v0+64's 140 followed :: caught
 SV FIXTURE TRIPS v0+67 · v0+66's 156 followed :: caught
+SV FIXTURE TRIPS v0+68 · v0+67's 177 followed :: caught
 SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
+SV FULLKEY SELF-TEST (a planted edit past character 140) :: PASS caught caught
+SV FULLKEY v0+68 :: PASS caught
+SV FULLKEY v0p57 → v0p58 :: caught caught
+SV FULLKEY v0p58 → v0p59 :: caught caught
+SV FULLKEY v0p59 → v0p60 :: caught caught
+SV FULLKEY v0p62 → v0p63 :: caught caught
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV JUMP/SIM SELF-TEST (jump at c = 1 unsafe; 0 until c = 100 gives c* = 100; a 1e3× law case refuses k ≤ 100; every flip point, crossing and k_sim recomputed equals the record) :: PASS
 SV KAPPA SELF-TEST (δ = 0 gives κ = 0; a drift 1e3 × the sim bound is not covered, one at the bound is) :: PASS
 SV KERNEL SPREADS SELF-TEST (2% change not cleared, identical cleared, exactly 1% not cleared, one float under 1% cleared, both bars read, a cpu name not its label) :: PASS
 SV KERNEL VARIANTS SELF-TEST (planted 2% not cleared, identical cleared) :: PASS
-SV KINDS16 :: PASS broke
-SV KINDS16 SELF-TEST (a claimed survivor whose claim a targeted input breaks is not backed; one planted unseen pair fails KINDS16) :: PASS
-SV KINDS16 check_clean.py :: caught
+SV KINDS17 :: PASS broke
+SV KINDS17 SELF-TEST (a claimed survivor whose claim a targeted input breaks is not backed; one planted unseen pair fails KINDS17) :: PASS
+SV KINDS17 check_clean.py :: caught
 SV KINDS2 drift_screen.py :: caught
 SV KINDS2 norms.py :: caught
 SV KINDS2 superseded.py :: caught
@@ -369,9 +381,11 @@ SV LADDER SELF-TEST (2% of the bar not cleared, 0.5% cleared) :: PASS
 SV LADDER v0 :: PASS cleared
 SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly) :: PASS
 SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly) :: PASS
+SV LOOSE CLEARING v0+68 :: PASS cleared cleared
 SV M5 SCORED DEAD  KNOWN-BAD as first written, no push during pulses :: SILENT
 SV MACHINES CHECK :: PASS
 SV MACHINES ECHO SELF-TEST (a quoted clean-step failure line is not the clean step; a real one is, after a timestamp or bare) :: PASS
+SV MARKER 071144e :: held
 SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
@@ -415,6 +429,7 @@ SV STEP CLEARING v0+67 :: PASS broke
 SV SUPERSEDED :: PASS
 SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS caught
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
+SV SWEEP SKIP v0+68 :: PASS caught
 SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL PASS FAIL
 SV TWINS HISTORY :: PASS
 SV TWINS HISTORY v0p56 → v0p57 :: caught caught
@@ -457,6 +472,7 @@ SV WITNESS v0p64 :: held
 SV WITNESS v0p65 :: held
 SV WITNESS v0p66 :: held
 SV WITNESS v0p67 :: held
+SV WITNESS v0p68 :: held
 T-instrument PASS
 T1 SCORED LIT
 T1 SCORED LIT

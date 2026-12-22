@@ -1,0 +1,6 @@
+# 129 · "the new probes sit on the class lines … the cost grew faster than the count" (graveyard 127's cause, v0+67)
+WHAT IT WAS: my explanation for v0+67's mutation run taking 38.7 minutes. It said the class sweep's probes, run for every class in both sweeps, had made each mutant dearer.
+KILLED BY: v0+68 timed every mutant. Mutants on the class lines cost 0.90 s on average, less than the 1.39 s average and less than the 1.46 s elsewhere. Both sweeps, every class, cost 38 µs in-process. A mutant's cost is the six gate lines it runs, about 2 s when nothing catches it and about 1 s when one does (with the early stop).
+CAUSE: I explained a number I hadn't measured, and the explanation pointed at the newest code. The likelier cause, still unmeasured, is that during that run I ran other jobs on the same two cores (the within family, which itself runs gate lines in copies).
+REPLACED BY: per-row seconds in the mutation record, from v0+68 on, and a mutation run with nothing else on the machine. The early stop at the first failing gate line took the run from 2324 s to 1842 s, with every outcome unchanged (998 mutants on unchanged lines: lost 0, gained 0).
+WHY IT'S KEPT: graveyard 127 stays as written, and its cause line is what this corrects. A cost explained without a clock gets the wrong part of the code blamed for it.

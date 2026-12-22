@@ -2114,3 +2114,32 @@ theorem past (T R D : Nat) (hT : 0 < T) (h : 3 * R < D) : within T R D = false :
 theorem probe_class : within 5 1 2 = true := by decide
 
 end Step
+
+
+/-! v0+68 · Loose: is the outside probe enough? `within` loosened by K = k/q (q > 0) at rel = R/D (D > 0, R < D), with T = A + 10·R.
+The outside probe moves 1.25 × the edge, 5T / (4(D − R)). The loosened `within` holds there (so the probe, which must not be within,
+sees the mutant) exactly when T·(5·q·D + 4·(k·R)) ≤ T·(4·k·D + k·R + 4·(k·R)) (denominators cleared by hand, and 5·k·R written as
+k·R + 4·(k·R); z3 checks the form against the rational statement in tests/loose_v0p68.py). For T > 0 that is 5·q·D ≤ 4·k·D + k·R:
+K·(1 − rel) ≥ 1.25·(1 − K·rel). -/
+namespace Loose
+
+def probeWithin (T k q R D : Nat) : Bool := decide (T * (5 * q * D + 4 * (k * R)) ≤ T * (4 * k * D + k * R + 4 * (k * R)))
+def rule (k q R D : Nat) : Bool := decide (5 * q * D ≤ 4 * k * D + k * R)
+
+/-- cancel an added c on both sides, by induction on c (Nat.le_of_add_le_add_right carries propext) -/
+theorem cancel_add : ∀ (c : Nat) {a b : Nat}, a + c ≤ b + c → a ≤ b
+  | 0, _, _, h => h
+  | c + 1, _, _, h => cancel_add c (Nat.le_of_succ_le_succ h)
+
+/-- with a tolerance, the probe sees the loosened within exactly when K·(1 − rel) ≥ 1.25·(1 − K·rel) -/
+theorem caught_iff (T k q R D : Nat) (hT : 0 < T) : probeWithin T k q R D = rule k q R D := by
+  unfold probeWithin rule   -- by cases on the rule (decide_eq_decide carries propext)
+  by_cases h : 5 * q * D ≤ 4 * k * D + k * R
+  · rw [decide_eq_true h, decide_eq_true (Nat.mul_le_mul_left T (Nat.add_le_add_right h (4 * (k * R))))]
+  · rw [decide_eq_false h, decide_eq_false (fun h' => h (cancel_add (4 * (k * R)) (Nat.le_of_mul_le_mul_left h' hT)))]
+
+/-- control: a quarter too loose, rel = 1/2, is caught; a tenth too loose there is not -/
+theorem quarter_half : rule 5 4 1 2 = true := by decide
+theorem tenth_half : rule 11 10 1 2 = false := by decide
+
+end Loose

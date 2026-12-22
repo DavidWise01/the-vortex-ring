@@ -12,7 +12,7 @@ order. A token that moved is found; a token deleted outright has nothing to matc
 import difflib, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); AC = os.path.dirname(HERE); sys.path.insert(0, os.path.join(AC, "scripts")); sys.path.insert(0, HERE)
 import score as SC, mutate_gate as M, dropped_read_v0p66 as DR
-COMMIT = dict(DR.COMMIT, v0p66="5be3da9", v0p67=None)
+COMMIT = dict(DR.COMMIT, v0p66="5be3da9", v0p67="34a2a25")   # v0+68: v0+67 is committed; read its source from git
 HISTORY = SC.HISTORY66 + ["v0p67"]; MIN = 6
 def source(tag):
     if COMMIT[tag] is None: return open(os.path.join(AC, "scripts", "check_clean.py")).read()

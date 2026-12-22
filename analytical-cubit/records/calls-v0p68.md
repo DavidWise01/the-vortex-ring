@@ -20,3 +20,22 @@
 | L226 | `Loose.caught_iff`: for T > 0, the probe is within (the mutant caught) exactly when 5·q·D ≤ 4·k·D + k·R; no axioms |
 | L227 | control `Loose.quarter_half`: K = 5/4 at rel = 1/2 is caught, by decide; `Loose.tenth_half`: K = 11/10 at rel = 1/2 is not |
 | L228 | KnownBad69, "a tenth too loose is caught": 2 claims (rel = 1/2 and rel = 0), both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 071144e and pushed alone; GitHub's log: 2026-12-22T12:19:15Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | re-keyed on whole lines, 4 lines were edited only past character 140: 292 (v0+58), 338 (v0+59), 386 (v0+60), 363 (v0+63). Their 30 caught mutants (13, 6, 6, 5) now drop out, and each finds a caught twin on the same line. Lost stays 0 in all 11 rounds |
+| H2 | **held** | " (planted)" added to the end of line 101 in v0+67's source: the 140-character key drops 0; the whole line drops all 3 of its caught mutants, each needing a twin, each found caught |
+| H3 | **held** | v0+67 → v0+68 on whole lines: 998 matched, lost 0; all 1283 valid rows of v0+68's record carry a line_sha, each equal to its line's hash |
+| C1 | **held** (the AMBER part missed) | 1842 s, 30.7 minutes, under 35 on the first try, with nothing else running; not under 25 |
+| C2 | **held** | 1283 mutants timed: mean 1.39 s; on the class lines 0.90 s (154), elsewhere 1.46 s; caught 0.99 s (752), not caught 1.96 s (531). Both sweeps, every class, in-process: 38 µs |
+| C3 | **held** | v0+67 → v0+68: 998 on unchanged lines, caught 752 then and now, gained 0, lost 0 |
+| C4 | **held** | the mutant only syn-big catches (line 109, `* → /`, `2 * tol2 → 2 / tol2`): the shorter self-test still exits 1. With CC_DETAIL: the original evaluates 9 classes at 10.0; line 103's `+ → -`, which the first class catches, evaluates 1 |
+| L226 | **held** | `Loose.caught_iff`: no axioms. The first proof went through `decide_eq_decide`, which carries propext; it is now by cases. `cancel_add` is my own induction, because Nat.le_of_add_le_add_right carries propext |
+| L227 | **held** | `quarter_half` and `tenth_half` by decide; z3: the probe's within equals the cleared form, the cleared form equals the rule for T > 0, and the rule equals K·(1 − rel) ≥ 1.25·(1 − K·rel) |
+| L228 | **held** | KnownBad69: errors 2, by-decide 2 (gate line 2bq) |
+
+**[nobody asked]** Graveyard 127's cause was wrong (129). Class-line mutants are the cheapest kind, not the dearest, and the sweeps take microseconds. The cost is the six gate lines each mutant runs. **[nobody asked]** class_logic's `--exact` read v0+65's source with this turn's class lines and pulled in the detail print on old line 110; it now skips detail lines. **[nobody asked]** The in-process timing of the sweeps varies run to run, so the gate pins its bound (under 1 ms), not its number.
+
+# GATE · appended
+GATE: PASS · 1098 lines · 1595 s · verdicts 508 → 524 (added 23, removed 7: the v0+67 names carried forward to v0+68) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 524 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 262, collisions 0
