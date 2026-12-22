@@ -10,7 +10,7 @@ import difflib, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); AC = os.path.dirname(HERE); sys.path.insert(0, os.path.join(AC, "scripts"))
 import score as SC, mutate_gate as M
 COMMIT = {"v0p56": "36c8a9f", "v0p57": "8e70c8c", "v0p58": "87ee7ad", "v0p59": "4fe165f", "v0p60": "9416b04", "v0p61": "112034b", "v0p62": "0fca805",
-          "v0p63": "78b6d74", "v0p64": "fcccba2", "v0p66": None}
+          "v0p63": "78b6d74", "v0p64": "fcccba2", "v0p66": "5be3da9"}   # v0+67: v0+66 is committed; read its source from git
 READ = os.path.join(AC, "records", "dropped-read-v0p66.json"); K = 6
 def source(tag):
     if COMMIT[tag] is None: return open(os.path.join(AC, "scripts", "check_clean.py")).read()

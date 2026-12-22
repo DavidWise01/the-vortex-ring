@@ -990,3 +990,23 @@ The board cannot see: the twin rule still looks on one line, and reading covers 
            the declared and two synthetic classes, not every class; and the headline keeps falling as checks add mutants.
 T575 CI        ~~> run 50944187838 on 5be3da9: both jobs (AMD EPYC 9V74, Xeon Platinum 8573C) passed · EXACT, DROPPED READ, KINDS15
            ~~> PASS on each · harvests: unrun PASS, witness v0p66 held (live 191), machines 97 of 97 · ad00889's run passed too
+
+v0+67 (2026-12-22) · twins found next door · the edge probed from outside · a step and a half, proved
+T576 calls     ~~> calls-v0p67.md committed alone (52bd209), pushed alone [skip ci] · GitHub logged it 02:34:30Z · witness held
+T577 twins     ~~> same change, same token, ≥ 6 of 12 surrounding characters; the aligned line, then the rest of the block   W1
+           ~~> v0+64 → v0+66's 4 found on lines 103, 108 · v0+62's 24 found on lines 399, 401 · all caught
+T578 known-bad ~~> the margin probe deleted outright in a planted copy: its 2 caught mutants find no twin (128)                  W2
+T579 history   ~~> twins that survive 29 → 1 · no twin 22 → 5 · all 6 read: moved outside the block, merged, equivalent       W3
+T580 rewrite   ~~> v0+66 → v0+67: 60 dropped caught mutants, 60 caught twins                                                    W4
+T581 edge      ~~> line 103 names edge = tol / (1 − rel); not within(1.25 · edge) at 10 and at 0.5
+T582 loosened  ~~> within × 1.25, 1.5, 2.5 caught and exact; × 1.1 and <= → < named · v0+66's source: × 1.25 survives  E1 E2 E3
+T583 logic     ~~> 0 of 81 caught on the class lines rest on rounding · 10 claimed survivors proved                             E4
+T584 140       ~~> [nobody asked] the record keeps a line's first 140 characters: 4 lines in ten rounds edited past them; lost 0
+T585 cost      ~~> 998 mutants, 2324 s, over the 36 minutes called (127)                                                   K1 BROKE
+T586 lean      ~~> Step.inside, past, probe_class (no axioms, first try); clearing checked by z3 · KB68 2/2                 L223–L225
+T587 gate      ~~> PASS 1063 lines (the first run was cut off by an environment restart; rerun from the start) · verdicts 485 → 508
+           ~~> check_clean 752/998 = 75.7% · fixed set 671 → 671, lost 0
+SCOREBOARD v0+67: caught by a control 2 (the known-bad's own failure, on the probe picked by its change; the 140-character key,
+           on the plant's whole-line rows) · caught by me 1 (KINDS16's self-test under KINDS15's flag) · retracted 0 · broken calls 1 (K1)
+The board cannot see: a twin is a likeness of text, not of meaning; past character 140 a line's edit is invisible to the fixed set;
+           and a within loosened by less than a quarter still passes.

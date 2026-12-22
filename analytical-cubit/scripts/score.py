@@ -16,7 +16,7 @@ def latest():
     """(script, rows, code-under-test key, record) for each script's latest record; machines' v0+51 rows are superseded by v0+54's"""
     out = {}
     for s, v in R("mutants-v0p50-marks.json").items(): out[s] = ([dict(r, mark=r["branch_mark"]) for r in v["rows"]], "v0p50")
-    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63"), ("mutants-v0p64-kinds.json", "v0p64"), ("mutants-v0p66-kinds.json", "v0p66")):
+    for f, tag in (("mutants-v0p51-kinds.json", "v0p51"), ("mutants-v0p54-kinds.json", "v0p54"), ("mutants-v0p55-kinds.json", "v0p55"), ("mutants-v0p56-kinds.json", "v0p56"), ("mutants-v0p57-kinds.json", "v0p57"), ("mutants-v0p58-kinds.json", "v0p58"), ("mutants-v0p59-kinds.json", "v0p59"), ("mutants-v0p60-kinds.json", "v0p60"), ("mutants-v0p61-kinds.json", "v0p61"), ("mutants-v0p62-kinds.json", "v0p62"), ("mutants-v0p63-kinds.json", "v0p63"), ("mutants-v0p64-kinds.json", "v0p64"), ("mutants-v0p66-kinds.json", "v0p66"), ("mutants-v0p67-kinds.json", "v0p67")):
         if not os.path.exists(os.path.join(ROOT, "records", f)): continue
         for s, v in R(f).items():
             rows = v.get("after_fix") or v.get("first_run") or v.get("sample")
@@ -269,6 +269,10 @@ def dropped_line(tag0, tag1, new_rows=None):
                         + (f", on line{'s' if len({x['line'] for x in d}) > 1 else ''} {', '.join(str(l) for l in sorted({x['line'] for x in d}))}" if d else "")
                         + f" · each with a caught counterpart on the rewritten line: {sum(x['status'] == 'caught' for x in d)} · surviving {sum(x['status'] == 'survives' for x in d)} · none {sum(x['status'] == 'none' for x in d)}")
 if __name__ == "__main__":
+    if "--fixed67" in sys.argv:   # v0+67: gate line 4ci. v0+66's mutants on v0+67's code
+        ok, f, line = fixed_line("v0p66", "v0p67"); head = [l for l in scores()[0] if l.startswith("SCORE check_clean.py")]
+        print(f"FIXED v0+67 check_clean.py: {'PASS' if ok else 'FAIL'} · {line}"); print("FIXED v0+67 · the headline, all code: " + head[0].split(": ", 1)[1].split(" · raw")[0])
+        sys.exit(0 if ok else 1)
     if "--fixed66" in sys.argv:   # v0+66: gate line 4ch. v0+64's mutants on v0+66's code (v0+65 changed no code under test)
         ok, f, line = fixed_line("v0p64", "v0p66"); head = [l for l in scores()[0] if l.startswith("SCORE check_clean.py")]
         print(f"FIXED v0+66 check_clean.py: {'PASS' if ok else 'FAIL'} · {line}"); print("FIXED v0+66 · the headline, all code: " + head[0].split(": ", 1)[1].split(" · raw")[0])

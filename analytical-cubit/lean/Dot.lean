@@ -2090,3 +2090,27 @@ theorem differ_at_zero (D : Nat) : original 0 0 D ≠ mutantOr 0 0 D := by
 theorem sample : original 1 2 200 = mutantOr 1 2 200 := by decide
 
 end Corner
+
+/-! v0+67 · Step: is a step and a half enough? In the broken check (the inside move made the whole tolerance), the margin probe takes
+1.5·tol. With abs = A/D, rel = R/D (naturals, D > 0, R < D) and T = A + 10·R, that step is within exactly when T·D ≤ T·(3·R) (cleared
+by hand; z3 checks it against the rational statement in tests/within_edge_v0p67.py). So it crosses the edge exactly when T > 0 and
+3·R < D, which is rel < 1/3, and it stays inside whenever rel ≥ 1/3, as for the probe class (rel = 1/2). The broken check is still
+caught there, by the classes with smaller rel. -/
+namespace Step
+
+def within (T R D : Nat) : Bool := decide (T * D ≤ T * (3 * R))
+
+/-- rel ≥ 1/3: the step and a half stays inside -/
+theorem inside (T R D : Nat) (h : D ≤ 3 * R) : within T R D = true :=
+  decide_eq_true (Nat.mul_le_mul_left T h)
+
+/-- rel < 1/3, with a tolerance: it crosses -/
+theorem past (T R D : Nat) (hT : 0 < T) (h : 3 * R < D) : within T R D = false := by
+  apply decide_eq_false
+  intro hle
+  exact Nat.lt_irrefl _ (Nat.lt_of_le_of_lt hle (Nat.mul_lt_mul_of_pos_left h hT))
+
+/-- control: the probe class, rel = 1/2 -/
+theorem probe_class : within 5 1 2 = true := by decide
+
+end Step

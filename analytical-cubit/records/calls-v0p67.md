@@ -24,3 +24,21 @@
 | L223 | `Step.inside`: if D ≤ 3·R, the broken check's step and a half is within; no axioms |
 | L224 | `Step.past`: if T > 0 and 3·R < D, it is not within; no axioms. Control `Step.probe_class` (rel = 1/2): within, by decide |
 | L225 | KnownBad68, "a step and a half always crosses": 2 claims, both rejected by decide |
+
+# Scores · appended after the runs (the calls above were committed alone as 52bd209 and pushed alone; GitHub's log: 2026-12-22T02:34:30Z)
+| # | result | measured |
+|---|---|---|
+| W1 | **held** | with the nearby search: v0+64 → v0+66's 4 moved twins found caught on lines 103 and 108; v0+62's 24 (those the v0+65 rule named) found caught on lines 399 and 401 |
+| W2 | **held** | the margin probe deleted outright from line 104 in a planted copy: the 2 caught mutants inside it (`* → /` on its `*`, `1.5 → 15.0`) each have no twin. The `and → or` I listed in the flags is not caught to begin with, so it isn't one of them |
+| W3 | **held** (AMBER call) | twins that survive, across the history: 29 → 1 (v0+58 → v0+59's `cases[:3]`, equivalent through zip). Mutants with no twin fell from 22 to 5 (18 in the older rounds, and v0+66's 4 moved ones): one moved outside its block, four whose two uses were merged into one; all 6 read (records/twins-read-v0p67.json) |
+| W4 | **held** | v0+66 → v0+67: 60 dropped caught mutants, 60 caught twins by the rule, none needing a reading |
+| E1 | **held** | with the outside-edge probe: allowance × 1.25, 1.5 and 2.5 caught by check_clean's six gate lines and differing in exact fractions; × 1.1 survives and is named |
+| E2 | **held** | on v0+66's source (its own check.sh): × 1.25 and × 1.1 survive; × 1.5 and × 2.5 caught |
+| E3 | **held** (AMBER call) | `<= → <` survives with the probe and without it (named both times); `>=`, `>`, `==`, `!=` caught |
+| E4 | **held** | 0 of 81 caught mutants on the class lines rest on rounding; 10 claimed survivors, each proved for every class with a tolerance |
+| K1 | **broke** | 998 mutants in 2324 s, 38.7 minutes, over the 36 I called. 42 more mutants than v0+66, and the class lines' new probes run in every class of both sweeps |
+| L223 | **held** | `Step.inside`: no axioms, first try |
+| L224 | **held** | `Step.past`, `Step.probe_class`: no axioms; z3 checks T·D ≤ T·(3·R) against the rational statement |
+| L225 | **held** | KnownBad68: errors 2, by-decide 2 (gate line 2bp) |
+
+**[nobody asked]** The mutation record keeps each line's first 140 characters, and the fixed set keys on them. A line edited only past character 140 keeps its old key, so its mutants are compared as if the line hadn't changed. Across the history that happened to 4 lines (one each in v0+57 → v0+58, v0+58 → v0+59, v0+59 → v0+60 and v0+62 → v0+63). The fixed set lost 0 in each of those rounds, so nothing hid there, but the blind spot is real. Found while planting this turn's known-bad, whose rows at first used whole lines and made every line of the file look rewritten. **[nobody asked]** The KINDS16 self-test was written under the old flag name and ran under `--self-test-kinds15`; fixed before the gate.

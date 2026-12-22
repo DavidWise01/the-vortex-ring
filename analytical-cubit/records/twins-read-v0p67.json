@@ -1,0 +1,41 @@
+{
+ "about": "v0+67: every mutant the nearby twin search still names (no twin, or a twin that survives), read by hand from the two sources",
+ "readings": [
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 295 \u00b7 + \u2192 - \u00b7 old row 463",
+   "status": "none",
+   "verdict": "moved, outside the block",
+   "reading": "v0+58 moved the write into run_child's text parameter: `t.write(text if text is not None else \"\\n\".join(body_or_path) + \"\\n\")`, line 286, where its `+ \u2192 -` is caught. That line is outside the rewritten block the search looks in."
+  },
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u00b7 1 \u2192 2 \u00b7 old row 555",
+   "status": "none",
+   "verdict": "merged",
+   "reading": "the old line used `rc == 1` twice, in the print's condition and in sys.exit's. v0+58 computes `ok = rc == 1 and same and \u2026` once (line 373); that `1` is the twin of the first pair (caught), and the second pair has no separate twin because the two uses became one."
+  },
+  {
+   "key": "v0p57 \u2192 v0p58 \u00b7 line 340 \u00b7 1 \u2192 0 \u00b7 old row 556",
+   "status": "none",
+   "verdict": "merged",
+   "reading": "the old line used `rc == 1` twice, in the print's condition and in sys.exit's. v0+58 computes `ok = rc == 1 and same and \u2026` once (line 373); that `1` is the twin of the first pair (caught), and the second pair has no separate twin because the two uses became one."
+  },
+  {
+   "key": "v0p58 \u2192 v0p59 \u00b7 line 303 \u00b7 2 \u2192 1 \u00b7 old row 453",
+   "status": "none",
+   "verdict": "merged",
+   "reading": "the old line read `sys.argv[2]` and tested `len(sys.argv) > 2`. v0+59 reads both from one slice, `given = sys.argv[2:3]` (line 336), whose `2 \u2192 1` is caught; the two 2s became one."
+  },
+  {
+   "key": "v0p58 \u2192 v0p59 \u00b7 line 303 \u00b7 2 \u2192 1 \u00b7 old row 458",
+   "status": "none",
+   "verdict": "merged",
+   "reading": "the old line read `sys.argv[2]` and tested `len(sys.argv) > 2`. v0+59 reads both from one slice, `given = sys.argv[2:3]` (line 336), whose `2 \u2192 1` is caught; the two 2s became one."
+  },
+  {
+   "key": "v0p58 \u2192 v0p59 \u00b7 line 328 \u00b7 3 \u2192 4 \u00b7 old row 540",
+   "status": "survives",
+   "verdict": "equivalent",
+   "reading": "`for \u2026 in cases[:3]` became `zip(cases[:3], which)`; `which` has three entries, so zip stops at three whatever the slice says. `cases[:4]` changes nothing: the twin survives because it is equivalent, not because a check was lost."
+  }
+ ]
+}
