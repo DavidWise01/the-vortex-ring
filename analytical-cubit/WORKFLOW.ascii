@@ -1147,3 +1147,28 @@ SCOREBOARD v0+73: caught by a control 2 (the hook, against my script-name rule; 
            (H1, H2) · not tested 2 (H3, C1: the draw) · CI failures 0
 The board cannot see: why 4ai and 4d run slower on every CI machine than their own kind does. Five CPU models say it is them, or
            this machine, and no yardstick will find out which.
+
+v0+74 (2026-12-23) · the clock in the work, not only on the wall · calls that hold on whatever machine is drawn · three monotonicities together
+T640 machines  ~~> before any call: 7 CPU models in 214 past jobs, listed; tests/call_cpu_v0p74.py reads the calls table
+           ~~> [nobody asked] it refused my own first draft (H5 named its known-bad's unseen model); reworded, then committed
+T641 calls     ~~> calls-v0p74.md committed alone (ba95fed), pushed alone [skip ci] · GitHub logged it 13:00:31Z
+T642 hook      ~~> the exit hook now writes exec time, its own CPU, bytes read and written · 4ai and 4d print an unpinned PROCTIME line
+           ~~> known-bad: 30 s of sleep planted in a copy of 4d's script: alive 30.1 s, CPU 0.07 s, here and on both jobs    H4
+           ~~> the probe's first run read 0 processes (13 fields, not 15): the known-bad caught its own instrument      control
+           ~~> the full plant crashed at 3 s (no records file in the copy); its CPU gave it away; rerun: alive 72.6, CPU 42.3
+T643 here      ~~> 4ai 481.5 / 434.2 / 504.3 s, 4d 37.1 / 36.9 / 39.5 s: alive ≥ 99.9%, CPU-bound, but the base wanders  H1 broke
+T644 gate      ~~> sitting 1 FAIL at 4bn: I had not harvested the witness for the calls push (control) · sitting 2 PASS 1196 lines (1426 s)
+           ~~> verdicts 580 → 589 · CI EXPECT PASS in a clean worktree
+T645 CI        ~~> run 51357030768 on d88ef32: both jobs passed first time (A EPYC 9V74 · B EPYC 7763, drawn)
+           ~~> processes alive for ≥ 99.9% of every gap; 4d CPU = its alive time                                    H2, H3
+           ~~> 4ai CPU 1.10× here on A, like the yardstick: its offset is this machine's drift
+           ~~> 4d CPU 1.65× (A) and 2.21× (B), against the stepper's 1.09× and 1.87×: something in 4d itself       C1 (drawn)
+           ~~> 4d stood out on A only; on B the yardstick covered it and 4l stood out instead                       C2 broke
+T646 audit     ~~> sixth run in the pin audit: 5 lines differ between its machines (4d, 4s, 4ai, 4ap, 4ct), none pinned
+T647 lean      ~~> Triple.caught, quarter_tenth_three_quarters (no axioms) · KB75 2/2                                  L244–L246
+T648 rest      ~~> 4cs and 4cu repinned for run 6 and the CI record, run alone · harvests: unrun PASS, witness live 217, machines 115 of 115
+SCOREBOARD v0+74: caught by a control 3 (the call check, against my first draft; the planted sleep, against my 15-field reader; the
+           gate's 4bn, against my missed witness harvest) · caught by me 1 (the full plant's 3 s of CPU, a crash, not a run) ·
+           retracted 0 · broken calls 2 (H1, C2) · not drawn 0 · CI failures 0
+The board cannot see: what 4d does that costs 1.65× to 2.21× more CPU on AMD than the stepper it calls. The probe says it is work, in
+           the process; it cannot say which work.

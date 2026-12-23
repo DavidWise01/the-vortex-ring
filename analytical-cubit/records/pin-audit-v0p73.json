@@ -189,6 +189,75 @@
      "pinned_then": false
     }
    ]
+  },
+  {
+   "run": "51357030768",
+   "sha": "d88ef32",
+   "jobs": {
+    "gate (A)": "AMD EPYC 9V74 80-Core Processor",
+    "gate (B)": "AMD EPYC 7763 64-Core Processor"
+   },
+   "compared": 1018,
+   "differ": [
+    {
+     "line": "4d",
+     "a": [
+      "PROCTIME 4d (v0+74, not pinned): line 62.33 s \u00b7 alive 62.31 s (100.0%) \u00b7 cpu 62.26 s \u00b7 startup 0.01 s \u00b7 read 0.3 MB \u00b7 written 0.0 MB \u00b7 procs 1 \u00b7 cpus 4 \u00b7 threads/core 2"
+     ],
+     "b": [
+      "PROCTIME 4d (v0+74, not pinned): line 83.30 s \u00b7 alive 83.28 s (100.0%) \u00b7 cpu 83.21 s \u00b7 startup 0.01 s \u00b7 read 0.3 MB \u00b7 written 0.0 MB \u00b7 procs 1 \u00b7 cpus 4 \u00b7 threads/core 2"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  3: fold  28.20  P(vertex) 0.997442  ripple amplitude 6.91e-04  ramp build 0.1 s  sequence 1589 units",
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.2 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.3 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.4 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.5 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  3: fold  28.20  P(vertex) 0.997442  ripple amplitude 6.91e-04  ramp build 0.2 s  sequence 1589 units",
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.3 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.5 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.6 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.9 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4ai",
+     "a": [
+      "PROCTIME 4ai (v0+74, not pinned): line 513.71 s \u00b7 alive 513.69 s (100.0%) \u00b7 cpu 1017.90 s \u00b7 startup 0.53 s \u00b7 read 0.0 MB \u00b7 written 836.4 MB \u00b7 procs 48 \u00b7 cpus 4 \u00b7 threads/core 2"
+     ],
+     "b": [
+      "PROCTIME 4ai (v0+74, not pinned): line 865.67 s \u00b7 alive 865.65 s (100.0%) \u00b7 cpu 1722.52 s \u00b7 startup 0.62 s \u00b7 read 0.0 MB \u00b7 written 836.4 MB \u00b7 procs 48 \u00b7 cpus 4 \u00b7 threads/core 2"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4ap",
+     "a": [
+      "KERNEL VARIANT V2 values S2=[2.284838984678572e-13, 4.880540416252188e-13, 3.352873534367973e-14, 1.773026170326375e-13] S3=[8.136824547477772e-13, 2.0289325775024736e-13]"
+     ],
+     "b": [
+      "KERNEL VARIANT V2 values S2=[2.298161660974074e-13, 4.89386309254769e-13, 3.219646771412954e-14, 1.7463808177353712e-13] S3=[8.134604101428522e-13, 2.0222712393547226e-13]"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4ct",
+     "a": [
+      "PROCTIME SELF-TEST numbers (not pinned): planted: line 30.08 s, alive 30.07 s, cpu 0.07 s \u00b7 unplanted: line 0.08 s, alive 0.07 s, cpu 0.06 s"
+     ],
+     "b": [
+      "PROCTIME SELF-TEST numbers (not pinned): planted: line 30.10 s, alive 30.08 s, cpu 0.07 s \u00b7 unplanted: line 0.09 s, alive 0.08 s, cpu 0.07 s"
+     ],
+     "pinned_then": false
+    }
+   ]
   }
  ]
 }

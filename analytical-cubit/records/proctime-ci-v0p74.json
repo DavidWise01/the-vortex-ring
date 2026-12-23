@@ -1,0 +1,65 @@
+{
+ "run": "51357030768",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "lines": {
+    "4d": {
+     "gap": 62.37,
+     "line": 62.33,
+     "alive": 62.31,
+     "cpu": 62.26,
+     "startup": 0.01,
+     "read_mb": 0.3,
+     "written_mb": 0.0,
+     "procs": 1,
+     "cpus": 4,
+     "tpc": 2
+    },
+    "4ai": {
+     "gap": 513.76,
+     "line": 513.71,
+     "alive": 513.69,
+     "cpu": 1017.9,
+     "startup": 0.53,
+     "read_mb": 0.0,
+     "written_mb": 836.4,
+     "procs": 48,
+     "cpus": 4,
+     "tpc": 2
+    }
+   },
+   "selftest": "PROCTIME SELF-TEST numbers (not pinned): planted: line 30.08 s, alive 30.07 s, cpu 0.07 s \u00b7 unplanted: line 0.08 s, alive 0.07 s, cpu 0.06 s"
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "lines": {
+    "4d": {
+     "gap": 83.34,
+     "line": 83.3,
+     "alive": 83.28,
+     "cpu": 83.21,
+     "startup": 0.01,
+     "read_mb": 0.3,
+     "written_mb": 0.0,
+     "procs": 1,
+     "cpus": 4,
+     "tpc": 2
+    },
+    "4ai": {
+     "gap": 865.73,
+     "line": 865.67,
+     "alive": 865.65,
+     "cpu": 1722.52,
+     "startup": 0.62,
+     "read_mb": 0.0,
+     "written_mb": 836.4,
+     "procs": 48,
+     "cpus": 4,
+     "tpc": 2
+    }
+   },
+   "selftest": "PROCTIME SELF-TEST numbers (not pinned): planted: line 30.10 s, alive 30.08 s, cpu 0.07 s \u00b7 unplanted: line 0.09 s, alive 0.08 s, cpu 0.07 s"
+  }
+ }
+}
