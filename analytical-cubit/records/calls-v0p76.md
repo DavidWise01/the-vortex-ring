@@ -25,3 +25,6 @@
 | L250 | `RelOne.eq`: for 0 < f + e and 0 < R, `rule e f k q R R = decide (q ≤ k)`; and `RelOne.eq_f` for 0 < f; no axioms |
 | L251 | controls through the theorem: `rule 1 5 5 4 3 3 = true`, `rule 1 5 4 5 3 3 = false` |
 | L252 | KnownBad77: "R = 0 is fine" (`rule 1 1 1 2 0 0 = decide (2 ≤ 1)`) and "f + e = 0 is fine" (`rule 0 0 1 2 3 3 = decide (2 ≤ 1)`), both rejected by decide |
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (222 pushes read, v0p76 held) and 4bg/4bm/4bn repinned and run alone, before any run · four local runs of 4ai first (three plain, one with a busy loop beside it), the sandbox otherwise idle · GATE: PASS · 1242 lines · 1575 s, through scripts/ts_tee.py · verdicts 594 → 599 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 599 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · 4cx ran 3.31 s in the gate (records/gate-times-v0p76.json, written after it); gate line 4cy, which had read no 4cx base during the gate, repinned and run alone

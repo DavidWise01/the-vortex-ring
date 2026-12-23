@@ -1,0 +1,7 @@
+{
+ "rule": "v0+76: 4cx's local time, one sitting (spread 0)",
+ "source": "gate_v76_ts.txt",
+ "lines": {
+  "4cx": 3.307
+ }
+}

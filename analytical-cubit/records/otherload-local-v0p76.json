@@ -1,0 +1,49 @@
+{
+ "about": "v0+76: 4ai here with the hook and /proc/stat",
+ "plain": [
+  {
+   "line": 498.869,
+   "busy": 976.97,
+   "own": 970.78,
+   "other": 6.19,
+   "steal": 2.27,
+   "rc": 0
+  },
+  {
+   "line": 497.197,
+   "busy": 985.72,
+   "own": 979.9,
+   "other": 5.82,
+   "steal": 2.84,
+   "rc": 0
+  },
+  {
+   "line": 443.122,
+   "busy": 877.72,
+   "own": 872.26,
+   "other": 5.46,
+   "steal": 1.79,
+   "rc": 0
+  },
+  {
+   "line": 437.8,
+   "busy": 869.34,
+   "own": 864.06,
+   "other": 5.28,
+   "steal": 1.64,
+   "rc": 0,
+   "source": "the v0+76 gate's own 4ai line"
+  }
+ ],
+ "planted": [
+  {
+   "line": 715.602,
+   "busy": 1428.25,
+   "own": 953.11,
+   "other": 475.14,
+   "steal": 2.7,
+   "rc": 0,
+   "planted_cpu": 468.637
+  }
+ ]
+}

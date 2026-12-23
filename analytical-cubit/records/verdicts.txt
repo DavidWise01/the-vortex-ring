@@ -268,6 +268,7 @@ SV CALLS ORDER v0p72 :: held
 SV CALLS ORDER v0p73 :: held
 SV CALLS ORDER v0p74 :: held
 SV CALLS ORDER v0p75 :: held
+SV CALLS ORDER v0p76 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -277,6 +278,7 @@ SV CI KIND SELF-TEST (synthetic CI :: PASS broke
 SV CI KIND3 SELF-TEST (synthetic CI :: PASS
 SV CI NET check_clean.py :: caught
 SV CI TIME SELF-TEST (a 30 s sleep in each gate line in turn, synthetic CI at scale 1.58, ±10% jitter) :: PASS
+SV CI TWO KNOWN-BAD v0+76 :: PASS
 SV CLAIMS v0+62 :: PASS
 SV CLAIMS v0+63 :: PASS
 SV CLAIMS v0+68 :: PASS
@@ -420,6 +422,7 @@ SV MARKER 071144e :: held
 SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
+SV MARKER 3e8d279 :: held
 SV MARKER 4a75dac :: held
 SV MARKER 52bd209 :: held
 SV MARKER 5950037 :: held
@@ -463,6 +466,7 @@ SV NORMKEY v0p68 → v0p69 :: caught
 SV NORMS SELF-TEST (known expm 3.0 and dot5 0.5 reported; hook absent writes nothing) :: PASS
 SV ORDER DRIFT SELF-TEST (4ay's and 4bk's costs swapped) :: PASS
 SV ORDER DRIFT v0+70 :: PASS
+SV OTHERLOAD SELF-TEST v0+76 (a 3 s spinner beside a 3 s line, not part of it; and the line alone) :: PASS
 SV PIN AUDIT SELF-TEST (run 51216041053's old-way count pinned again in a copy of today's check.sh) :: PASS
 SV PIN AUDIT v0+73 :: PASS
 SV PROCTIME SELF-TEST v0+74 (30 s of sleep planted in a copy of 4d's script, which then stops; and the copy unplanted) :: PASS
@@ -540,6 +544,7 @@ SV WITNESS v0p72 :: held
 SV WITNESS v0p73 :: held
 SV WITNESS v0p74 :: held
 SV WITNESS v0p75 :: held
+SV WITNESS v0p76 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

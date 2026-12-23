@@ -2380,3 +2380,32 @@ theorem caught_two : Near.rule 2 1 3 4 2 1 = true :=
   larger_catches 2 1 1 1 3 4 2 1 (by decide) (by decide) (by decide) caught_one
 
 end MonoRev
+
+/-! v0+76 · RelOne: at rel = 1 (R = D), ε doesn't matter. Both sides carry the factor (f + e)·R:
+(f + e)·q·R ≤ f·k·R + e·k·R = (f + e)·(k·R), so for 0 < f + e and 0 < R the rule is exactly q ≤ k.
+With f + e = 0 or R = 0 every side is 0 and the rule reads true whatever q and k are (KnownBad77). -/
+namespace RelOne
+
+theorem eq (e f k q R : Nat) (hfe : 0 < f + e) (hR : 0 < R) : Near.rule e f k q R R = decide (q ≤ k) := by
+  unfold Near.rule
+  have hl : (f + e) * q * R = (f + e) * (q * R) := Mono.massoc (f + e) q R
+  have hr : f * k * R + e * k * R = (f + e) * (k * R) := by rw [Mono.massoc f k R, Mono.massoc e k R, Mono.rdist]
+  rw [hl, hr]
+  by_cases hqk : q ≤ k
+  · rw [decide_eq_true hqk]
+    exact decide_eq_true (Nat.mul_le_mul_left (f + e) (Nat.mul_le_mul_right R hqk))
+  · rw [decide_eq_false hqk]
+    apply decide_eq_false
+    intro h
+    have h1 : q * R ≤ k * R := Nat.le_of_mul_le_mul_left h hfe
+    rw [Nat.mul_comm q R, Nat.mul_comm k R] at h1
+    exact hqk (Nat.le_of_mul_le_mul_left h1 hR)
+
+theorem eq_f (e f k q R : Nat) (hf : 0 < f) (hR : 0 < R) : Near.rule e f k q R R = decide (q ≤ k) :=
+  eq e f k q R (Nat.lt_of_lt_of_le hf (Nat.le_add_right f e)) hR
+
+/-- controls through the theorem, not by decide on the rule -/
+theorem caught : Near.rule 1 5 5 4 3 3 = true := (eq_f 1 5 5 4 3 (by decide) (by decide)).trans (by decide)
+theorem missed : Near.rule 1 5 4 5 3 3 = false := (eq_f 1 5 4 5 3 (by decide) (by decide)).trans (by decide)
+
+end RelOne
