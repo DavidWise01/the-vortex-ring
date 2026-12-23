@@ -4,7 +4,7 @@ than it, so `find -newer` would miss it. Now, after the stamp is touched, a prob
 past the stamp's; only then does the line start.
   isolate_v0p72.py               the six gate lines, each after the wait (gate line 4cq)
   isolate_v0p72.py --self-test   known-bad: straight after the wait, `touch` on a fixed /tmp path (no bash before it), 20 times: named
-                                 20 of 20. The same 20 without the wait are counted too, as the old way's misses"""
+                                 20 of 20. (Without the wait, how many are missed depends on the machine's file clock: not printed)"""
 import os, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import isolate_v0p71 as I
@@ -37,9 +37,8 @@ def instant(wait):
 if __name__ == "__main__":
     lines = M.ordered(M.gate_lines("check_clean.py", os.path.join(I.AC, "scripts", "check.sh")))
     if sys.argv[1:] == ["--self-test"]:
-        new = sum(instant(True) for _ in range(20)); old = sum(instant(False) for _ in range(20)); ok = new == 20
-        print(f"ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times): {'PASS' if ok else 'FAIL'} · after the wait, named {new} of 20 · "
-              f"without the wait (v0+71's way), named {'all 20' if old == 20 else 'fewer than 20'}"); sys.exit(0 if ok else 1)
+        new = sum(instant(True) for _ in range(20)); ok = new == 20   # v0+72, after CI: the old way's count is the machine's (17 of 20 missed here, 0 on an EPYC 9V45), so it isn't printed
+        print(f"ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times): {'PASS' if ok else 'FAIL'} · after the wait, named {new} of 20"); sys.exit(0 if ok else 1)
     res = [(I.lab(l), run_one(l)) for l in lines]; bad = [(n, r) for n, r in res if r["outside"] or r["fail"]]
     print(f"ISOLATE v0+72: {'PASS' if not bad else 'FAIL'} · the six gate lines, each after the stamp's tick has passed, alone in its own copy, TMPDIR and HOME · paths written outside them: "
           + " · ".join(f"{n} {len(r['outside'])}" for n, r in res) + (" · named: " + "; ".join(f"{n}: {', '.join(r['outside'][:4])}" for n, r in bad if r["outside"]) if bad else "")); sys.exit(0 if not bad else 1)   # v0+72, after CI: the paths, when any (4bi wrote one on an EPYC 9V45 runner, unnamed)
