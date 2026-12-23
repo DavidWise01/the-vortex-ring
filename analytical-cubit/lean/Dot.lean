@@ -2323,3 +2323,22 @@ theorem quarter_caught : Near.rule 1 5 5 4 1 2 = true :=
   looser 1 5 11 10 1 2 5 4 (by decide) (by decide) RelMono.catch_half
 
 end KMono
+
+/-! v0+74 · Triple: the three monotonicities together. Caught at (ε, rel, K) ⇒ caught at every (ε′ ≤ ε, rel′ ≥ rel, K′ ≥ K).
+Composed, in order: Mono (ε down; needs 0 < f and R < D), RelMono (rel up; needs 0 < D, which R < D gives), KMono (K up; needs 0 < q).
+With rel above 1 a smaller ε can lose the catch (KnownBad75), so R < D stays a hypothesis. -/
+namespace Triple
+
+theorem caught (e f k q R D e' f' k' q' R' D' : Nat) (hf : 0 < f) (hR : R < D) (hq : 0 < q)
+    (he : e' * f ≤ e * f') (hr : R * D' ≤ R' * D) (hk : k * q' ≤ k' * q)
+    (h : Near.rule e f k q R D = true) : Near.rule e' f' k' q' R' D' = true :=
+  KMono.looser e' f' k q R' D' k' q' hq hk
+    (RelMono.larger_rel e' f' k q R D R' D' (Nat.lt_of_le_of_lt (Nat.zero_le R) hR) hr
+      (Mono.smaller_catches e f e' f' k q R D hf hR he h))
+
+/-- control: a quarter too loose is caught at ε = 1/10, rel = 3/4, from the tenth at ε = 1/5, rel = 1/2, through the theorem
+(1·5 ≤ 1·10, 1·4 ≤ 3·2, 11·4 ≤ 5·10), not by decide on the goal -/
+theorem quarter_tenth_three_quarters : Near.rule 1 10 5 4 3 4 = true :=
+  caught 1 5 11 10 1 2 1 10 5 4 3 4 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) RelMono.catch_half
+
+end Triple

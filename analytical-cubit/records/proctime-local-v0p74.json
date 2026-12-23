@@ -1,0 +1,71 @@
+{
+ "about": "v0+74: 4ai and 4d run alone here with scripts/kindhook, gate environment, from scripts/",
+ "host": [
+  2,
+  1
+ ],
+ "runs": {
+  "4d": [
+   {
+    "line": 37.133,
+    "alive": 37.109,
+    "cpu": 36.82,
+    "startup": 0.01,
+    "read_mb": 4.358,
+    "written_mb": 0.045,
+    "procs": 1
+   },
+   {
+    "line": 36.86,
+    "alive": 36.835,
+    "cpu": 36.74,
+    "startup": 0.01,
+    "read_mb": 0.0,
+    "written_mb": 0.049,
+    "procs": 1
+   },
+   {
+    "line": 39.455,
+    "alive": 39.427,
+    "cpu": 39.37,
+    "startup": 0.01,
+    "read_mb": 0.0,
+    "written_mb": 0.045,
+    "procs": 1
+   }
+  ],
+  "4ai": [
+   {
+    "line": 481.502,
+    "alive": 481.477,
+    "cpu": 938.08,
+    "startup": 0.628,
+    "read_mb": 130.658,
+    "written_mb": 605.962,
+    "procs": 48
+   },
+   {
+    "line": 434.228,
+    "alive": 434.206,
+    "cpu": 851.32,
+    "startup": 0.619,
+    "read_mb": 0.127,
+    "written_mb": 610.181,
+    "procs": 48
+   },
+   {
+    "line": 504.281,
+    "alive": 504.259,
+    "cpu": 995.11,
+    "startup": 0.539,
+    "read_mb": 0.0,
+    "written_mb": 614.302,
+    "procs": 48
+   }
+  ]
+ },
+ "full_plant": {
+  "text": "PROCTIME 4d+sleep30 (v0+74, not pinned): line 72.58 s \u00b7 alive 72.56 s (100.0%) \u00b7 cpu 42.34 s \u00b7 startup 0.02 s \u00b7 read 11.0 MB \u00b7 written 0.0 MB \u00b7 procs 1 \u00b7 cpus 2 \u00b7 threads/core 1 \u00b7 exit 0",
+  "note": "once: 30 s of sleep planted after 4d's imports, then the whole script; the first try crashed at 3 s (the copy had no records/results-v0p1.json), caught by its CPU and rerun with the file"
+ }
+}

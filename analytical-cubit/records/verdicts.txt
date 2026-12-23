@@ -237,6 +237,9 @@ SV BLIND SWEEP SELF-TEST :: PASS
 SV BLIND SWEEP SELF-TEST :: PASS
 SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
 SV C9 SCORED LIT  verdicts at nper 8000 :: LIT LIT LIT
+SV CALL CPUS SELF-TEST v0+74 :: PASS
+SV CALL CPUS v0+74 :: FAIL
+SV CALL CPUS v0+74 :: PASS
 SV CALLS ORDER :: PASS held broke
 SV CALLS ORDER SELF-TEST (a scratch repo :: PASS
 SV CALLS ORDER v0p50 :: broke
@@ -263,6 +266,7 @@ SV CALLS ORDER v0p70 :: held
 SV CALLS ORDER v0p71 :: held
 SV CALLS ORDER v0p72 :: held
 SV CALLS ORDER v0p73 :: held
+SV CALLS ORDER v0p74 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -355,6 +359,8 @@ SV FULLKEY v0p62 → v0p63 :: caught caught
 SV GATE ORDER SELF-TEST (the last line only) :: PASS caught caught caught caught CAUGHT
 SV GATE ORDER VS RUN :: PASS caught
 SV GATE ORDER v0+69 :: PASS caught
+SV H1 4ai here :: broke
+SV H1 4d here :: broke
 SV ISOLATE SELF-TEST (a planted line writes /tmp/isolate_planted_v0p71) :: PASS
 SV ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times) :: PASS
 SV ISOLATE v0+71 :: PASS
@@ -426,6 +432,7 @@ SV MARKER 9066d90 :: held
 SV MARKER 9747562 :: held
 SV MARKER a07e103 :: held
 SV MARKER a8f2655 :: held
+SV MARKER ba95fed :: held
 SV MARKER c7c786c :: held
 SV MARKER f6b2102 :: held
 SV MARKERS :: PASS
@@ -455,6 +462,7 @@ SV ORDER DRIFT SELF-TEST (4ay's and 4bk's costs swapped) :: PASS
 SV ORDER DRIFT v0+70 :: PASS
 SV PIN AUDIT SELF-TEST (run 51216041053's old-way count pinned again in a copy of today's check.sh) :: PASS
 SV PIN AUDIT v0+73 :: PASS
+SV PROCTIME SELF-TEST v0+74 (30 s of sleep planted in a copy of 4d's script, which then stops; and the copy unplanted) :: PASS
 SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :: PASS caught
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
@@ -526,6 +534,7 @@ SV WITNESS v0p70 :: held
 SV WITNESS v0p71 :: held
 SV WITNESS v0p72 :: held
 SV WITNESS v0p73 :: held
+SV WITNESS v0p74 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
