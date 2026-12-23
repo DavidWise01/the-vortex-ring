@@ -2256,3 +2256,42 @@ theorem closed (e f k q R D : Nat) : Near.rule e f k q R D = decide ((f + e) * q
 theorem boundary : (9 + 2) * 10 * 2 = 11 * (9 * 2 + 2 * 1) ∧ Near.rule 2 9 11 10 1 2 = true := ⟨by decide, by rw [closed]; decide⟩
 
 end Closed
+
+/-! v0+72 · RelMono: a larger rel never catches less. In closed form the rule is X·D ≤ k·(f·D + e·R) with X = (f + e)·q. Given
+0 < D and R·D′ ≤ R′·D (rel′ ≥ rel): D·(X·D′) = D′·(X·D) ≤ D′·k·(f·D + e·R) = k·(f·D·D′ + e·R·D′) ≤ k·(f·D·D′ + e·R′·D) = D·k·(f·D′ + e·R′),
+and D cancels. 0 < D is needed (KnownBad73); R′ < D′ is not. -/
+namespace RelMono
+
+/-- the core, closed form: X·D ≤ k·(f·D + e·R), 0 < D, R·D′ ≤ R′·D ⊢ X·D′ ≤ k·(f·D′ + e·R′) -/
+theorem core (X k f e R D R' D' : Nat) (hD : 0 < D) (hr : R * D' ≤ R' * D)
+    (h : X * D ≤ k * (f * D + e * R)) : X * D' ≤ k * (f * D' + e * R') := by
+  -- D·(X·D′) = D′·(X·D) ≤ D′·(k·(f·D + e·R)) = k·(f·D·D′ + e·(R·D′)) ≤ k·(f·D·D′ + e·(R′·D)) = D·(k·(f·D′ + e·R′))
+  have a1 : D * (X * D') = D' * (X * D) := by
+    have l : D * (X * D') = X * D' * D := Nat.mul_comm D (X * D')
+    have r : D' * (X * D) = X * D' * D := by rw [← Mono.massoc D' X D, Nat.mul_comm D' X]
+    rw [l, r]
+  have a2 : D' * (k * (f * D + e * R)) = k * (f * D * D' + e * (R * D')) := by
+    rw [Nat.mul_comm D' _, Mono.massoc k _ D', Mono.rdist, Mono.massoc e R D']
+  have a3 : k * (f * D * D' + e * (R' * D)) = D * (k * (f * D' + e * R')) := by
+    have b1 : f * D * D' = f * D' * D := by rw [Mono.massoc f D D', Nat.mul_comm D D', ← Mono.massoc f D' D]
+    have b2 : e * (R' * D) = e * R' * D := (Mono.massoc e R' D).symm
+    rw [b1, b2, ← Mono.rdist, ← Mono.massoc k _ D, Nat.mul_comm (k * _) D]
+  have h1 : D' * (X * D) ≤ D' * (k * (f * D + e * R)) := Nat.mul_le_mul_left D' h
+  have h2 : k * (f * D * D' + e * (R * D')) ≤ k * (f * D * D' + e * (R' * D)) :=
+    Nat.mul_le_mul_left k (Nat.add_le_add_left (Nat.mul_le_mul_left e hr) _)
+  have h3 : D * (X * D') ≤ D * (k * (f * D' + e * R')) := by
+    rw [a1, ← a3]; exact Nat.le_trans (a2 ▸ h1) h2
+  exact Nat.le_of_mul_le_mul_left h3 hD
+
+theorem larger_rel (e f k q R D R' D' : Nat) (hD : 0 < D) (hr : R * D' ≤ R' * D)
+    (h : Near.rule e f k q R D = true) : Near.rule e f k q R' D' = true := by
+  rw [Closed.closed] at h ⊢
+  exact decide_eq_true (core ((f + e) * q) k f e R D R' D' hD hr (of_decide_eq_true h))
+
+/-- controls: ε = 1/5 misses a tenth at rel 0 and catches it at rel 1/2 (decide); at rel 3/4 it is caught, through the theorem -/
+theorem miss_zero : Near.rule 1 5 11 10 0 1 = false := by decide
+theorem catch_half : Near.rule 1 5 11 10 1 2 = true := by decide
+theorem catch_three_quarters : Near.rule 1 5 11 10 3 4 = true :=
+  larger_rel 1 5 11 10 1 2 3 4 (by decide) (by decide) catch_half
+
+end RelMono

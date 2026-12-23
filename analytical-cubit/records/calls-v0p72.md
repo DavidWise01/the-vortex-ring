@@ -20,3 +20,6 @@
 | L238 | `RelMono.larger_rel`: for 0 < D and R·D′ ≤ R′·D, `rule e f k q R D = true → rule e f k q R′ D′ = true`; no axioms |
 | L239 | controls: ε = 1/5 misses a tenth at rel 0 and catches it at rel 1/2 (decide); caught at rel 3/4 follows from rel 1/2 through the theorem |
 | L240 | KnownBad73: "a larger rel catches less" (rel 3/4 misses the tenth) and "D = 0 is fine" (D = 0 to rel 0), both rejected by decide |
+
+# GATE · appended
+GATE: PASS · 1164 lines · 1145 s, through scripts/ts_tee.py · verdicts 566 → 573 (added 7, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 573 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES 311, collisions 0, cut names 5 (one new, listed) · the first full gate (1221 s, with scripts/kindhook on PYTHONPATH) failed on purpose-free grounds: its isolation lines named the hook's own log, /tmp/kind72.txt, as a write outside each copy; it gave records/gate-kinds-v0p72.json and no verdicts
