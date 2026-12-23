@@ -1,0 +1,27 @@
+# v0+76 calls · committed alone and pushed alone, before any run
+
+## Flags first
+- **CPU models CI has assigned, listed before these calls** (`tests/call_cpu_v0p74.py --list`): 7 models in 220 jobs · EPYC 9V74 58 · Xeon 6975P-C 50 · EPYC 7763 50 · Xeon 8573C 26 · EPYC 9V45 24 · Xeon 6973P-C 8 · Xeon 8370C 4. A call naming a machine says "on any job where" and is scored **not drawn** if no job is that machine.
+- **The environment restarted during the pause.** /proc/stat shows a machine up for about a minute. The repo, the records and my helper files are intact; v0+75b's CI (51386680397) passed.
+- **The fourth yardstick, 4cx** (`tests/calib_v0p76.py`): `np.trapezoid` over 200,001 points, the same call 4d's `F` makes, repeated for about 3 s, then checked against its closed form. Its scale on a job is CI time over local time.
+- **The two-part forecast for 4d** (`tests/ci_two_v0p76.py`): 4d's base × ((1 − s) × the simulator scale + s × the long-list scale), with s = 0.362, the mean long-list share of v0+75's three profiles (trapezoid, diff, ufunc reduce and F's own time, over the total: 0.361, 0.366, 0.360). **AMBER:** that share is measured under the profiler, which inflates the stepper's 716,218 small calls more than the long list's 36,029, so 4d's plain long-list share is probably higher than 0.362. The base for every line is v0+75's three-sitting mean; 4cx's base is this turn's gate (one sitting, spread 0). Stand-out rule unchanged: past 20 s, past 10%, past the line's spread × its scale. Known-bad: s = 0.
+- **Other load** (`tests/otherload_v0p76.py`): 4ai's gate line reads the first line of /proc/stat at its start and end (bash `head`, no Python). Busy CPU on all cores = user + nice + system + irq + softirq ticks. Other load = busy − the CPU of 4ai's own processes (from the exit hook). Steal (the hypervisor's) is printed beside it, not inside it. Unpinned. **What this machine can show:** its /proc/stat is this sandbox's own view, so "other" here means other processes in this sandbox; on a CI runner it is the runner's VM.
+- **Known-bad for other load:** in the gate, a 3 s spinning process that is not the line's, run beside a 3 s line, must count as about 3 s of other load. Here, once, a full 4ai run with a busy loop pinned beside it for the whole run: the other load must come near the loop's own CPU, and the line must run longer than the plain runs.
+- **The local runs** for the call below: 4ai three times plain with other load measured, plus the gate's own 4ai. I will keep the sandbox idle while they run.
+- **The Lean statement** is proved for 0 < f + e (wider than 0 < f; with f = 0 and e > 0 it still holds). The known-bad uses f = e = 0, where the rule reads 0 ≤ 0.
+
+## Calls
+| # | call |
+|---|---|
+| H1 | the long-list yardstick 4cx runs here in 2 to 5 s, and its closed-form check passes here and on every job |
+| H2 | on every job, with the two-part forecast, 4d does not stand out, and its forecast is within 10% of its measured time |
+| H3 | known-bad: with s = 0, 4d stands out on v0+75's job A (EPYC 9V74), using the profile's trapezoid ratio as the stand-in long-list scale before this turn's CI; and on this turn's CI, on any job where the long-list scale is at least 2× the simulator scale |
+| H4 | on every job, the long-list scale is at least 1.8× the simulator scale (the long list is the slow kind on runners) |
+| H5 | here, of 4ai's plain runs (three alone, one in the gate), the slowest has the most other load |
+| H6 | known-bad here: the planted busy loop shows as other load within 15% of its own CPU, and that 4ai run is longer than every plain one |
+| H7 | the gate's other-load self-test: a 3 s spinner beside a 3 s line counts as 2.5 to 3.5 s of other load, here and on every job |
+| C1 | on every job, other load during 4ai is under 10% of 4ai's own CPU (the runner is otherwise idle) |
+| C2 | on every job, the gate total under the forecast (with 4d in two parts) is within 10% |
+| L250 | `RelOne.eq`: for 0 < f + e and 0 < R, `rule e f k q R R = decide (q ≤ k)`; and `RelOne.eq_f` for 0 < f; no axioms |
+| L251 | controls through the theorem: `rule 1 5 5 4 3 3 = true`, `rule 1 5 4 5 3 3 = false` |
+| L252 | KnownBad77: "R = 0 is fine" (`rule 1 1 1 2 0 0 = decide (2 ≤ 1)`) and "f + e = 0 is fine" (`rule 0 0 1 2 3 3 = decide (2 ≤ 1)`), both rejected by decide |
