@@ -24,3 +24,6 @@
 | L247 | `MonoRev.larger_catches`: for 0 < f′, D < R and e′·f ≤ e·f′, `rule e′ f′ k q R D = true → rule e f k q R D = true`; no axioms |
 | L248 | control: rel = 2, K = 3/4 is caught at ε = 1 and missed at ε = 0 (both by decide), and caught at ε = 2 through the theorem from ε = 1 (1·1 ≤ 2·1) |
 | L249 | KnownBad76: "at rel = 1, ε changes the verdict" (`rule 1 1 3 4 1 1 ≠ rule 0 1 3 4 1 1`) and "f′ = 0 is fine" (`rule 0 0 3 9 11 4 = true → rule 4 4 3 9 11 4 = true`), both rejected by decide |
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (219 pushes read, v0p75 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS · 1225 lines · 1377 s, through scripts/ts_tee.py · verdicts 589 → 594 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 594 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · this gate is the third sitting: records/gate-times-v0p75.json was rewritten from all three after it, and gate line 4cw (which had read two sittings during the gate) repinned and run alone · an environment restart came after the gate finished; nothing was lost

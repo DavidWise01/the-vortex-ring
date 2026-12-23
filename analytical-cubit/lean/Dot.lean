@@ -2342,3 +2342,41 @@ theorem quarter_tenth_three_quarters : Near.rule 1 10 5 4 3 4 = true :=
   caught 1 5 11 10 1 2 1 10 5 4 3 4 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) RelMono.catch_half
 
 end Triple
+
+/-! v0+75 · MonoRev: the mirror of Mono. In P = q·D, Q = k·R, A = k·D the rule is f·P + e·P ≤ f·A + e·Q: P against a weighted mean
+of A and Q, with Q's weight growing with ε. When rel > 1 (D < R), A ≤ Q, so a larger ε moves the mean up and never catches less:
+a smaller ε never catches more. Mono.core does the work with the roles swapped (weights e′, f′ on Q, A); when e′ = 0 the rule at
+ε′ reads P ≤ A directly. 0 < f′ is needed (KnownBad76). -/
+namespace MonoRev
+
+theorem larger_catches (e f e' f' k q R D : Nat) (hf' : 0 < f') (hR : D < R) (he : e' * f ≤ e * f')
+    (h : Near.rule e' f' k q R D = true) : Near.rule e f k q R D = true := by
+  unfold Near.rule at *
+  have h0 := of_decide_eq_true h
+  apply decide_eq_true
+  have n1 : ∀ x : Nat, (x * q) * D = x * (q * D) := fun x => Mono.massoc x q D
+  have n2 : ∀ x : Nat, x * k * D = x * (k * D) := fun x => Mono.massoc x k D
+  have n3 : ∀ x : Nat, x * k * R = x * (k * R) := fun x => Mono.massoc x k R
+  rw [n1, n2, n3, Mono.rdist] at h0
+  rw [n1, n2, n3, Mono.rdist]
+  have hAQ : k * D ≤ k * R := Nat.mul_le_mul_left k (Nat.le_of_lt hR)
+  cases e' with
+  | zero =>
+    rw [Nat.zero_mul, Nat.zero_mul, Nat.add_zero, Nat.add_zero] at h0
+    have hPA : q * D ≤ k * D := Nat.le_of_mul_le_mul_left h0 hf'
+    exact Nat.add_le_add (Nat.mul_le_mul_left f hPA) (Nat.mul_le_mul_left e (Nat.le_trans hPA hAQ))
+  | succ m =>
+    have h1 : (m + 1) * (q * D) + f' * (q * D) ≤ (m + 1) * (k * R) + f' * (k * D) := by
+      rw [Nat.add_comm ((m + 1) * (q * D)), Nat.add_comm ((m + 1) * (k * R))]; exact h0
+    have he1 : f * (m + 1) ≤ f' * e := by rw [Nat.mul_comm f, Nat.mul_comm f']; exact he
+    have h2 := Mono.core f' (m + 1) f e (q * D) (k * D) (k * R) (Nat.succ_pos m) hAQ he1 h1
+    rw [Nat.add_comm (e * (q * D)), Nat.add_comm (e * (k * R))] at h2
+    exact h2
+
+/-- controls: at rel = 2, K = 3/4 is caught at ε = 1 and missed at ε = 0 (decide); caught at ε = 2 from ε = 1 through the theorem -/
+theorem caught_one : Near.rule 1 1 3 4 2 1 = true := by decide
+theorem missed_zero : Near.rule 0 1 3 4 2 1 = false := by decide
+theorem caught_two : Near.rule 2 1 3 4 2 1 = true :=
+  larger_catches 2 1 1 1 3 4 2 1 (by decide) (by decide) (by decide) caught_one
+
+end MonoRev

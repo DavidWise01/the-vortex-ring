@@ -267,9 +267,11 @@ SV CALLS ORDER v0p71 :: held
 SV CALLS ORDER v0p72 :: held
 SV CALLS ORDER v0p73 :: held
 SV CALLS ORDER v0p74 :: held
+SV CALLS ORDER v0p75 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
+SV CI BASE KNOWN-BAD v0+75 :: PASS
 SV CI EXPECT COVER :: PASS caught
 SV CI KIND SELF-TEST (synthetic CI :: PASS broke
 SV CI KIND3 SELF-TEST (synthetic CI :: PASS
@@ -425,6 +427,7 @@ SV MARKER 5e3a64d :: held
 SV MARKER 60f51f9 :: held
 SV MARKER 6393aba :: held
 SV MARKER 64270cb :: held
+SV MARKER 6c6034d :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 72011bc :: held
 SV MARKER 8f0f63c :: held
@@ -463,6 +466,7 @@ SV ORDER DRIFT v0+70 :: PASS
 SV PIN AUDIT SELF-TEST (run 51216041053's old-way count pinned again in a copy of today's check.sh) :: PASS
 SV PIN AUDIT v0+73 :: PASS
 SV PROCTIME SELF-TEST v0+74 (30 s of sleep planted in a copy of 4d's script, which then stops; and the copy unplanted) :: PASS
+SV PROFILE4D SELF-TEST v0+75 (1000 planted values of 1e-310, below the smallest normal 2.2e-308; one planted underflow; 1000 values of 1e-300 as the reverse control) :: PASS
 SV PROPAGATE SELF-TEST (one word changed in each of the four failure messages) :: PASS caught
 SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
@@ -535,6 +539,7 @@ SV WITNESS v0p71 :: held
 SV WITNESS v0p72 :: held
 SV WITNESS v0p73 :: held
 SV WITNESS v0p74 :: held
+SV WITNESS v0p75 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
