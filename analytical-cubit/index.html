@@ -3880,4 +3880,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+74</h2>
 <p>The wall clock says how long the show took. Now each program also says how long it was running and how long it was working. One slow check really does more work on the test computers. The other only looked slow because our own computer's clock wobbles.</p>
 <p>We hid a 30-second nap in a copy of one program to prove the counting works: "running 30 seconds, working almost none". And we only bet on computers we have been handed before.</p></section>
+<!-- ===================== v0+75 · 2026-12-23 · appended (v0 to v0+74 above untouched) ===================== -->
+<header><h1>v0+75 · <b>where 4d spends its CPU</b>: profiled by function here and on both CI jobs; the extra is <code>np.trapezoid</code> over 200001-point arrays, about 36,000 calls, 3.4× here on an EPYC 9V74 and 2.9× on a Xeon 8573C, while the stepper yardstick says 1.07× and 1.18× · subnormal floats counted on every machine: 0 (my v0+74 guess, tombstone 139) · <b>a forecast base from three sittings</b>, with each line's own spread: 4ai still stands out, its own CPU here moving 34% · the mirror of Mono, proved</h1>
+<div class="sub">full ocho: <a href="v0p75-ocho.html" style="color:inherit">v0p75-ocho.html</a> · tests/profile4d_v0p75.py · tests/ci_base_v0p75.py · Lean MonoRev · gate lines 4cv, 4cw, 2bx · tombstone 139</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+75</h2>
+<p>We timed every little job inside the slow check. Almost all the extra time is adding up one very long list, again and again; the test computers are slower at that.</p>
+<p>My old guess, "some numbers are too tiny", was wrong: we counted, and found none, even though the counter found all 1000 we hid on purpose.</p></section>
 </body></html>

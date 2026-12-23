@@ -27,3 +27,23 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (219 pushes read, v0p75 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS · 1225 lines · 1377 s, through scripts/ts_tee.py · verdicts 589 → 594 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 594 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · this gate is the third sitting: records/gate-times-v0p75.json was rewritten from all three after it, and gate line 4cw (which had read two sittings during the gate) repinned and run alone · an environment restart came after the gate finished; nothing was lost
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 6c6034d and pushed alone; GitHub's log: 2026-12-23T15:28:58Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | F's cumulative CPU 28.9 s of 62.4 s profiled, 46% (three runs here) |
+| H2 | **broke** | B (Xeon 8573C): trapezoid 25.8 s of 27.5 s extra, top two 98%. A (EPYC 9V74): trapezoid 33.6 s of 49.0 s, top two (with eigh 4.0) 77%, under 80%. The rest of A's extra is spread thinly over the stepper's small per-call helpers |
+| H3 | **held** | the function with the most extra is `np.trapezoid` on both jobs |
+| H4 | **held** | 0 underflowing operations and 0 subnormal values, three runs here and on both jobs; the planted 1000 × 1e-310 counted as 1000, the planted underflow counted, 1000 × 1e-300 counted as 0, on every machine (tombstone 139) |
+| H5 | **broke** | the three-sitting base on v0+74's run: 4ai stands out on A (513.8 s against 445, past its spread × scale of 67.5 by 1.8 s), not on B; the known-bad part held (back at 395 s it stands out on both) |
+| H6 | **broke** | this turn's run: 4ai and 4d stand out on both jobs (A: EPYC 9V74, B: Xeon 8573C): 2 lines each, but 4ai among them |
+| C1 | **held** (drawn) | A was an EPYC 9V74: 4d stands out (62.8 s plain against 37.1 expected) |
+| C2 | **held** | A −7.0%, B −5.1% |
+| L247 | **held** | `MonoRev.larger_catches`: no axioms |
+| L248 | **held** | `caught_one`, `missed_zero` by decide; `caught_two` through the theorem; no axioms |
+| L249 | **held** | KnownBad76: errors 2, by-decide 2 (gate line 2bx) |
+
+**What 4d is doing.** Its extra CPU is `np.trapezoid` over 200001-point arrays, called about 36,000 times from `implied_offset`: large-array work, which no yardstick does. Profiled, trapezoid takes about 3.3× its time here on A and 2.9× on B, while the stepper scale says 1.07× and 1.18×. Subnormals are ruled out. **What 4ai is doing.** It still stands out with three sittings. Its own CPU here has now been measured six ways: 741, 795, 861 s in three gates, 851, 938, 995 s run alone: 34% apart on one machine. With two workers on this machine's two cores, anything else running takes a core from a worker. Its CI CPU this run was 1007 s (A) and 1082 s (B). No base drawn from this machine will hold 4ai to 10%. **[nobody asked]** The profiler's own clock costs a system call per reading: 11 s of system time here, 77 s on A and 44 s on B. That is why profiled totals run 1.56× to 1.94× here, while plain 4d runs 1.81× on both jobs; the comparison per function stays fair for functions with few calls (trapezoid: 36,029 calls), not for the 716,218 calls to eigh.
+
+# v0+75b · CI
+Run 51377986838 on 2a87213: both jobs passed, first time (gate A on AMD EPYC 9V74, gate B on INTEL XEON PLATINUM 8573C) · the harvests: records/ci-base-v0p75.json (both v0+74's and this run, each job's scales and lines standing out) and records/profile4d-ci-v0p75.json · gate line 4cw repinned for the new run, 4bg/4bm/4bn for the witness, each run alone · harvests: unrun PASS, witness v0p75 held (live 220 pushes), CI watch PASS, machines 117 of 117, 0 disagreements · the ocho, the index row and WORKFLOW T649–T656 ride in this commit

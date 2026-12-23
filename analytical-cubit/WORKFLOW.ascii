@@ -1172,3 +1172,25 @@ SCOREBOARD v0+74: caught by a control 3 (the call check, against my first draft;
            retracted 0 · broken calls 2 (H1, C2) · not drawn 0 · CI failures 0
 The board cannot see: what 4d does that costs 1.65× to 2.21× more CPU on AMD than the stepper it calls. The probe says it is work, in
            the process; it cannot say which work.
+
+v0+75 (2026-12-23) · where 4d spends its CPU · a forecast base from three sittings · the mirror of Mono
+T649 calls     ~~> 7 CPU models listed first · calls-v0p75.md committed alone (6c6034d), pushed alone [skip ci] · 15:28:58Z
+           ~~> the witness harvested straight after the push this time, its three lines repinned, before any run
+T650 profile   ~~> 4d under cProfile with a CPU clock: F (with its np.trapezoid) 46% of the CPU here                    H1
+           ~~> A: trapezoid 33.6 of 49.0 s extra (top two 77%) · B: 25.8 of 27.5 s (98%)                       H2 broke, H3
+           ~~> [nobody asked] the profiler's clock is a system call: 11 s here, 77 s on A, 44 s on B
+T651 subnormal ~~> 0 underflowing operations, 0 subnormal values, here x3 and both jobs; 1000 planted 1e-310 counted   H4
+           ~~> my v0+74 guess is dead (139)
+T652 base      ~~> three sittings, mean and spread per line · 4ai 404.8 s, spread 61.4 · 4d 34.7 s, spread 3.2
+           ~~> 4ai still stands out: v0+74's run on A, this run on both                                         H5, H6 broke
+           ~~> known-bad: 4ai's base back to 395 s stands out on every job                                      control
+           ~~> 4ai's own CPU here: 741 to 995 s over six measurements, 34% apart
+T653 lean      ~~> MonoRev.larger_catches, caught_two (no axioms) · KB76 2/2                                          L247–L249
+T654 gate      ~~> PASS 1225 lines (1377 s), the third sitting · verdicts 589 → 594 · 4cw repinned after it, run alone
+T655 CI        ~~> run 51377986838 on 2a87213: both passed first time (A EPYC 9V74 · B Xeon 8573C) · −7.0%, −5.1%   C1, C2
+T656 rest      ~~> 4cw repinned for the run · harvests: unrun PASS, witness live 220, machines 117 of 117
+SCOREBOARD v0+75: caught by a control 1 (the planted 1e-310 and underflow, which make 4d's zeros measured) · caught by me 2 (my
+           own profile loop's append hidden in a comment; 4d's record rewritten by a run outside the gate's environment, restored)
+           · retracted 0 · broken calls 3 (H2, H5, H6) · not drawn 0 · CI failures 0
+The board cannot see: why trapezoid over 200001 points costs about three times more on the runners than here. It is large-array
+           work; whether that is memory bandwidth, cache size or something else, nothing on this board measures.

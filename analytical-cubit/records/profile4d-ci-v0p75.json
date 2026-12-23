@@ -1,0 +1,53 @@
+{
+ "run": "51377986838",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "total": 121.26,
+   "user": 44.19,
+   "system": 77.27,
+   "Fcum": 60.68,
+   "under": 0,
+   "subnormal": 0,
+   "arrays": 4,
+   "fn": {
+    "_function_base_impl.py:trapezoid": 49.295,
+    "_linalg.py:eigh": 13.038,
+    "run_calls_v3.py:U2": 4.402,
+    "dot5.py:adiabatic_singlet": 2.895,
+    "_linalg.py:_commonType": 2.838,
+    "_linalg.py:_realType": 2.625,
+    "_linalg.py:isComplexType": 2.474,
+    "_ufunc_config.py:__enter__": 2.139,
+    "_linalg.py:_makearray": 2.016,
+    "_twodim_base_impl.py:diag": 1.964,
+    "<built-in_method_builtins.issubclass>": 1.872,
+    "_function_base_impl.py:diff": 1.781
+   }
+  },
+  "gate (B)": {
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "total": 97.64,
+   "user": 53.63,
+   "system": 44.14,
+   "Fcum": 57.5,
+   "under": 0,
+   "subnormal": 0,
+   "arrays": 4,
+   "fn": {
+    "_function_base_impl.py:trapezoid": 43.057,
+    "_linalg.py:eigh": 9.173,
+    "_function_base_impl.py:diff": 5.62,
+    "run_calls_v3.py:U2": 3.537,
+    "dot5.py:adiabatic_singlet": 2.422,
+    "<method_'reduce'_of_'numpy.ufunc'_objects>": 1.991,
+    "_linalg.py:_commonType": 1.798,
+    "_linalg.py:_realType": 1.521,
+    "_twodim_base_impl.py:diag": 1.425,
+    "_linalg.py:isComplexType": 1.396,
+    "dot5.py:step": 1.35,
+    "_ufunc_config.py:__enter__": 1.322
+   }
+  }
+ }
+}
