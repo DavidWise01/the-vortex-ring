@@ -1126,3 +1126,24 @@ The board cannot see: what kind of work A's nine numeric lines are. Two yardstic
            a third kind is there, unnamed.
 T631 CI        ~~> run 51222323346 on 3eebd8b: both jobs passed (A EPYC 7763 41 min · B Xeon 6973P-C 20 min); runs 1 and 2 acknowledged
            ~~> harvests: unrun PASS, witness v0p72 held (live 211), machines 111 of 111, 0 disagreements
+
+v0+73 (2026-12-23) · a simulator yardstick and three kinds · machine readings found before they are pinned · a looser check is never harder to catch
+T632 calls     ~~> calls-v0p73.md committed alone (6393aba), pushed alone [skip ci] · GitHub logged it 02:47:49Z · witness held
+T633 kinds     ~~> the hook also asks for sim/dot5.py: 33 simulator lines, 4 numeric, 137 python
+           ~~> not the script-name set: 4w, 4ap and 4ad load dot5 too; gate line 4 doesn't (137)                        H1 broke
+           ~~> [nobody asked] a restart cut the hooked gate at 4ai; 4ai and 4m rerun alone with the hook, joined
+T634 yardstick ~~> 4cr: the dot5 stepper, 250000 steps on a fixed ramp, about 3 s · synthetic: dropped, 9 lines stand out
+T635 harvest   ~~> run 51242360339: A EPYC 9V74 −7.6%, B Xeon 6975P-C −1.5%                                               C2
+           ~~> 4ai and 4d stand out on both, as on every job since v0+71 but one: a per-line offset, not a kind        H2 broke
+           ~~> no job's simulator scale beat its numeric by 30%; no EPYC 7763 drawn                                  H3, C1 not tested
+T636 audit     ~~> five runs, each machine against its twin, about a thousand lines each: machine readings 4s, 4ap (unpinned)
+           ~~> pinned and differing: run 1's crash job (4cp, 4cq, one acknowledged), run 2's old-way count            H4
+           ~~> known-bad: run 2's count pinned again in a copy, flagged 4cq                                           H5
+T637 lean      ~~> KMono.core, looser, quarter_caught (no axioms; 0 < q needed) · KB74 2/2                                L241–L243
+T638 gate      ~~> PASS 1179 lines (1524 s) · verdicts 573 → 580
+T639 CI        ~~> run 51242360339 on fc6924a: both jobs passed first time (A EPYC 9V74 · B Xeon 6975P-C)
+SCOREBOARD v0+73: caught by a control 2 (the hook, against my script-name rule; the gate's KINDS line, against the same) · caught by
+           me 1 (the restart-cut hook log: the cut run's own 4ai processes dropped before joining) · retracted 0 · broken calls 2
+           (H1, H2) · not tested 2 (H3, C1: the draw) · CI failures 0
+The board cannot see: why 4ai and 4d run slower on every CI machine than their own kind does. Five CPU models say it is them, or
+           this machine, and no yardstick will find out which.

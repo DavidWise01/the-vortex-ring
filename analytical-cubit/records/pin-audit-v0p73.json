@@ -1,5 +1,8 @@
 {
  "rule": "v0+73: per run, gate output lines that differ between its two jobs (CPU-naming lines left out), and whether check.sh at the run's commit pinned them",
+ "acknowledged": {
+  "51205884640/4cq": "v0+72 CI run 1, gate A (AMD EPYC 9V45): isolate_v0p72 counted 1 path written outside 4bi's copy, unnamed (the test named no paths then), one second after 4cp crashed with signal 11 on the same job. Not seen in runs 2 and 3 on the same CPU family. Open: the path, and whether the crash left it."
+ },
  "runs": [
   {
    "run": "51190611973",
@@ -159,9 +162,33 @@
      "pinned_then": false
     }
    ]
+  },
+  {
+   "run": "51242360339",
+   "sha": "fc6924a",
+   "jobs": {
+    "gate (A)": "AMD EPYC 9V74 80-Core Processor",
+    "gate (B)": "Intel(R) Xeon(R) 6975P-C"
+   },
+   "compared": 1004,
+   "differ": [
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.2 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.3 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.4 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.5 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.1 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.2 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.3 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.4 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    }
+   ]
   }
- ],
- "acknowledged": {
-  "51205884640/4cq": "v0+72 CI run 1, gate A (AMD EPYC 9V45): isolate_v0p72 counted 1 path written outside 4bi's copy, unnamed (the test named no paths then), one second after 4cp crashed with signal 11 on the same job. Not seen in runs 2 and 3 on the same CPU family. Open: the path, and whether the crash left it."
- }
+ ]
 }
