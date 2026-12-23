@@ -1,0 +1,167 @@
+{
+ "rule": "v0+73: per run, gate output lines that differ between its two jobs (CPU-naming lines left out), and whether check.sh at the run's commit pinned them",
+ "runs": [
+  {
+   "run": "51190611973",
+   "sha": "5c107db",
+   "jobs": {
+    "gate (A)": "INTEL(R) XEON(R) PLATINUM 8573C",
+    "gate (B)": "Intel(R) Xeon(R) 6973P-C"
+   },
+   "compared": 983,
+   "differ": [
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.2 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.3 s  sequence 1625 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.5 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.1 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.2 s  sequence 1625 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.4 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    }
+   ]
+  },
+  {
+   "run": "51205884640",
+   "sha": "e72e4e5",
+   "jobs": {
+    "gate (A)": "AMD EPYC 9V45 96-Core Processor",
+    "gate (B)": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz"
+   },
+   "compared": 993,
+   "differ": [
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.1 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.2 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.2 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.4 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.3 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.4 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.5 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.8 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4cp",
+     "a": [
+      "EXIT 139 from ../tests/calib_v0p72.py --numpy"
+     ],
+     "b": [
+      "CALIB NUMPY v0+72: 112 products of 900x900 matrices and 112 2-D FFTs, every FFT non-zero: True"
+     ],
+     "pinned_then": true
+    },
+    {
+     "line": "4cq",
+     "a": [
+      "ISOLATE v0+72: FAIL \u00b7 the six gate lines, each after the stamp's tick has passed, alone in its own copy, TMPDIR and HOME \u00b7 paths written outside them: 4ay 0 \u00b7 4bk 0 \u00b7 4bl 0 \u00b7 4bi 1 \u00b7 4ac 0 \u00b7 4ba 0",
+      "EXIT 1 from python3 ../tests/isolate_v0p72.py"
+     ],
+     "b": [
+      "ISOLATE v0+72: PASS \u00b7 the six gate lines, each after the stamp's tick has passed, alone in its own copy, TMPDIR and HOME \u00b7 paths written outside them: 4ay 0 \u00b7 4bk 0 \u00b7 4bl 0 \u00b7 4bi 0 \u00b7 4ac 0 \u00b7 4ba 0"
+     ],
+     "pinned_then": true
+    }
+   ]
+  },
+  {
+   "run": "51216041053",
+   "sha": "2767bf6",
+   "jobs": {
+    "gate (A)": "AMD EPYC 7763 64-Core Processor",
+    "gate (B)": "AMD EPYC 9V45 96-Core Processor"
+   },
+   "compared": 992,
+   "differ": [
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  3: fold  28.20  P(vertex) 0.997442  ripple amplitude 6.91e-04  ramp build 0.2 s  sequence 1589 units",
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.3 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.4 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.6 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.9 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  3: fold  28.20  P(vertex) 0.997442  ripple amplitude 6.91e-04  ramp build 0.1 s  sequence 1589 units",
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.1 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.2 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.2 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.4 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4ap",
+     "a": [
+      "KERNEL VARIANT V2 values S2=[2.298161660974074e-13, 4.89386309254769e-13, 3.219646771412954e-14, 1.7463808177353712e-13] S3=[8.134604101428522e-13, 2.0222712393547226e-13]"
+     ],
+     "b": [
+      "KERNEL VARIANT V2 values S2=[2.284838984678572e-13, 4.880540416252188e-13, 3.352873534367973e-14, 1.773026170326375e-13] S3=[8.136824547477772e-13, 2.0289325775024736e-13]"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4cq",
+     "a": [
+      "ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times): PASS \u00b7 after the wait, named 20 of 20 \u00b7 without the wait (v0+71's way), named fewer than 20"
+     ],
+     "b": [
+      "ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times): PASS \u00b7 after the wait, named 20 of 20 \u00b7 without the wait (v0+71's way), named all 20"
+     ],
+     "pinned_then": true
+    }
+   ]
+  },
+  {
+   "run": "51222323346",
+   "sha": "3eebd8b",
+   "jobs": {
+    "gate (A)": "AMD EPYC 7763 64-Core Processor",
+    "gate (B)": "Intel(R) Xeon(R) 6973P-C"
+   },
+   "compared": 992,
+   "differ": [
+    {
+     "line": "4s",
+     "a": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.3 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.4 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.6 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.9 s  sequence 1679 units"
+     ],
+     "b": [
+      "   T_R  6: fold  12.15  P(vertex) 0.999673  ripple amplitude 2.38e-05  ramp build 0.1 s  sequence 1607 units",
+      "   T_R  9: fold  13.09  P(vertex) 0.999728  ripple amplitude 3.03e-06  ramp build 0.2 s  sequence 1625 units",
+      "   T_R 12: fold  14.43  P(vertex) 0.999687  ripple amplitude 1.49e-06  ramp build 0.3 s  sequence 1643 units",
+      "   T_R 18: fold  16.30  P(vertex) 0.999564  ripple amplitude 2.26e-07  ramp build 0.4 s  sequence 1679 units"
+     ],
+     "pinned_then": false
+    },
+    {
+     "line": "4ap",
+     "a": [
+      "KERNEL VARIANT V2 values S2=[2.298161660974074e-13, 4.89386309254769e-13, 3.219646771412954e-14, 1.7463808177353712e-13] S3=[8.134604101428522e-13, 2.0222712393547226e-13]"
+     ],
+     "b": [
+      "KERNEL VARIANT V2 values S2=[2.284838984678572e-13, 4.880540416252188e-13, 3.352873534367973e-14, 1.773026170326375e-13] S3=[8.136824547477772e-13, 2.0289325775024736e-13]"
+     ],
+     "pinned_then": false
+    }
+   ]
+  }
+ ],
+ "acknowledged": {
+  "51205884640/4cq": "v0+72 CI run 1, gate A (AMD EPYC 9V45): isolate_v0p72 counted 1 path written outside 4bi's copy, unnamed (the test named no paths then), one second after 4cp crashed with signal 11 on the same job. Not seen in runs 2 and 3 on the same CPU family. Open: the path, and whether the crash left it."
+ }
+}

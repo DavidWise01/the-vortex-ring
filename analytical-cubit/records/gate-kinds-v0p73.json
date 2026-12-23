@@ -1,0 +1,857 @@
+{
+ "rule": "v0+73: simulator if a Python process in the line's gap loaded sim/dot5.py, else numeric if numpy or scipy, else python (scripts/kindhook); seconds header to header in the hooked gate",
+ "kinds": {
+  "1": "python",
+  "2": "python",
+  "2b": "python",
+  "2c": "python",
+  "2d": "python",
+  "2e": "python",
+  "2f": "python",
+  "2g": "python",
+  "2h": "python",
+  "2i": "python",
+  "2j": "python",
+  "2k": "python",
+  "2l": "python",
+  "2m": "python",
+  "2n": "python",
+  "2o": "python",
+  "2p": "python",
+  "2q": "python",
+  "2r": "python",
+  "2s": "python",
+  "2t": "python",
+  "2u": "python",
+  "2v": "python",
+  "2w": "python",
+  "2x": "python",
+  "2y": "python",
+  "2z": "python",
+  "2aa": "python",
+  "2ab": "python",
+  "2ac": "python",
+  "2ad": "python",
+  "2ae": "python",
+  "2af": "python",
+  "2ag": "python",
+  "2ah": "python",
+  "2ai": "python",
+  "2aj": "python",
+  "2ak": "python",
+  "2al": "python",
+  "2am": "python",
+  "2an": "python",
+  "2ao": "python",
+  "2ap": "python",
+  "2aq": "python",
+  "2ar": "python",
+  "2as": "python",
+  "2at": "python",
+  "2au": "python",
+  "2av": "python",
+  "2aw": "python",
+  "2ax": "python",
+  "2ay": "python",
+  "2az": "python",
+  "2ba": "python",
+  "2bb": "python",
+  "2bc": "python",
+  "2bd": "python",
+  "2be": "python",
+  "2bf": "python",
+  "2bg": "python",
+  "2bh": "python",
+  "2bi": "python",
+  "2bj": "python",
+  "2bk": "python",
+  "2bl": "python",
+  "2bm": "python",
+  "2bn": "python",
+  "2bo": "python",
+  "2bp": "python",
+  "2bq": "python",
+  "2br": "python",
+  "2bs": "python",
+  "2bt": "python",
+  "2bu": "python",
+  "2bv": "python",
+  "3a": "python",
+  "3b": "python",
+  "4": "numeric",
+  "4b": "simulator",
+  "4c": "simulator",
+  "4d": "simulator",
+  "4e": "simulator",
+  "4f": "simulator",
+  "4g": "simulator",
+  "4h": "simulator",
+  "4i": "simulator",
+  "4j": "simulator",
+  "4k": "simulator",
+  "4l": "simulator",
+  "4n": "simulator",
+  "4o": "simulator",
+  "4p": "simulator",
+  "4q": "simulator",
+  "4r": "simulator",
+  "4s": "simulator",
+  "4t": "simulator",
+  "4u": "simulator",
+  "4v": "simulator",
+  "4w": "simulator",
+  "4x": "simulator",
+  "4y": "simulator",
+  "4z": "simulator",
+  "4aa": "simulator",
+  "4ab": "simulator",
+  "4aj": "simulator",
+  "4ak": "simulator",
+  "4al": "python",
+  "4am": "simulator",
+  "4an": "python",
+  "4ao": "numeric",
+  "4ap": "simulator",
+  "4aq": "python",
+  "4ar": "python",
+  "4as": "python",
+  "4at": "python",
+  "4au": "python",
+  "4av": "python",
+  "4aw": "python",
+  "4ax": "python",
+  "4ay": "python",
+  "4az": "python",
+  "4ba": "python",
+  "4bb": "python",
+  "4bc": "python",
+  "4bd": "python",
+  "4be": "python",
+  "4bf": "python",
+  "4bg": "numeric",
+  "4bh": "python",
+  "4bi": "python",
+  "4bj": "python",
+  "4bk": "python",
+  "4bl": "python",
+  "4bm": "python",
+  "4bn": "python",
+  "4bo": "python",
+  "4bp": "python",
+  "4bq": "python",
+  "4br": "python",
+  "4bs": "python",
+  "4bt": "python",
+  "4bu": "python",
+  "4bv": "python",
+  "4bw": "python",
+  "4bx": "python",
+  "4by": "python",
+  "4bz": "python",
+  "4ca": "python",
+  "4cb": "python",
+  "4cc": "python",
+  "4cd": "python",
+  "4ce": "python",
+  "4cf": "python",
+  "4cg": "python",
+  "4ch": "python",
+  "4ci": "python",
+  "4cj": "python",
+  "4ck": "python",
+  "4cl": "python",
+  "4cm": "python",
+  "4cn": "python",
+  "4co": "python",
+  "4cp": "numeric",
+  "4cq": "python",
+  "4cr": "simulator",
+  "4cs": "python",
+  "4ac": "python",
+  "4ad": "simulator",
+  "4ae": "python",
+  "4af": "python",
+  "4ag": "python",
+  "4ah": "python",
+  "4ai": "simulator",
+  "4m": "python"
+ },
+ "lines": {
+  "1": 0.382695,
+  "2": 0.262337,
+  "2b": 0.330625,
+  "2c": 0.264026,
+  "2d": 0.234883,
+  "2e": 0.218225,
+  "2f": 0.231548,
+  "2g": 0.25149,
+  "2h": 0.29389,
+  "2i": 0.213985,
+  "2j": 0.255585,
+  "2k": 0.363629,
+  "2l": 0.382316,
+  "2m": 0.215355,
+  "2n": 0.213274,
+  "2o": 0.207951,
+  "2p": 0.213467,
+  "2q": 0.212621,
+  "2r": 0.241102,
+  "2s": 0.21705,
+  "2t": 0.247756,
+  "2u": 0.226953,
+  "2v": 0.219356,
+  "2w": 0.210161,
+  "2x": 0.221547,
+  "2y": 0.225057,
+  "2z": 0.220289,
+  "2aa": 0.273279,
+  "2ab": 0.234629,
+  "2ac": 0.258113,
+  "2ad": 0.224423,
+  "2ae": 0.222398,
+  "2af": 0.225973,
+  "2ag": 0.253577,
+  "2ah": 0.255123,
+  "2ai": 0.245545,
+  "2aj": 0.235598,
+  "2ak": 0.276328,
+  "2al": 0.335548,
+  "2am": 0.343735,
+  "2an": 0.364805,
+  "2ao": 0.324809,
+  "2ap": 0.374524,
+  "2aq": 0.366348,
+  "2ar": 0.304335,
+  "2as": 0.279982,
+  "2at": 0.231763,
+  "2au": 0.235231,
+  "2av": 0.258457,
+  "2aw": 0.263274,
+  "2ax": 0.320376,
+  "2ay": 0.213883,
+  "2az": 0.22236,
+  "2ba": 0.220178,
+  "2bb": 0.218953,
+  "2bc": 0.215123,
+  "2bd": 0.227781,
+  "2be": 0.230798,
+  "2bf": 0.279576,
+  "2bg": 0.267881,
+  "2bh": 0.264617,
+  "2bi": 0.26772,
+  "2bj": 0.197255,
+  "2bk": 0.200456,
+  "2bl": 0.262317,
+  "2bm": 0.206848,
+  "2bn": 0.264303,
+  "2bo": 0.253747,
+  "2bp": 0.256441,
+  "2bq": 0.276335,
+  "2br": 0.261465,
+  "2bs": 0.252371,
+  "2bt": 0.230231,
+  "2bu": 0.241942,
+  "2bv": 0.00222,
+  "3a": 29.64111,
+  "3b": 8.1e-05,
+  "4": 0.197579,
+  "4b": 14.718231,
+  "4c": 26.960207,
+  "4d": 44.241437,
+  "4e": 15.130815,
+  "4f": 15.124082,
+  "4g": 17.335845,
+  "4h": 4.688701,
+  "4i": 42.743712,
+  "4j": 28.268203,
+  "4k": 7.67249,
+  "4l": 83.084799,
+  "4n": 38.332772,
+  "4o": 27.579982,
+  "4p": 1.040752,
+  "4q": 6.024899,
+  "4r": 10.079195,
+  "4s": 1.907862,
+  "4t": 1.170058,
+  "4u": 2.056358,
+  "4v": 1.65177,
+  "4w": 1.629536,
+  "4x": 5.969712,
+  "4y": 4.298426,
+  "4z": 14.991568,
+  "4aa": 14.086613,
+  "4ab": 3.186981,
+  "4aj": 2.301518,
+  "4ak": 1.324023,
+  "4al": 0.074523,
+  "4am": 8.444666,
+  "4an": 0.069094,
+  "4ao": 0.835232,
+  "4ap": 5.407951,
+  "4aq": 0.113762,
+  "4ar": 0.537409,
+  "4as": 0.079344,
+  "4at": 0.055255,
+  "4au": 1.394269,
+  "4av": 0.052309,
+  "4aw": 0.04977,
+  "4ax": 0.201471,
+  "4ay": 0.042743,
+  "4az": 0.065725,
+  "4ba": 0.274624,
+  "4bb": 0.068912,
+  "4bc": 0.073995,
+  "4bd": 0.014996,
+  "4be": 0.076884,
+  "4bf": 0.075066,
+  "4bg": 8.568266,
+  "4bh": 0.073165,
+  "4bi": 0.443794,
+  "4bj": 0.214225,
+  "4bk": 0.567377,
+  "4bl": 0.325555,
+  "4bm": 1.70171,
+  "4bn": 0.104188,
+  "4bo": 0.158017,
+  "4bp": 0.392363,
+  "4bq": 1.774464,
+  "4br": 0.183356,
+  "4bs": 9.332832,
+  "4bt": 0.026156,
+  "4bu": 0.039735,
+  "4bv": 0.317648,
+  "4bw": 4.385772,
+  "4bx": 0.251073,
+  "4by": 3.009767,
+  "4bz": 0.247913,
+  "4ca": 0.030837,
+  "4cb": 0.324555,
+  "4cc": 2.267664,
+  "4cd": 68.069177,
+  "4ce": 107.452926,
+  "4cf": 27.625759,
+  "4cg": 1.612291,
+  "4ch": 36.150286,
+  "4ci": 75.626955,
+  "4cj": 67.948651,
+  "4ck": 13.161452,
+  "4cl": 22.448567,
+  "4cm": 0.245966,
+  "4cn": 5.893989,
+  "4co": 3.231482,
+  "4cp": 3.342175,
+  "4cq": 10.857351,
+  "4cr": 3.07407,
+  "4cs": 0.091774,
+  "4ac": 0.065253,
+  "4ad": 54.067169,
+  "4ae": 0.046587,
+  "4af": 0.139279,
+  "4ag": 0.027234,
+  "4ah": 787.297703,
+  "4ai": 500.571478,
+  "4m": 0.133975
+ },
+ "scripts": {
+  "1": [],
+  "2": [],
+  "2b": [],
+  "2c": [],
+  "2d": [],
+  "2e": [],
+  "2f": [],
+  "2g": [],
+  "2h": [],
+  "2i": [],
+  "2j": [],
+  "2k": [],
+  "2l": [],
+  "2m": [],
+  "2n": [],
+  "2o": [],
+  "2p": [],
+  "2q": [],
+  "2r": [],
+  "2s": [],
+  "2t": [],
+  "2u": [],
+  "2v": [],
+  "2w": [],
+  "2x": [],
+  "2y": [],
+  "2z": [],
+  "2aa": [],
+  "2ab": [],
+  "2ac": [],
+  "2ad": [],
+  "2ae": [],
+  "2af": [],
+  "2ag": [],
+  "2ah": [],
+  "2ai": [],
+  "2aj": [],
+  "2ak": [],
+  "2al": [],
+  "2am": [],
+  "2an": [],
+  "2ao": [],
+  "2ap": [],
+  "2aq": [],
+  "2ar": [],
+  "2as": [],
+  "2at": [],
+  "2au": [],
+  "2av": [],
+  "2aw": [],
+  "2ax": [],
+  "2ay": [],
+  "2az": [],
+  "2ba": [],
+  "2bb": [],
+  "2bc": [],
+  "2bd": [],
+  "2be": [],
+  "2bf": [],
+  "2bg": [],
+  "2bh": [],
+  "2bi": [],
+  "2bj": [],
+  "2bk": [],
+  "2bl": [],
+  "2bm": [],
+  "2bn": [],
+  "2bo": [],
+  "2bp": [],
+  "2bq": [],
+  "2br": [],
+  "2bs": [],
+  "2bt": [],
+  "2bu": [],
+  "2bv": [],
+  "3a": [],
+  "3b": [],
+  "4": [
+   "run_calls.py"
+  ],
+  "4b": [
+   "run_calls_v1.py"
+  ],
+  "4c": [
+   "run_calls_v2.py"
+  ],
+  "4d": [
+   "run_calls_v3.py"
+  ],
+  "4e": [
+   "run_calls_v3c.py"
+  ],
+  "4f": [
+   "run_calls_v4.py"
+  ],
+  "4g": [
+   "run_calls_v4b.py"
+  ],
+  "4h": [
+   "run_calls_v5.py"
+  ],
+  "4i": [
+   "run_calls_v6.py"
+  ],
+  "4j": [
+   "run_calls_v6b.py"
+  ],
+  "4k": [
+   "run_calls_v7.py"
+  ],
+  "4l": [
+   "run_calls_v8.py"
+  ],
+  "4n": [
+   "run_calls_v9.py"
+  ],
+  "4o": [
+   "run_calls_v10.py"
+  ],
+  "4p": [
+   "run_calls_v11.py"
+  ],
+  "4q": [
+   "run_calls_v12.py"
+  ],
+  "4r": [
+   "run_calls_v13.py"
+  ],
+  "4s": [
+   "run_calls_v14.py"
+  ],
+  "4t": [
+   "run_calls_v15.py"
+  ],
+  "4u": [
+   "run_calls_v16.py"
+  ],
+  "4v": [
+   "run_calls_v17.py"
+  ],
+  "4w": [
+   "precision_probe.py"
+  ],
+  "4x": [
+   "run_calls_v18.py"
+  ],
+  "4y": [
+   "run_calls_v19.py"
+  ],
+  "4z": [
+   "run_calls_v20.py"
+  ],
+  "4aa": [
+   "run_calls_v21.py"
+  ],
+  "4ab": [
+   "kernel_probe.py",
+   "run_calls_v21b.py"
+  ],
+  "4aj": [
+   "run_calls_v30.py"
+  ],
+  "4ak": [
+   "run_calls_v31.py"
+  ],
+  "4al": [
+   "superseded.py"
+  ],
+  "4am": [
+   "run_calls_v33.py"
+  ],
+  "4an": [
+   "drift_screen.py"
+  ],
+  "4ao": [
+   "kernel_spreads.py",
+   "ladder_v0p35.py"
+  ],
+  "4ap": [
+   "kernel_probe.py",
+   "kernel_variants.py"
+  ],
+  "4aq": [
+   "ldx_sweep.py",
+   "variant_verdict.py"
+  ],
+  "4ar": [
+   "ldx_sweep.py",
+   "norms.py"
+  ],
+  "4as": [
+   "kappa_sweep.py",
+   "ldx_sweep.py"
+  ],
+  "4at": [
+   "jump_sim.py"
+  ],
+  "4au": [
+   "sign_modes.py"
+  ],
+  "4av": [
+   "mode_policy.py"
+  ],
+  "4aw": [
+   "blind_sweep.py"
+  ],
+  "4ax": [
+   "mutate_gate.py",
+   "toy.py"
+  ],
+  "4ay": [
+   "check_clean.py"
+  ],
+  "4az": [
+   "mutate_gate.py"
+  ],
+  "4ba": [
+   "check_clean.py"
+  ],
+  "4bb": [
+   "mutate_gate.py"
+  ],
+  "4bc": [
+   "mutate_gate.py"
+  ],
+  "4bd": [
+   "-c"
+  ],
+  "4be": [
+   "mutate_gate.py"
+  ],
+  "4bf": [
+   "mutate_gate.py"
+  ],
+  "4bg": [
+   "_probe51_path.py",
+   "_tmp51_machines.py",
+   "calls_order.py",
+   "drift_screen.py",
+   "equiv_check.py",
+   "machines.py"
+  ],
+  "4bh": [
+   "mutate_gate.py"
+  ],
+  "4bi": [
+   "check_clean.py"
+  ],
+  "4bj": [
+   "mutate_gate.py"
+  ],
+  "4bk": [
+   "check_clean.py"
+  ],
+  "4bl": [
+   "check_clean.py"
+  ],
+  "4bm": [
+   "calls_order.py"
+  ],
+  "4bn": [
+   "calls_order.py"
+  ],
+  "4bo": [
+   "mutate_gate.py"
+  ],
+  "4bp": [
+   "push_rules.py"
+  ],
+  "4bq": [
+   "blind_sweep.py",
+   "jump_sim.py",
+   "ldx_sweep.py",
+   "sign_modes.py"
+  ],
+  "4br": [
+   "mutate_gate.py"
+  ],
+  "4bs": [
+   "ci_net_v0p56.py",
+   "mutate_gate.py",
+   "score.py"
+  ],
+  "4bt": [
+   "machines_echo_v0p56.py"
+  ],
+  "4bu": [
+   "ci_expect_v0p57.py"
+  ],
+  "4bv": [
+   "ci_net_v0p57.py",
+   "mutate_gate.py"
+  ],
+  "4bw": [
+   "_cc_fixture_kb_4284.py",
+   "_cc_propagate_kb.py",
+   "check_clean.py",
+   "fixture_trips_v0p58.py",
+   "propagate_v0p58.py",
+   "targeted_v0p58.py"
+  ],
+  "4bx": [
+   "ci_net_v0p58.py",
+   "fixture_trips_v0p58.py",
+   "mutate_gate.py"
+  ],
+  "4by": [
+   "_cc_fixture59_kb_4385.py",
+   "_cc_reach_kb_4347.py",
+   "check_clean.py",
+   "fixture_trips_v0p59.py",
+   "reach_v0p59.py",
+   "targeted_v0p59.py"
+  ],
+  "4bz": [
+   "ci_net_v0p59.py",
+   "fixture_trips_v0p59.py",
+   "mutate_gate.py"
+  ],
+  "4ca": [
+   "verdict_names.py"
+  ],
+  "4cb": [
+   "ci_net_v0p60.py",
+   "fixture_trips_v0p60.py",
+   "mutate_gate.py",
+   "targeted_v0p60.py"
+  ],
+  "4cc": [
+   "_cc_conj_4493.py",
+   "check_clean.py",
+   "ci_net_v0p61.py",
+   "conjuncts_v0p61.py",
+   "fixture_trips_v0p61.py",
+   "mutate_gate.py",
+   "targeted_v0p61.py"
+  ],
+  "4cd": [
+   "_cc_conj_4565.py",
+   "_cc_conj_4678.py",
+   "check_clean.py",
+   "ci_net_v0p62.py",
+   "conjuncts_v0p62.py",
+   "fixture_trips_v0p62.py",
+   "mutate_gate.py",
+   "targeted_v0p62.py"
+  ],
+  "4ce": [
+   "_cc_conj_5852.py",
+   "_cc_conj_5965.py",
+   "check_clean.py",
+   "ci_net_v0p63.py",
+   "conjuncts_v0p63.py",
+   "fixture_trips_v0p63.py",
+   "mutate_gate.py",
+   "targeted_v0p63.py"
+  ],
+  "4cf": [
+   "_cc_conj_7853.py",
+   "_cc_conj_8126.py",
+   "check_clean.py",
+   "ci_net_v0p64.py",
+   "conjuncts_v0p64.py",
+   "fixture_trips_v0p64.py",
+   "mutate_gate.py",
+   "score.py",
+   "targeted_v0p64.py"
+  ],
+  "4cg": [
+   "class_proof_v0p65.py",
+   "score.py"
+  ],
+  "4ch": [
+   "_cc_conj_8566.py",
+   "_cc_conj_8840.py",
+   "check_clean.py",
+   "ci_net_v0p66.py",
+   "class_logic_v0p66.py",
+   "conjuncts_v0p66.py",
+   "dropped_read_v0p66.py",
+   "fixture_trips_v0p66.py",
+   "mutate_gate.py",
+   "score.py",
+   "targeted_v0p66.py"
+  ],
+  "4ci": [
+   "_cc_conj_9261.py",
+   "_cc_conj_9535.py",
+   "check_clean.py",
+   "ci_net_v0p67.py",
+   "class_logic_v0p67.py",
+   "conjuncts_v0p67.py",
+   "fixture_trips_v0p67.py",
+   "mutate_gate.py",
+   "score.py",
+   "targeted_v0p67.py",
+   "twins_v0p67.py",
+   "within_edge_v0p67.py"
+  ],
+  "4cj": [
+   "_cc_conj_11265.py",
+   "_cc_conj_11539.py",
+   "_cc_sk68.py",
+   "check_clean.py",
+   "ci_net_v0p68.py",
+   "class_logic_v0p68.py",
+   "conjuncts_v0p68.py",
+   "fixture_trips_v0p68.py",
+   "fullkey_v0p68.py",
+   "loose_v0p68.py",
+   "mutate_gate.py",
+   "score.py",
+   "sweep_skip_v0p68.py",
+   "targeted_v0p68.py"
+  ],
+  "4ck": [
+   "carry_v0p69.py",
+   "gate_order_v0p69.py",
+   "near_v0p69.py",
+   "normkey_v0p69.py",
+   "score.py"
+  ],
+  "4cl": [
+   "check_clean.py",
+   "order_drift_v0p70.py",
+   "score.py",
+   "workers_v0p70.py"
+  ],
+  "4cm": [
+   "-c",
+   "calib_v0p71.py"
+  ],
+  "4cn": [
+   "check_clean.py",
+   "ci_time_v0p71.py",
+   "closed_v0p71.py",
+   "isolate_v0p71.py"
+  ],
+  "4co": [
+   "-c",
+   "calib_v0p72.py"
+  ],
+  "4cp": [
+   "calib_v0p72.py"
+  ],
+  "4cq": [
+   "check_clean.py",
+   "ci_kind_v0p72.py",
+   "isolate_v0p72.py"
+  ],
+  "4cr": [
+   "calib_v0p73.py"
+  ],
+  "4cs": [
+   "pin_audit_v0p73.py"
+  ],
+  "4ac": [
+   "check_clean.py"
+  ],
+  "4ad": [
+   "-c",
+   "x"
+  ],
+  "4ae": [
+   "machines.py"
+  ],
+  "4af": [
+   "machines.py"
+  ],
+  "4ag": [
+   "rescore_table.py"
+  ],
+  "4ah": [
+   "ci_watch.py",
+   "margins.py"
+  ],
+  "4ai": [
+   "kernel_probe.py",
+   "known_bad_steps.py",
+   "precision_probe.py",
+   "run_calls.py",
+   "run_calls_v11.py",
+   "run_calls_v12.py",
+   "run_calls_v14.py",
+   "run_calls_v15.py",
+   "run_calls_v16.py",
+   "run_calls_v17.py",
+   "run_calls_v18.py",
+   "run_calls_v19.py",
+   "run_calls_v20.py",
+   "run_calls_v21.py",
+   "run_calls_v21b.py",
+   "run_calls_v3.py",
+   "run_calls_v30.py",
+   "run_calls_v31.py",
+   "run_calls_v4.py",
+   "run_calls_v5.py",
+   "run_calls_v7.py"
+  ],
+  "4m": []
+ }
+}

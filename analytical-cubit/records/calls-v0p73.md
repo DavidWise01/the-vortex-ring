@@ -20,3 +20,6 @@
 | L241 | `KMono.looser`: for 0 < q and k·q′ ≤ k′·q, `rule e f k q R D = true → rule e f k′ q′ R D = true`; no axioms |
 | L242 | control: a quarter too loose (k = 5, q = 4) is caught at ε = 1/5, rel = 1/2, through the theorem from the tenth (11·4 ≤ 5·10) |
 | L243 | KnownBad74: "a quarter too loose slips there" and "q = 0 is fine", both rejected by decide |
+
+# GATE · appended
+GATE: PASS · 1179 lines · 1524 s, through scripts/ts_tee.py · verdicts 573 → 580 (added 7, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 580 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS (one new cut name, listed) · the hooked gate before it was cut at gate line 4ai by an environment restart; 4ai and 4m were rerun alone with the hook, and their lines and processes joined to the cut log (the cut run's own 4ai processes dropped), so records/gate-kinds-v0p73.json's 4ai and 4m come from a second sitting · records/gate-times-v0p73.json, for the harvest, comes from this gate alone

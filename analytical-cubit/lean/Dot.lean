@@ -2295,3 +2295,31 @@ theorem catch_three_quarters : Near.rule 1 5 11 10 3 4 = true :=
   larger_rel 1 5 11 10 1 2 3 4 (by decide) (by decide) catch_half
 
 end RelMono
+
+/-! v0+73 · KMono: a looser check is never harder to catch. In closed form the rule is P·q·D ≤ k·S with P = f + e, S = f·D + e·R.
+Given 0 < q and k·q′ ≤ k′·q (K′ ≥ K): q·(P·q′·D) = q′·(P·q·D) ≤ q′·(k·S) = (k·q′)·S ≤ (k′·q)·S = q·(k′·S), and q cancels.
+0 < q is needed (KnownBad74). -/
+namespace KMono
+
+theorem core (P q q' D k k' S : Nat) (hq : 0 < q) (hk : k * q' ≤ k' * q)
+    (h : P * q * D ≤ k * S) : P * q' * D ≤ k' * S := by
+  have a1 : q * (P * q' * D) = q' * (P * q * D) := by
+    rw [Mono.massoc P q' D, Mono.massoc P q D, ← Mono.massoc q P (q' * D), ← Mono.massoc q' P (q * D), Nat.mul_comm q P, Nat.mul_comm q' P,
+        Mono.massoc P q (q' * D), Mono.massoc P q' (q * D), ← Mono.massoc q q' D, ← Mono.massoc q' q D, Nat.mul_comm q q']
+  have a2 : q' * (k * S) = k * q' * S := by rw [← Mono.massoc q' k S, Nat.mul_comm q' k]
+  have a3 : k' * q * S = q * (k' * S) := by rw [Nat.mul_comm k' q, Mono.massoc q k' S]
+  have h1 : q' * (P * q * D) ≤ q' * (k * S) := Nat.mul_le_mul_left q' h
+  have h2 : k * q' * S ≤ k' * q * S := Nat.mul_le_mul_right S hk
+  have h3 : q * (P * q' * D) ≤ q * (k' * S) := by
+    rw [a1, ← a3]; exact Nat.le_trans (a2 ▸ h1) h2
+  exact Nat.le_of_mul_le_mul_left h3 hq
+theorem looser (e f k q R D k' q' : Nat) (hq : 0 < q) (hk : k * q' ≤ k' * q)
+    (h : Near.rule e f k q R D = true) : Near.rule e f k' q' R D = true := by
+  rw [Closed.closed] at h ⊢
+  exact decide_eq_true (core (f + e) q q' D k k' (f * D + e * R) hq hk (of_decide_eq_true h))
+
+/-- control: a tenth too loose is caught at ε = 1/5, rel = 1/2, so a quarter too loose is too (11·4 ≤ 5·10), through the theorem -/
+theorem quarter_caught : Near.rule 1 5 5 4 1 2 = true :=
+  looser 1 5 11 10 1 2 5 4 (by decide) (by decide) RelMono.catch_half
+
+end KMono
