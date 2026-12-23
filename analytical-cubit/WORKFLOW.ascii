@@ -1214,3 +1214,23 @@ SCOREBOARD v0+76: caught by a control 1 (the spinner self-test, which makes 4ai'
            retracted 0 · broken calls 2 (H2, H4) · not drawn 1 (H3's CI part) · CI failures 0
 The board cannot see: what in 4d's surroundings makes the same trapezoid call twice as slow on these runners as alone. The
            profile names the function; nothing here measures memory, allocation or page faults around it yet.
+
+v0+77 (2026-12-23) · page faults around the long list · 4d forecast in context · rel = 1 is the hinge
+T665 calls     ~~> 7 CPU models listed first · calls-v0p77.md committed alone (2691ab9), pushed alone [skip ci] · 21:58:23Z
+           ~~> witness harvested straight after, its three lines repinned, before any run
+T666 faults    ~~> np.trapezoid wrapped with getrusage, no profiler: inside 4d and alone, here 0.00 faults per call         H1, H2
+           ~~> known-bad: a fresh 16 MB mmap per call counted 4,098 here, 4,114 on both jobs                           H3 control
+           ~~> runners: 748.86 faults per call inside 4d on AMD and Intel alike, 0.00 alone; 54% to 71% kernel time      H4, H5
+T667 forecast  ~~> 4d's long list from the profile's in-context ratio: four stored jobs within 9%, this run −8.5% / +3.4%    H6, C1
+           ~~> the bare 4cx misses by 63% to 76%, but on B only 19.6 s over the 20 s floor                              H7 broke
+           ~~> the known-bad now tests the miss, not "stands out" (141)
+T668 lean      ~~> Hinge.le, up, the controls (no axioms) · KB78 2/2                                                    L253–L255
+T669 gate      ~~> PASS 1260 lines (1439 s) · verdicts 599 → 604 · an environment restart mid-gate; the gate ran on
+T670 CI        ~~> run 51453433653 on 624fc62: both passed first time (A EPYC 7763 · B Xeon 6975P-C) · −2.8%, −4.8%     C2
+T671 graveyard ~~> 141: a known-bad's test must be its property, not a noise floor
+T672 rest      ~~> 4db repinned, run alone · harvests: unrun PASS, witness live 226, machines 121 of 121
+SCOREBOARD v0+77: caught by a control 2 (the planted 16 MB, which makes the zeros measured; 4db's known-bad, which failed on
+           its own noise floor) · caught by me 1 (tombstone 141's first numbers, written from memory, replaced from the script's
+           output) · retracted 0 · broken calls 1 (H7) · not drawn 0 · CI failures 0
+The board cannot see: which piece of the runner's software hands 4d's temporaries fresh pages every call. The count says
+           where the time goes; it doesn't name glibc, the Python build or numpy.

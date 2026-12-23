@@ -1,0 +1,75 @@
+{
+ "run": "51453433653",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "parts": {
+    "inside 4d": {
+     "n": 36029,
+     "wall_ms": 1.708,
+     "user_ms": 0.497,
+     "system_ms": 1.213,
+     "minor_per": 748.86,
+     "major": 0,
+     "script_wall": 84.63,
+     "script_user": 38.53,
+     "script_system": 46.07,
+     "script_minor": 26987292,
+     "rc": 0
+    },
+    "bare loop": {
+     "n": 4800,
+     "wall_ms": 0.321,
+     "user_ms": 0.32,
+     "system_ms": 0.003,
+     "minor_per": 0.25,
+     "major": 0,
+     "minor_after_first": 0.0
+    },
+    "planted": {
+     "n": 64,
+     "wall_ms": 14.435,
+     "user_ms": 1.297,
+     "system_ms": 13.14,
+     "minor_per": 4114.45,
+     "major": 0
+    }
+   }
+  },
+  "gate (B)": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "parts": {
+    "inside 4d": {
+     "n": 36029,
+     "wall_ms": 1.101,
+     "user_ms": 0.51,
+     "system_ms": 0.593,
+     "minor_per": 748.86,
+     "major": 0,
+     "script_wall": 50.6,
+     "script_user": 28.25,
+     "script_system": 22.34,
+     "script_minor": 26987991,
+     "rc": 0
+    },
+    "bare loop": {
+     "n": 4800,
+     "wall_ms": 0.591,
+     "user_ms": 0.59,
+     "system_ms": 0.003,
+     "minor_per": 0.25,
+     "major": 0,
+     "minor_after_first": 0.0
+    },
+    "planted": {
+     "n": 64,
+     "wall_ms": 5.605,
+     "user_ms": 1.027,
+     "system_ms": 4.579,
+     "minor_per": 4114.44,
+     "major": 0
+    }
+   }
+  }
+ }
+}

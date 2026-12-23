@@ -28,3 +28,24 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (225 pushes read, v0p77 held) and 4bg/4bm/4bn repinned and run alone, before any run · three local runs of the fault counter · GATE: PASS · 1260 lines · 1439 s, through scripts/ts_tee.py · verdicts 599 → 604 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 604 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · an environment restart came while the gate ran; the gate kept running and finished
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 2691ab9 and pushed alone; GitHub's log: 2026-12-23T21:58:23Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | 4d's copy under the wrapper: exit 0, 36,029 calls counted, whole wall 34.9 to 36.8 s here (plain mean 34.7 s) |
+| H2 | **held** | here, inside 4d 0.613 to 0.640 ms per call; bare 0.499 to 0.626 ms |
+| H3 | **held** | planted: 4,098 minor faults per call here, 4,114 on both jobs; unplanted bare loop 0.00 per call after its first, everywhere |
+| H4 | **held** | run 51453433653 (A: EPYC 7763, in-context ratio 3.90; B: Xeon 6975P-C, 2.30): inside 4d **748.86 minor faults per call on both jobs**, bare loop 0.00. Here, inside 4d: 0.00 |
+| H5 | **held** | trapezoid's system CPU inside 4d: 1.213 of 1.708 ms per call on A (71%), 0.593 of 1.101 ms on B (54%); here 0.003 to 0.004 of 0.61 to 0.64 ms |
+| H6 | **held** | the four stored jobs: −4.5%, −0.3%, +4.8%, +8.7%; 4d stands out on none |
+| H7 | **broke** | with 4cx's bare scale 4d stands out on both v0+76 jobs and on this run's A, but not on B: the bare forecast was 30.8 s against 50.4, a miss of 63.5%, yet only 19.6 s over, under the 20 s floor. The gate's known-bad now tests the miss (more than 25%), not "stands out", changed after this result (tombstone 141) |
+| C1 | **held** | this run: 4d −8.5% (A), +3.4% (B), standing out on neither; on A, 4l stood out instead |
+| C2 | **held** | gate totals −2.8% (A), −4.8% (B) |
+| L253 | **held** | `Hinge.le`, `Hinge.up`: no axioms |
+| L254 | **held** | `caught_one`, `missed_one`, `missed_fifth` through RelOne; `caught_fifth` through the hinge; no axioms |
+| L255 | **held** | KnownBad78: errors 2, by-decide 2 (gate line 2bz) |
+
+**What the faults say.** On the runners, every one of trapezoid's 36,029 calls inside 4d gets about 749 fresh pages (about 3 MB: its temporary arrays), and 54% to 71% of the call is spent in the kernel handing them out. The same call in the bare loop on the same runners gets 0, and so does every call here, inside 4d or alone. The count is identical on an AMD and an Intel CPU (748.86 per call), so it is not the CPU: something in the runner's software (glibc's allocator, the Python build, numpy) gives 4d's temporaries fresh memory every call, and doesn't do so here or in a tight loop. On the 7763 the bare call ran 0.321 ms, about twice as fast as here; inside 4d, 1.708 ms.
+
+# v0+77b · CI
+Run 51453433653 on 624fc62: both jobs passed, first time (gate A on AMD EPYC 7763, gate B on Intel Xeon 6975P-C) · the harvests: records/faults-ci-v0p77.json and records/ci-ctx-v0p77.json · tests/ci_ctx_v0p77.py's known-bad changed to the forecast's miss (tombstone 141), gate line 4db repinned and run alone; 4bg/4bm/4bn repinned for the witness · harvests: unrun PASS, witness v0p77 held (live 226 pushes), CI watch PASS, machines 121 of 121, 0 disagreements · the ocho, the index row and WORKFLOW T665–T672 ride in this commit

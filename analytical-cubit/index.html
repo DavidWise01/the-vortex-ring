@@ -3892,4 +3892,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+76</h2>
 <p>Adding up a long list on its own is quick on the test computers. The same adding, in the middle of the big program, is nearly twice as slow there. So it isn't the adding; it's what happens around it.</p>
 <p>And nobody else was using the computer while our other slow check ran: we counted, and it was about one percent.</p></section>
+<!-- ===================== v0+77 · 2026-12-23 · appended (v0 to v0+76 above untouched) ===================== -->
+<header><h1>v0+77 · <b>page faults around the long list</b>: <code>np.trapezoid</code> wrapped with getrusage, no profiler; on the runners every call inside 4d gets 748.86 fresh pages (about 3 MB) and spends 54% to 71% of its time in the kernel, on AMD and Intel alike; alone, and everywhere here, 0.00 · <b>4d forecast from the call in context</b>: within 9% on six jobs; the bare yardstick misses by 63% to 76% (tombstone 141) · rel = 1 is the hinge, proved</h1>
+<div class="sub">full ocho: <a href="v0p77-ocho.html" style="color:inherit">v0p77-ocho.html</a> · tests/faults_v0p77.py · tests/ci_ctx_v0p77.py · Lean Hinge · gate lines 4da, 4db, 2bz · tombstone 141</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+77</h2>
+<p>The computer gives a program memory in pages, like sheets of paper; a brand-new sheet is slow to get. On the test computers our slow job gets 749 new sheets every time it adds up its list. On ours, none.</p>
+<p>We know the counter works: we asked for 4,096 new sheets on purpose, and it counted them all.</p></section>
 </body></html>
