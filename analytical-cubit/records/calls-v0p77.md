@@ -25,3 +25,6 @@
 | L253 | `Hinge.le`: for 0 < f, R ≤ D, e′·f ≤ e·f′: `rule e f k q R D = true → rule e′ f′ k q R D = true`; no axioms |
 | L254 | control at R = D = 3: K = 5/4 caught at ε = 1 and ε = 1/5, K = 4/5 missed at both, through RelOne; and caught at ε = 1/5 from ε = 1 through the hinge |
 | L255 | KnownBad78: "the hinge works with f = 0" (`rule 0 0 7 9 2 4 = true → rule 4 0 7 9 2 4 = true`) and "R ≤ D can be dropped" (`rule 1 1 3 4 2 1 = true → rule 0 1 3 4 2 1 = true`), both rejected by decide |
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (225 pushes read, v0p77 held) and 4bg/4bm/4bn repinned and run alone, before any run · three local runs of the fault counter · GATE: PASS · 1260 lines · 1439 s, through scripts/ts_tee.py · verdicts 599 → 604 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 604 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · an environment restart came while the gate ran; the gate kept running and finished

@@ -2409,3 +2409,39 @@ theorem caught : Near.rule 1 5 5 4 3 3 = true := (eq_f 1 5 5 4 3 (by decide) (by
 theorem missed : Near.rule 1 5 4 5 3 3 = false := (eq_f 1 5 4 5 3 (by decide) (by decide)).trans (by decide)
 
 end RelOne
+
+/-! v0+77 · Hinge: rel = 1 is the hinge. For 0 < f and R ≤ D (equality allowed), a smaller ε never catches less.
+R < D is Mono. R = D: with R = 0 every side is 0 and the rule is true; with 0 < R, RelOne turns the caught rule into q ≤ k,
+and q ≤ k makes the rule true at any ε (`up`, which needs no positivity). Nothing is needed of f′. -/
+namespace Hinge
+
+theorem up (e f k q R : Nat) (hqk : q ≤ k) : Near.rule e f k q R R = true := by
+  unfold Near.rule
+  have hl : (f + e) * q * R = (f + e) * (q * R) := Mono.massoc (f + e) q R
+  have hr : f * k * R + e * k * R = (f + e) * (k * R) := by rw [Mono.massoc f k R, Mono.massoc e k R, Mono.rdist]
+  rw [hl, hr]
+  exact decide_eq_true (Nat.mul_le_mul_left (f + e) (Nat.mul_le_mul_right R hqk))
+
+theorem le (e f e' f' k q R D : Nat) (hf : 0 < f) (hRD : R ≤ D) (he : e' * f ≤ e * f')
+    (h : Near.rule e f k q R D = true) : Near.rule e' f' k q R D = true := by
+  cases Nat.lt_or_eq_of_le hRD with
+  | inl hlt => exact Mono.smaller_catches e f e' f' k q R D hf hlt he h
+  | inr heq =>
+    subst heq
+    cases Nat.eq_zero_or_pos R with
+    | inl h0 =>
+      subst h0
+      unfold Near.rule
+      rw [Nat.mul_zero]
+      exact decide_eq_true (Nat.zero_le _)
+    | inr hpos =>
+      rw [RelOne.eq e f k q R (Nat.lt_of_lt_of_le hf (Nat.le_add_right f e)) hpos] at h
+      exact up e' f' k q R (of_decide_eq_true h)
+
+/-- controls at R = D = 3: K = 5/4 caught at ε = 1 and ε = 1/5, K = 4/5 missed at both (RelOne); and the hinge from ε = 1 to ε = 1/5 -/
+theorem caught_one : Near.rule 1 1 5 4 3 3 = true := (RelOne.eq_f 1 1 5 4 3 (by decide) (by decide)).trans (by decide)
+theorem missed_one : Near.rule 1 1 4 5 3 3 = false := (RelOne.eq_f 1 1 4 5 3 (by decide) (by decide)).trans (by decide)
+theorem missed_fifth : Near.rule 1 5 4 5 3 3 = false := (RelOne.eq_f 1 5 4 5 3 (by decide) (by decide)).trans (by decide)
+theorem caught_fifth : Near.rule 1 5 5 4 3 3 = true := le 1 1 1 5 5 4 3 3 (by decide) (by decide) (by decide) caught_one
+
+end Hinge

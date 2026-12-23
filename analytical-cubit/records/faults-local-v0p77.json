@@ -1,0 +1,101 @@
+{
+ "about": "v0+77: the fault counter here, each run three fresh processes",
+ "runs": [
+  {
+   "inside 4d": {
+    "n": 36029,
+    "wall_ms": 0.627,
+    "user_ms": 0.626,
+    "system_ms": 0.004,
+    "minor_per": 0.0,
+    "major": 0,
+    "script_wall": 35.74,
+    "script_user": 35.52,
+    "script_system": 0.2,
+    "script_minor": 958,
+    "rc": 0
+   },
+   "bare loop": {
+    "n": 4800,
+    "wall_ms": 0.606,
+    "user_ms": 0.607,
+    "system_ms": 0.002,
+    "minor_per": 0.03,
+    "major": 0,
+    "minor_after_first": 0.0
+   },
+   "planted": {
+    "n": 64,
+    "wall_ms": 5.407,
+    "user_ms": 1.136,
+    "system_ms": 4.266,
+    "minor_per": 4097.89,
+    "major": 0
+   }
+  },
+  {
+   "inside 4d": {
+    "n": 36029,
+    "wall_ms": 0.613,
+    "user_ms": 0.613,
+    "system_ms": 0.003,
+    "minor_per": 0.0,
+    "major": 0,
+    "script_wall": 34.86,
+    "script_user": 34.69,
+    "script_system": 0.14,
+    "script_minor": 942,
+    "rc": 0
+   },
+   "bare loop": {
+    "n": 4800,
+    "wall_ms": 0.499,
+    "user_ms": 0.501,
+    "system_ms": 0.0,
+    "minor_per": 0.03,
+    "major": 0,
+    "minor_after_first": 0.0
+   },
+   "planted": {
+    "n": 64,
+    "wall_ms": 4.979,
+    "user_ms": 0.938,
+    "system_ms": 4.032,
+    "minor_per": 4097.88,
+    "major": 0
+   }
+  },
+  {
+   "inside 4d": {
+    "n": 36029,
+    "wall_ms": 0.64,
+    "user_ms": 0.639,
+    "system_ms": 0.004,
+    "minor_per": 0.0,
+    "major": 0,
+    "script_wall": 36.81,
+    "script_user": 36.57,
+    "script_system": 0.18,
+    "script_minor": 913,
+    "rc": 0
+   },
+   "bare loop": {
+    "n": 4800,
+    "wall_ms": 0.626,
+    "user_ms": 0.625,
+    "system_ms": 0.003,
+    "minor_per": 0.02,
+    "major": 0,
+    "minor_after_first": 0.0
+   },
+   "planted": {
+    "n": 64,
+    "wall_ms": 6.002,
+    "user_ms": 0.894,
+    "system_ms": 5.102,
+    "minor_per": 4097.88,
+    "major": 0
+   }
+  }
+ ]
+}

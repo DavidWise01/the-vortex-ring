@@ -269,10 +269,12 @@ SV CALLS ORDER v0p73 :: held
 SV CALLS ORDER v0p74 :: held
 SV CALLS ORDER v0p75 :: held
 SV CALLS ORDER v0p76 :: held
+SV CALLS ORDER v0p77 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
 SV CI BASE KNOWN-BAD v0+75 :: PASS
+SV CI CTX KNOWN-BAD v0+77 :: PASS
 SV CI EXPECT COVER :: PASS caught
 SV CI KIND SELF-TEST (synthetic CI :: PASS broke
 SV CI KIND3 SELF-TEST (synthetic CI :: PASS
@@ -326,6 +328,7 @@ SV EXIT PATH last sys.exit :: SILENT CAUGHT
 SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
+SV FAULTS SELF-TEST v0+77 (a fresh 16 MB mmap written page by page before each of 64 bare calls; the bare loop unplanted; 4d's copy under the wrapper) :: PASS
 SV FIXED HISTORY :: PASS caught
 SV FIXED HISTORY v0p56 → v0p57 :: caught
 SV FIXED HISTORY v0p57 → v0p58 :: caught
@@ -422,6 +425,7 @@ SV MARKER 071144e :: held
 SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
+SV MARKER 2691ab9 :: held
 SV MARKER 3e8d279 :: held
 SV MARKER 4a75dac :: held
 SV MARKER 52bd209 :: held
@@ -545,6 +549,7 @@ SV WITNESS v0p73 :: held
 SV WITNESS v0p74 :: held
 SV WITNESS v0p75 :: held
 SV WITNESS v0p76 :: held
+SV WITNESS v0p77 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
