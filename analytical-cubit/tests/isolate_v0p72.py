@@ -42,4 +42,4 @@ if __name__ == "__main__":
               f"without the wait (v0+71's way), named {'all 20' if old == 20 else 'fewer than 20'}"); sys.exit(0 if ok else 1)
     res = [(I.lab(l), run_one(l)) for l in lines]; bad = [(n, r) for n, r in res if r["outside"] or r["fail"]]
     print(f"ISOLATE v0+72: {'PASS' if not bad else 'FAIL'} · the six gate lines, each after the stamp's tick has passed, alone in its own copy, TMPDIR and HOME · paths written outside them: "
-          + " · ".join(f"{n} {len(r['outside'])}" for n, r in res)); sys.exit(0 if not bad else 1)
+          + " · ".join(f"{n} {len(r['outside'])}" for n, r in res) + (" · named: " + "; ".join(f"{n}: {', '.join(r['outside'][:4])}" for n, r in bad if r["outside"]) if bad else "")); sys.exit(0 if not bad else 1)   # v0+72, after CI: the paths, when any (4bi wrote one on an EPYC 9V45 runner, unnamed)
