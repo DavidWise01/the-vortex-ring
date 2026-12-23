@@ -1,0 +1,29 @@
+{
+ "run": "51429778215",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "selftest": "OTHERLOAD SELF-TEST numbers (not pinned): beside: line 3.03 s, own 3.00 s, other 3.05 s, steal 0.00 s \u00b7 alone: line 3.01 s, own 3.00 s, other 0.03 s, steal 0.00 s",
+   "4ai": {
+    "line": 466.41,
+    "busy": 931.11,
+    "own": 921.54,
+    "other": 9.57,
+    "steal": 0.0,
+    "cores": 4
+   }
+  },
+  "gate (B)": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "selftest": "OTHERLOAD SELF-TEST numbers (not pinned): beside: line 3.01 s, own 3.00 s, other 3.04 s, steal 0.00 s \u00b7 alone: line 3.01 s, own 3.00 s, other 0.02 s, steal 0.00 s",
+   "4ai": {
+    "line": 418.32,
+    "busy": 833.31,
+    "own": 827.65,
+    "other": 5.66,
+    "steal": 0.0,
+    "cores": 4
+   }
+  }
+ }
+}

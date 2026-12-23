@@ -3886,4 +3886,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+75</h2>
 <p>We timed every little job inside the slow check. Almost all the extra time is adding up one very long list, again and again; the test computers are slower at that.</p>
 <p>My old guess, "some numbers are too tiny", was wrong: we counted, and found none, even though the counter found all 1000 we hid on purpose.</p></section>
+<!-- ===================== v0+76 · 2026-12-23 · appended (v0 to v0+75 above untouched) ===================== -->
+<header><h1>v0+76 · <b>a fourth yardstick for long lists</b>, gate line 4cx: <code>np.trapezoid</code> over 200,001 points, alone; 4d forecast in two parts; on two Intel Xeon runners the bare call ran 0.93× and 0.89× while the same call inside 4d ran 2.68× and 2.36×, and the forecast missed by +74% and +73%: the cost is in 4d's context, not the arithmetic (tombstone 140) · <b>what else used the CPU</b> around 4ai, from /proc/stat: 0.6% here, 1.0% and 0.7% on the runners; a planted busy loop counted within 1.4% · at rel = 1, ε doesn't matter, proved</h1>
+<div class="sub">full ocho: <a href="v0p76-ocho.html" style="color:inherit">v0p76-ocho.html</a> · tests/calib_v0p76.py · tests/ci_two_v0p76.py · tests/otherload_v0p76.py · Lean RelOne · gate lines 4cx, 4cy, 4cz, 2by · tombstone 140</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+76</h2>
+<p>Adding up a long list on its own is quick on the test computers. The same adding, in the middle of the big program, is nearly twice as slow there. So it isn't the adding; it's what happens around it.</p>
+<p>And nobody else was using the computer while our other slow check ran: we counted, and it was about one percent.</p></section>
 </body></html>

@@ -28,3 +28,24 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (222 pushes read, v0p76 held) and 4bg/4bm/4bn repinned and run alone, before any run · four local runs of 4ai first (three plain, one with a busy loop beside it), the sandbox otherwise idle · GATE: PASS · 1242 lines · 1575 s, through scripts/ts_tee.py · verdicts 594 → 599 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 599 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree · 4cx ran 3.31 s in the gate (records/gate-times-v0p76.json, written after it); gate line 4cy, which had read no 4cx base during the gate, repinned and run alone
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 3e8d279 and pushed alone; GitHub's log: 2026-12-23T19:07:32Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | 4cx: 3.0 s alone, 3.31 s in the gate; closed-form check True here and on both jobs |
+| H2 | **broke** | run 51429778215, two Intel Xeons (A 6973P-C, B 6975P-C): the long-list scale was 0.93 and 0.89, so the two-part forecast for 4d was 33.3 s and 31.0 s; 4d measured 57.9 and 53.7 s (+74%, +73%). 4d stands out on both (tombstone 140) |
+| H3 | **held**; the CI part **not drawn** | with s = 0, 4d stands out on v0+75's job A (stand-in scale 3.36). No job this turn had a long-list scale at least 2× its simulator scale |
+| H4 | **broke** | long-list scale / simulator scale: 0.95 on A, 1.00 on B |
+| H5 | **held**, for an empty reason | lines 499, 497, 443, 438 s; other load 6.2, 5.8, 5.5, 5.3 s. The order matches, but other load runs at 0.012 s per second in every run: it tracks the run's length, not its cause. The slow runs are slow in their own CPU (971 and 980 s against 872 and 864 s) |
+| H6 | **held** | the planted loop: other load 475.1 s against its own 468.6 s (1.4% apart); that run took 716 s |
+| H7 | **held** | 3.03 s of other load here (gate), 3.05 s on A, 3.04 s on B; alone 0.02 to 0.03 s |
+| C1 | **held** | other load during 4ai: 9.6 s (1.0% of its own CPU) on A, 5.7 s (0.7%) on B; steal 0.0 s on both |
+| C2 | **held** | gate totals −0.2% (A), −1.4% (B), 4d's miss included |
+| L250 | **held** | `RelOne.eq`, `RelOne.eq_f`: no axioms |
+| L251 | **held** | `RelOne.caught`, `RelOne.missed` through the theorem: no axioms |
+| L252 | **held** | KnownBad77: errors 2, by-decide 2 (gate line 2by) |
+
+**What the Intel jobs showed.** The profile ran in the same jobs (gate line 4cv). Inside 4d, `np.trapezoid` took 2.68× (A) and 2.36× (B) its time here; every stepper function took 0.82× to 1.12×. Per call: 1.09 ms and 0.96 ms inside 4d on A and B, against 0.58 and 0.56 ms for the same call alone in 4cx; here, 0.41 ms inside 4d against 0.62 ms alone. Same function, same arrays, same sizes: the cost depends on what runs around the call. On v0+75's AMD jobs the profile's own in-context ratio did forecast 4d within 5%; an isolated yardstick does not. Profiled system time was 37.6 s (A) and 32.2 s (B) against 10.8 s here, close to the size of trapezoid's extra (24.6 s and 19.9 s), so page faults from its temporary arrays are my next suspect (AMBER: the profiler's own clock calls are system time too). **[nobody asked]** 4ai stood out on both Intel jobs too, with other load at 1.0% and 0.7%: its offset is not other load on the runners either.
+
+# v0+76b · CI
+Run 51429778215 on 8243841: both jobs passed, first time (gate A on Intel Xeon 6973P-C, gate B on Intel Xeon 6975P-C) · the harvests: records/ci-two-v0p76.json, records/otherload-ci-v0p76.json, and records/profile4d-ci-v0p76.json (this run's 4cv profiles, kept apart from v0+75's record, which 4cy reads) · gate line 4cy repinned for the run, 4bg/4bm/4bn for the witness, each run alone · harvests: unrun PASS, witness v0p76 held (live 223 pushes), CI watch PASS, machines 119 of 119, 0 disagreements · the ocho, the index row and WORKFLOW T657–T664 ride in this commit

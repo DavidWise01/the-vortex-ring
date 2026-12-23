@@ -1194,3 +1194,23 @@ SCOREBOARD v0+75: caught by a control 1 (the planted 1e-310 and underflow, which
            · retracted 0 · broken calls 3 (H2, H5, H6) · not drawn 0 · CI failures 0
 The board cannot see: why trapezoid over 200001 points costs about three times more on the runners than here. It is large-array
            work; whether that is memory bandwidth, cache size or something else, nothing on this board measures.
+
+v0+76 (2026-12-23) · a fourth yardstick for long lists · what else used the CPU · at rel = 1, ε doesn't matter
+T657 calls     ~~> 7 CPU models listed first · calls-v0p76.md committed alone (3e8d279), pushed alone [skip ci] · 19:07:32Z
+           ~~> witness harvested straight after, its three lines repinned, before any run
+T658 4cx       ~~> np.trapezoid over 200,001 points, 4800 times, 3.0 s here; closed form checked everywhere                    H1
+T659 two parts ~~> v0+75's AMD jobs, with the profile's in-context ratio: 4d within 4.5% and 0.3%; s = 0 stands out     H3
+           ~~> this run, two Intel Xeons: 4cx 0.93x / 0.89x, 4d 1.67x / 1.55x, the forecast off +74% / +73%             H2, H4 broke
+           ~~> the profile, same jobs: trapezoid 2.68x / 2.36x inside 4d; alone it is faster than here (140)
+T660 other     ~~> /proc/stat around 4ai: other load 5.3 to 6.2 s of 438 to 499 s here, 0.012 s per second every run   H5 (empty)
+           ~~> known-bad: a busy loop beside 4ai counted as 475.1 s against its own 468.6 s; the run took 716 s       H6 control
+           ~~> CI: 1.0% and 0.7% other load, steal 0; 4ai still stands out on both                                 C1
+T661 lean      ~~> RelOne.eq, eq_f, caught, missed (no axioms) · KB77 2/2                                              L250–L252
+T662 gate      ~~> four local 4ai runs first · PASS 1242 lines (1575 s) · verdicts 594 → 599 · 4cy repinned after, run alone
+T663 CI        ~~> run 51429778215 on 8243841: both passed first time (A Xeon 6973P-C · B Xeon 6975P-C) · −0.2%, −1.4%   C2
+T664 rest      ~~> 4cy repinned for the run · harvests: unrun PASS, witness live 223, machines 119 of 119
+SCOREBOARD v0+76: caught by a control 1 (the spinner self-test, which makes 4ai's small other load a measurement) · caught by
+           me 2 (the spinner's CPU lost to an early reap, fixed before any run; H5 held for a reason that says nothing) ·
+           retracted 0 · broken calls 2 (H2, H4) · not drawn 1 (H3's CI part) · CI failures 0
+The board cannot see: what in 4d's surroundings makes the same trapezoid call twice as slow on these runners as alone. The
+           profile names the function; nothing here measures memory, allocation or page faults around it yet.
