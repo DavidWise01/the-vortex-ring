@@ -1105,3 +1105,24 @@ The board cannot see: a numeric line's real speed on a runner. One Python worklo
            1.2x to 2x their scaled time, and the 20 s rule only holds for lines short enough that the gap stays under it.
 T622 CI        ~~> run 51190611973 on 5c107db: both jobs passed (A Xeon 8573C 25 min · B Xeon 6973P-C 21 min) · harvest recorded
            ~~> harvests: unrun PASS, witness v0p71 held (live 206), machines 107 of 107, 0 disagreements
+
+v0+72 (2026-12-23) · two yardsticks, line kinds measured · the stamp's tick closed · a larger rel never catches less
+T623 calls     ~~> calls-v0p72.md committed alone (4a75dac), pushed alone [skip ci] · GitHub logged it 23:28:08Z · witness held
+T624 kinds     ~~> first full gate with an exit hook on PYTHONPATH: 36 of 171 lines numeric, 4ai and 4d among them           H1
+           ~~> [nobody asked] its isolation lines named the hook's own log as a write outside every copy: caught, not planted
+T625 yardstick ~~> 4co pure Python, 4cp numpy · CI run 1: 4cp's GEMM and FFT died, signal 11, EPYC 9V45 (136)
+           ~~> 4cp now elementwise, cumsum, sort: no BLAS, no FFT · ran clean on the 9V45 in run 2
+T626 rule      ~~> the 20 s rule broke on 4ai's synthetic jitter (H4) · amended: over by 20 s and by 10%
+T627 stamp     ~~> a probe rewritten until it is past the stamp · instant /tmp touch: 20 of 20 named                         H5
+           ~~> without the wait: 3 and 9 of 20 here; 20 of 20 on a 9V45 · CI run 2 failed on that pinned count; unpinned
+T628 harvest   ~~> run 51222323346: B Xeon 6973P-C 0 standing out, −6.2% · A EPYC 7763 9 numeric lines ~2.4×, +34.5%     H2, C2 broke
+           ~~> kinds swapped: 4ai and 4d stand out on both                                                            H3
+T629 lean      ~~> RelMono.core, larger_rel, controls (no axioms; 0 < D needed, R′ < D′ not) · KB73 2/2                L238–L240
+T630 gate      ~~> PASS 1164 lines (three full gates: hooked, official, after 136) · verdicts 566 → 573
+SCOREBOARD v0+72: caught by a control 4 (CI run 1's crash; CI run 2's pin; the isolation lines, against the hook's own log; the
+           synthetic known-bad, against the 20 s rule) · caught by me 1 (mixing two gates' line times would skew the numeric
+           scale; every line's time now from one run) · retracted 0 · broken calls 3 (H2, H4, C2) · CI failures 2, both acknowledged
+The board cannot see: what kind of work A's nine numeric lines are. Two yardsticks fit one runner and miss the other by 1.7×;
+           a third kind is there, unnamed.
+T631 CI        ~~> run 51222323346 on 3eebd8b: both jobs passed (A EPYC 7763 41 min · B Xeon 6973P-C 20 min); runs 1 and 2 acknowledged
+           ~~> harvests: unrun PASS, witness v0p72 held (live 211), machines 111 of 111, 0 disagreements

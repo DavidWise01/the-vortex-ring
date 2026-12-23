@@ -2,6 +2,102 @@
  "about": "CI runners that reproduced the records (CLEAN PASS, 0 rewritten) under both pins (OPENBLAS Haswell + numpy X86_V3, v0+24b). Earlier runs are history. Harvested locally; CI has no write access.",
  "runs": [
   {
+   "run": 51222323346,
+   "job": "gate (B)",
+   "commit": "3eebd8b",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51222323346,
+   "job": "gate (A)",
+   "commit": "3eebd8b",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51216041053,
+   "job": "gate (B)",
+   "commit": "2767bf6",
+   "event": "push",
+   "conclusion": "failure",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": null,
+   "rewritten": null,
+   "pinned": true,
+   "reproduced": false
+  },
+  {
+   "run": 51216041053,
+   "job": "gate (A)",
+   "commit": "2767bf6",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51205884640,
+   "job": "gate (A)",
+   "commit": "e72e4e5",
+   "event": "push",
+   "conclusion": "failure",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": null,
+   "rewritten": null,
+   "pinned": true,
+   "reproduced": false
+  },
+  {
+   "run": 51205884640,
+   "job": "gate (B)",
+   "commit": "e72e4e5",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51197150294,
+   "job": "gate (B)",
+   "commit": "c252e09",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
+   "run": 51197150294,
+   "job": "gate (A)",
+   "commit": "c252e09",
+   "event": "push",
+   "conclusion": "success",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "clean": "PASS",
+   "rewritten": 0,
+   "pinned": true,
+   "reproduced": true
+  },
+  {
    "run": 51190611973,
    "job": "gate (B)",
    "commit": "5c107db",
@@ -2569,7 +2665,7 @@
   "disagreed": []
  },
  "window": {
-  "runs_since_pin": 107,
+  "runs_since_pin": 111,
   "reached_before_pin": true,
   "limit": 1000
  }
