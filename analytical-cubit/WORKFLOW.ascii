@@ -1278,3 +1278,27 @@ SCOREBOARD v0+79: caught by a control 2 (the trim-0 known-bad against our own sa
            broken calls 3 (H1, H2, H7) · not drawn 0 · CI failures 0 · wasted runs 0
 The board cannot see: why trim alone maps four fresh arrays per call on the runners and two here, and whether anything
            else in this sandbox's environment differs from the runners'. It compared the MALLOC variables, not the rest.
+
+v0+80 (2026-12-24) · here on glibc's defaults · both CI jobs on the pair · the exact threshold
+T690 calls     ~~> 7 CPU models listed first · calls-v0p80.md committed alone (377a493), pushed alone [skip ci] · 03:18:57Z
+           ~~> witness harvested straight after (234 pushes, v0p80 held); 4bg/4bm/4bn repinned and run alone
+T691 starts    ~~> gate 1: no Lean on the path, stopped at line 0 · gate 2: stopped by the session's 30-minute limit at 4df
+           ~~> the session restarted onto a slower machine: yardsticks 1.21-1.36 x v0+79's in gate 3, 1.05-1.21 in gate 4
+T692 drift     ~~> gate 3 FAIL on 4dg: 4df's copy 0.06 faults per call on the defaults, 4d's own run 749 per call      (145)
+           ~~> five padded copies all about 0.06 · 4dg rebuilt on 4d's own script: 749.12 here; leaked pair 0.19, FAIL  H9 broke
+T693 here      ~~> gate 4 PASS on the defaults, 1305 lines, 2339 s · 4d 32.2 -> 64.9 s · 4cv +21.1 s                   H1, H2, H4
+           ~~> 4d alone with the pair 41.1 s, a miss of the band                                                     H3
+           ~~> quiet median 1.229 (1.154 scaled) · 4l +53.4 s, but 4l alone: 4,843 faults on the defaults, 4,572 on the pair  H5 broke
+T694 lean      ~~> Threshold.threshold, key, two controls (no axioms; two core subtraction lemmas reproved) · KB81 2/2  L262-L264
+T695 CI        ~~> run 51517982816 on 16ca50a: both passed first time, both on the pair                                 C1, H8
+           ~~> A on Xeon 8573C: 4d 34.3 s (62.7 on the defaults in v0+75), 4d / 4cr 9.88 · B on EPYC 9V74: 20.1 s, 5.31   H6, H7 broke
+           ~~> 4dg on both jobs 749.15 per call; 4df's copy still 748.86 there
+T696 rest      ~~> 4db repinned, run alone · harvests: unrun PASS, witness live 235, machines 127 of 127
+           ~~> [nobody asked] REPORT caught my own 4l runs after the gate rewriting results-v0p8.json (7.7e-14); restored
+           ~~> [nobody asked] the picture's first draft put objects past the frame: 23 of 40 draws failed its check; fixed
+SCOREBOARD v0+80: caught by a control 3 (4dg against its own stand-in; REPORT against my post-gate runs; the picture's check
+           against its own off-frame objects) · caught by me 1 (the gate started without Lean on the path) · retracted 0 ·
+           broken calls 4 (H5, H6, H7, H9) · not drawn 0 · CI failures 0 · wasted runs 2 (gate 1 at line 0; gate 2 stopped at 4df)
+The board cannot see: which part of the heap decides whether glibc hands trapezoid's temporaries back, and why the copy and
+           4d's own run part ways on this machine but not on the runners. It also cannot see the machine it runs on until the
+           yardsticks say so.

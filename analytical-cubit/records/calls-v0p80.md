@@ -36,3 +36,26 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (234 pushes read, v0p80 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` (glibc's defaults) · 1305 lines · 2339 s through scripts/ts_tee.py (v0+79's, with the pair: 1853 s) · 4df's environment line: "no GLIBC_TUNABLES, no MALLOC_* variable"; its default copy 0.06 faults per call, as in the failed gate · 4dg: 4d's own script 26,990,213 faults, 749.12 per trapezoid call, PASS · 4d 64.9 s, 4cv 86.8 s · verdicts 613 → 617 (added 4, removed 0); 4dg's verdict reads as "PASS FAIL" in records/verdicts.txt because its self-test clause says "FAIL, as it must" · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 617 lines · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree, workflow included · **[nobody asked] caught by a control:** REPORT first said results-v0p8.json's B3 had moved 7.72e-14 (7.7 × its tolerance). The move came from my own two runs of 4l after the gate (see Scores), which rewrite that file; restored from git, REPORT: no number moved
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 377a493 and pushed alone; GitHub's log: 2026-12-24T03:18:57Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | 4df's environment line here: "no GLIBC_TUNABLES, no MALLOC_* variable" |
+| H2 | **held** | 4d on glibc's defaults 64.9 s, inside 42.0 to 70.0 s (v0+79's gate with the pair: 32.2 s). The machine changed under the call: this gate's yardsticks ran 1.05 to 1.21 × v0+79's |
+| H3 | **held** | 4d's own script alone with the pair kept: 41.1 s, under 42.0 by 0.9 s, measured on the slower sitting |
+| H4 | **held** | 4cv 65.7 → 86.8 s (+21.1) |
+| H5 | **broke** | median ratio 1.229 (4cf); scaled by each line's yardstick, 1.154. Largest rise 4l, +53.4 s (71.9 → 125.3). 4l is not the allocator: run alone, it counted 4,843 faults on the defaults and 4,572 with the pair, and took 76.9 and 88.0 s. The quiet lines slowed with the sitting, not the setting |
+| H6 | **broke** | job A landed on an Intel Xeon Platinum 8573C, not v0+79's EPYC 9V74: 4d 34.3 s, against 26.2. On the last 8573C job, on the defaults (run 51377986838, v0+75), 4d took 62.7 s |
+| H7 | **broke** | 4d ÷ 4cr: 9.88 on A (8573C), 5.31 on B (EPYC 9V74) |
+| H8 | **held** | both jobs' 4df environment line: `MALLOC_MMAP_THRESHOLD_=67108864 · MALLOC_TRIM_THRESHOLD_=268435456` |
+| H9 | **broke** as written | here, 4df's copy gave 0.06 faults per call on the defaults and the first 4dg failed (tombstone 145). Its replacement, 4d's own script on the defaults, passed here (749.12 per call) and on both jobs (749.15, 26,991,272 faults on each); its self-test reading failed as it must. On both runners 4df's copy still gave 748.86 |
+| C1 | **held** | both jobs passed, first time |
+| L262 | **held** | `Threshold.threshold`, `Threshold.key`: no axioms (the core subtraction lemmas carry propext, so two of them are reproved by induction) |
+| L263 | **held** | `control_edge`, `control_below`: no axioms |
+| L264 | **held** | KnownBad81: errors 2, by-decide 2 (gate line 2cc) |
+
+**[nobody asked] The pair on a Xeon.** On job A, the 8573C, the pair took 4d's trapezoid in context from 2.93 × here's (v0+75, defaults) to 1.11 ×; 4d's forecast from its own profile missed by −6.5%. On B the in-context ratio fell to 0.44.
+**[nobody asked] Where the copy and the line part.** On the runners 4df's copy and 4d's own script agree (748.86 and 749.15 per call). Here, on this sandbox's new machine, they don't (0.06 and 749.12). Which part of the heap decides it is not measured.
+
+# v0+80b · CI
+Run 51517982816 on 16ca50a: both jobs passed, first time (gate A on Intel Xeon Platinum 8573C, gate B on AMD EPYC 9V74, both with the pair for the whole gate) · the harvests: records/here-v0p80.json (CI times), records/ci-ctx-v0p77.json · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo · UNRUN PASS, WITNESS LIVE 235 pushes, CI WATCH PASS, MACHINES CHECK 7 models, 127 of 127 runs
