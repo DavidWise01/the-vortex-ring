@@ -274,6 +274,7 @@ SV CALLS ORDER v0p78 :: held
 SV CALLS ORDER v0p79 :: held
 SV CALLS ORDER v0p80 :: held
 SV CALLS ORDER v0p81 :: held
+SV CALLS ORDER v0p82 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -375,6 +376,7 @@ SV GATE ORDER v0+69 :: PASS caught
 SV H1 4ai here :: broke
 SV H1 4d here :: broke
 SV HEAP81 KNOWN-BAD v0+81 (a 40 MB array freed before 4d's own script, on glibc's defaults :: PASS
+SV HEAP82 KNOWN-BAD v0+82 (a 40 MB array freed before 4d's own script, on glibc's defaults, beside 3.0 and 3.5 MB) :: PASS
 SV ISOLATE SELF-TEST (a planted line writes /tmp/isolate_planted_v0p71) :: PASS
 SV ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times) :: PASS
 SV ISOLATE v0+71 :: PASS
@@ -444,6 +446,7 @@ SV MARKER 60f51f9 :: held
 SV MARKER 61d631e :: held
 SV MARKER 6393aba :: held
 SV MARKER 64270cb :: held
+SV MARKER 648cb83 :: held
 SV MARKER 6c6034d :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 72011bc :: held
@@ -506,6 +509,7 @@ SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; pha
 SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; phase keeps the norm, fixed doesn't; random coverage recomputed equals the record) :: PASS
 SV SILENT   jump_sim.py :: CAUGHT
 SV STEP CLEARING v0+67 :: PASS broke
+SV STRACE82 KNOWN-BAD v0+82 (a 1.55 MB array freed before 4d's own script, on glibc's defaults :: PASS
 SV SUPERSEDED :: PASS
 SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS caught
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
@@ -568,6 +572,7 @@ SV WITNESS v0p78 :: held
 SV WITNESS v0p79 :: held
 SV WITNESS v0p80 :: held
 SV WITNESS v0p81 :: held
+SV WITNESS v0p82 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

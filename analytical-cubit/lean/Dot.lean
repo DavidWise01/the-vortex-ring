@@ -2561,3 +2561,78 @@ theorem control_at : Near.rule 2 2 4 5 5 3 = true := (catches 2 2 4 5 5 3 (by de
 theorem control_below : Near.rule 1 2 4 5 5 3 = false := (catches 1 2 4 5 5 3 (by decide)).trans (by decide)
 
 end Ceiling
+
+/-! v0+82 · Ceil: the ceiling without division, so it can be axiom-free. `search L B fuel c` returns c if L ≤ c·B, else searches
+from c + 1 with one less fuel; the test is `Nat.ble` through `cond`, so no `if` and no Decidable rewriting. With B ≥ 1 the answer
+is at most L, so `ceil L B = search L B L 0` has fuel enough. Ceiling (v0+81) states the same with `/` and rests on propext;
+`agree` checks the two match on a range, by decide. -/
+namespace Ceil
+
+/-- the least c' ≥ c with L ≤ c'·B, looking at most `fuel` steps ahead -/
+def search (L B : Nat) : Nat → Nat → Nat
+  | 0, c => c
+  | fuel + 1, c => cond (Nat.ble L (c * B)) c (search L B fuel (c + 1))
+
+def ceil (L B : Nat) : Nat := search L B L 0
+
+theorem search_spec (L B : Nat) : ∀ fuel c, L ≤ (c + fuel) * B →
+    L ≤ search L B fuel c * B ∧ c ≤ search L B fuel c ∧
+    ∀ c', c ≤ c' → c' < search L B fuel c → ¬ L ≤ c' * B
+  | 0, c, h => ⟨h, Nat.le_refl c, fun _ h1 h2 => absurd (Nat.lt_of_le_of_lt h1 h2) (Nat.lt_irrefl c)⟩
+  | fuel + 1, c, h => by
+    cases hb : Nat.ble L (c * B) with
+    | true =>
+      have e : search L B (fuel + 1) c = c := by
+        show cond (Nat.ble L (c * B)) c (search L B fuel (c + 1)) = c
+        rw [hb]; rfl
+      rw [e]
+      exact ⟨Nat.le_of_ble_eq_true hb, Nat.le_refl c, fun _ h1 h2 => absurd (Nat.lt_of_le_of_lt h1 h2) (Nat.lt_irrefl c)⟩
+    | false =>
+      have e : search L B (fuel + 1) c = search L B fuel (c + 1) := by
+        show cond (Nat.ble L (c * B)) c (search L B fuel (c + 1)) = search L B fuel (c + 1)
+        rw [hb]; rfl
+      have h' : L ≤ (c + 1 + fuel) * B := by rw [Nat.add_right_comm c 1 fuel]; exact h
+      obtain ⟨h1, h2, h3⟩ := search_spec L B fuel (c + 1) h'
+      rw [e]
+      refine ⟨h1, Nat.le_of_succ_le h2, fun c' hc hlt => ?_⟩
+      cases Nat.eq_or_lt_of_le hc with
+      | inl heq =>
+        rw [← heq]
+        exact Nat.not_le_of_not_ble_eq_true (fun h0 => by rw [hb] at h0; exact Bool.noConfusion h0)
+      | inr hlt' => exact h3 c' (Nat.succ_le_of_lt hlt') hlt
+
+theorem ceil_iff (L B e : Nat) (hB : 0 < B) : L ≤ e * B ↔ ceil L B ≤ e := by
+  have hfuel : L ≤ (0 + L) * B := by
+    rw [Nat.zero_add]
+    have h1 := Nat.mul_le_mul_left L hB
+    rw [Nat.mul_one] at h1
+    exact h1
+  obtain ⟨h1, _, h3⟩ := search_spec L B L 0 hfuel
+  constructor
+  · intro h
+    cases Nat.lt_or_ge e (ceil L B) with
+    | inl hlt => exact absurd h (h3 e (Nat.zero_le e) hlt)
+    | inr hge => exact hge
+  · intro h
+    exact Nat.le_trans h1 (Nat.mul_le_mul_right B h)
+
+theorem catches (e f k q R D : Nat) (hlt : q * D < k * R) :
+    Near.rule e f k q R D = decide (ceil (f * ((q - k) * D)) (k * R - q * D) ≤ e) := by
+  rw [Threshold.threshold e f k q R D (Nat.le_of_lt hlt)]
+  have hB : 0 < k * R - q * D := by
+    obtain ⟨n, hn⟩ := Nat.le.dest hlt
+    have hs : (q * D).succ + n = q * D + (1 + n) := by rw [Nat.succ_eq_add_one, Nat.add_assoc]
+    rw [← hn, hs, Threshold.add_sub_left]
+    exact Nat.le_add_right 1 n
+  by_cases h : f * ((q - k) * D) ≤ e * (k * R - q * D)
+  · rw [decide_eq_true h, decide_eq_true ((ceil_iff _ _ e hB).1 h)]
+  · rw [decide_eq_false h, decide_eq_false (fun h' => h ((ceil_iff _ _ e hB).2 h'))]
+
+/-- controls at f = 2, K = 4/5, R = 5, D = 3: B = 5, f·(q − k)·D = 6, ceiling 2 -/
+theorem control_at : Near.rule 2 2 4 5 5 3 = true := (catches 2 2 4 5 5 3 (by decide)).trans (by decide)
+theorem control_below : Near.rule 1 2 4 5 5 3 = false := (catches 1 2 4 5 5 3 (by decide)).trans (by decide)
+
+/-- the division-free ceiling matches (L + B − 1) / B on a range, checked by evaluation -/
+theorem agree : ∀ L, L < 60 → ∀ B, B < 12 → 0 < B → ceil L B = (L + B - 1) / B := by decide
+
+end Ceil
