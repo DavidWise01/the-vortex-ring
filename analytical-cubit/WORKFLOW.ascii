@@ -1256,3 +1256,25 @@ SCOREBOARD v0+78: caught by a control 3 (the mmap4k known-bad against my 700; 4d
            CI failures 0 · wasted runs 1 (the second gate I started by mistake, stopped)
 The board cannot see: why the runners' glibc trims after every call when this one doesn't. Both are 2.39; the layout of the
            heap, or a tunable in the runner's environment, is still a guess.
+
+v0+79 (2026-12-24) · it was our own sandbox · an A/B test inside one run · missed stays missed
+T682 calls     ~~> 7 CPU models listed first · calls-v0p79.md committed alone (8760e50), pushed alone [skip ci] · 01:39:33Z
+           ~~> witness harvested straight after (231 pushes, v0p79 held); 4bg/4bm/4bn repinned and run alone
+T683 found     ~~> 4df's env line here: MALLOC_TRIM_THRESHOLD_=268435456, MALLOC_MMAP_THRESHOLD_=67108864, set by the sandbox
+           ~~> both removed: 749.81 faults per call here, the runners' number; trim alone 781.83; mmap alone 748.83     (144)
+           ~~> the trim-0 known-bad made 358.95 with our mmap var set; from glibc's defaults, 781.83                     control
+           ~~> changed before the gate: every copy starts with MALLOC_* removed; job B gets the pair, not trim alone      H1 broke
+T684 switch    ~~> runners, trim alone: 1563.65 per call, 2.6 ms against 0.2 bare; the pair 0.01 at bare speed           H2 broke, H3
+T685 A/B       ~~> A defaults (EPYC 9V74), B the pair (EPYC 9V45): yardsticks B/A 0.67–0.75; 4d 0.24, 4c 0.54, 4cv 0.49   H4, H5
+           ~~> 4d on B 15.6 s against the bare-scale forecast 20.5 s; faults 587/CPU-s on B against 121 here         H6, H7 broke
+           ~~> 4dd credited 1,050,231 and 1,050,275 of 1,048,576                                                        H8
+T686 lean      ~~> Triple2.missed, missed_control (no axioms) · KB80 2/2                                               L259–L261
+T687 gate      ~~> PASS 1296 lines (1853 s) · verdicts 609 → 613 · one cut name listed · CI EXPECT PASS
+T688 CI        ~~> run 51490891036 on 1655945: both passed first time · job B 1659 s, job A 2387 s                        C1
+T689 rest      ~~> 4db, 4de repinned, run alone · harvests: unrun PASS, witness live 232, machines 125 of 125
+           ~~> [nobody asked] the picture's caption said "same waves"; the crest has none; fixed before it shipped
+SCOREBOARD v0+79: caught by a control 2 (the trim-0 known-bad against our own sandbox's mmap variable, which led to the
+           environment; H2's own call against trim alone on the runners) · caught by me 1 (the picture caption) · retracted 0 ·
+           broken calls 3 (H1, H2, H7) · not drawn 0 · CI failures 0 · wasted runs 0
+The board cannot see: why trim alone maps four fresh arrays per call on the runners and two here, and whether anything
+           else in this sandbox's environment differs from the runners'. It compared the MALLOC variables, not the rest.

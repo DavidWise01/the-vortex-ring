@@ -1,0 +1,89 @@
+{
+ "run": "51490891036",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "parts": {
+    "default": {
+     "n": 36029,
+     "wall_ms": 1.429,
+     "user_ms": 0.409,
+     "system_ms": 1.021,
+     "minor_per": 748.86
+    },
+    "trim256": {
+     "n": 36029,
+     "wall_ms": 2.606,
+     "user_ms": 0.542,
+     "system_ms": 2.064,
+     "minor_per": 1563.65
+    },
+    "pair": {
+     "n": 36029,
+     "wall_ms": 0.241,
+     "user_ms": 0.241,
+     "system_ms": 0.002,
+     "minor_per": 0.01
+    },
+    "trim0": {
+     "n": 36029,
+     "wall_ms": 2.576,
+     "user_ms": 0.519,
+     "system_ms": 2.058,
+     "minor_per": 1563.65
+    },
+    "bare": {
+     "n": 4800,
+     "wall_ms": 0.243,
+     "user_ms": 0.241,
+     "system_ms": 0.004,
+     "minor_per": 0.25
+    },
+    "env": "no GLIBC_TUNABLES, no MALLOC_* variable",
+    "probe": 391
+   }
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "parts": {
+    "default": {
+     "n": 36029,
+     "wall_ms": 1.304,
+     "user_ms": 0.299,
+     "system_ms": 1.006,
+     "minor_per": 748.86
+    },
+    "trim256": {
+     "n": 36029,
+     "wall_ms": 2.483,
+     "user_ms": 0.385,
+     "system_ms": 2.098,
+     "minor_per": 1563.65
+    },
+    "pair": {
+     "n": 36029,
+     "wall_ms": 0.199,
+     "user_ms": 0.199,
+     "system_ms": 0.002,
+     "minor_per": 0.01
+    },
+    "trim0": {
+     "n": 36029,
+     "wall_ms": 2.488,
+     "user_ms": 0.394,
+     "system_ms": 2.094,
+     "minor_per": 1563.65
+    },
+    "bare": {
+     "n": 4800,
+     "wall_ms": 0.202,
+     "user_ms": 0.202,
+     "system_ms": 0.001,
+     "minor_per": 0.25
+    },
+    "env": "MALLOC_MMAP_THRESHOLD_=67108864 \u00b7 MALLOC_TRIM_THRESHOLD_=268435456",
+    "probe": 391
+   }
+  }
+ }
+}

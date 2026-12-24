@@ -33,3 +33,27 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (231 pushes read, v0p79 held) and 4bg/4bm/4bn repinned and run alone, before any run · the changes in "Before the gate" above were made before this gate · GATE: PASS · 1296 lines · 1853 s through scripts/ts_tee.py, with the sandbox's own MALLOC pair in the gate's environment (4df strips it inside each of its copies) · 4df here: default 748.81 faults per call at 1.131 ms, trim alone 781.83 at 1.166, the pair 0.01 at 0.570, trim 0 781.83 at 1.136 (2.00 arrays), bare 0.554 ms · verdicts 609 → 613 (added 4, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 613 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree, workflow included
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 8760e50 and pushed alone; GitHub's log: 2026-12-24T01:39:33Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **broke** | job A: no `GLIBC_TUNABLES`, no `MALLOC_*` (that part held). Job B ran with the pair, not trim alone, and here had the pair, not none: both are the change and the finding in "Before the gate" (tombstone 144) |
+| H2 | **broke** | trim alone, on both jobs: 1563.65 faults per call (4.00 fresh arrays at 391), 2.606 ms (A) and 2.483 ms (B) against a bare 0.243 and 0.202. Setting the trim threshold alone switches off glibc's tuning of its mmap threshold |
+| H3 | **held** | trim 0: 1563.65 per call on both jobs, 781.83 here; the floor is 1.8 × 391 = 703.8 |
+| H4 | **held** | relative 0.32 (4d) and 0.72 (4c). 4cv has no measured kind, so the script left it out; its raw B/A is 0.49, below 0.8 × the lowest yardstick (0.8 × 0.67 = 0.54), so it holds whichever kind it is |
+| H5 | **held** | 22 judged lines that weren't faulting: relative from 0.94 (4r) to 1.30 (4ck); none below 0.75 |
+| H6 | **held** | 4d on B 15.6 s against the bare-scale forecast 20.5 s (−24.1%, inside 25% by 0.9 points) |
+| H7 | **broke** | on B 4d made 587.2 faults per CPU-second, against 121.3 here (4.84×); 4c 244.1 against 87.2 (2.80×). Both are three orders below job A (413,613 and 159,085) |
+| H8 | **held** | 4dd credited 1,050,231 (A) and 1,050,275 (B) of 1,048,576 (+0.16%, +0.16%) |
+| C1 | **held** | both jobs passed, first time |
+| L259 | **held** | `Triple2.missed`: no axioms |
+| L260 | **held** | `Triple2.missed_control`: no axioms |
+| L261 | **held** | KnownBad80: errors 2, by-decide 2 (gate line 2cb) |
+
+**[nobody asked] The pair fixes it on the runners.** With trim 256 MB and mmap 64 MB inside 4d's copy, from glibc's defaults: 0.01 faults per call on both jobs, 0.241 ms (A) against bare 0.243, 0.199 ms (B) against bare 0.202. That is the call H2 meant to make, with the second variable it needed.
+**[nobody asked] The whole of job B.** 4d took 15.6 s on B against 65.4 s on A (B/A 0.24, the machine's yardsticks 0.67 to 0.75); 4da 0.26, 4dc 0.50, 4cv 0.49. Job B's whole job took 1659 s, job A's 2387 s.
+**[nobody asked] The runners' trim-alone count is twice ours.** Trim alone or trim 0 gives 4 fresh arrays per call there and 2 here. numpy is 2.5.5 there and 2.5.3 here; which of the two (or the kernel) makes the extra pair is not measured.
+**[nobody asked] The known-bad of 4db kept quiet where it should.** Job B's in-context trapezoid ratio fell to 0.35, next to 4cx's 0.32, so it no longer counts as a job where the bare scale must miss; the forecast for 4d on B missed by −29.3%, the only miss past 25% in the stored runs, because B's trapezoid in context is now bare.
+
+# v0+79b · CI
+Run 51490891036 on 1655945: both jobs passed, first time (gate A on AMD EPYC 9V74, glibc defaults; gate B on AMD EPYC 9V45, the pair for the whole gate) · the harvests: records/trim-ci-v0p79.json, records/ab-v0p79.json, records/linefaults-ci-v0p78.json (now this run), records/ci-ctx-v0p77.json · 4db and 4de repinned and run alone, with 4bg, 4bm, 4bn, 4bo · UNRUN PASS, WITNESS LIVE 232 pushes, CI WATCH PASS, MACHINES CHECK 7 models, 125 of 125 runs · the v0+78b run (51483133483) passed
