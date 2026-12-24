@@ -50,6 +50,7 @@ jobs:
           # v0+80: both jobs run their gate with the pair. glibc's defaults stay in one place: 4df's "default" copy, which starts
           # from an environment with every MALLOC_* removed, judged by gate line 4dg.
           export MALLOC_TRIM_THRESHOLD_=268435456 MALLOC_MMAP_THRESHOLD_=67108864
+          export GATE_MEMORY=pair   # v0+81: the declaration gate line 4dj checks against what the gate runs with
           bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
           tail -n 1 /tmp/gate.log | grep -qx "GATE: PASS" || { echo "GATE VERDICT: the log's last line is not GATE: PASS"; exit 1; }
       - name: print the hook's records (v0+78)

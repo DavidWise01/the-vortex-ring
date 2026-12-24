@@ -2530,3 +2530,34 @@ theorem control_edge : Near.rule 3 1 4 5 4 3 = true := (threshold 3 1 4 5 4 3 (b
 theorem control_below : Near.rule 2 1 4 5 4 3 = false := (threshold 2 1 4 5 4 3 (by decide)).trans (by decide)
 
 end Threshold
+
+/-! v0+81 · Ceiling: the catch point as a ceiling. With B = k·R − q·D > 0 the rule catches exactly when
+e ≥ ⌈f·(q − k)·D / B⌉ = (f·(q − k)·D + B − 1) / B. When q < k the floored q − k reads 0 and the ceiling is 0: caught at every e,
+as Threshold says, so k ≤ q is not needed. These rest on propext: in this Lean (4.34) Nat division's own equation, Nat.div_eq,
+does, so no statement about `/` proved here can avoid it. Threshold, which needs no division, stays axiom-free. -/
+namespace Threshold
+theorem add_sub_left_right (n : Nat) : n + 1 - 1 = n := by rw [Nat.add_comm n 1]; exact add_sub_left 1 n
+end Threshold
+
+namespace Ceiling
+
+theorem ceil_iff (L B e : Nat) (hB : 0 < B) : L ≤ e * B ↔ (L + B - 1) / B ≤ e := by
+  rw [Nat.div_le_iff_le_mul_add_pred hB, Nat.mul_comm B e]
+  generalize e * B = m
+  obtain ⟨b, rfl⟩ : ∃ b, B = b + 1 := ⟨B - 1, (Nat.succ_pred_eq_of_pos hB).symm⟩
+  rw [← Nat.add_assoc, Threshold.add_sub_left_right (L + b), Nat.add_comm b 1, Threshold.add_sub_left 1 b]
+  exact ⟨fun h => Nat.add_le_add_right h b, Mono.cancel_add b⟩
+
+theorem catches (e f k q R D : Nat) (hlt : q * D < k * R) :
+    Near.rule e f k q R D = decide ((f * ((q - k) * D) + (k * R - q * D) - 1) / (k * R - q * D) ≤ e) := by
+  rw [Threshold.threshold e f k q R D (Nat.le_of_lt hlt)]
+  have hB : 0 < k * R - q * D := Nat.sub_pos_of_lt hlt
+  by_cases h : f * ((q - k) * D) ≤ e * (k * R - q * D)
+  · rw [decide_eq_true h, decide_eq_true ((ceil_iff _ _ e hB).1 h)]
+  · rw [decide_eq_false h, decide_eq_false (fun h' => h ((ceil_iff _ _ e hB).2 h'))]
+
+/-- controls at f = 2, K = 4/5, R = 5, D = 3: B = 5, f·(q − k)·D = 6, ceiling 2: caught at e = 2, missed at e = 1 -/
+theorem control_at : Near.rule 2 2 4 5 5 3 = true := (catches 2 2 4 5 5 3 (by decide)).trans (by decide)
+theorem control_below : Near.rule 1 2 4 5 5 3 = false := (catches 1 2 4 5 5 3 (by decide)).trans (by decide)
+
+end Ceiling
