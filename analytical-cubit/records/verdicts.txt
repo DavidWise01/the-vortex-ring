@@ -271,6 +271,7 @@ SV CALLS ORDER v0p75 :: held
 SV CALLS ORDER v0p76 :: held
 SV CALLS ORDER v0p77 :: held
 SV CALLS ORDER v0p78 :: held
+SV CALLS ORDER v0p79 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -441,6 +442,7 @@ SV MARKER 64270cb :: held
 SV MARKER 6c6034d :: held
 SV MARKER 6e248c0 :: held
 SV MARKER 72011bc :: held
+SV MARKER 8760e50 :: held
 SV MARKER 8f0f63c :: held
 SV MARKER 9066d90 :: held
 SV MARKER 9747562 :: held
@@ -503,6 +505,7 @@ SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
 SV SWEEP SKIP v0+68 :: PASS caught
 SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL PASS FAIL
 SV THIS SITTING, ONE WORKER :: caught caught
+SV TRIM79 KNOWN-BAD v0+79 (MALLOC_TRIM_THRESHOLD_=0 inside 4d's copy :: PASS
 SV TWINS HISTORY :: PASS
 SV TWINS HISTORY v0p56 → v0p57 :: caught caught
 SV TWINS HISTORY v0p57 → v0p58 :: caught caught
@@ -555,6 +558,7 @@ SV WITNESS v0p75 :: held
 SV WITNESS v0p76 :: held
 SV WITNESS v0p77 :: held
 SV WITNESS v0p78 :: held
+SV WITNESS v0p79 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

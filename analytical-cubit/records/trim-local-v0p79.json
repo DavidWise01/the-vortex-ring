@@ -1,0 +1,42 @@
+{
+ "about": "v0+79: the trim switch here, once",
+ "parts": {
+  "default": {
+   "n": 36029,
+   "wall_ms": 1.162,
+   "user_ms": 0.597,
+   "system_ms": 0.564,
+   "minor_per": 748.81
+  },
+  "trim256": {
+   "n": 36029,
+   "wall_ms": 1.18,
+   "user_ms": 0.574,
+   "system_ms": 0.606,
+   "minor_per": 781.83
+  },
+  "pair": {
+   "n": 36029,
+   "wall_ms": 0.566,
+   "user_ms": 0.566,
+   "system_ms": 0.001,
+   "minor_per": 0.01
+  },
+  "trim0": {
+   "n": 36029,
+   "wall_ms": 1.165,
+   "user_ms": 0.579,
+   "system_ms": 0.587,
+   "minor_per": 781.83
+  },
+  "bare": {
+   "n": 4800,
+   "wall_ms": 0.577,
+   "user_ms": 0.578,
+   "system_ms": 0.001,
+   "minor_per": 0.17
+  },
+  "env": "MALLOC_MMAP_THRESHOLD_=67108864 \u00b7 MALLOC_TRIM_THRESHOLD_=268435456",
+  "probe": 391
+ }
+}

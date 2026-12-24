@@ -2462,4 +2462,21 @@ theorem caught (e f k q R D e' f' k' q' R' D' : Nat) (hf : 0 < f) (hRD : R ≤ D
 theorem control : Near.rule 1 5 11 8 1 1 = true :=
   caught 1 1 5 4 3 3 1 5 11 8 1 1 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) Hinge.caught_one
 
+
+/-- v0+79 · the contrapositive: missed at the far point (ε′, rel′, K′) ⇒ missed at every near point (ε ≥ ε′, rel ≤ rel′, K ≤ K′),
+under Triple2's conditions on the near point. If the near point were caught, `caught` would carry it to the far point. -/
+theorem missed (e f k q R D e' f' k' q' R' D' : Nat) (hf : 0 < f) (hRD : R ≤ D) (hD : 0 < D) (hq : 0 < q)
+    (he : e' * f ≤ e * f') (hr : R * D' ≤ R' * D) (hk : k * q' ≤ k' * q)
+    (h : Near.rule e' f' k' q' R' D' = false) : Near.rule e f k q R D = false := by
+  cases hc : Near.rule e f k q R D with
+  | false => rfl
+  | true =>
+    have hcar := caught e f k q R D e' f' k' q' R' D' hf hRD hD hq he hr hk hc
+    rw [h] at hcar
+    exact absurd hcar (by decide)
+
+/-- control at R = D = 3: K = 4/5 missed at ε = 1/5 carries to missed at ε = 1 -/
+theorem missed_control : Near.rule 1 1 4 5 3 3 = false :=
+  missed 1 1 4 5 3 3 1 5 4 5 3 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) Hinge.missed_fifth
+
 end Triple2
