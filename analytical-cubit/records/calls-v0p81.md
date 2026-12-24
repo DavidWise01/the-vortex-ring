@@ -32,3 +32,26 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (236 pushes read, v0p81 held) and 4bg/4bm/4bn repinned and run alone, before any run · **the first gate passed but its log failed the post-gate checks:** 4dj printed before the "1 compile:" line, and check_clean's frame checks require that line first (VERDICTS, FRAME, UNTRACKED, TABLE: FAIL, "not a gate run"). 4dj was moved to the second line, after the compile; its log is not kept · the second gate: GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1320 lines · 3039 s through scripts/ts_tee.py · 4dj: declared defaults (GATE_MEMORY unset), found no GLIBC_TUNABLES and no MALLOC_* variable, PASS · 4di: 1.75 MB 0.21 faults per call, 1.55 MB 749.02, 40 MB 750.14, PASS (96.1 s; three copies at once) · 2cd: KnownBad82 2 and 2 · verdicts 617 → 622 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 622 lines, REPORT no number moved · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree, workflow included
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 74081d8 and pushed alone; GitHub's log: 2026-12-24T13:40:02Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **broke** | here 0.21 faults per call; on both jobs (Xeon 6973P-C, 6975P-C) **1,139.85**, about one fresh 1.6 MB array per call more than with nothing freed first (tombstone 147) |
+| H2 | **held** | 749.02 here, 749.03 on both jobs |
+| H3 | **held** | 40 MB: 750.14 here, 749.16 on both jobs; the floor is 703.8 |
+| H4 | **held** | here: 1.70 MB 0.21, 1.64 MB 749.00 |
+| H5 | **held** | here: declared defaults, found none · both jobs: declared pair, found the pair |
+| H6 | **held** | the opposite declaration rejected here and on both jobs |
+| H7 | **held** | before the gate, in this sandbox's own environment with nothing declared: FAIL, exit 1 |
+| C1 | **held** | both jobs passed, first time |
+| L265 | **broke** | `Ceiling.ceil_iff` rests on propext (tombstone 146) |
+| L266 | **broke** | `Ceiling.catches` (renamed: `catch` is a keyword) rests on propext; it drops k ≤ q |
+| L267 | **held** | `control_at`, `control_below` |
+| L268 | **held** | KnownBad82: errors 2, by-decide 2 (gate line 2cd) |
+
+**[nobody asked] Not numpy.** numpy 2.5.5 (the runners' version) in a scratch environment beside this sandbox's 2.5.3: 4d's own script with S = 1.75 MB freed first gave 0.21 faults per call, and with nothing freed 749.13. So the runners' 1,139.85 comes from something else; the kernel (7.0 there, 6.18 here) is the difference I can name.
+**[nobody asked] Deterministic there.** Both runners, on different CPU models, gave the same counts to the hundredth: 1,139.85, 749.03, 749.16.
+**[nobody asked] The forecast with the pair on both jobs.** 4db's in-context forecast missed 4d by +0.0% on A and −2.6% on B.
+
+# v0+81b · CI
+Run 51614798891 on e04aab7: both jobs passed, first time (gate A on Intel Xeon 6973P-C, gate B on Intel Xeon 6975P-C, both declared and found with the pair) · the harvests: records/heap-ci-v0p81.json, records/ci-ctx-v0p77.json · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo · UNRUN PASS, WITNESS LIVE 238 pushes, CI WATCH PASS, MACHINES CHECK 7 models, 129 of 129 runs

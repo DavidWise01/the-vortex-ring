@@ -1302,3 +1302,26 @@ SCOREBOARD v0+80: caught by a control 3 (4dg against its own stand-in; REPORT ag
 The board cannot see: which part of the heap decides whether glibc hands trapezoid's temporaries back, and why the copy and
            4d's own run part ways on this machine but not on the runners. It also cannot see the machine it runs on until the
            yardsticks say so.
+
+v0+81 (2026-12-24) · the heap rule on 4d itself · the memory environment declared · the catch point as a ceiling
+T697 calls     ~~> 7 CPU models listed first · calls-v0p81.md committed alone (74081d8), pushed alone [skip ci] · 13:40:02Z
+           ~~> witness harvested straight after (236 pushes, v0p81 held); 4bg/4bm/4bn repinned and run alone
+T698 declare   ~~> 4dj in this sandbox's own environment, nothing declared: FAIL, as it must                            H7
+T699 heap      ~~> here: 1.55 MB 749.02 · 1.64 MB 749.00 · 1.70 MB 0.21 · 1.75 MB 0.21 · 40 MB 750.14              H2, H3, H4
+           ~~> runners: 1.75 MB 1,139.85 per call, worse than nothing freed (749.03)                           (147)  H1 broke
+           ~~> numpy 2.5.5 here: 0.21 with 1.75 MB, 749.13 without; not numpy
+T700 lean      ~~> Ceiling.ceil_iff, catches, two controls: propext only (Nat division needs it)            (146)  L265, L266 broke
+           ~~> omega brought Classical.choice, refused by line 3b; replaced by hand · KB82 2/2                  L267, L268
+T701 gate      ~~> first gate PASS, but its log failed check_clean's frame (4dj printed before "1 compile:")
+           ~~> 4dj moved to line two · second gate PASS, 1320 lines, 3039 s on the defaults · verdicts 617 -> 622
+T702 CI        ~~> run 51614798891 on e04aab7: both passed first time, both declared the pair and found it        C1, H5, H6
+           ~~> the runners agree to the hundredth on every heap count, across two CPU models
+T703 rest      ~~> 4db repinned, run alone · harvests: unrun PASS, witness live 238, machines 129 of 129
+           ~~> [nobody asked] the picture's check sampled bark too far from the motifs: 40 of 40 draws failed; fixed
+           ~~> [nobody asked] I ran the live witness and machines checks before their records were written; reran in order
+SCOREBOARD v0+81: caught by a control 4 (check_clean's frame against 4dj's position; line 3b's axiom rule against omega's
+           Classical.choice; 4di's 1.75 MB line against my edge on the runners; the picture's check against its own sampling)
+           · caught by me 1 (the harvest order) · retracted 0 · broken calls 3 (H1, L265, L266) · not drawn 0 · CI failures 0
+           · wasted runs 1 (the first passing gate, whose log the post-gate checks refused)
+The board cannot see: what on the runners turns a freed 1.75 MB block into one more fresh array per call. It names the
+           kernel because it is the difference left, not because anything measured it.
