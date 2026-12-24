@@ -1,0 +1,21 @@
+# v0+84 calls · committed alone and pushed alone, before any run
+
+## Flags first
+- **CPU models CI has assigned, listed before these calls** (`tests/call_cpu_v0p74.py --list`): 7 models in 244 jobs · EPYC 9V74 63 · Xeon 6975P-C 56 · EPYC 7763 53 · Xeon 8573C 30 · EPYC 9V45 28 · Xeon 6973P-C 10 · Xeon 8370C 4. No call below names a machine. This sandbox: "Intel(R) Xeon(R) Processor @ 2.60GHz"; the gate runs with its own `MALLOC_*` pair removed.
+- **The elision test** (new gate line **4do**, tests/elide_v0p84.py): a small program makes two 1.6 MB arrays a and b (200,001 float64 each) and evaluates an expression N times, under `strace -f -c -e trace=mmap` with `MALLOC_MMAP_THRESHOLD_=4096`, so every fresh array is one `mmap`. Mappings per expression = (count at N = 1,000 − count at N = 500) / 500, which cancels startup. The operator form `c = (a + b) * 2.0 / 2.0`: one fresh array if numpy reuses the first intermediate for the next two operations (temporary elision), three if it can't. The known-bad, `t = np.add(a, b); u = np.multiply(t, 2.0); c = np.divide(u, 2.0)`, holds a reference to each intermediate, so nothing can be reused: three everywhere.
+- **The miscommit case is taught beside the classifier, not inside it.** scripts/machines.py and its v0+54 mutation record (which gate line 4bo reads, with lines 14, 33, 37, 40 and 47 tied to reasons E15 to E20) stay paired, so 4bo's pins don't move and there is nothing to re-measure. A new script, tests/miscommit_v0p84.py, runs after the harvest: a disagreeing job whose CLEAN line says "PASS (N tracked file(s) rewritten, all equal by value)" is moved to a `miscommits` list in records/machines.json when (a) its head commit changed at least N files under analytical-cubit/records/, (b) a later commit restores each of them to its blob at the head's parent, and (c) that later commit names the run, in its message or in a line it adds. New gate line **4dp** checks every listed miscommit against git, with a self-test.
+- **The Lean bounds.** Upper: L ≤ ceil L·B and M ≤ ceil M·B, so L + M ≤ (ceil L + ceil M)·B. Lower: write ceil L = k + 1 (if it is 0 the bound follows from mono_L). Then k·B < L, so k < c = ceil (L + M); with c = k + j, M + k·B + 1 ≤ M + L ≤ k·B + j·B, so M ≤ j·B, ceil M ≤ j and ceil L + ceil M ≤ c + 1. Python: both bounds hold for L, M < 40 and 1 ≤ B < 9.
+
+## Calls
+| # | call |
+|---|---|
+| H1 | here: the operator form maps 0.9 to 1.1 fresh arrays per expression |
+| H2 | on every job: the operator form maps 2.9 to 3.1 per expression |
+| H3 | known-bad, here and on every job: the nested calls with every intermediate held map at least 2.9 per expression |
+| H4 | here and on every job: 4dp passes, with both jobs of run 51623099403 listed as miscommits |
+| H5 | known-bad, here and on every job: 4dp's self-test plants a run whose head changed no records file; it must stay a disagreement |
+| H6 | here, after the harvest and the miscommit pass: `machines.py --check` passes, having read every run since the pin |
+| C1 | both jobs pass |
+| L276 | `Ceil.sum_le`: for B > 0, `ceil (L + M) B ≤ ceil L B + ceil M B`; no axioms |
+| L277 | `Ceil.sum_ge`: for B > 0, `ceil L B + ceil M B ≤ ceil (L + M) B + 1`; no axioms |
+| L278 | KnownBad85: the ceiling adding exactly (`ceil 1 2 + ceil 1 2 = ceil 2 2`) and the lower bound without its +1 (`ceil 1 2 + ceil 1 2 ≤ ceil 2 2`), both rejected by decide |
