@@ -30,3 +30,26 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (WITNESS: 243 pushes read, v0p83 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1329 lines, no 4dc and no 4df line · 3163 s through scripts/ts_tee.py (v0+82's: 4100 s, on a different sitting) · 4dm (95.1 s): nothing freed: brk 144 · mmap 109 · munmap 21 · **0.14 faults per call**; threshold 4096: brk 41 · mmap 72,420 · munmap 72,330 · 209.15 per call; PASS · 4dn: PASS, self-test PASS (caught) · 4dg in the same gate: 197.07 per call (1.86 arrays) · 2cf: KnownBad84 2 and 2 · verdicts 625 → 631 (added 6, removed 0; the two retired verdicts were removed before the gate) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 631 lines, REPORT no number moved · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree · **H6 measured:** `check_clean.py --verdicts` on this log against v0+82's records/verdicts.txt: FAIL, exit 1, but its printed diff stops after two hunks and both are v0+83 additions, so it names neither retired verdict. Against v0+83's verdicts with only FAULTS78 and TRIM79 put back: FAIL, it names FAULTS78 and shows TRIM79's hunk header, cut before the line
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 35172e8 and pushed alone; GitHub's log: 2026-12-24T20:04:45Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **broke** | both jobs (EPYC 9V74, EPYC 7763), nothing freed first: 116 `mmap`, 17 `munmap`, 108,205 `brk` (tombstone 152) |
+| H2 | **held** | 750.17 faults per call on both jobs (674 to 824) |
+| H3 | **held** | here: 109 `mmap` before the gate and 109 in it |
+| H4 | **held** | threshold 4096: 72,420 here (gate), **144,518** on both jobs, four a call |
+| H5 | **held** | no 4dc or 4df line here or on either job; 4dn PASS on all three |
+| H6 | **broke** | the check fails against v0+82's verdicts (exit 1), but its diff stops after two hunks, both v0+83 additions, and names neither retired verdict |
+| H7 | **held** | 4dn's self-test caught the planted 4dg here and on both jobs |
+| C1 | **held** | both jobs passed, first time |
+| L273 | **held** | `Ceil.mono_L`: no axioms |
+| L274 | **held** | `Ceil.anti_B`: no axioms |
+| L275 | **held** | KnownBad84: errors 2, by-decide 2 (gate line 2cf) |
+
+**[nobody asked] Four allocations on the runners, two here, and not numpy's version.** With every temporary mapped, the runners make 144,518 `mmap` (4.01 a call) and this sandbox 72,424 (2.01). numpy 2.5.5 in a scratch environment here: 72,382, two a call. Under the defaults the runners keep at most three of the four live at once (four `brk` a call with 1.75 MB freed first, three with nothing freed).
+**[nobody asked] The knife-edge here moved 4dm too.** Its nothing-freed copy gave 200.08 faults per call before the gate and **0.14** in it (brk 108,196, then 144). 4dg, 4d's own script without the wrapper, gave 197.07 in the same gate. Which runs land on which side here is not predictable from anything measured.
+**[nobody asked] The machines harvest is held back.** Run 51623099403 (v0+81b, red) printed "CLEAN: PASS (1 tracked file(s) rewritten …)", so scripts/machines.py records two disagreements for it, and gate line 4af would fail on them. The runners reproduced the long-standing value; the committed record was this sandbox's (tombstone 149). records/machines.json stays at its last committed state (129 runs) until the classifier can tell a miscommitted record from a machine that disagrees.
+**[nobody asked] The gate is shorter:** 1329 lines and 3163 s against v0+82's 1335 and 4100 s; the sittings differ, so only part of the 937 s is the two retired lines (470 s in v0+82's sitting).
+
+# v0+83b · CI
+Run 51666626085 on 1cac0fd: both jobs passed, first time (gate A on AMD EPYC 9V74, gate B on AMD EPYC 7763) · the harvests: records/strace-ci-v0p83.json, records/ci-ctx-v0p77.json · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo; records/results-v0p3.json, rewritten again by those runs, restored · UNRUN PASS, WITNESS LIVE 244 pushes, CI WATCH PASS · MACHINES: the harvest read 133 runs and found two disagreements, both run 51623099403; not committed (above)

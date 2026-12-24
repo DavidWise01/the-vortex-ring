@@ -1349,3 +1349,24 @@ SCOREBOARD v0+82: caught by a control 4 (CLEAN against 4dk/4dl writing records; 
            C1, and the GATE section's count, corrected) · not drawn 0 · CI failures 2 runs (4 jobs) · wasted runs 1 (this CI run)
 The board cannot see: why a third temporary joins the heap on the runners only when the threshold is raised, and whether
            this b-commit's own CI run comes back green; that is the next thing read.
+
+v0+83 (2026-12-24) · the third temporary counted · two gate lines retired on the record · the ceiling's order
+T712 calls     ~~> 7 CPU models listed first · calls-v0p83.md committed alone (35172e8), pushed alone [skip ci] · 20:04:45Z
+           ~~> the recommendation's "known-bad" (here, under 3,603 mmap) is good news as silence: kept as a call; a real known-bad added
+T713 retire    ~~> 4dc and 4df deleted from the gate, their verdicts from records/verdicts.txt; tombstones 150, 151;
+           ~~> records/retired-lines.json; 4dn checks it, its self-test plants 4dg                                    H5, H7
+           ~~> v0+82's verdicts against this log: FAIL, but the diff stops after two hunks and names neither            H6 broke
+T714 strace    ~~> here, nothing freed: mmap 109 · threshold 4096: 72,424 (two a call)                                     H3, H4
+           ~~> runners, nothing freed: mmap 116, brk 108,205, 750.17 a call · threshold 4096: 144,518 (four a call) (152) H1 broke
+           ~~> numpy 2.5.5 here: 72,382, two a call: not numpy's version
+T715 lean      ~~> Ceil.mono_L, Ceil.anti_B, two controls: no axioms · KB84 2/2                                           L273-L275
+T716 gate      ~~> PASS on the defaults, 1329 lines, 3163 s · verdicts 625 -> 631 · 4dm's nothing-freed copy 0.14 here, in the gate
+T717 CI        ~~> run 51666626085 on 1cac0fd: both passed first time                                                     C1
+           ~~> machines harvest: two disagreements, both from the miscommitted v0+81b run; held back, not committed
+T718 rest      ~~> 4db repinned · results-v0p3.json rewritten twice by lines run alone; restored both times, before any commit
+           ~~> [nobody asked] the picture's overlapping stripes undid each other's sort: 5 of 40 draws failed; fixed
+SCOREBOARD v0+83: caught by a control 3 (4dm's threshold-4096 count against my window reading; machines --check against the
+           miscommitted run; the picture's check against its stripes) · caught by me 2 (the known-bad that was silence; the
+           results file before commit) · retracted 0 · broken calls 2 (H1, H6) · not drawn 0 · CI failures 0 · wasted runs 0
+The board cannot see: why the runners make four large allocations a call where this sandbox makes two, and which side of
+           the knife-edge a run here lands on. The machines record is two runs behind on purpose.
