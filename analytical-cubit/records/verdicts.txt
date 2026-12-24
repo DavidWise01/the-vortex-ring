@@ -275,6 +275,7 @@ SV CALLS ORDER v0p79 :: held
 SV CALLS ORDER v0p80 :: held
 SV CALLS ORDER v0p81 :: held
 SV CALLS ORDER v0p82 :: held
+SV CALLS ORDER v0p83 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -335,7 +336,6 @@ SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
 SV FAULTS SELF-TEST v0+77 (a fresh 16 MB mmap written page by page before each of 64 bare calls; the bare loop unplanted; 4d's copy under the wrapper) :: PASS
-SV FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy :: PASS
 SV FIXED HISTORY :: PASS caught
 SV FIXED HISTORY v0p56 → v0p57 :: caught
 SV FIXED HISTORY v0p57 → v0p58 :: caught
@@ -436,6 +436,7 @@ SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
 SV MARKER 2691ab9 :: held
+SV MARKER 35172e8 :: held
 SV MARKER 377a493 :: held
 SV MARKER 3e8d279 :: held
 SV MARKER 4a75dac :: held
@@ -496,6 +497,8 @@ SV PUSH RULES SELF-TEST (made-up histories :: PASS
 SV R1 SCORED LIT  S_B / S_A = 0.8897 (call >= 0.88 :: held
 SV R4 SCORED DEAD  KNOWN-BAD as first written, fit on f ≤ 14 only :: SILENT
 SV REACH SELF-TEST (the missing half, sliced at 4 or cut at 119, and a named list read from outside the temp dir) :: PASS caught
+SV RETIRED83 :: PASS
+SV RETIRED83 SELF-TEST (4dg, still in the gate, planted in the retired list) :: PASS caught
 SV SCORE SELF-TEST (three data-equivalent survivors tagged equivalent on purpose, each refuted by a constructed input) :: PASS
 SV SELF-TEST (1 file rewritten, or a CLEAN FAIL, is not a reproduction; cache-only is not a disagreement, but one real record among cache files is; 9 whole records compared) :: PASS caught
 SV SELF-TEST (a label removed) :: PASS caught
@@ -510,13 +513,13 @@ SV SIGN MODES SELF-TEST (fixed reproducible; random, plus differ from fixed; pha
 SV SILENT   jump_sim.py :: CAUGHT
 SV STEP CLEARING v0+67 :: PASS broke
 SV STRACE82 KNOWN-BAD v0+82 (a 1.55 MB array freed before 4d's own script, on glibc's defaults :: PASS
+SV STRACE83 KNOWN-BAD v0+83 (MALLOC_MMAP_THRESHOLD_=4096 under 4d's own script, nothing freed first :: PASS
 SV SUPERSEDED :: PASS
 SV SUPERSEDED SELF-TEST (bogus tag, chain, low stake, no stake, no kind) :: PASS caught
 SV SWAP FAULT :: CAUGHT VISIBLE CAUGHT
 SV SWEEP SKIP v0+68 :: PASS caught
 SV TABLE SELF-TEST on a synthetic framed log :: PASS PASS FAIL FAIL PASS FAIL
 SV THIS SITTING, ONE WORKER :: caught caught
-SV TRIM79 KNOWN-BAD v0+79 (MALLOC_TRIM_THRESHOLD_=0 inside 4d's copy :: PASS
 SV TWINS HISTORY :: PASS
 SV TWINS HISTORY v0p56 → v0p57 :: caught caught
 SV TWINS HISTORY v0p57 → v0p58 :: caught caught
@@ -573,6 +576,7 @@ SV WITNESS v0p79 :: held
 SV WITNESS v0p80 :: held
 SV WITNESS v0p81 :: held
 SV WITNESS v0p82 :: held
+SV WITNESS v0p83 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

@@ -2636,3 +2636,20 @@ theorem control_below : Near.rule 1 2 4 5 5 3 = false := (catches 1 2 4 5 5 3 (b
 theorem agree : ∀ L, L < 60 → ∀ B, B < 12 → 0 < B → ceil L B = (L + B - 1) / B := by decide
 
 end Ceil
+
+/-! v0+83 · Ceil's order, from ceil_iff alone. A larger L never lowers the ceiling; a larger B never raises it. No axioms. -/
+namespace Ceil   -- reopened: v0+82's block above is untouched
+
+theorem mono_L (L L' B : Nat) (hB : 0 < B) (h : L ≤ L') : ceil L B ≤ ceil L' B := by
+  have h1 : L' ≤ ceil L' B * B := (ceil_iff L' B (ceil L' B) hB).2 (Nat.le_refl _)
+  exact (ceil_iff L B (ceil L' B) hB).1 (Nat.le_trans h h1)
+
+theorem anti_B (L B B' : Nat) (hB : 0 < B) (h : B ≤ B') : ceil L B' ≤ ceil L B := by
+  have h1 : L ≤ ceil L B * B := (ceil_iff L B (ceil L B) hB).2 (Nat.le_refl _)
+  exact (ceil_iff L B' (ceil L B) (Nat.lt_of_lt_of_le hB h)).1 (Nat.le_trans h1 (Nat.mul_le_mul_left (ceil L B) h))
+
+/-- controls: L from 3 to 4 at B = 2 keeps the ceiling at 2; B from 1 to 2 at L = 3 lowers it from 3 to 2 -/
+theorem control_L : ceil 3 2 ≤ ceil 4 2 := mono_L 3 4 2 (by decide) (by decide)
+theorem control_B : ceil 3 2 ≤ ceil 3 1 := anti_B 3 1 2 (by decide) (by decide)
+
+end Ceil

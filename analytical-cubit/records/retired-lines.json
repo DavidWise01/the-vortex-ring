@@ -1,0 +1,19 @@
+{
+ "about": "v0+83: gate lines retired by deletion. Each entry: the line's id, the verdict prefix it pinned, its tombstone, the version that retired it. The line's script and records stay in the tree, unchanged. Checked by gate line 4dn (tests/retired_v0p83.py).",
+ "lines": [
+  {
+   "id": "4dc",
+   "verdict": "FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy",
+   "tombstone": "graveyard/150-the-copy-with-every-block-fresh.md",
+   "script": "tests/faults_v0p78.py",
+   "retired": "v0+83"
+  },
+  {
+   "id": "4df",
+   "verdict": "TRIM79 KNOWN-BAD v0+79 (MALLOC_TRIM_THRESHOLD_=0 inside 4d's copy",
+   "tombstone": "graveyard/151-the-trim-switch-on-the-copy.md",
+   "script": "tests/trim_v0p79.py",
+   "retired": "v0+83"
+  }
+ ]
+}
