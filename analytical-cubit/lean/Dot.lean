@@ -2480,3 +2480,53 @@ theorem missed_control : Near.rule 1 1 4 5 3 3 = false :=
   missed 1 1 4 5 3 3 1 5 4 5 3 3 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) Hinge.missed_fifth
 
 end Triple2
+
+/-! v0+80 · Threshold: where the rule flips, exactly. With q·D ≤ k·R write k·R = q·D + B. If k ≤ q, q = k + d and the rule is
+f·(d·D) ≤ e·B: catch exactly when ε = e/f reaches d·D / B. If q < k, the threshold's left side is 0 and the rule holds for every ε.
+Without q·D ≤ k·R the floored k·R − q·D reads 0 and the form lies: KnownBad81. Proved without omega or propext, as Mono. -/
+namespace Threshold
+open Mono (massoc rdist cancel_add)
+
+/-- floored subtraction, by induction (the core lemmas carry propext) -/
+theorem add_sub_left : ∀ n m : Nat, n + m - n = m
+  | 0, m => by rw [Nat.zero_add, Nat.sub_zero]
+  | n + 1, m => by rw [Nat.succ_add, Nat.succ_sub_succ]; exact add_sub_left n m
+
+theorem sub_zero_le : ∀ a b : Nat, a ≤ b → a - b = 0
+  | 0, b, _ => Nat.zero_sub b
+  | a + 1, 0, h => absurd h (Nat.not_succ_le_zero a)
+  | a + 1, b + 1, h => by rw [Nat.succ_sub_succ]; exact sub_zero_le a b (Nat.le_of_succ_le_succ h)
+
+theorem shuffle (a b x y : Nat) : (a + b + x ≤ a + (x + y)) ↔ b ≤ y := by
+  rw [Nat.add_right_comm a b x, ← Nat.add_assoc a x y]
+  refine ⟨fun h => cancel_add (a + x) ?_, fun h => Nat.add_le_add_left h _⟩
+  rw [Nat.add_comm b, Nat.add_comm y]; exact h
+
+theorem key (e f k q R D : Nat) (hQ : q * D ≤ k * R) :
+    ((f + e) * q * D ≤ f * k * D + e * k * R) ↔ (f * ((q - k) * D) ≤ e * (k * R - q * D)) := by
+  obtain ⟨B, hB⟩ := Nat.le.dest hQ
+  rw [massoc (f + e) q D, rdist f e (q * D), massoc f k D, massoc e k R, ← hB, Nat.left_distrib e (q * D),
+    add_sub_left]
+  cases Nat.lt_or_ge q k with
+  | inl hqk =>
+    rw [sub_zero_le q k (Nat.le_of_lt hqk), Nat.zero_mul, Nat.mul_zero]
+    refine ⟨fun _ => Nat.zero_le _, fun _ => ?_⟩
+    exact Nat.add_le_add (Nat.mul_le_mul_left f (Nat.mul_le_mul_right D (Nat.le_of_lt hqk)))
+      (Nat.le_add_right _ _)
+  | inr hkq =>
+    obtain ⟨d, rfl⟩ := Nat.le.dest hkq
+    rw [add_sub_left, rdist k d D, Nat.left_distrib f (k * D) (d * D)]
+    exact shuffle (f * (k * D)) (f * (d * D)) (e * (k * D + d * D)) (e * B)
+
+theorem threshold (e f k q R D : Nat) (hQ : q * D ≤ k * R) :
+    Near.rule e f k q R D = decide (f * ((q - k) * D) ≤ e * (k * R - q * D)) := by
+  unfold Near.rule
+  by_cases h : f * ((q - k) * D) ≤ e * (k * R - q * D)
+  · rw [decide_eq_true h, decide_eq_true ((key e f k q R D hQ).2 h)]
+  · rw [decide_eq_false h, decide_eq_false (fun h' => h ((key e f k q R D hQ).1 h'))]
+
+/-- controls at R = 4, D = 3, K = 4/5: caught at ε = 3 with equality (60 = 60), missed at ε = 2, both through the theorem -/
+theorem control_edge : Near.rule 3 1 4 5 4 3 = true := (threshold 3 1 4 5 4 3 (by decide)).trans (by decide)
+theorem control_below : Near.rule 2 1 4 5 4 3 = false := (threshold 2 1 4 5 4 3 (by decide)).trans (by decide)
+
+end Threshold

@@ -47,7 +47,9 @@ jobs:
           if (false | tee /dev/null); then echo "PIPE KB FAIL (silent: a failing command piped to tee did not fail)"; exit 1; else echo "PIPE KB PASS (a failing command piped to tee fails)"; fi
           # v0+79: an A/B test inside one run. Job B runs its whole gate with the pair of glibc settings this project's own sandbox has
           # (big blocks kept in the heap, the freed heap top kept); job A keeps glibc's defaults. Only B gets them: an empty value reads as 0.
-          if [ "${{ matrix.job }}" = B ]; then export MALLOC_TRIM_THRESHOLD_=268435456 MALLOC_MMAP_THRESHOLD_=67108864; fi
+          # v0+80: both jobs run their gate with the pair. glibc's defaults stay in one place: 4df's "default" copy, which starts
+          # from an environment with every MALLOC_* removed, judged by gate line 4dg.
+          export MALLOC_TRIM_THRESHOLD_=268435456 MALLOC_MMAP_THRESHOLD_=67108864
           bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
           tail -n 1 /tmp/gate.log | grep -qx "GATE: PASS" || { echo "GATE VERDICT: the log's last line is not GATE: PASS"; exit 1; }
       - name: print the hook's records (v0+78)

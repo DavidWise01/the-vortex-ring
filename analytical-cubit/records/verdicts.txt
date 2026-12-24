@@ -272,6 +272,7 @@ SV CALLS ORDER v0p76 :: held
 SV CALLS ORDER v0p77 :: held
 SV CALLS ORDER v0p78 :: held
 SV CALLS ORDER v0p79 :: held
+SV CALLS ORDER v0p80 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -302,6 +303,7 @@ SV CONJUNCTS v0+68 :: broke
 SV CONJUNCTS v0+68 SELF-TEST (the family alone against the widened model; v0+63's own source over precision.json and over the grid) :: PASS broke broke
 SV COST v0+68 :: PASS caught caught
 SV COST v0+69 :: caught caught caught
+SV DEFAULTS80 KNOWN-BAD v0+80 (glibc's defaults under 4d's own script, from an environment with every MALLOC_* removed) :: PASS FAIL
 SV DRIFT SCREEN :: PASS cleared
 SV DRIFT SCREEN SELF-TEST (uncovered drift, absurd drift, planted at-risk zero check, exact class, average-covered set, slack under 1% of bar, direct stake 0.2, direct flip, steps-alone vs one leap, drift above the two-term bound) :: PASS caught
 SV DRIFT SCREEN k :: cleared
@@ -430,6 +432,7 @@ SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
 SV MARKER 2691ab9 :: held
+SV MARKER 377a493 :: held
 SV MARKER 3e8d279 :: held
 SV MARKER 4a75dac :: held
 SV MARKER 52bd209 :: held
@@ -559,6 +562,7 @@ SV WITNESS v0p76 :: held
 SV WITNESS v0p77 :: held
 SV WITNESS v0p78 :: held
 SV WITNESS v0p79 :: held
+SV WITNESS v0p80 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
