@@ -2,6 +2,9 @@
 """v0+78 · page faults on every gate line.
 
 With KIND72_OUT set for the whole gate, every Python process writes its exit time, CPU and (v0+78) minor and major faults.
+Known-bad (v0+78b): the planted line 4dd must be credited with its planted faults, 256 × 4096 = 1,048,576, plus at most 1% more
+(Python's own start-up), here and on every job. (It was "4dd tops the ranking"; on the runners each of its faults costs more CPU,
+so 4dd fell to fourth while being credited exactly: tombstone 143.)
 Each process belongs to the gate line whose window [its header, the next header) holds its exit time. A line's faults per
 CPU-second = its processes' minor faults / their CPU. Lines with under 0.5 s of process CPU are not ranked.
 4ai and 4d keep their own hook files; their PROCTIME summary appends them to the whole-gate file (KIND78_ALL).
@@ -90,18 +93,19 @@ def main(a):
     if a == [] and not os.path.exists(LOCAL):
         print("LINEFAULTS v0+78: no local record yet (it is written from a hooked gate's log, after the gate)"); return 0
     if a == []:
-        loc = json.load(open(LOCAL))["lines"]; rk = ranking(loc); ok = bool(rk) and rk[0] == "4dd"
-        print(f"LINEFAULTS v0+78: here, {len(loc)} lines · the ranking by faults per CPU-second (lines with 0.5 s of CPU or more): "
+        PL = 256 * 4096; cred = lambda L: L.get("4dd", {}).get("minor", 0); fits = lambda L: PL <= cred(L) <= 1.01 * PL
+        loc = json.load(open(LOCAL))["lines"]; rk = ranking(loc); ok = fits(loc)
+        print(f"LINEFAULTS v0+78: here, {len(loc)} lines · 4dd credited {cred(loc)} · the ranking by faults per CPU-second (lines with 0.5 s of CPU or more): "
               + ", ".join(f"{l} {loc[l]['fpc']:.0f}" for l in rk[:6]))
         if os.path.exists(CIREC):
             ci = json.load(open(CIREC))
             for job, j in sorted(ci["jobs"].items()):
-                L = j["lines"]; r = ranking(L); ok &= bool(r) and r[0] == "4dd"
+                L = j["lines"]; r = ranking(L); ok &= fits(L)
                 ratio = sorted(((L[l]["fpc"] / max(loc[l]["fpc"], 1.0), l) for l in L if l in loc and L[l]["cpu"] >= MIN_CPU and loc[l]["cpu"] >= MIN_CPU), reverse=True)
                 big = [f"{l} {x:.0f}x" for x, l in ratio if x > 10]
-                print(f"   run {ci['run']} {job} ({j['cpu']}): top {', '.join(f'{l} {L[l][chr(102) + chr(112) + chr(99)]:.0f}' for l in r[:4])} · "
+                print(f"   run {ci['run']} {job} ({j['cpu']}): 4dd credited {cred(L)} · top {', '.join(f'{l} {L[l][chr(102) + chr(112) + chr(99)]:.0f}' for l in r[:4])} · "
                       f"more than 10x here: {len(big)}{' (' + ', '.join(big[:12]) + ')' if big else ''}")
-        print(f"LINEFAULTS KNOWN-BAD v0+78: {'PASS' if ok else 'FAIL'} · the planted line 4dd tops the faults-per-CPU-second ranking here and on every stored job")
+        print(f"LINEFAULTS KNOWN-BAD v0+78: {'PASS' if ok else 'FAIL'} · the planted line 4dd is credited with its 1048576 planted faults, within 1%, here and on every stored job")
         return 0 if ok else 1
     print(__doc__); return 2
 

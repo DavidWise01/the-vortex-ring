@@ -1234,3 +1234,25 @@ SCOREBOARD v0+77: caught by a control 2 (the planted 16 MB, which makes the zero
            output) · retracted 0 · broken calls 1 (H7) · not drawn 0 · CI failures 0
 The board cannot see: which piece of the runner's software hands 4d's temporaries fresh pages every call. The count says
            where the time goes; it doesn't name glibc, the Python build or numpy.
+
+v0+78 (2026-12-24) · the allocator's own switch · page faults on every gate line · the triple with the hinge
+T673 calls     ~~> 7 CPU models listed first · calls-v0p78.md committed alone (61d631e), pushed alone [skip ci] · 23:55:05Z
+           ~~> witness harvested straight after; [nobody asked] numpy differs: 2.5.3 here, 2.5.5 in CI                   H1
+T674 known-bad ~~> "700 faults" from 4 KB pages: 206 here, where the kernel faults 16 KB at a time (142)               H2 broke
+           ~~> replaced before the gate: at least 1.8 x one fresh array measured on the same machine                     control
+T675 switch    ~~> runners: big blocks kept 1139.74 faults per call (worse), huge pages off 748.86 (same)               H3 broke, H4
+T676 named     ~~> [nobody asked] here: numpy 2.5.5 0.00, X86_V3 0.00, MALLOC_TRIM_THRESHOLD_=0 197.96, 256 MB 0.00
+           ~~> the runners' glibc gives the freed temporaries back after every call; why it does by default, unmeasured
+T677 lines     ~~> the hook on every process: 7,288 here, every job passed; 4d 4380x / 3446x here, 4c and 4cv too       H6, H7
+           ~~> 4dd credited 1,050,228 of 1,048,576 everywhere, but fourth by rate on the runners (143)                  H8 broke
+T678 lean      ~~> Triple2.caught, control (no axioms) · KB79 2/2                                                      L256–L258
+T679 gate      ~~> PASS 1279 lines (2006 s, hooked) · 4de spliced from a run alone · verdicts 604 → 609
+           ~~> [nobody asked] my mistake: I started a second whole gate by passing check.sh an argument it ignores; stopped
+T680 CI        ~~> run 51475578708 on 1352f87: both passed first time (A EPYC 9V45 · B EPYC 9V74) · +2.4%, −11.4%      C1 broke
+T681 rest      ~~> 4db, 4de repinned, run alone · harvests: unrun PASS, witness live 229, machines 123 of 123
+SCOREBOARD v0+78: caught by a control 3 (the mmap4k known-bad against my 700; 4de's known-bad against its own rank proxy;
+           the trim switch against my mmap-threshold guess) · caught by me 2 (the global-name collision in the picture; the
+           datetime/epoch mix in the line windows) · retracted 0 · broken calls 4 (H2, H3, H8, C1) · not drawn 1 (H7's 4l part) ·
+           CI failures 0 · wasted runs 1 (the second gate I started by mistake, stopped)
+The board cannot see: why the runners' glibc trims after every call when this one doesn't. Both are 2.39; the layout of the
+           heap, or a tunable in the runner's environment, is still a guess.

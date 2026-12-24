@@ -27,3 +27,25 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (228 pushes read, v0p78 held) and 4bg/4bm/4bn repinned and run alone, before any run · **the known-bad changed before the gate** (tombstone 142): its first run here gave 205.96 faults per call, not ≥ 700; this sandbox's kernel maps anonymous memory 16 KB per fault, and one fresh 1.6 MB array costs 103 to 106 faults here. Its test is now ≥ 1.8 × that probe, measured on the same machine · GATE: PASS, with the exit hook on every Python process (7,288 recorded) · 1279 lines · 2006 s, through scripts/ts_tee.py · gate line 4de printed "no local record yet" during the gate (the record is written from that gate's own log); after it, 4de was pinned, run alone, and its block spliced into a copy of the log (/tmp/gate_v78s.txt), from which verdicts and the CI expectation were built · verdicts 604 → 609 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 609 lines, REPORT no number moved · LABELS 84 · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree · **[nobody asked] a mistake of mine:** while trying to run 4de alone I started the whole gate a second time (check.sh takes no line argument); I stopped it, the process I started, about 5 minutes in, and cleaned its Lean temp file; nothing it wrote is kept
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 61d631e and pushed alone; GitHub's log: 2026-12-23T23:55:05Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | glibc 2.39 everywhere; numpy 2.5.3 here, 2.5.5 on both jobs (A: EPYC 9V45, B: EPYC 9V74). Also: kernel 6.18 here, 7.0.0-azure there; 16 KB anonymous folios `always` here, `never` there |
+| H2 | **broke** | here 205.96 faults per call, not ≥ 700 (tombstone 142); on both jobs 1563.65, about four fresh arrays at 391 each |
+| H3 | **broke** | with `MALLOC_MMAP_THRESHOLD_=67108864` the faults inside 4d rose, from 748.86 to 1139.74 per call on both jobs, and the call took 1.79 and 2.10 ms against a bare 0.19 and 0.24 |
+| H4 | **held** | huge-page advice off: 748.86 per call on both jobs, the same to the hundredth |
+| H5 | **held** | here, big blocks kept and huge pages off: 0.00 per call |
+| H6 | **held** | the gate with the hook on every Python process passed here (7,288 processes) and on both jobs |
+| H7 | **held**; 4l's part **not drawn** | 4d's faults per CPU-second were 4380× (A) and 3446× (B) its value here; 4l stood out on neither job |
+| H8 | **broke** | 4dd topped the ranking here but came fourth on both runners, while being credited with exactly its planted faults (1,050,228 against 1,048,576). The known-bad now tests the credit, not the rank (tombstone 143) |
+| C1 | **broke** | gate totals +2.4% (A), −11.4% (B); 4d itself −2.4% and −2.5% |
+| L256 | **held** | `Triple2.caught`: no axioms |
+| L257 | **held** | `Triple2.control`: no axioms |
+| L258 | **held** | KnownBad79: errors 2, by-decide 2 (gate line 2ca) |
+
+**[nobody asked] What names the software.** Run here after the CI result, each 4d's copy under the fault wrapper: with numpy 2.5.5 in a throwaway environment, 0.00 faults per call; with numpy 2.5.3 and `NPY_ENABLE_CPU_FEATURES=X86_V3`, 0.00. So neither numpy's version nor the CPU-feature setting does it. With `MALLOC_TRIM_THRESHOLD_=0` (glibc gives its heap's free top back to the kernel on every free), **197.96 faults per call here**: two fresh arrays at this machine's 16 KB a fault, the runners' pattern; with `MALLOC_TRIM_THRESHOLD_=268435456`, 0.00. So the runners' glibc trims trapezoid's freed temporaries back to the kernel after each call, and here it doesn't. Setting `MALLOC_MMAP_THRESHOLD_` (H3) turns off glibc's own adjustment of the trim threshold, which is why the faults rose. Why the runners trim by default is not measured (AMBER: heap layout, or a glibc tunable in the runner's environment).
+**The per-line list.** Lines faulting more than 10× their rate here on both runners: 4cv (the profiled 4d) 6069× and 4713×, 4d, 4c (another simulator line, 5.2 M faults on the runners against 2,250 here), 4ai, 4da, 4cp (the numeric yardstick), 4bg; 4ck on A.
+
+# v0+78b · CI
+Run 51475578708 on 1352f87: both jobs passed, first time (gate A on AMD EPYC 9V45, gate B on AMD EPYC 9V74), with the exit hook on every Python process · the harvests: records/faults78-ci-v0p78.json, records/linefaults-ci-v0p78.json, records/ci-ctx-v0p77.json · tests/linefaults_v0p78.py's known-bad changed to the planted line's credit (tombstone 143); gate lines 4de and 4db repinned and run alone; 4bg/4bm/4bn repinned for the witness · harvests: unrun PASS, witness v0p78 held (live 229 pushes), CI watch PASS, machines 123 of 123, 0 disagreements · the ocho, the index row and WORKFLOW T673–T681 ride in this commit

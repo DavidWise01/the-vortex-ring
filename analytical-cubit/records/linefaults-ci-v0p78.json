@@ -1,0 +1,1527 @@
+{
+ "run": "51475578708",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "lines": {
+    "4": {
+     "cpu": 0.08,
+     "minor": 4656,
+     "major": 1,
+     "procs": 1,
+     "fpc": 58200.0
+    },
+    "4b": {
+     "cpu": 10.82,
+     "minor": 4570,
+     "major": 0,
+     "procs": 1,
+     "fpc": 422.4
+    },
+    "4c": {
+     "cpu": 23.97,
+     "minor": 5206838,
+     "major": 0,
+     "procs": 1,
+     "fpc": 217223.1
+    },
+    "4d": {
+     "cpu": 50.88,
+     "minor": 27029631,
+     "major": 2,
+     "procs": 2,
+     "fpc": 531242.7
+    },
+    "4e": {
+     "cpu": 12.01,
+     "minor": 4042,
+     "major": 0,
+     "procs": 1,
+     "fpc": 336.6
+    },
+    "4f": {
+     "cpu": 9.31,
+     "minor": 55610,
+     "major": 0,
+     "procs": 1,
+     "fpc": 5973.1
+    },
+    "4g": {
+     "cpu": 12.29,
+     "minor": 5012,
+     "major": 0,
+     "procs": 1,
+     "fpc": 407.8
+    },
+    "4h": {
+     "cpu": 4.61,
+     "minor": 6793,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1473.5
+    },
+    "4i": {
+     "cpu": 32.96,
+     "minor": 24093,
+     "major": 0,
+     "procs": 1,
+     "fpc": 731.0
+    },
+    "4j": {
+     "cpu": 20.73,
+     "minor": 6112,
+     "major": 0,
+     "procs": 1,
+     "fpc": 294.8
+    },
+    "4k": {
+     "cpu": 5.37,
+     "minor": 5105,
+     "major": 0,
+     "procs": 1,
+     "fpc": 950.7
+    },
+    "4l": {
+     "cpu": 55.12,
+     "minor": 4707,
+     "major": 0,
+     "procs": 1,
+     "fpc": 85.4
+    },
+    "4n": {
+     "cpu": 29.7,
+     "minor": 4683,
+     "major": 0,
+     "procs": 1,
+     "fpc": 157.7
+    },
+    "4o": {
+     "cpu": 19.25,
+     "minor": 11649,
+     "major": 1,
+     "procs": 1,
+     "fpc": 605.1
+    },
+    "4p": {
+     "cpu": 0.86,
+     "minor": 11843,
+     "major": 0,
+     "procs": 1,
+     "fpc": 13770.9
+    },
+    "4q": {
+     "cpu": 4.32,
+     "minor": 11855,
+     "major": 0,
+     "procs": 1,
+     "fpc": 2744.2
+    },
+    "4r": {
+     "cpu": 7.08,
+     "minor": 14119,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1994.2
+    },
+    "4s": {
+     "cpu": 1.69,
+     "minor": 14767,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8737.9
+    },
+    "4t": {
+     "cpu": 1.08,
+     "minor": 13040,
+     "major": 0,
+     "procs": 1,
+     "fpc": 12074.1
+    },
+    "4u": {
+     "cpu": 1.33,
+     "minor": 12717,
+     "major": 0,
+     "procs": 1,
+     "fpc": 9561.7
+    },
+    "4v": {
+     "cpu": 1.04,
+     "minor": 12608,
+     "major": 0,
+     "procs": 1,
+     "fpc": 12123.1
+    },
+    "4w": {
+     "cpu": 0.96,
+     "minor": 12128,
+     "major": 0,
+     "procs": 1,
+     "fpc": 12633.3
+    },
+    "4x": {
+     "cpu": 3.7,
+     "minor": 13115,
+     "major": 0,
+     "procs": 1,
+     "fpc": 3544.6
+    },
+    "4y": {
+     "cpu": 2.97,
+     "minor": 13723,
+     "major": 0,
+     "procs": 1,
+     "fpc": 4620.5
+    },
+    "4z": {
+     "cpu": 11.54,
+     "minor": 39174,
+     "major": 0,
+     "procs": 1,
+     "fpc": 3394.6
+    },
+    "4aa": {
+     "cpu": 11.42,
+     "minor": 13289,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1163.7
+    },
+    "4ab": {
+     "cpu": 1.76,
+     "minor": 52016,
+     "major": 0,
+     "procs": 5,
+     "fpc": 29554.5
+    },
+    "4aj": {
+     "cpu": 1.72,
+     "minor": 14025,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8154.1
+    },
+    "4ak": {
+     "cpu": 0.85,
+     "minor": 11774,
+     "major": 0,
+     "procs": 1,
+     "fpc": 13851.8
+    },
+    "4al": {
+     "cpu": 0.02,
+     "minor": 2605,
+     "major": 0,
+     "procs": 2,
+     "fpc": 130250.0
+    },
+    "4am": {
+     "cpu": 8.3,
+     "minor": 3994,
+     "major": 0,
+     "procs": 1,
+     "fpc": 481.2
+    },
+    "4an": {
+     "cpu": 0.02,
+     "minor": 3766,
+     "major": 0,
+     "procs": 2,
+     "fpc": 188300.0
+    },
+    "4ao": {
+     "cpu": 0.54,
+     "minor": 13257,
+     "major": 1,
+     "procs": 4,
+     "fpc": 24550.0
+    },
+    "4ap": {
+     "cpu": 3.96,
+     "minor": 115236,
+     "major": 0,
+     "procs": 11,
+     "fpc": 29100.0
+    },
+    "4aq": {
+     "cpu": 0.03,
+     "minor": 5273,
+     "major": 0,
+     "procs": 4,
+     "fpc": 175766.7
+    },
+    "4ar": {
+     "cpu": 0.03,
+     "minor": 4758,
+     "major": 0,
+     "procs": 3,
+     "fpc": 158600.0
+    },
+    "4as": {
+     "cpu": 0.03,
+     "minor": 4088,
+     "major": 0,
+     "procs": 3,
+     "fpc": 136266.7
+    },
+    "4at": {
+     "cpu": 0.02,
+     "minor": 2766,
+     "major": 0,
+     "procs": 2,
+     "fpc": 138300.0
+    },
+    "4au": {
+     "cpu": 0.02,
+     "minor": 3195,
+     "major": 0,
+     "procs": 2,
+     "fpc": 159750.0
+    },
+    "4av": {
+     "cpu": 0.02,
+     "minor": 2586,
+     "major": 0,
+     "procs": 2,
+     "fpc": 129300.0
+    },
+    "4aw": {
+     "cpu": 0.0,
+     "minor": 2642,
+     "major": 0,
+     "procs": 2,
+     "fpc": 0.0
+    },
+    "4ax": {
+     "cpu": 0.06,
+     "minor": 12434,
+     "major": 1,
+     "procs": 5,
+     "fpc": 207233.3
+    },
+    "4ay": {
+     "cpu": 0.02,
+     "minor": 2385,
+     "major": 0,
+     "procs": 1,
+     "fpc": 119250.0
+    },
+    "4az": {
+     "cpu": 0.03,
+     "minor": 4795,
+     "major": 0,
+     "procs": 1,
+     "fpc": 159833.3
+    },
+    "4ba": {
+     "cpu": 0.12,
+     "minor": 17382,
+     "major": 0,
+     "procs": 7,
+     "fpc": 144850.0
+    },
+    "4bb": {
+     "cpu": 0.03,
+     "minor": 4798,
+     "major": 0,
+     "procs": 1,
+     "fpc": 159933.3
+    },
+    "4bc": {
+     "cpu": 0.03,
+     "minor": 4792,
+     "major": 0,
+     "procs": 1,
+     "fpc": 159733.3
+    },
+    "4bd": {
+     "cpu": 0.0,
+     "minor": 909,
+     "major": 0,
+     "procs": 1,
+     "fpc": 0.0
+    },
+    "4be": {
+     "cpu": 0.04,
+     "minor": 4817,
+     "major": 0,
+     "procs": 1,
+     "fpc": 120425.0
+    },
+    "4bf": {
+     "cpu": 0.04,
+     "minor": 5426,
+     "major": 0,
+     "procs": 1,
+     "fpc": 135650.0
+    },
+    "4bg": {
+     "cpu": 2.34,
+     "minor": 433308,
+     "major": 1,
+     "procs": 13,
+     "fpc": 185174.4
+    },
+    "4bh": {
+     "cpu": 0.04,
+     "minor": 4993,
+     "major": 0,
+     "procs": 1,
+     "fpc": 124825.0
+    },
+    "4bi": {
+     "cpu": 0.13,
+     "minor": 20394,
+     "major": 0,
+     "procs": 8,
+     "fpc": 156876.9
+    },
+    "4bj": {
+     "cpu": 0.08,
+     "minor": 9715,
+     "major": 0,
+     "procs": 2,
+     "fpc": 121437.5
+    },
+    "4bk": {
+     "cpu": 0.22,
+     "minor": 25172,
+     "major": 0,
+     "procs": 9,
+     "fpc": 114418.2
+    },
+    "4bl": {
+     "cpu": 0.14,
+     "minor": 18724,
+     "major": 0,
+     "procs": 7,
+     "fpc": 133742.9
+    },
+    "4bm": {
+     "cpu": 0.03,
+     "minor": 3585,
+     "major": 0,
+     "procs": 2,
+     "fpc": 119500.0
+    },
+    "4bn": {
+     "cpu": 0.02,
+     "minor": 3634,
+     "major": 0,
+     "procs": 2,
+     "fpc": 181700.0
+    },
+    "4bo": {
+     "cpu": 0.06,
+     "minor": 9624,
+     "major": 0,
+     "procs": 2,
+     "fpc": 160400.0
+    },
+    "4bp": {
+     "cpu": 0.04,
+     "minor": 4871,
+     "major": 0,
+     "procs": 3,
+     "fpc": 121775.0
+    },
+    "4bq": {
+     "cpu": 0.09,
+     "minor": 13976,
+     "major": 0,
+     "procs": 10,
+     "fpc": 155288.9
+    },
+    "4br": {
+     "cpu": 0.06,
+     "minor": 9845,
+     "major": 0,
+     "procs": 2,
+     "fpc": 164083.3
+    },
+    "4bs": {
+     "cpu": 5.45,
+     "minor": 38577,
+     "major": 0,
+     "procs": 6,
+     "fpc": 7078.3
+    },
+    "4bt": {
+     "cpu": 0.0,
+     "minor": 1224,
+     "major": 0,
+     "procs": 1,
+     "fpc": 0.0
+    },
+    "4bu": {
+     "cpu": 0.01,
+     "minor": 1746,
+     "major": 0,
+     "procs": 1,
+     "fpc": 174600.0
+    },
+    "4bv": {
+     "cpu": 0.15,
+     "minor": 12945,
+     "major": 0,
+     "procs": 3,
+     "fpc": 86300.0
+    },
+    "4bw": {
+     "cpu": 1.92,
+     "minor": 227763,
+     "major": 0,
+     "procs": 85,
+     "fpc": 118626.6
+    },
+    "4bx": {
+     "cpu": 0.08,
+     "minor": 13124,
+     "major": 0,
+     "procs": 4,
+     "fpc": 164050.0
+    },
+    "4by": {
+     "cpu": 1.25,
+     "minor": 145756,
+     "major": 0,
+     "procs": 54,
+     "fpc": 116604.8
+    },
+    "4bz": {
+     "cpu": 0.08,
+     "minor": 12937,
+     "major": 0,
+     "procs": 4,
+     "fpc": 161712.5
+    },
+    "4ca": {
+     "cpu": 0.0,
+     "minor": 1269,
+     "major": 0,
+     "procs": 1,
+     "fpc": 0.0
+    },
+    "4cb": {
+     "cpu": 0.1,
+     "minor": 16450,
+     "major": 0,
+     "procs": 6,
+     "fpc": 164500.0
+    },
+    "4cc": {
+     "cpu": 0.91,
+     "minor": 97496,
+     "major": 0,
+     "procs": 36,
+     "fpc": 107138.5
+    },
+    "4cd": {
+     "cpu": 29.48,
+     "minor": 3423486,
+     "major": 0,
+     "procs": 1239,
+     "fpc": 116129.1
+    },
+    "4ce": {
+     "cpu": 46.29,
+     "minor": 5372546,
+     "major": 0,
+     "procs": 1941,
+     "fpc": 116062.8
+    },
+    "4cf": {
+     "cpu": 12.53,
+     "minor": 1481885,
+     "major": 0,
+     "procs": 551,
+     "fpc": 118267.0
+    },
+    "4cg": {
+     "cpu": 0.66,
+     "minor": 45501,
+     "major": 0,
+     "procs": 6,
+     "fpc": 68940.9
+    },
+    "4ch": {
+     "cpu": 16.02,
+     "minor": 1556487,
+     "major": 0,
+     "procs": 556,
+     "fpc": 97159.0
+    },
+    "4ci": {
+     "cpu": 32.64,
+     "minor": 3372107,
+     "major": 0,
+     "procs": 1238,
+     "fpc": 103312.1
+    },
+    "4cj": {
+     "cpu": 36.42,
+     "minor": 1779568,
+     "major": 0,
+     "procs": 562,
+     "fpc": 48862.4
+    },
+    "4ck": {
+     "cpu": 7.44,
+     "minor": 118034,
+     "major": 0,
+     "procs": 9,
+     "fpc": 15864.8
+    },
+    "4cl": {
+     "cpu": 13.46,
+     "minor": 1702530,
+     "major": 349,
+     "procs": 640,
+     "fpc": 126488.1
+    },
+    "4cm": {
+     "cpu": 0.14,
+     "minor": 10270,
+     "major": 0,
+     "procs": 11,
+     "fpc": 73357.1
+    },
+    "4cn": {
+     "cpu": 1.17,
+     "minor": 107110,
+     "major": 0,
+     "procs": 39,
+     "fpc": 91547.0
+    },
+    "4co": {
+     "cpu": 2.87,
+     "minor": 10283,
+     "major": 0,
+     "procs": 11,
+     "fpc": 3582.9
+    },
+    "4cp": {
+     "cpu": 2.69,
+     "minor": 153926,
+     "major": 0,
+     "procs": 1,
+     "fpc": 57221.6
+    },
+    "4cq": {
+     "cpu": 1.0,
+     "minor": 98015,
+     "major": 0,
+     "procs": 38,
+     "fpc": 98015.0
+    },
+    "4cr": {
+     "cpu": 2.45,
+     "minor": 3729,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1522.0
+    },
+    "4cs": {
+     "cpu": 0.04,
+     "minor": 7045,
+     "major": 0,
+     "procs": 4,
+     "fpc": 176125.0
+    },
+    "4ct": {
+     "cpu": 0.01,
+     "minor": 1887,
+     "major": 0,
+     "procs": 1,
+     "fpc": 188700.0
+    },
+    "4cu": {
+     "cpu": 0.04,
+     "minor": 6812,
+     "major": 0,
+     "procs": 4,
+     "fpc": 170300.0
+    },
+    "4cv": {
+     "cpu": 95.04,
+     "minor": 26992657,
+     "major": 1,
+     "procs": 1,
+     "fpc": 284013.6
+    },
+    "4cw": {
+     "cpu": 0.01,
+     "minor": 1677,
+     "major": 0,
+     "procs": 1,
+     "fpc": 167700.0
+    },
+    "4cx": {
+     "cpu": 0.98,
+     "minor": 6067,
+     "major": 0,
+     "procs": 1,
+     "fpc": 6190.8
+    },
+    "4cy": {
+     "cpu": 0.05,
+     "minor": 4183,
+     "major": 0,
+     "procs": 1,
+     "fpc": 83660.0
+    },
+    "4cz": {
+     "cpu": 0.02,
+     "minor": 2208,
+     "major": 0,
+     "procs": 1,
+     "fpc": 110400.0
+    },
+    "4da": {
+     "cpu": 54.29,
+     "minor": 27268371,
+     "major": 0,
+     "procs": 4,
+     "fpc": 502272.4
+    },
+    "4db": {
+     "cpu": 0.05,
+     "minor": 4242,
+     "major": 0,
+     "procs": 1,
+     "fpc": 84840.0
+    },
+    "4dc": {
+     "cpu": 217.35,
+     "minor": 124449275,
+     "major": 0,
+     "procs": 6,
+     "fpc": 572575.5
+    },
+    "4dd": {
+     "cpu": 2.72,
+     "minor": 1050228,
+     "major": 0,
+     "procs": 1,
+     "fpc": 386113.2
+    },
+    "4de": {
+     "cpu": 0.01,
+     "minor": 1657,
+     "major": 0,
+     "procs": 1,
+     "fpc": 165700.0
+    },
+    "4ac": {
+     "cpu": 0.03,
+     "minor": 4750,
+     "major": 0,
+     "procs": 2,
+     "fpc": 158333.3
+    },
+    "4ad": {
+     "cpu": 50.1,
+     "minor": 38462,
+     "major": 0,
+     "procs": 6,
+     "fpc": 767.7
+    },
+    "4ae": {
+     "cpu": 0.01,
+     "minor": 1626,
+     "major": 0,
+     "procs": 1,
+     "fpc": 162600.0
+    },
+    "4af": {
+     "cpu": 0.03,
+     "minor": 5069,
+     "major": 0,
+     "procs": 3,
+     "fpc": 168966.7
+    },
+    "4ag": {
+     "cpu": 0.0,
+     "minor": 1383,
+     "major": 0,
+     "procs": 1,
+     "fpc": 0.0
+    },
+    "4ah": {
+     "cpu": 0.02,
+     "minor": 3568,
+     "major": 0,
+     "procs": 2,
+     "fpc": 178400.0
+    },
+    "4ai": {
+     "cpu": 688.74,
+     "minor": 54636021,
+     "major": 13,
+     "procs": 50,
+     "fpc": 79327.5
+    }
+   }
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "lines": {
+    "4": {
+     "cpu": 0.12,
+     "minor": 4661,
+     "major": 1,
+     "procs": 1,
+     "fpc": 38841.7
+    },
+    "4b": {
+     "cpu": 16.47,
+     "minor": 4564,
+     "major": 0,
+     "procs": 1,
+     "fpc": 277.1
+    },
+    "4c": {
+     "cpu": 32.59,
+     "minor": 5206831,
+     "major": 0,
+     "procs": 1,
+     "fpc": 159767.8
+    },
+    "4d": {
+     "cpu": 64.66,
+     "minor": 27029623,
+     "major": 2,
+     "procs": 2,
+     "fpc": 418027.0
+    },
+    "4e": {
+     "cpu": 17.92,
+     "minor": 4041,
+     "major": 0,
+     "procs": 1,
+     "fpc": 225.5
+    },
+    "4f": {
+     "cpu": 13.15,
+     "minor": 60200,
+     "major": 0,
+     "procs": 1,
+     "fpc": 4577.9
+    },
+    "4g": {
+     "cpu": 17.98,
+     "minor": 5015,
+     "major": 0,
+     "procs": 1,
+     "fpc": 278.9
+    },
+    "4h": {
+     "cpu": 6.93,
+     "minor": 6789,
+     "major": 0,
+     "procs": 1,
+     "fpc": 979.7
+    },
+    "4i": {
+     "cpu": 49.99,
+     "minor": 23573,
+     "major": 0,
+     "procs": 1,
+     "fpc": 471.6
+    },
+    "4j": {
+     "cpu": 31.81,
+     "minor": 6108,
+     "major": 0,
+     "procs": 1,
+     "fpc": 192.0
+    },
+    "4k": {
+     "cpu": 8.13,
+     "minor": 5101,
+     "major": 0,
+     "procs": 1,
+     "fpc": 627.4
+    },
+    "4l": {
+     "cpu": 83.01,
+     "minor": 4704,
+     "major": 0,
+     "procs": 1,
+     "fpc": 56.7
+    },
+    "4n": {
+     "cpu": 44.66,
+     "minor": 4683,
+     "major": 0,
+     "procs": 1,
+     "fpc": 104.9
+    },
+    "4o": {
+     "cpu": 28.72,
+     "minor": 11657,
+     "major": 1,
+     "procs": 1,
+     "fpc": 405.9
+    },
+    "4p": {
+     "cpu": 1.32,
+     "minor": 11842,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8971.2
+    },
+    "4q": {
+     "cpu": 6.78,
+     "minor": 11857,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1748.8
+    },
+    "4r": {
+     "cpu": 10.84,
+     "minor": 14189,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1308.9
+    },
+    "4s": {
+     "cpu": 2.58,
+     "minor": 14682,
+     "major": 0,
+     "procs": 1,
+     "fpc": 5690.7
+    },
+    "4t": {
+     "cpu": 1.62,
+     "minor": 13047,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8053.7
+    },
+    "4u": {
+     "cpu": 2.01,
+     "minor": 12641,
+     "major": 0,
+     "procs": 1,
+     "fpc": 6289.1
+    },
+    "4v": {
+     "cpu": 1.57,
+     "minor": 12601,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8026.1
+    },
+    "4w": {
+     "cpu": 1.41,
+     "minor": 12179,
+     "major": 0,
+     "procs": 1,
+     "fpc": 8637.6
+    },
+    "4x": {
+     "cpu": 5.5,
+     "minor": 13186,
+     "major": 0,
+     "procs": 1,
+     "fpc": 2397.5
+    },
+    "4y": {
+     "cpu": 4.47,
+     "minor": 13723,
+     "major": 0,
+     "procs": 1,
+     "fpc": 3070.0
+    },
+    "4z": {
+     "cpu": 17.11,
+     "minor": 39241,
+     "major": 0,
+     "procs": 1,
+     "fpc": 2293.5
+    },
+    "4aa": {
+     "cpu": 17.41,
+     "minor": 13366,
+     "major": 0,
+     "procs": 1,
+     "fpc": 767.7
+    },
+    "4ab": {
+     "cpu": 2.57,
+     "minor": 51921,
+     "major": 0,
+     "procs": 5,
+     "fpc": 20202.7
+    },
+    "4aj": {
+     "cpu": 2.58,
+     "minor": 14012,
+     "major": 0,
+     "procs": 1,
+     "fpc": 5431.0
+    },
+    "4ak": {
+     "cpu": 1.28,
+     "minor": 11845,
+     "major": 0,
+     "procs": 1,
+     "fpc": 9253.9
+    },
+    "4al": {
+     "cpu": 0.02,
+     "minor": 2600,
+     "major": 0,
+     "procs": 2,
+     "fpc": 130000.0
+    },
+    "4am": {
+     "cpu": 11.95,
+     "minor": 3991,
+     "major": 0,
+     "procs": 1,
+     "fpc": 334.0
+    },
+    "4an": {
+     "cpu": 0.03,
+     "minor": 3766,
+     "major": 0,
+     "procs": 2,
+     "fpc": 125533.3
+    },
+    "4ao": {
+     "cpu": 0.75,
+     "minor": 13251,
+     "major": 1,
+     "procs": 4,
+     "fpc": 17668.0
+    },
+    "4ap": {
+     "cpu": 5.87,
+     "minor": 115200,
+     "major": 0,
+     "procs": 11,
+     "fpc": 19625.2
+    },
+    "4aq": {
+     "cpu": 0.04,
+     "minor": 5267,
+     "major": 0,
+     "procs": 4,
+     "fpc": 131675.0
+    },
+    "4ar": {
+     "cpu": 0.03,
+     "minor": 4751,
+     "major": 0,
+     "procs": 3,
+     "fpc": 158366.7
+    },
+    "4as": {
+     "cpu": 0.03,
+     "minor": 4084,
+     "major": 0,
+     "procs": 3,
+     "fpc": 136133.3
+    },
+    "4at": {
+     "cpu": 0.02,
+     "minor": 2765,
+     "major": 0,
+     "procs": 2,
+     "fpc": 138250.0
+    },
+    "4au": {
+     "cpu": 0.03,
+     "minor": 3193,
+     "major": 0,
+     "procs": 2,
+     "fpc": 106433.3
+    },
+    "4av": {
+     "cpu": 0.02,
+     "minor": 2582,
+     "major": 0,
+     "procs": 2,
+     "fpc": 129100.0
+    },
+    "4aw": {
+     "cpu": 0.02,
+     "minor": 2635,
+     "major": 0,
+     "procs": 2,
+     "fpc": 131750.0
+    },
+    "4ax": {
+     "cpu": 0.1,
+     "minor": 12432,
+     "major": 1,
+     "procs": 5,
+     "fpc": 124320.0
+    },
+    "4ay": {
+     "cpu": 0.03,
+     "minor": 2382,
+     "major": 0,
+     "procs": 1,
+     "fpc": 79400.0
+    },
+    "4az": {
+     "cpu": 0.06,
+     "minor": 4782,
+     "major": 0,
+     "procs": 1,
+     "fpc": 79700.0
+    },
+    "4ba": {
+     "cpu": 0.18,
+     "minor": 17380,
+     "major": 0,
+     "procs": 7,
+     "fpc": 96555.6
+    },
+    "4bb": {
+     "cpu": 0.05,
+     "minor": 4794,
+     "major": 0,
+     "procs": 1,
+     "fpc": 95880.0
+    },
+    "4bc": {
+     "cpu": 0.05,
+     "minor": 4793,
+     "major": 0,
+     "procs": 1,
+     "fpc": 95860.0
+    },
+    "4bd": {
+     "cpu": 0.0,
+     "minor": 909,
+     "major": 0,
+     "procs": 1,
+     "fpc": 0.0
+    },
+    "4be": {
+     "cpu": 0.05,
+     "minor": 4809,
+     "major": 0,
+     "procs": 1,
+     "fpc": 96180.0
+    },
+    "4bf": {
+     "cpu": 0.06,
+     "minor": 5424,
+     "major": 0,
+     "procs": 1,
+     "fpc": 90400.0
+    },
+    "4bg": {
+     "cpu": 2.98,
+     "minor": 433291,
+     "major": 1,
+     "procs": 13,
+     "fpc": 145399.7
+    },
+    "4bh": {
+     "cpu": 0.05,
+     "minor": 4993,
+     "major": 0,
+     "procs": 1,
+     "fpc": 99860.0
+    },
+    "4bi": {
+     "cpu": 0.18,
+     "minor": 20396,
+     "major": 0,
+     "procs": 8,
+     "fpc": 113311.1
+    },
+    "4bj": {
+     "cpu": 0.1,
+     "minor": 9705,
+     "major": 0,
+     "procs": 2,
+     "fpc": 97050.0
+    },
+    "4bk": {
+     "cpu": 0.34,
+     "minor": 25169,
+     "major": 0,
+     "procs": 9,
+     "fpc": 74026.5
+    },
+    "4bl": {
+     "cpu": 0.25,
+     "minor": 18720,
+     "major": 0,
+     "procs": 7,
+     "fpc": 74880.0
+    },
+    "4bm": {
+     "cpu": 0.06,
+     "minor": 3578,
+     "major": 0,
+     "procs": 2,
+     "fpc": 59633.3
+    },
+    "4bn": {
+     "cpu": 0.04,
+     "minor": 3628,
+     "major": 0,
+     "procs": 2,
+     "fpc": 90700.0
+    },
+    "4bo": {
+     "cpu": 0.1,
+     "minor": 9622,
+     "major": 0,
+     "procs": 2,
+     "fpc": 96220.0
+    },
+    "4bp": {
+     "cpu": 0.06,
+     "minor": 4862,
+     "major": 0,
+     "procs": 3,
+     "fpc": 81033.3
+    },
+    "4bq": {
+     "cpu": 0.1,
+     "minor": 13968,
+     "major": 0,
+     "procs": 10,
+     "fpc": 139680.0
+    },
+    "4br": {
+     "cpu": 0.1,
+     "minor": 9849,
+     "major": 0,
+     "procs": 2,
+     "fpc": 98490.0
+    },
+    "4bs": {
+     "cpu": 8.87,
+     "minor": 38588,
+     "major": 0,
+     "procs": 6,
+     "fpc": 4350.4
+    },
+    "4bt": {
+     "cpu": 0.01,
+     "minor": 1223,
+     "major": 0,
+     "procs": 1,
+     "fpc": 122300.0
+    },
+    "4bu": {
+     "cpu": 0.02,
+     "minor": 1744,
+     "major": 0,
+     "procs": 1,
+     "fpc": 87200.0
+    },
+    "4bv": {
+     "cpu": 0.22,
+     "minor": 12931,
+     "major": 0,
+     "procs": 3,
+     "fpc": 58777.3
+    },
+    "4bw": {
+     "cpu": 3.01,
+     "minor": 227755,
+     "major": 0,
+     "procs": 85,
+     "fpc": 75666.1
+    },
+    "4bx": {
+     "cpu": 0.13,
+     "minor": 13108,
+     "major": 0,
+     "procs": 4,
+     "fpc": 100830.8
+    },
+    "4by": {
+     "cpu": 1.9,
+     "minor": 145731,
+     "major": 0,
+     "procs": 54,
+     "fpc": 76700.5
+    },
+    "4bz": {
+     "cpu": 0.12,
+     "minor": 12928,
+     "major": 0,
+     "procs": 4,
+     "fpc": 107733.3
+    },
+    "4ca": {
+     "cpu": 0.01,
+     "minor": 1269,
+     "major": 0,
+     "procs": 1,
+     "fpc": 126900.0
+    },
+    "4cb": {
+     "cpu": 0.14,
+     "minor": 16429,
+     "major": 0,
+     "procs": 6,
+     "fpc": 117350.0
+    },
+    "4cc": {
+     "cpu": 1.26,
+     "minor": 97480,
+     "major": 0,
+     "procs": 36,
+     "fpc": 77365.1
+    },
+    "4cd": {
+     "cpu": 45.84,
+     "minor": 3423431,
+     "major": 0,
+     "procs": 1239,
+     "fpc": 74682.2
+    },
+    "4ce": {
+     "cpu": 71.83,
+     "minor": 5372549,
+     "major": 0,
+     "procs": 1941,
+     "fpc": 74795.3
+    },
+    "4cf": {
+     "cpu": 19.02,
+     "minor": 1481903,
+     "major": 0,
+     "procs": 551,
+     "fpc": 77912.9
+    },
+    "4cg": {
+     "cpu": 1.0,
+     "minor": 45458,
+     "major": 0,
+     "procs": 6,
+     "fpc": 45458.0
+    },
+    "4ch": {
+     "cpu": 23.78,
+     "minor": 1556490,
+     "major": 0,
+     "procs": 556,
+     "fpc": 65453.7
+    },
+    "4ci": {
+     "cpu": 48.36,
+     "minor": 3372129,
+     "major": 0,
+     "procs": 1238,
+     "fpc": 69729.7
+    },
+    "4cj": {
+     "cpu": 56.3,
+     "minor": 1779525,
+     "major": 0,
+     "procs": 562,
+     "fpc": 31607.9
+    },
+    "4ck": {
+     "cpu": 11.56,
+     "minor": 118099,
+     "major": 0,
+     "procs": 9,
+     "fpc": 10216.2
+    },
+    "4cl": {
+     "cpu": 20.59,
+     "minor": 1706538,
+     "major": 497,
+     "procs": 640,
+     "fpc": 82881.9
+    },
+    "4cm": {
+     "cpu": 0.18,
+     "minor": 10263,
+     "major": 0,
+     "procs": 11,
+     "fpc": 57016.7
+    },
+    "4cn": {
+     "cpu": 1.69,
+     "minor": 107100,
+     "major": 0,
+     "procs": 39,
+     "fpc": 63372.8
+    },
+    "4co": {
+     "cpu": 5.9,
+     "minor": 10280,
+     "major": 0,
+     "procs": 11,
+     "fpc": 1742.4
+    },
+    "4cp": {
+     "cpu": 3.58,
+     "minor": 97711,
+     "major": 0,
+     "procs": 1,
+     "fpc": 27293.6
+    },
+    "4cq": {
+     "cpu": 1.55,
+     "minor": 98009,
+     "major": 0,
+     "procs": 38,
+     "fpc": 63231.6
+    },
+    "4cr": {
+     "cpu": 3.68,
+     "minor": 3729,
+     "major": 0,
+     "procs": 1,
+     "fpc": 1013.3
+    },
+    "4cs": {
+     "cpu": 0.08,
+     "minor": 7031,
+     "major": 0,
+     "procs": 4,
+     "fpc": 87887.5
+    },
+    "4ct": {
+     "cpu": 0.02,
+     "minor": 1884,
+     "major": 0,
+     "procs": 1,
+     "fpc": 94200.0
+    },
+    "4cu": {
+     "cpu": 0.05,
+     "minor": 6792,
+     "major": 0,
+     "procs": 4,
+     "fpc": 135840.0
+    },
+    "4cv": {
+     "cpu": 122.39,
+     "minor": 26992660,
+     "major": 1,
+     "procs": 1,
+     "fpc": 220546.3
+    },
+    "4cw": {
+     "cpu": 0.02,
+     "minor": 1675,
+     "major": 0,
+     "procs": 1,
+     "fpc": 83750.0
+    },
+    "4cx": {
+     "cpu": 1.22,
+     "minor": 6063,
+     "major": 0,
+     "procs": 1,
+     "fpc": 4969.7
+    },
+    "4cy": {
+     "cpu": 0.07,
+     "minor": 4182,
+     "major": 0,
+     "procs": 1,
+     "fpc": 59742.9
+    },
+    "4cz": {
+     "cpu": 0.02,
+     "minor": 2206,
+     "major": 0,
+     "procs": 1,
+     "fpc": 110300.0
+    },
+    "4da": {
+     "cpu": 67.04,
+     "minor": 27268377,
+     "major": 0,
+     "procs": 4,
+     "fpc": 406747.9
+    },
+    "4db": {
+     "cpu": 0.07,
+     "minor": 4238,
+     "major": 0,
+     "procs": 1,
+     "fpc": 60542.9
+    },
+    "4dc": {
+     "cpu": 265.7,
+     "minor": 124449275,
+     "major": 0,
+     "procs": 6,
+     "fpc": 468382.7
+    },
+    "4dd": {
+     "cpu": 3.17,
+     "minor": 1050228,
+     "major": 0,
+     "procs": 1,
+     "fpc": 331302.2
+    },
+    "4de": {
+     "cpu": 0.01,
+     "minor": 1654,
+     "major": 0,
+     "procs": 1,
+     "fpc": 165400.0
+    },
+    "4ac": {
+     "cpu": 0.05,
+     "minor": 4745,
+     "major": 0,
+     "procs": 2,
+     "fpc": 94900.0
+    },
+    "4ad": {
+     "cpu": 76.1,
+     "minor": 38318,
+     "major": 0,
+     "procs": 6,
+     "fpc": 503.5
+    },
+    "4ae": {
+     "cpu": 0.01,
+     "minor": 1622,
+     "major": 0,
+     "procs": 1,
+     "fpc": 162200.0
+    },
+    "4af": {
+     "cpu": 0.05,
+     "minor": 5064,
+     "major": 0,
+     "procs": 3,
+     "fpc": 101280.0
+    },
+    "4ag": {
+     "cpu": 0.01,
+     "minor": 1373,
+     "major": 0,
+     "procs": 1,
+     "fpc": 137300.0
+    },
+    "4ah": {
+     "cpu": 0.03,
+     "minor": 3567,
+     "major": 0,
+     "procs": 2,
+     "fpc": 118900.0
+    },
+    "4ai": {
+     "cpu": 1014.53,
+     "minor": 54624643,
+     "major": 8,
+     "procs": 50,
+     "fpc": 53842.3
+    }
+   }
+  }
+ }
+}

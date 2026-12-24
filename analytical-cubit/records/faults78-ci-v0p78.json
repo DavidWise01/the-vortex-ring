@@ -1,0 +1,139 @@
+{
+ "run": "51475578708",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "parts": {
+    "mmap64": {
+     "n": 36029,
+     "wall_ms": 1.791,
+     "user_ms": 0.33,
+     "system_ms": 1.461,
+     "minor_per": 1139.74
+    },
+    "nohuge": {
+     "n": 36029,
+     "wall_ms": 1.207,
+     "user_ms": 0.286,
+     "system_ms": 0.922,
+     "minor_per": 748.86
+    },
+    "mmap4k": {
+     "n": 36029,
+     "wall_ms": 2.341,
+     "user_ms": 0.367,
+     "system_ms": 1.974,
+     "minor_per": 1563.65
+    },
+    "bare": {
+     "n": 4800,
+     "wall_ms": 0.19,
+     "user_ms": 0.19,
+     "system_ms": 0.001,
+     "minor_per": 0.25
+    },
+    "versions": "python 3.13.18 \u00b7 numpy 2.5.5 \u00b7 glibc 2.39 \u00b7 kernel 7.0.0-1020-azure \u00b7 transparent huge pages always [madvise] never \u00b7 small anonymous folios 16kB never, 32kB never, 64kB never, 128kB never \u00b7 NPY_ENABLE_CPU_FEATURES X86_V3",
+    "probe": 391
+   },
+   "v77": {
+    "inside 4d": {
+     "n": 36029,
+     "wall_ms": 1.238,
+     "user_ms": 0.285,
+     "system_ms": 0.953,
+     "minor_per": 748.86,
+     "major": 0,
+     "script_wall": 52.55,
+     "script_user": 17.29,
+     "script_system": 35.23,
+     "script_minor": 26987292,
+     "rc": 0
+    },
+    "bare loop": {
+     "n": 4800,
+     "wall_ms": 0.187,
+     "user_ms": 0.186,
+     "system_ms": 0.002,
+     "minor_per": 0.25,
+     "major": 0,
+     "minor_after_first": 0.0
+    },
+    "planted": {
+     "n": 64,
+     "wall_ms": 10.648,
+     "user_ms": 1.06,
+     "system_ms": 9.589,
+     "minor_per": 4114.45,
+     "major": 0
+    }
+   }
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "parts": {
+    "mmap64": {
+     "n": 36029,
+     "wall_ms": 2.096,
+     "user_ms": 0.48,
+     "system_ms": 1.616,
+     "minor_per": 1139.74
+    },
+    "nohuge": {
+     "n": 36029,
+     "wall_ms": 1.462,
+     "user_ms": 0.419,
+     "system_ms": 1.044,
+     "minor_per": 748.86
+    },
+    "mmap4k": {
+     "n": 36029,
+     "wall_ms": 2.684,
+     "user_ms": 0.588,
+     "system_ms": 2.097,
+     "minor_per": 1563.65
+    },
+    "bare": {
+     "n": 4800,
+     "wall_ms": 0.244,
+     "user_ms": 0.242,
+     "system_ms": 0.003,
+     "minor_per": 0.25
+    },
+    "versions": "python 3.13.18 \u00b7 numpy 2.5.5 \u00b7 glibc 2.39 \u00b7 kernel 7.0.0-1020-azure \u00b7 transparent huge pages always [madvise] never \u00b7 small anonymous folios 16kB never, 32kB never, 64kB never, 128kB never \u00b7 NPY_ENABLE_CPU_FEATURES X86_V3",
+    "probe": 391
+   },
+   "v77": {
+    "inside 4d": {
+     "n": 36029,
+     "wall_ms": 1.455,
+     "user_ms": 0.405,
+     "system_ms": 1.051,
+     "minor_per": 748.86,
+     "major": 0,
+     "script_wall": 64.84,
+     "script_user": 25.3,
+     "script_system": 39.51,
+     "script_minor": 26987291,
+     "rc": 0
+    },
+    "bare loop": {
+     "n": 4800,
+     "wall_ms": 0.241,
+     "user_ms": 0.24,
+     "system_ms": 0.002,
+     "minor_per": 0.25,
+     "major": 0,
+     "minor_after_first": 0.0
+    },
+    "planted": {
+     "n": 64,
+     "wall_ms": 12.935,
+     "user_ms": 1.167,
+     "system_ms": 11.77,
+     "minor_per": 4114.45,
+     "major": 0
+    }
+   }
+  }
+ }
+}
