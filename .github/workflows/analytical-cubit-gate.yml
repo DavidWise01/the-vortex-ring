@@ -38,11 +38,18 @@ jobs:
           printf 'processor : 0\n' > /tmp/nocpu.txt; if CPUINFO=/tmp/nocpu.txt bash analytical-cubit/scripts/fingerprint.sh; then echo "R3 FAIL (silent)"; exit 1; else echo "R3 PASS (a missing CPU model fails)"; fi
       - name: run the gate (Lean clean, known-bads noisy, calls scored)
         # v0+43: pipefail. Without it, "| tee" returned tee's status and GATE: FAIL never failed the job (every run v0+35 to v0+43).
+        env:   # v0+78: the exit hook on every Python process of the gate (exit time, CPU, page faults), for the per-line fault count
+          KIND72_OUT: /tmp/claude-hook78.txt
+          KIND78_ALL: /tmp/claude-hook78.txt
+          PYTHONPATH: ${{ github.workspace }}/analytical-cubit/scripts/kindhook
         run: |
           set -o pipefail
           if (false | tee /dev/null); then echo "PIPE KB FAIL (silent: a failing command piped to tee did not fail)"; exit 1; else echo "PIPE KB PASS (a failing command piped to tee fails)"; fi
           bash analytical-cubit/scripts/check.sh | tee /tmp/gate.log
           tail -n 1 /tmp/gate.log | grep -qx "GATE: PASS" || { echo "GATE VERDICT: the log's last line is not GATE: PASS"; exit 1; }
+      - name: print the hook's records (v0+78)
+        if: always()
+        run: python3 analytical-cubit/tests/linefaults_v0p78.py --emit /tmp/claude-hook78.txt
       - name: records are deterministic (v0+16 verdicts; v0+17 values, each to its declared precision, BLOCKING)
         run: |
           python3 analytical-cubit/scripts/check_clean.py --verdicts /tmp/gate.log

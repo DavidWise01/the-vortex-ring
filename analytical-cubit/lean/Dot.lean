@@ -2445,3 +2445,21 @@ theorem missed_fifth : Near.rule 1 5 4 5 3 3 = false := (RelOne.eq_f 1 5 4 5 3 (
 theorem caught_fifth : Near.rule 1 5 5 4 3 3 = true := le 1 1 1 5 5 4 3 3 (by decide) (by decide) (by decide) caught_one
 
 end Hinge
+
+/-! v0+78 · Triple2: the three monotonicities with the hinge. Triple (v0+74) needed R < D for the ε step; Hinge.le takes R ≤ D.
+For 0 < f, R ≤ D, 0 < D, 0 < q: caught at (ε, rel, K) ⇒ caught at every (ε′ ≤ ε, rel′ ≥ rel, K′ ≥ K). 0 < D can't be dropped,
+nor 0 < q (KnownBad79). -/
+namespace Triple2
+
+theorem caught (e f k q R D e' f' k' q' R' D' : Nat) (hf : 0 < f) (hRD : R ≤ D) (hD : 0 < D) (hq : 0 < q)
+    (he : e' * f ≤ e * f') (hr : R * D' ≤ R' * D) (hk : k * q' ≤ k' * q)
+    (h : Near.rule e f k q R D = true) : Near.rule e' f' k' q' R' D' = true :=
+  KMono.looser e' f' k q R' D' k' q' hq hk
+    (RelMono.larger_rel e' f' k q R D R' D' hD hr
+      (Hinge.le e f e' f' k q R D hf hRD he h))
+
+/-- control at R = D = 3: K = 5/4 caught at ε = 1 (RelOne), carried to ε = 1/5, rel = 1 (R′ = D′ = 1), K = 11/8 -/
+theorem control : Near.rule 1 5 11 8 1 1 = true :=
+  caught 1 1 5 4 3 3 1 5 11 8 1 1 (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) (by decide) Hinge.caught_one
+
+end Triple2

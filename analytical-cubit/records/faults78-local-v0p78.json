@@ -1,0 +1,35 @@
+{
+ "about": "v0+78: the allocator variants here, once",
+ "parts": {
+  "mmap64": {
+   "n": 36029,
+   "wall_ms": 0.597,
+   "user_ms": 0.596,
+   "system_ms": 0.001,
+   "minor_per": 0.0
+  },
+  "nohuge": {
+   "n": 36029,
+   "wall_ms": 0.597,
+   "user_ms": 0.597,
+   "system_ms": 0.001,
+   "minor_per": 0.0
+  },
+  "mmap4k": {
+   "n": 36029,
+   "wall_ms": 0.871,
+   "user_ms": 0.557,
+   "system_ms": 0.313,
+   "minor_per": 208.96
+  },
+  "bare": {
+   "n": 4800,
+   "wall_ms": 0.562,
+   "user_ms": 0.563,
+   "system_ms": 0.0,
+   "minor_per": 0.03
+  },
+  "versions": "python 3.13.18 \u00b7 numpy 2.5.3 \u00b7 glibc 2.39 \u00b7 kernel 6.18.44-fc-v5705 \u00b7 transparent huge pages always [madvise] never \u00b7 small anonymous folios 16kB always, 32kB never, 64kB never, 128kB never \u00b7 NPY_ENABLE_CPU_FEATURES (unset)",
+  "probe": 106
+ }
+}

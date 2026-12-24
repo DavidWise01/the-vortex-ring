@@ -270,6 +270,7 @@ SV CALLS ORDER v0p74 :: held
 SV CALLS ORDER v0p75 :: held
 SV CALLS ORDER v0p76 :: held
 SV CALLS ORDER v0p77 :: held
+SV CALLS ORDER v0p78 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -329,6 +330,7 @@ SV F2 SCORED LIT  v0+11 H2 :: LIT
 SV F3 PASS  KNOWN-BAD the rule can say both :: LIT
 SV FAST COVERAGE :: PASS
 SV FAULTS SELF-TEST v0+77 (a fresh 16 MB mmap written page by page before each of 64 bare calls; the bare loop unplanted; 4d's copy under the wrapper) :: PASS
+SV FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy :: PASS
 SV FIXED HISTORY :: PASS caught
 SV FIXED HISTORY v0p56 → v0p57 :: caught
 SV FIXED HISTORY v0p57 → v0p58 :: caught
@@ -417,6 +419,7 @@ SV LADDER SELF-TEST (2% of the bar not cleared, 0.5% cleared) :: PASS
 SV LADDER v0 :: PASS cleared
 SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly) :: PASS
 SV LDX SWEEP SELF-TEST (planted flip and stake ≥ 1 reported; a move away counts 0 toward; identical run clean; a half-unit gap gives drift 1.1, stake 2.2 exactly) :: PASS
+SV LINEFAULTS KNOWN-BAD v0+78 :: PASS
 SV LOOSE CLEARING v0+68 :: PASS cleared cleared
 SV M5 SCORED DEAD  KNOWN-BAD as first written, no push during pulses :: SILENT
 SV MACHINES CHECK :: PASS
@@ -432,6 +435,7 @@ SV MARKER 52bd209 :: held
 SV MARKER 5950037 :: held
 SV MARKER 5e3a64d :: held
 SV MARKER 60f51f9 :: held
+SV MARKER 61d631e :: held
 SV MARKER 6393aba :: held
 SV MARKER 64270cb :: held
 SV MARKER 6c6034d :: held
@@ -550,6 +554,7 @@ SV WITNESS v0p74 :: held
 SV WITNESS v0p75 :: held
 SV WITNESS v0p76 :: held
 SV WITNESS v0p77 :: held
+SV WITNESS v0p78 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

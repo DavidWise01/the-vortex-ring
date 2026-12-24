@@ -145,6 +145,8 @@ def main(a):
         i, t0, t1, hf = a[1], float(a[2]), float(a[3]), a[4]
         ps = procs(hf) if os.path.exists(hf) else []
         print(line_text(i, summarize(t0, t1, ps)))
+        if os.path.exists(hf) and os.environ.get("KIND78_ALL"):   # v0+78: keep the line's records in the whole-gate file
+            open(os.environ["KIND78_ALL"], "a").write(open(hf).read())
         if os.path.exists(hf): os.remove(hf)
         return 0
     if a == ["--self-test"]:

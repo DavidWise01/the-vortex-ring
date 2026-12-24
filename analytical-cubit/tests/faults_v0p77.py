@@ -56,6 +56,7 @@ def part(which):
     os.symlink(os.path.join(AC, "sim"), os.path.join(tmp, "sim")); shutil.copy(os.path.join(AC, "records", "results-v0p1.json"), os.path.join(tmp, "records"))
     path = os.path.join(tmp, "tests", "run_calls_v3.py"); shutil.copy(os.path.join(HERE, "run_calls_v3.py"), path)
     ns = {"__name__": "__main__", "__file__": path}; rc = 0; out = sys.stdout; sys.stdout = open(os.devnull, "w")
+    if os.environ.get("FAULTS78_NOHUGE") == "1": np._core.multiarray._set_madvise_hugepage(False)   # v0+78: numpy's huge-page advice off
     np.trapezoid = acc_wrap(orig, acc); r0 = resource.getrusage(resource.RUSAGE_SELF); t0 = time.perf_counter()
     try:
         try: exec(compile(open(path).read(), path, "exec"), ns)

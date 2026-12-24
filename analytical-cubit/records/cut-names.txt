@@ -1,6 +1,7 @@
 CALLS ORDER SELF-TEST (a scratch repo	CALLS ORDER SELF-TEST (a scratch repo: calls committed with records, calls alone but after the records, a control)
 CI KIND SELF-TEST (synthetic CI	CI KIND SELF-TEST (synthetic CI: python 1.0, numeric 1.4, ±10%)
 CI KIND3 SELF-TEST (synthetic CI	CI KIND3 SELF-TEST (synthetic CI: python 1.0, numeric 1.4, simulator 2.4, ±10%)
+FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy	FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy: every block of 4 KB or more a fresh mmap)
 PUSH RULES SELF-TEST (made-up histories	PUSH RULES SELF-TEST (made-up histories: a work head with no run, a calls head with no run, a push outside the path filter, a work head with a run; markers in work and calls commits, two marker spellings and the trailer)
 VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two	VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two: not cleared; held and grew: cleared; one value out of band; band edges; S3 boundary)
 WITNESS SELF-TEST (made-up logs	WITNESS SELF-TEST (made-up logs: calls pushed alone then the work; both in one push; the work pushed to another ref first; the calls pushed alone twice; two later pushes around the calls)
