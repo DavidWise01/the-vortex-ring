@@ -1,11 +1,13 @@
 {
- "checked_through": 51614798891,
+ "checked_through": 51636679326,
  "acknowledged": {
   "49880543711": "v0+22b job B, AMD EPYC 7763 without AVX-512: records moved up to 1e-13 at the 1e-14 class; numpy X86_V4 dispatch, unpinned then. Unnoticed for two rounds; fixed by the X86_V3 pin in v0+24b",
   "49912866339": "v0+24 job A, AMD EPYC 9V74 without AVX-512: same cause; fixed by the X86_V3 pin in v0+24b (N2/N3 LIT on run 49919863781)",
   "50327748393": "v0+42 commit 860f213: four __pycache__ files committed by mistake; the gate rewrote them and CLEAN failed (byte compare). Untracked in b9f6f12, whose run passed its jobs. Recorded in v0+43b.",
   "50643347769": "v0+56 work commit 36c8a9f: GATE: FAIL on both jobs; E26's printed count moved by machine and 4bg pins it (graveyard 105); fixed in af460fd, whose run 50645643431 passed",
   "51205884640": "v0+72: gate A on an AMD EPYC 9V45 failed: 4cp's GEMM-and-FFT yardstick died with signal 11 (tombstone 136, replaced by a workload with no BLAS and no FFT), and isolate_v0p72 counted one unnamed path written outside 4bi's copy (paths are now named)",
-  "51216041053": "v0+72: gate B on an AMD EPYC 9V45 failed one pin: isolate_v0p72's self-test printed how many of 20 instant writes the old way (no wait) named, and that count is the machine's file clock (all 20 there, 3 to 9 here); it is no longer printed"
+  "51216041053": "v0+72: gate B on an AMD EPYC 9V45 failed one pin: isolate_v0p72's self-test printed how many of 20 instant writes the old way (no wait) named, and that count is the machine's file clock (all 20 there, 3 to 9 here); it is no longer printed",
+  "51623099403": "v0+81b committed records/results-v0p3.json as this sandbox's gate rewrote it (2.22e-15 in R4); the runners reproduce the v0+24b value, so CI EXPECT's CLEAN and REPORT lines differed. Restored in v0+82b (tombstone 149)",
+  "51636679326": "v0+82's new lines 4dk and 4dl wrote their local records on every gate run, so CI's gate rewrote two tracked records and CLEAN failed; the gate itself passed on both jobs. Records now written only with --local (tombstone 149)"
  }
 }

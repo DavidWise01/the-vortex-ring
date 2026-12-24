@@ -1,0 +1,39 @@
+{
+ "run": "51636679326",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "per": {
+    "1750000": {
+     "brk": 144126,
+     "mmap": 111,
+     "munmap": 12,
+     "madvise": 0
+    },
+    "1550000": {
+     "brk": 108114,
+     "mmap": 113,
+     "munmap": 14,
+     "madvise": 0
+    }
+   }
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "per": {
+    "1750000": {
+     "brk": 144126,
+     "mmap": 111,
+     "munmap": 12,
+     "madvise": 0
+    },
+    "1550000": {
+     "brk": 108114,
+     "mmap": 113,
+     "munmap": 14,
+     "madvise": 0
+    }
+   }
+  }
+ }
+}

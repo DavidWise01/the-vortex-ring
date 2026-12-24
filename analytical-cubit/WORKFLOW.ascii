@@ -1325,3 +1325,27 @@ SCOREBOARD v0+81: caught by a control 4 (check_clean's frame against 4dj's posit
            · wasted runs 1 (the first passing gate, whose log the post-gate checks refused)
 The board cannot see: what on the runners turns a freed 1.75 MB block into one more fresh array per call. It names the
            kernel because it is the difference left, not because anything measured it.
+
+v0+82 (2026-12-24) · glibc's syscalls counted · the runners' edge scanned · the ceiling without division
+T704 calls     ~~> 7 CPU models listed first · calls-v0p82.md committed alone (648cb83), pushed alone [skip ci] · 16:23:41Z
+           ~~> the recommendation's "under 100 in total" replaced before any run: startup alone maps over 100 (104 measured)
+T705 tools     ~~> 4dk with no strace on its path: FAIL, as it must                                                   H7
+           ~~> this sandbox's 16 KB huge pages turned on again: probe 106 (391 in v0+81)
+T706 syscalls  ~~> here, 1.75 MB: mmap 104, munmap 16, brk 56 · 1.55 MB: brk 108,110 (three a call)                  H1, H3
+           ~~> runners, 1.75 MB: mmap 111, munmap 12, brk 144,126 (four a call), not a mapping per call       (148)  H2 broke
+T707 edge      ~~> here 3.0 and 3.5 MB 0.09 · runners 3.0 MB 0.25, 3.5 MB 0.22 · 40 MB 195.07 here, 749.16 there   H5, H6
+           ~~> the runners' edge is under 3.0 MB: three live temporaries, edge 2,465,560 B, 1,139.89 pages   (148)  H4 broke
+T708 lean      ~~> Ceil.search, ceil, ceil_iff, catches, two controls, agree: no axioms · KB83 2/2                  L269-L272
+T709 gate      ~~> PASS on the defaults, 1335 lines, 4100 s · verdicts 622 -> 627 · results-v0p3.json rewritten by the gate,
+           ~~> 2.22e-15, restored before commit
+T710 CI        ~~> run 51636679326: GATE: PASS on both jobs, then CLEAN FAIL: 4dk and 4dl wrote tracked records   (149)  C1 broke
+           ~~> the v0+81b run 51623099403 was already red: CI EXPECT, the sandbox's results-v0p3.json committed    (149)
+           ~~> fix: local records only with --local; results-v0p3.json back to v0+24b; both runs acknowledged
+T711 rest      ~~> [nobody asked] the picture's frame covered the board's border lines: 40 of 40 draws failed; fixed
+           ~~> [nobody asked] the GATE section's witness count was written from memory; corrected in Scores
+SCOREBOARD v0+82: caught by a control 4 (CLEAN against 4dk/4dl writing records; CI EXPECT against the committed sandbox
+           record; 4dk's counts against my four-live guess; the picture's check against its frame) · caught by me 2 (the
+           unwatched v0+81b run, found while reading this run; the witness number) · retracted 0 · broken calls 4 (H2, H4,
+           C1, and the GATE section's count, corrected) · not drawn 0 · CI failures 2 runs (4 jobs) · wasted runs 1 (this CI run)
+The board cannot see: why a third temporary joins the heap on the runners only when the threshold is raised, and whether
+           this b-commit's own CI run comes back green; that is the next thing read.

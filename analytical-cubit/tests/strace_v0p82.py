@@ -5,7 +5,8 @@ removed, under `strace -f -c -e trace=brk,mmap,munmap,madvise`; the per-syscall 
   S = 1.75 MB  the call: here (under 3,603 mmap and munmap) and on the runners (at least 36,029 of each, one fresh array a call)
   S = 1.55 MB  the known-bad: the trim-and-grow cycle needs at least 72,058 brk (two per trapezoid call) everywhere
 If strace is not on the path the line fails; it never skips.
-  strace_v0p82.py               the gate
+  strace_v0p82.py               the gate (writes nothing)
+  strace_v0p82.py --local       the same, and records/strace-local-v0p82.json
   strace_v0p82.py --harvest RUN every job's counts: records/strace-ci-v0p82.json, then the scores"""
 import json, os, re, shutil, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); AC = os.path.dirname(HERE)
@@ -31,7 +32,7 @@ def counts(path):
 
 
 def main(a):
-    if a == []:
+    if a in ([], ["--local"]):
         strace = shutil.which("strace")
         if not strace:
             print("STRACE82: FAIL · strace is not on the path; the line does not skip"); return 1
@@ -44,7 +45,7 @@ def main(a):
         for S in SIZES:
             c, rc = res[S]
             print(f"STRACE82 S={S / 1e6:g} MB (v0+82, not pinned): " + " · ".join(f"{k} {c[k]:,}" for k in CALLS_TRACED) + f" · exit {rc}")
-        json.dump({str(S): res[S][0] for S in SIZES}, open(LOCAL, "w"), indent=1)
+        if a: json.dump({str(S): res[S][0] for S in SIZES}, open(LOCAL, "w"), indent=1)   # only with --local: the gate must not touch tracked records
         return 0 if kb and ran else 1
     if a[:1] == ["--harvest"]:
         log = subprocess.run(["gh", "run", "view", a[1], "--log"], capture_output=True, text=True, cwd=AC).stdout.split("\n"); rec = dict(run=a[1], jobs={})

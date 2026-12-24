@@ -32,3 +32,28 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (239 pushes read, v0p82 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` (4dj: declared defaults, found none) · 1335 lines · 4100 s through scripts/ts_tee.py · 4dk (72.4 s): S = 1.75 MB brk 56 · mmap 104 · munmap 16 · madvise 0; S = 1.55 MB brk 108,110 · mmap 106 · munmap 18 · madvise 0; PASS · 4dl (133.5 s): 3.0 MB 0.09, 3.5 MB 0.09, 40 MB 195.07 faults per call (the floor 190.8, a margin of 2.2%), probe 106; PASS · 2ce: KnownBad83 2 and 2 · verdicts 622 → 627 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 627 lines · REPORT first said records/results-v0p3.json moved by 2.22e-15 (0.22 × its tolerance): the gate's own run rewrites that file, and on this machine it came out different in the last place. Restored from git, not committed; REPORT: no number moved · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree, workflow included
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 648cb83 and pushed alone; GitHub's log: 2026-12-24T16:23:41Z)
+**A correction first:** the GATE section says the witness harvest read "239 pushes". I wrote that number from memory; the harvest's own output was not kept, only "v0p82 held". After the work push it reads 241.
+
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | here, 1.75 MB: mmap 104, munmap 16 (under 3,603) |
+| H2 | **broke** | both jobs (EPYC 9V74, EPYC 7763), 1.75 MB: mmap 111, munmap 12, but brk **144,126**, four per call. The extra array comes from the heap, not a mapping (tombstone 148) |
+| H3 | **held** | 1.55 MB brk: 108,110 here, 108,114 on both jobs (three per call; the floor 72,058) |
+| H4 | **broke** | 3.5 MB 0.22 (held), but 3.0 MB **0.25** on both jobs, not a refault |
+| H5 | **held** | here: 3.0 MB 0.09, 3.5 MB 0.09 |
+| H6 | **held** | 40 MB: 195.07 here (floor 190.8, a 2.2% margin), 749.16 on both jobs (floor 703.8) |
+| H7 | **held** | before the gate, with no strace on the path: FAIL, exit 1 |
+| C1 | **broke** | both jobs failed. The gate passed on both; then CLEAN found it had rewritten records/strace-local-v0p82.json and records/heap-local-v0p82.json, which 4dk and 4dl wrote on every run (tombstone 149) |
+| L269 | **held** | `Ceil.ceil_iff`: no axioms |
+| L270 | **held** | `Ceil.catches`: no axioms |
+| L271 | **held** | `Ceil.agree`, by decide: no axioms either; evaluating `/` by decide never unfolds `Nat.div_eq` |
+| L272 | **held** | KnownBad83: errors 2, by-decide 2 (gate line 2ce) |
+
+**[nobody asked] Three live, not four.** Every runner count fits three of trapezoid's temporaries live at once when 1.75 MB is freed first: (3 × 1,600,016 − 131,072) / 4,096 = 1,139.89 pages a call (v0+81 measured 1,139.85), three grows and one trim (4 brk a call; measured 4.0003), and an edge at 2,465,560 bytes, between 1.75 MB and 3.0 MB. With 1.55 MB freed, two live (3 brk a call), as here.
+**[nobody asked] The v0+81b run was red.** Run 51623099403 failed CI EXPECT on both jobs: the v0+81b commit carried this sandbox's rewrite of records/results-v0p3.json (2.22e-15 in R4), and the runners reproduce the v0+24b value. I did not watch that run. The file is restored to its v0+24b value in v0+82b, and both failed runs are acknowledged in records/ci_seen.json (tombstone 149).
+**[nobody asked] The runners agree with each other again**, to the count, across an EPYC 9V74 and an EPYC 7763: 144,126 / 111 / 12 and 108,114 / 113 / 14.
+
+# v0+82b · CI
+Run 51636679326 on 1a7876b: **both jobs failed**, on CLEAN only (GATE: PASS on gate A, EPYC 9V74, and gate B, EPYC 7763; strace 6.8 installed on both) · the harvests: records/strace-ci-v0p82.json, records/heap-ci-v0p82.json · the fix rides in this b-commit: 4dk and 4dl write their local records only with `--local` (run alone here after the fix: both pass, no tracked record touched), results-v0p3.json back to its v0+24b value · runs 51623099403 and 51636679326 acknowledged with reasons · this commit's own CI run is the check of the fix
