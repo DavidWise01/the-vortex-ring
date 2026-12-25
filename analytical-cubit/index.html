@@ -3940,4 +3940,10 @@ document.getElementById("asc43").textContent="v0+43 NUMBERING: each line is numb
 <section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+84</h2>
 <p>Our sum has three steps. A tidy cook does all three in one bowl; an untidy one grabs a fresh bowl for each. Our kitchen is tidy, the test kitchens are not. That was the whole difference.</p>
 <p>And a mistake we made in the record no longer counts as a test kitchen getting the sum wrong.</p></section>
+<!-- ===================== v0+85 · 2026-12-25 · appended (v0 to v0+84 above untouched) ===================== -->
+<header><h1>v0+85 · <b>the same numpy, different Pythons</b>: on the runners, Ubuntu's own Python 3.12 (no libpython) reuses its scratch array (0.988, 1.000 fresh arrays per expression) and setup-python's (libpython) doesn't (3.026). Here, though, Ubuntu's 3.13, also with no libpython, makes three (3.030), and swapping the two numpy copies (one multiarray binary) changes nothing: the interpreter build decides; libpython alone is not why (tombstone 153) · <b>every removed verdict line</b> printed and counted beside check_clean's ten-line diff · <b>scaling cancels</b>, no axioms · H5 broke, every other call held</h1>
+<div class="sub">full ocho: <a href="v0p85-ocho.html" style="color:inherit">v0p85-ocho.html</a> · tests/interp_v0p85.py · tests/verdict_diff_v0p85.py · Lean Ceil.scale_cancel, scale_le · gate lines 4dq, 4dr, 2ch</div></header>
+<section class="eli"><h2>EXPLAIN LIKE I'M FIVE · v0+85</h2>
+<p>We guessed the untidy kitchens grab a new bowl because they keep a big cookbook on a shelf. We found a kitchen with no shelf that still grabs a new bowl. So the shelf isn't the reason, though every kitchen with the shelf was untidy.</p>
+<p>And our checker used to show only the first page of what went missing. Now it shows every missing line.</p></section>
 </body></html>

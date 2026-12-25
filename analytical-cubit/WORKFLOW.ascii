@@ -1394,3 +1394,7 @@ T728 grave     ~~> 153 the libpython explanation: Ubuntu's Python here loads no 
 T729 diff      ~~> 4dr beside check_clean: three removed lines in three hunks all printed and counted; check_clean's ten lines named 1   V1 V2
 T730 lean      ~~> Ceil.assoc, swap, scale_cancel, scale_le, two controls: no axioms (Nat.mul_assoc carries propext) · KB86 2/2   L279-L281
 T731 gate      ~~> PASS on the defaults, 1355 lines, 3023 s · verdicts 637 -> 642 · CI EXPECT PASS
+T732 CI        ~~> run 51718265119 on 5cb5d7b: both passed first time · the runners: Ubuntu 3.12 elides (0.988, 1.000), setup-python's doesn't (3.026)   H1-H4 C1
+T733 swap      ~~> [nobody asked] the two numpy copies here share one multiarray binary; swapped, the interpreter decides (0.982 against 3.018, 2.994)
+T734 grave     ~~> 153 appended: libpython stops elision 2 of 2 rows; no libpython elides 4 of 5; the cause is the build, unmeasured
+T735 rest      ~~> machines 137 of 137, the pass applied, check PASS · 4db repinned · every call held but H5

@@ -1,0 +1,55 @@
+{
+ "run": "51718265119",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "rows": {
+    "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3": {
+     "real": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13",
+     "version": "3.13.18",
+     "numpy": "2.5.5",
+     "libpython": "libpython3.13.so.1.0",
+     "per": {
+      "operator": 3.026,
+      "nested": 3.0
+     }
+    },
+    "/usr/bin/python3": {
+     "real": "/usr/bin/python3.12",
+     "version": "3.12.3",
+     "numpy": "2.5.5",
+     "libpython": "none",
+     "per": {
+      "operator": 0.988,
+      "nested": 3.0
+     }
+    }
+   }
+  },
+  "gate (B)": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "rows": {
+    "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3": {
+     "real": "/opt/hostedtoolcache/Python/3.13.18/x64/bin/python3.13",
+     "version": "3.13.18",
+     "numpy": "2.5.5",
+     "libpython": "libpython3.13.so.1.0",
+     "per": {
+      "operator": 3.026,
+      "nested": 3.0
+     }
+    },
+    "/usr/bin/python3": {
+     "real": "/usr/bin/python3.12",
+     "version": "3.12.3",
+     "numpy": "2.5.5",
+     "libpython": "none",
+     "per": {
+      "operator": 1.0,
+      "nested": 3.0
+     }
+    }
+   }
+  }
+ }
+}

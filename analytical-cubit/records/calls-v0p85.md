@@ -33,3 +33,26 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (WITNESS: 249 pushes read, v0p85 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1355 lines · 3023 s through scripts/ts_tee.py · 4dq (13 s): /usr/local/bin/python3 operator 1.024, /usr/bin/python3 operator **2.990**, nested 3.000 under both; known-bad PASS · 4dr: self-test PASS, check_clean's own diff named 1 of the 3 · 2ch: KnownBad86 2 and 2 · verdicts 637 → 642 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · the new verdict diff on this log: removed 0 · added 0 · fixture log 642 lines, REPORT no number moved · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 8ecb19a and pushed alone; GitHub's log: 2026-12-25T02:35:37Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | the runner's /usr/bin/python3 (3.12.3, numpy 2.5.5): operator 0.988 and 1.000 |
+| H2 | **held** | setup-python's Python (3.13.18, numpy 2.5.5): operator 3.026 on both jobs |
+| H3 | **held** | nested 3.000 under every Python, here (three) and on both jobs (two each) |
+| H4 | **held** | setup-python's lists libpython3.13.so.1.0; /usr/bin/python3's lists none, both jobs |
+| H5 | **broke** | /usr/local/bin/python3 1.012 held, but Ubuntu's /usr/bin/python3 here (no libpython) made 3.030 before the gate and 2.990 in it |
+| H6 | **held** | uv's standalone CPython 3.13.14: 1.020 |
+| V1 | **held** | three removed, all printed, "removed 3 · added 0"; check_clean's diff: 2 hunks, 1 of 3 named, here and on both jobs |
+| V2 | **held** | control: removed 0 · added 0, here and on both jobs |
+| V3 | **held** | the real gate log: removed 0 · added 0 (642 and 642), here and on both jobs |
+| C1 | **held** | run 51718265119 on 5cb5d7b: both jobs passed, first time |
+| L279 | **held** | `Ceil.scale_cancel`: no axioms |
+| L280 | **held** | `Ceil.scale_le`: no axioms |
+| L281 | **held** | KnownBad86: errors 2, by-decide 2 (gate line 2ch) |
+
+**[nobody asked] The swap that rules numpy out.** The two numpy copies here (/usr/local/lib/python3.13/site-packages and dist-packages, both 2.5.3) carry byte-identical `_multiarray_umath` binaries. Swapped between the two Pythons with PYTHONPATH: /usr/local/bin/python3 makes 0.982 with either copy; Ubuntu's /usr/bin/python3 makes 3.018 and 2.994. The interpreter build decides, not the numpy copy (not recorded by a gate line; /tmp/swap85.py, run once).
+**[nobody asked] The scoreboard of explanations.** libpython loaded → no elision: 2 of 2 rows (setup-python's Python on both jobs; none against). No libpython → elision: 4 of 5 (the runners' Ubuntu 3.12 twice, /usr/local, uv's), and Ubuntu's 3.13 here is the one against. So libpython is enough to stop elision wherever it has been tried, but its absence doesn't guarantee it. Tombstone 153 kills the explanation as a cause; the correlation on the runners stays on record.
+
+# v0+85b · CI
+Run 51718265119 on 5cb5d7b: both jobs passed, first time (gate A on Intel Xeon 6975P-C, 29 min 57 s; gate B on AMD EPYC 9V45, 26 min 21 s) · the new steps ran on both: /usr/bin/python3 got numpy 2.5.5 from pip; INTERP85 known-bad PASS; VERDICT DIFF removed 0 · added 0 · the harvests: records/interp-ci-v0p85.json, records/ci-ctx-v0p77.json, records/machines.json (137 of 137 runs, then the miscommit pass: 2 miscommits, 0 disagreements) · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo · UNRUN PASS, WITNESS LIVE 250 pushes, CI WATCH PASS (2 runs checked), MACHINES CHECK PASS

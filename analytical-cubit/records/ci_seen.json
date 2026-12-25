@@ -1,5 +1,5 @@
 {
- "checked_through": 51696942747,
+ "checked_through": 51718265119,
  "acknowledged": {
   "49880543711": "v0+22b job B, AMD EPYC 7763 without AVX-512: records moved up to 1e-13 at the 1e-14 class; numpy X86_V4 dispatch, unpinned then. Unnoticed for two rounds; fixed by the X86_V3 pin in v0+24b",
   "49912866339": "v0+24 job A, AMD EPYC 9V74 without AVX-512: same cause; fixed by the X86_V3 pin in v0+24b (N2/N3 LIT on run 49919863781)",
