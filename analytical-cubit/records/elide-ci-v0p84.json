@@ -1,0 +1,19 @@
+{
+ "run": "51696942747",
+ "jobs": {
+  "gate (A)": {
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "per": {
+    "operator": 2.996,
+    "nested": 3.002
+   }
+  },
+  "gate (B)": {
+   "cpu": "Intel(R) Xeon(R) 6973P-C",
+   "per": {
+    "operator": 2.996,
+    "nested": 3.0
+   }
+  }
+ }
+}

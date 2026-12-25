@@ -27,3 +27,23 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (WITNESS: 246 pushes read, v0p84 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1342 lines · 3148 s through scripts/ts_tee.py · 4do (9.7 s): operator 1.024 fresh arrays per expression (695 at 500, 1,207 at 1,000), nested 3.000 (1,702, 3,202); PASS · 4dp (1.4 s): 2 miscommits, run 51623099403, PASS; self-test PASS (caught) · 4af: MACHINES CHECK PASS (0 disagreements, 134 of 134 runs) · 2cg: KnownBad85 2 and 2 · verdicts 631 → 637 (added 6, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 637 lines, REPORT no number moved · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 33f72ae and pushed alone; GitHub's log: 2026-12-24T23:45:33Z)
+| # | result | measured |
+|---|---|---|
+| H1 | **held** | here: operator form 1.012 fresh arrays per expression before the gate, 1.024 in it |
+| H2 | **held** | 2.996 on both jobs (EPYC 9V45, Xeon 6973P-C) |
+| H3 | **held** | nested: 3.000 here, 3.002 and 3.000 on the jobs |
+| H4 | **held** | 4dp PASS here and on both jobs, both jobs of run 51623099403 listed |
+| H5 | **held** | the planted run stayed a disagreement here and on both jobs |
+| H6 | **held** | before the gate: `machines.py --check` FAIL (2 disagreements), then after the miscommit pass PASS, 134 of 134 runs; after CI, 135 of 135 |
+| C1 | **held** | both jobs passed, first time |
+| L276 | **held** | `Ceil.sum_le`: no axioms |
+| L277 | **held** | `Ceil.sum_ge`: no axioms |
+| L278 | **held** | KnownBad85: errors 2, by-decide 2 (gate line 2cg) |
+
+**[nobody asked] Elision is the whole difference.** One line of numpy, `(a + b) * 2.0 / 2.0`, makes one fresh array here and three on the runners, and three everywhere when every intermediate is held. trapezoid's two extra allocations a call on the runners (v0+83) are the two intermediates this sandbox's numpy reuses and theirs can't. Why numpy can elide here and not there (numpy checks that its caller is the Python interpreter before it reuses an array; this sandbox runs Ubuntu's Python, the runners setup-python's) is not measured.
+**[nobody asked] Every call held.** Of the fourteen Scores tables from v0+70 to v0+83, only v0+71 had no broken call, and one of its held calls had a part that broke.
+
+# v0+84b · CI
+Run 51696942747 on bfdcb12: both jobs passed, first time (gate A on AMD EPYC 9V45, gate B on Intel Xeon 6973P-C) · the harvests: records/elide-ci-v0p84.json, records/ci-ctx-v0p77.json, records/machines.json (135 of 135 runs, then the miscommit pass: 2 miscommits, 0 disagreements) · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo; no records file rewritten this time · UNRUN PASS, WITNESS LIVE 247 pushes, CI WATCH PASS (2 runs checked, both green), MACHINES CHECK PASS

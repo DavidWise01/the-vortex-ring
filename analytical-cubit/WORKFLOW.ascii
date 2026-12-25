@@ -1370,3 +1370,21 @@ SCOREBOARD v0+83: caught by a control 3 (4dm's threshold-4096 count against my w
            results file before commit) · retracted 0 · broken calls 2 (H1, H6) · not drawn 0 · CI failures 0 · wasted runs 0
 The board cannot see: why the runners make four large allocations a call where this sandbox makes two, and which side of
            the knife-edge a run here lands on. The machines record is two runs behind on purpose.
+
+v0+84 (2026-12-25) · numpy's temporary elision counted · a miscommit told apart from a disagreement · the ceiling of a sum
+T719 calls     ~~> 7 CPU models listed first · calls-v0p84.md committed alone (33f72ae), pushed alone [skip ci] · 23:45:33Z
+           ~~> the classifier left as it is: the miscommit pass runs beside it, so 4bo's pins stay paired with machines.py
+T720 elision   ~~> here: (a + b) * 2.0 / 2.0 makes 1.012 fresh arrays per expression; nested calls 3.000                 H1, H3
+           ~~> runners: 2.996 and 3.000; numpy reuses its scratch array here and can't there                         H2
+T721 machines  ~~> harvest: 134 runs, two disagreements, both run 51623099403 · miscommit pass: restored by b07267d, named in
+           ~~> its added lines · check PASS · 4dp re-checks against git; its self-test keeps a planted run a disagreement H4-H6
+T722 lean      ~~> Ceil.sum_le, Ceil.sum_ge, two controls: no axioms (Mono.rdist, not Nat.right_distrib) · KB85 2/2      L276-L278
+T723 gate      ~~> PASS on the defaults, 1342 lines, 3148 s · verdicts 631 -> 637 · CI EXPECT PASS
+T724 CI        ~~> run 51696942747 on bfdcb12: both passed first time · every call held (v0+70 to v0+83: only v0+71)   C1
+T725 rest      ~~> machines harvested again after CI: 135 runs, the pass applied, check PASS · 4db repinned
+           ~~> [nobody asked] the picture's direction test read noisy gradients (40 of 40 failed), then the pen's aliasing (37);
+           ~~> replaced by following each line with a one-pixel tolerance
+SCOREBOARD v0+84: caught by a control 2 (machines --check against the held-back record, before the pass; the picture's check
+           against its own measurement) · caught by me 0 · retracted 0 · broken calls 0 · not drawn 0 · CI failures 0 · wasted runs 0
+The board cannot see: why numpy can reuse its scratch arrays here and not on the runners. It names the Python builds
+           because they are the difference left, not because anything measured them.
