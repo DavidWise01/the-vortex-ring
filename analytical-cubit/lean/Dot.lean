@@ -2701,3 +2701,41 @@ theorem control_le : ceil (1 + 1) 2 ≤ ceil 1 2 + ceil 1 2 := sum_le 1 1 2 (by 
 theorem control_ge : ceil 1 2 + ceil 1 2 ≤ ceil (1 + 1) 2 + 1 := sum_ge 1 1 2 (by decide)
 
 end Ceil
+
+/- v0+85 · scaling cancels. Both sides through ceil_iff: L ≤ c·B gives k·L ≤ c·(k·B), and back (k > 0 cancels). The upper bound
+   multiplies L ≤ c·B by k. Nat.mul_assoc and Nat.mul_left_comm rest on propext here, so `assoc` and `swap` are proved again below. -/
+namespace Ceil   -- reopened (v0+85): the blocks above are untouched
+
+theorem assoc (a b c : Nat) : a * b * c = a * (b * c) := by
+  induction c with
+  | zero => rfl
+  | succ c ih => rw [Nat.left_distrib, Nat.left_distrib, Nat.left_distrib, ih, Nat.mul_one, Nat.mul_one]
+
+theorem swap (k c B : Nat) : k * (c * B) = c * (k * B) := by
+  rw [← assoc, ← assoc, Nat.mul_comm k c]
+
+theorem scale_cancel (k L B : Nat) (hk : 0 < k) (hB : 0 < B) : ceil (k * L) (k * B) = ceil L B := by
+  have hkB : 0 < k * B := by
+    have h := Nat.mul_le_mul_left k hB
+    rw [Nat.mul_one] at h
+    exact Nat.lt_of_lt_of_le hk h
+  apply Nat.le_antisymm
+  · apply (ceil_iff (k * L) (k * B) (ceil L B) hkB).mp
+    have h := Nat.mul_le_mul_left k ((ceil_iff L B (ceil L B) hB).mpr (Nat.le_refl _))
+    rw [swap] at h
+    exact h
+  · apply (ceil_iff L B _ hB).mp
+    have h := (ceil_iff (k * L) (k * B) (ceil (k * L) (k * B)) hkB).mpr (Nat.le_refl _)
+    rw [← swap] at h
+    exact Nat.le_of_mul_le_mul_left h hk
+
+theorem scale_le (k L B : Nat) (hB : 0 < B) : ceil (k * L) B ≤ k * ceil L B := by
+  apply (ceil_iff (k * L) B (k * ceil L B) hB).mp
+  have h := Nat.mul_le_mul_left k ((ceil_iff L B (ceil L B) hB).mpr (Nat.le_refl _))
+  rw [← assoc] at h
+  exact h
+
+theorem control_cancel : ceil (2 * 3) (2 * 2) = ceil 3 2 := scale_cancel 2 3 2 (by decide) (by decide)
+theorem control_scale : ceil (2 * 1) 2 ≤ 2 * ceil 1 2 := scale_le 2 1 2 (by decide)
+
+end Ceil

@@ -24,3 +24,12 @@
 | L279 | `Ceil.scale_cancel`: for 0 < k and 0 < B, `ceil (k*L) (k*B) = ceil L B`; no axioms |
 | L280 | `Ceil.scale_le`: for 0 < B, `ceil (k*L) B ≤ k * ceil L B`; no axioms |
 | L281 | KnownBad86: scaling only L (`ceil (2*2) 2 = ceil 2 2`) and the upper bound as an equality (`ceil (2*1) 2 = 2 * ceil 1 2`), both rejected by decide |
+
+# Before the gate · appended (the calls above are unchanged)
+- **4dq here, `--local`, with uv's standalone CPython added** (records/interp-local-v0p85.json): /usr/local/bin/python3 (3.13.18, numpy 2.5.3, libpython none): operator **1.012**, nested 3.000 · /usr/bin/python3 (3.13.18, Ubuntu's build, numpy 2.5.3 from /usr/local/lib/python3.13/dist-packages, libpython none): operator **3.030**, nested 3.000 · uv's CPython 3.13.14 (numpy 2.5.5 in its own environment, libpython none): operator **1.020**, nested 3.000. Known-bad PASS. **H5 measured: broke** (Ubuntu's Python here loads no libpython and still makes three). **H6 measured: held.**
+- **What that does to the explanation, before CI runs:** loading libpython is not what turns elision off. Ubuntu's own Python, with no libpython, doesn't elide here; the two python-build-standalone builds (/usr/local's carries its `--with-openssl=/tools/deps` signature) do. So H1 (Ubuntu's Python on the runners elides) now looks likely to break. Not edited: the calls stand as committed.
+- **4dr here:** self-test PASS · check_clean's own `--verdicts-lines` on the planted log: exit 1, 2 hunks shown, 1 of the 3 removed lines named (V1 measured: held) · v0+84's gate log: removed 0 · added 0 (637 and 637).
+- **Lean:** `Ceil.assoc`, `Ceil.swap`, `scale_cancel`, `scale_le` and both controls: no axioms. KnownBad86: 2 errors, both by decide.
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (WITNESS: 249 pushes read, v0p85 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1355 lines · 3023 s through scripts/ts_tee.py · 4dq (13 s): /usr/local/bin/python3 operator 1.024, /usr/bin/python3 operator **2.990**, nested 3.000 under both; known-bad PASS · 4dr: self-test PASS, check_clean's own diff named 1 of the 3 · 2ch: KnownBad86 2 and 2 · verdicts 637 → 642 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · the new verdict diff on this log: removed 0 · added 0 · fixture log 642 lines, REPORT no number moved · VERDICT NAMES PASS · CI EXPECT PASS in a clean worktree

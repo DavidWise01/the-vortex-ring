@@ -277,6 +277,7 @@ SV CALLS ORDER v0p81 :: held
 SV CALLS ORDER v0p82 :: held
 SV CALLS ORDER v0p83 :: held
 SV CALLS ORDER v0p84 :: held
+SV CALLS ORDER v0p85 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -379,6 +380,7 @@ SV H1 4ai here :: broke
 SV H1 4d here :: broke
 SV HEAP81 KNOWN-BAD v0+81 (a 40 MB array freed before 4d's own script, on glibc's defaults :: PASS
 SV HEAP82 KNOWN-BAD v0+82 (a 40 MB array freed before 4d's own script, on glibc's defaults, beside 3.0 and 3.5 MB) :: PASS
+SV INTERP85 KNOWN-BAD v0+85 (the nested form, every intermediate held, under every Python tried) :: PASS
 SV ISOLATE SELF-TEST (a planted line writes /tmp/isolate_planted_v0p71) :: PASS
 SV ISOLATE SELF-TEST v0+72 (a fixed /tmp touch straight after the stamp, 20 times) :: PASS
 SV ISOLATE v0+71 :: PASS
@@ -456,6 +458,7 @@ SV MARKER 6e248c0 :: held
 SV MARKER 72011bc :: held
 SV MARKER 74081d8 :: held
 SV MARKER 8760e50 :: held
+SV MARKER 8ecb19a :: held
 SV MARKER 8f0f63c :: held
 SV MARKER 9066d90 :: held
 SV MARKER 9747562 :: held
@@ -544,6 +547,7 @@ SV VARIANT VERDICT S1 :: kept kept cleared
 SV VARIANT VERDICT S2 :: kept kept cleared
 SV VARIANT VERDICT S3 :: kept kept NOT cleared
 SV VARIANT VERDICT SELF-TEST (slack shrank, flipped, one bad variant of two :: cleared held cleared PASS
+SV VERDICT DIFF SELF-TEST (three verdict lines removed in three separate hunks; the unchanged fixture) :: PASS caught
 SV VERDICT LINES (no frame checked) :: PASS
 SV VERDICT NAMES SELF-TEST (two labels sharing an opening before a colon, a new cut name, a listed one changed, a control) :: PASS
 SV WINDOW SELF-TEST (the full listing reads 3 of 3 and reaches past the pin; cut at 2 it does not; a record whose window missed the pin fails the check) :: PASS caught FAIL
@@ -583,6 +587,7 @@ SV WITNESS v0p81 :: held
 SV WITNESS v0p82 :: held
 SV WITNESS v0p83 :: held
 SV WITNESS v0p84 :: held
+SV WITNESS v0p85 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught

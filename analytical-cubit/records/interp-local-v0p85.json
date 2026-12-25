@@ -1,0 +1,70 @@
+{
+ "rows": [
+  {
+   "path": "/usr/local/bin/python3",
+   "real": "/usr/local/bin/python3.13",
+   "version": "3.13.18",
+   "numpy": "2.5.3",
+   "libpython": "none",
+   "per": {
+    "operator": 1.012,
+    "nested": 3.0
+   },
+   "counts": {
+    "operator": {
+     "500": 694,
+     "1000": 1200
+    },
+    "nested": {
+     "500": 1699,
+     "1000": 3199
+    }
+   },
+   "ran": true
+  },
+  {
+   "path": "/usr/bin/python3",
+   "real": "/usr/bin/python3.13",
+   "version": "3.13.18",
+   "numpy": "2.5.3",
+   "libpython": "none",
+   "per": {
+    "operator": 3.03,
+    "nested": 3.0
+   },
+   "counts": {
+    "operator": {
+     "500": 1676,
+     "1000": 3191
+    },
+    "nested": {
+     "500": 1687,
+     "1000": 3187
+    }
+   },
+   "ran": true
+  },
+  {
+   "path": "/tmp/pbsenv/bin/python",
+   "real": "/root/.local/share/uv/python/cpython-3.13.14-linux-x86_64-gnu/bin/python3.13",
+   "version": "3.13.14",
+   "numpy": "2.5.5",
+   "libpython": "none",
+   "per": {
+    "operator": 1.02,
+    "nested": 3.0
+   },
+   "counts": {
+    "operator": {
+     "500": 645,
+     "1000": 1155
+    },
+    "nested": {
+     "500": 1624,
+     "1000": 3124
+    }
+   },
+   "ran": true
+  }
+ ]
+}
