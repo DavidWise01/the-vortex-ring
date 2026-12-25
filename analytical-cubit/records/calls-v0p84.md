@@ -19,3 +19,11 @@
 | L276 | `Ceil.sum_le`: for B > 0, `ceil (L + M) B ≤ ceil L B + ceil M B`; no axioms |
 | L277 | `Ceil.sum_ge`: for B > 0, `ceil L B + ceil M B ≤ ceil (L + M) B + 1`; no axioms |
 | L278 | KnownBad85: the ceiling adding exactly (`ceil 1 2 + ceil 1 2 = ceil 2 2`) and the lower bound without its +1 (`ceil 1 2 + ceil 1 2 ≤ ceil 2 2`), both rejected by decide |
+
+# Before the gate · appended (the calls above are unchanged)
+- **4do here, `--local`, before the gate** (records/elide-local-v0p84.json; 7 s): operator 1.012 fresh arrays per expression (mmap 694 at 500, 1,200 at 1,000) · nested 3.000 (1,699, 3,199). PASS.
+- **The machines harvest, then the miscommit pass, before the gate:** `machines.py` read 134 of 134 runs since the pin (266 jobs) and found two disagreements, both run 51623099403 · `machines.py --check`: FAIL · `miscommit_v0p84.py --apply`: 2 miscommits, 0 disagreements left, run 51623099403's file analytical-cubit/records/results-v0p3.json restored by b07267d, which names the run in the lines it adds · `machines.py --check`: PASS (7 CPU models, 0 disagreements, 134 of 134 runs) · 4dp alone: PASS; its self-test: PASS (caught). **H6 measured.**
+- **Lean:** `Nat.right_distrib` rests on propext, so `sum_le` uses the axiom-free `Mono.rdist`.
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (WITNESS: 246 pushes read, v0p84 held) and 4bg/4bm/4bn repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1342 lines · 3148 s through scripts/ts_tee.py · 4do (9.7 s): operator 1.024 fresh arrays per expression (695 at 500, 1,207 at 1,000), nested 3.000 (1,702, 3,202); PASS · 4dp (1.4 s): 2 miscommits, run 51623099403, PASS; self-test PASS (caught) · 4af: MACHINES CHECK PASS (0 disagreements, 134 of 134 runs) · 2cg: KnownBad85 2 and 2 · verdicts 631 → 637 (added 6, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · fixture log 637 lines, REPORT no number moved · VERDICT NAMES PASS after one cut name was listed · CI EXPECT PASS in a clean worktree

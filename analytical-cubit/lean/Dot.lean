@@ -2653,3 +2653,51 @@ theorem control_L : ceil 3 2 ≤ ceil 4 2 := mono_L 3 4 2 (by decide) (by decide
 theorem control_B : ceil 3 2 ≤ ceil 3 1 := anti_B 3 1 2 (by decide) (by decide)
 
 end Ceil
+
+/-! v0+84 · the ceiling of a sum, from ceil_iff alone: ceil (L + M) ≤ ceil L + ceil M ≤ ceil (L + M) + 1. No axioms. -/
+namespace Ceil   -- reopened: the blocks above are untouched
+
+theorem sum_le (L M B : Nat) (hB : 0 < B) : ceil (L + M) B ≤ ceil L B + ceil M B := by
+  have h1 : L ≤ ceil L B * B := (ceil_iff L B _ hB).2 (Nat.le_refl _)
+  have h2 : M ≤ ceil M B * B := (ceil_iff M B _ hB).2 (Nat.le_refl _)
+  apply (ceil_iff (L + M) B _ hB).1
+  rw [Mono.rdist]
+  exact Nat.add_le_add h1 h2
+
+theorem sum_ge (L M B : Nat) (hB : 0 < B) : ceil L B + ceil M B ≤ ceil (L + M) B + 1 := by
+  have hc : L + M ≤ ceil (L + M) B * B := (ceil_iff _ B _ hB).2 (Nat.le_refl _)
+  cases hL : ceil L B with
+  | zero =>
+    rw [Nat.zero_add]
+    exact Nat.le_trans (mono_L M (L + M) B hB (Nat.le_add_left M L)) (Nat.le_succ _)
+  | succ k =>
+    have hk : ¬ L ≤ k * B := by
+      intro h
+      have h' := (ceil_iff L B k hB).1 h
+      rw [hL] at h'
+      exact Nat.not_succ_le_self k h'
+    have hkB : k * B < L := Nat.lt_of_not_le hk
+    have hkc : k < ceil (L + M) B := by
+      cases Nat.lt_or_ge k (ceil (L + M) B) with
+      | inl h => exact h
+      | inr h => exact absurd (Nat.le_trans (Nat.le_add_right L M) (Nat.le_trans hc (Nat.mul_le_mul_right B h))) hk
+    obtain ⟨j, hj⟩ := Nat.le.dest (Nat.le_of_lt hkc)
+    have h3 : M + (k * B + 1) ≤ k * B + j * B := by
+      rw [← Mono.rdist, hj]
+      exact Nat.le_trans (Nat.add_le_add_left hkB M) (by rw [Nat.add_comm M L]; exact hc)
+    have h4 : M + 1 ≤ j * B := by
+      apply Mono.cancel_add (k * B)
+      rw [Nat.add_comm (j * B) (k * B)]
+      have e : M + 1 + k * B = M + (k * B + 1) := by rw [Nat.add_assoc, Nat.add_comm 1 (k * B)]
+      rw [e]; exact h3
+    have h6 : ceil M B ≤ j := (ceil_iff M B j hB).1 (Nat.le_of_succ_le h4)
+    show k + 1 + ceil M B ≤ ceil (L + M) B + 1
+    calc k + 1 + ceil M B ≤ k + 1 + j := Nat.add_le_add_left h6 _
+      _ = k + j + 1 := Nat.add_right_comm k 1 j
+      _ = ceil (L + M) B + 1 := by rw [hj]
+
+/-- controls at B = 2: 1 + 1 has ceiling 1 and the parts 1 + 1 = 2, the lower bound's +1 used in full -/
+theorem control_le : ceil (1 + 1) 2 ≤ ceil 1 2 + ceil 1 2 := sum_le 1 1 2 (by decide)
+theorem control_ge : ceil 1 2 + ceil 1 2 ≤ ceil (1 + 1) 2 + 1 := sum_ge 1 1 2 (by decide)
+
+end Ceil

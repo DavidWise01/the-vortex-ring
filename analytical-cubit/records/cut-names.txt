@@ -1,6 +1,7 @@
 CALLS ORDER SELF-TEST (a scratch repo	CALLS ORDER SELF-TEST (a scratch repo: calls committed with records, calls alone but after the records, a control)
 CI KIND SELF-TEST (synthetic CI	CI KIND SELF-TEST (synthetic CI: python 1.0, numeric 1.4, ±10%)
 CI KIND3 SELF-TEST (synthetic CI	CI KIND3 SELF-TEST (synthetic CI: python 1.0, numeric 1.4, simulator 2.4, ±10%)
+ELIDE84 KNOWN-BAD v0+84 (np.add, np.multiply, np.divide with every intermediate held	ELIDE84 KNOWN-BAD v0+84 (np.add, np.multiply, np.divide with every intermediate held: nothing can be reused)
 FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy	FAULTS78 KNOWN-BAD v0+78 (MALLOC_MMAP_THRESHOLD_=4096 inside 4d's copy: every block of 4 KB or more a fresh mmap)
 HEAP81 KNOWN-BAD v0+81 (a 40 MB array freed before 4d's own script, on glibc's defaults	HEAP81 KNOWN-BAD v0+81 (a 40 MB array freed before 4d's own script, on glibc's defaults: over the 32 MiB cap, it raises nothing)
 PUSH RULES SELF-TEST (made-up histories	PUSH RULES SELF-TEST (made-up histories: a work head with no run, a calls head with no run, a push outside the path filter, a work head with a run; markers in work and calls commits, two marker spellings and the trailer)

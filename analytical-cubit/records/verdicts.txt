@@ -276,6 +276,7 @@ SV CALLS ORDER v0p80 :: held
 SV CALLS ORDER v0p81 :: held
 SV CALLS ORDER v0p82 :: held
 SV CALLS ORDER v0p83 :: held
+SV CALLS ORDER v0p84 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -326,6 +327,7 @@ SV DROPPED v0+66 :: PASS caught caught caught
 SV E13 LIT  record facts :: cleared
 SV E17 LIT  machines L32 guarded pair, second fault planted :: PASS PASS PASS PASS
 SV E9 LIT  drift_screen L193/L194 guarded pair :: PASS PASS PASS PASS
+SV ELIDE84 KNOWN-BAD v0+84 (np.add, np.multiply, np.divide with every intermediate held :: PASS
 SV EQUIV CHECK :: PASS
 SV EQUIV CHECK SELF-TEST (seven planted false reasons must be refuted) :: PASS PASS
 SV EQUIVALENTS :: PASS
@@ -436,6 +438,7 @@ SV MARKER 09449f1 :: held
 SV MARKER 19fe6f7 :: held
 SV MARKER 1e77db9 :: held
 SV MARKER 2691ab9 :: held
+SV MARKER 33f72ae :: held
 SV MARKER 35172e8 :: held
 SV MARKER 377a493 :: held
 SV MARKER 3e8d279 :: held
@@ -463,6 +466,8 @@ SV MARKER c7c786c :: held
 SV MARKER f6b2102 :: held
 SV MARKERS :: PASS
 SV MEMENV81 KNOWN-BAD v0+81 (the opposite memory declaration, judged against this gate's environment) :: PASS
+SV MISCOMMIT84 :: PASS
+SV MISCOMMIT84 SELF-TEST (run 51666626085, whose head changed no records file, planted with 1 file rewritten) :: PASS caught
 SV MODE POLICY (k = 1000) :: cleared cleared cleared
 SV MODE POLICY SELF-TEST :: PASS NOT cleared
 SV MUTATE GATE 2nd :: CAUGHT NO SITE SILENT VISIBLE CAUGHT NO SITE SILENT VISIBLE
@@ -577,6 +582,7 @@ SV WITNESS v0p80 :: held
 SV WITNESS v0p81 :: held
 SV WITNESS v0p82 :: held
 SV WITNESS v0p83 :: held
+SV WITNESS v0p84 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
