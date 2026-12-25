@@ -60,7 +60,10 @@ jobs:
           /usr/bin/python3 -m pip install --quiet --break-system-packages --user numpy==2.5.5 2>/dev/null || /usr/bin/python3 -m pip install --quiet --break-system-packages --user numpy 2>/dev/null || sudo apt-get install -y -q python3-numpy >/dev/null
           /usr/bin/python3 -c "import numpy, sys; print('INTERP85 setup: /usr/bin/python3', sys.version.split()[0], 'numpy', numpy.__version__)"
           python3 analytical-cubit/tests/interp_v0p85.py --python "$(command -v python3)" --python /usr/bin/python3
+      - name: the build flags beside each Python's count (v0+86; CONFIG_ARGS and CFLAGS, for the separation)
+        run: python3 analytical-cubit/tests/flags_v0p86.py --python "$(command -v python3)" --python /usr/bin/python3
       - name: every removed and added verdict line in this run's gate log (v0+85; check_clean's own diff shows ten lines)
+        if: always()   # v0+86: a failed gate is when this list is needed
         run: python3 analytical-cubit/tests/verdict_diff_v0p85.py /tmp/gate.log
       - name: print the hook's records (v0+78)
         if: always()

@@ -2739,3 +2739,24 @@ theorem control_cancel : ceil (2 * 3) (2 * 2) = ceil 3 2 := scale_cancel 2 3 2 (
 theorem control_scale : ceil (2 * 1) 2 ≤ 2 * ceil 1 2 := scale_le 2 1 2 (by decide)
 
 end Ceil
+
+/- v0+86 · the ceiling of a product. L ≤ a·B and M ≤ b·C multiply to L·M ≤ (a·B)(b·C), regrouped as (a·b)(B·C) with v0+85's assoc
+   and swap, then ceil_iff. -/
+namespace Ceil   -- reopened (v0+86): the blocks above are untouched
+
+theorem regroup (a B b C : Nat) : a * B * (b * C) = a * b * (B * C) := by
+  rw [assoc, swap B b C, ← assoc]
+
+theorem mul_le (L M B C : Nat) (hB : 0 < B) (hC : 0 < C) : ceil (L * M) (B * C) ≤ ceil L B * ceil M C := by
+  have hBC : 0 < B * C := by
+    have h := Nat.mul_le_mul_left B hC
+    rw [Nat.mul_one] at h
+    exact Nat.lt_of_lt_of_le hB h
+  apply (ceil_iff (L * M) (B * C) (ceil L B * ceil M C) hBC).mp
+  have h := Nat.mul_le_mul ((ceil_iff L B (ceil L B) hB).mpr (Nat.le_refl _)) ((ceil_iff M C (ceil M C) hC).mpr (Nat.le_refl _))
+  rw [regroup] at h
+  exact h
+
+theorem control_mul : ceil (3 * 3) (2 * 2) ≤ ceil 3 2 * ceil 3 2 := mul_le 3 3 2 2 (by decide) (by decide)
+
+end Ceil

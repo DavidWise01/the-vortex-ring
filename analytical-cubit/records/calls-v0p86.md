@@ -22,3 +22,12 @@
 | C1 | both jobs pass |
 | L282 | `Ceil.mul_le`: for 0 < B and 0 < C, `ceil (L*M) (B*C) ≤ ceil L B * ceil M C`; no axioms |
 | L283 | KnownBad87: the bound as an equality (`ceil (3*3) (2*2) = ceil 3 2 * ceil 3 2`) and reversed (`ceil 3 2 * ceil 3 2 ≤ ceil (3*3) (2*2)`), both rejected by decide |
+
+# Before the gate · appended (the calls above are unchanged)
+- **4ds here, `--local`, with uv's standalone CPython added** (records/flags-local-v0p86.json): /usr/local/bin/python3 1.012 reuses (32 flags) · Ubuntu's /usr/bin/python3 3.030 doesn't (24 flags) · uv's 3.13.14 1.020 reuses (31 flags). F4 here: held, each on its v0+85 side. Known-bad PASS. Over these three, **27 flags separate** them (among them `enable-optimizations`, `enable-bolt`, `with-mimalloc`, `enable-static-libpython-for-interpreter`, `O3` against `O2`, `fstack-protector` against `fstack-protector-strong`). That is the chance-separation the flags warned about. The runners' two rows will cut the list down.
+- **The first version of the known-bad depended on having both sides on one machine,** which CI's gate step doesn't (its /usr/bin/python3 has no numpy until the later step). Rethought before the gate: the known-bad now copies every real row to both sides, so no real flag can separate and only the planted split may be listed. That tests the finder itself and needs only one row.
+- **4dt:** before `if: always()` went in, `--check` failed (exit 1); after, PASS. My first check missed the step because of the comment after `if: always()`; the match now allows one.
+- **Lean:** `Ceil.regroup`, `Ceil.mul_le`, `control_mul`: no axioms (`Nat.mul_le_mul` is axiom-free here). KnownBad87: 2 errors, both by decide.
+
+# GATE · appended
+The witness for the calls push was harvested straight after it (WITNESS: 252 pushes read, v0p86 held), and 4bg/4bm/4bn were repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1397 lines · 1832 s through scripts/ts_tee.py (v0+85's gate: 3023 s on the same script set less three lines; this machine's speed moves between runs) · 4ds: /usr/local 1.024 reuses, /usr/bin 2.990 doesn't; twin known-bad PASS · 4dt: PASS (caught) · 2ci: KnownBad87 2 and 2 · verdicts 642 → 647 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · VERDICT DIFF on this log: removed 0 · added 0 · fixture log 647 lines, REPORT no number moved · VERDICT NAMES PASS after two cut names went into records/cut-names.txt · CI EXPECT PASS in a clean worktree

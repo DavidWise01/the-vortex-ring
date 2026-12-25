@@ -1398,3 +1398,9 @@ T732 CI        ~~> run 51718265119 on 5cb5d7b: both passed first time · the run
 T733 swap      ~~> [nobody asked] the two numpy copies here share one multiarray binary; swapped, the interpreter decides (0.982 against 3.018, 2.994)
 T734 grave     ~~> 153 appended: libpython stops elision 2 of 2 rows; no libpython elides 4 of 5; the cause is the build, unmeasured
 T735 rest      ~~> machines 137 of 137, the pass applied, check PASS · 4db repinned · every call held but H5
+T736 calls     ~~> calls-v0p86.md committed alone as 5829776 [skip ci], witness 252 pushes, v0p86 held · no call names a machine
+T737 flags     ~~> 4ds: CONFIG_ARGS and CFLAGS beside each Python's count; twin known-bad (rows copied to both sides: only the planted split listed)   F2 F3
+T738 rethink   ~~> [nobody asked] the first known-bad needed both sides on one machine, which CI's gate step never has; replaced by twins before the gate
+T739 always    ~~> 4dt: the verdict-diff step carries if: always(); with the line removed it is flagged; the branch workflow copies it byte for byte   A3
+T740 lean      ~~> Ceil.regroup, Ceil.mul_le, control_mul: no axioms · KB87 2/2   L282 L283
+T741 gate      ~~> PASS on the defaults, 1397 lines, 1832 s · verdicts 642 -> 647 · 2 cut names listed · CI EXPECT PASS

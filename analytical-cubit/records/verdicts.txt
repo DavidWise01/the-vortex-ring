@@ -233,6 +233,7 @@ SV ALL CALLS v0+6b (instrument) :: PASS
 SV ALL CALLS v0+7 (instrument) :: PASS
 SV ALL CALLS v0+8 (instrument) :: PASS
 SV ALL CALLS v0+9 (instrument) :: PASS
+SV ALWAYS86 KNOWN-BAD v0+86 (the verdict-diff step with its `if :: PASS caught
 SV BLIND SWEEP SELF-TEST :: PASS
 SV BLIND SWEEP SELF-TEST :: PASS
 SV C1 SCORED LIT  p 3 over p 1.5 / p 2 / Hann :: LIT LIT LIT
@@ -278,6 +279,7 @@ SV CALLS ORDER v0p82 :: held
 SV CALLS ORDER v0p83 :: held
 SV CALLS ORDER v0p84 :: held
 SV CALLS ORDER v0p85 :: held
+SV CALLS ORDER v0p86 :: held
 SV CARRY SELF-TEST (one outcome flipped) :: PASS CAUGHT SILENT
 SV CARRY v0+69 :: PASS CAUGHT VISIBLE SILENT
 SV CAUGHT BY ROUNDING v0+68 :: caught
@@ -366,6 +368,7 @@ SV FIXTURE TRIPS v0+64 · v0+63's 132 followed :: caught
 SV FIXTURE TRIPS v0+66 · v0+64's 140 followed :: caught
 SV FIXTURE TRIPS v0+67 · v0+66's 156 followed :: caught
 SV FIXTURE TRIPS v0+68 · v0+67's 177 followed :: caught
+SV FLAGS86 KNOWN-BAD v0+86 (each real row copied to both sides :: PASS
 SV FRAME SELF-TEST on a synthetic framed log :: PASS FAIL
 SV FULLKEY SELF-TEST (a planted edit past character 140) :: PASS caught caught
 SV FULLKEY v0+68 :: PASS caught
@@ -446,6 +449,7 @@ SV MARKER 377a493 :: held
 SV MARKER 3e8d279 :: held
 SV MARKER 4a75dac :: held
 SV MARKER 52bd209 :: held
+SV MARKER 5829776 :: held
 SV MARKER 5950037 :: held
 SV MARKER 5e3a64d :: held
 SV MARKER 60f51f9 :: held
@@ -588,6 +592,7 @@ SV WITNESS v0p82 :: held
 SV WITNESS v0p83 :: held
 SV WITNESS v0p84 :: held
 SV WITNESS v0p85 :: held
+SV WITNESS v0p86 :: held
 SV WORKERS SELF-TEST (5 CAUGHT/SILENT pairs, both written before either runs) :: PASS CAUGHT SILENT
 SV WORKERS v0+70 :: PASS
 SV WORKERS v0+70 · each row under two workers :: caught broke caught
