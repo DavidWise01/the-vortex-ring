@@ -1,0 +1,18 @@
+{
+ "run": "51798866184",
+ "head": "a555f7d1b10c3e45d1470ea89b557efa765411d9",
+ "planted_step": "failure",
+ "diff_step": "failure",
+ "diff_step_ran": true,
+ "removed3": true,
+ "lines_printed": 3,
+ "bytes_equal": true,
+ "diff_lines": [
+  "##[endgroup]",
+  "VERDICT DIFF v0+85: removed 3 \u00b7 added 0 (records/verdicts.txt 647 lines, the log 644)",
+  "   - M0 PASS",
+  "   - S7 SCORED LIT",
+  "   - T-instrument PASS",
+  "##[error]Process completed with exit code 1."
+ ]
+}

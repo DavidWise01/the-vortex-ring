@@ -31,3 +31,23 @@
 
 # GATE · appended
 The witness for the calls push was harvested straight after it (WITNESS: 252 pushes read, v0p86 held), and 4bg/4bm/4bn were repinned and run alone, before any run · GATE: PASS, run with `env -u MALLOC_TRIM_THRESHOLD_ -u MALLOC_MMAP_THRESHOLD_` · 1397 lines · 1832 s through scripts/ts_tee.py (v0+85's gate: 3023 s on the same script set less three lines; this machine's speed moves between runs) · 4ds: /usr/local 1.024 reuses, /usr/bin 2.990 doesn't; twin known-bad PASS · 4dt: PASS (caught) · 2ci: KnownBad87 2 and 2 · verdicts 642 → 647 (added 5, removed 0) · VERDICTS, FRAME, UNTRACKED, TABLE self-tests PASS · VERDICT DIFF on this log: removed 0 · added 0 · fixture log 647 lines, REPORT no number moved · VERDICT NAMES PASS after two cut names went into records/cut-names.txt · CI EXPECT PASS in a clean worktree
+
+# Scores · appended after CI and the harvests (the calls above were committed alone as 5829776 and pushed alone; GitHub's log: 2026-12-25T13:45:40Z)
+| # | result | measured |
+|---|---|---|
+| F1 | **broke** | over the five Pythons, **0** flags separate the three that reuse from the two that don't. 21 flags are right for four of the five: 19 are wrong only on the runners' Ubuntu 3.12 (it reuses, but lacks the python-build-standalone flags the other two reusing Pythons share: `enable-bolt`, `with-mimalloc`, `enable-static-libpython-for-interpreter`, `fstack-protector` and 15 more), and 2 are wrong only on Ubuntu's 3.13 here (`with-system-expat`, `without-ensurepip`) |
+| F2 | **held** | the planted same-everywhere flag was not listed, here (gate), on both jobs' gates, and over the five |
+| F3 | **held** | the planted split was listed, and on twins nothing real was |
+| F4 | **held** | every row on its v0+85 side: here 1.012 / 3.030 / 1.020; setup-python's 3.026 and 3.026; Ubuntu 3.12 0.988 and 1.000 |
+| A1 | **held** | the work run's verdict-diff step on both jobs: removed 0 · added 0 (647 and 647) |
+| A2 | **held** | branch run 51798866184: the planted step failed, and the verdict-diff step ran after it and printed "removed 3 · added 0" with M0 PASS, S7 SCORED LIT, T-instrument PASS; it exited 1, as a diff with removals must |
+| A3 | **held** | the branch workflow's verdict-diff step equals main's byte for byte, `if: always()` included |
+| C1 | **held** | run 51798817831 on ae25b3a: both jobs passed, first time |
+| L282 | **held** | `Ceil.mul_le`: no axioms |
+| L283 | **held** | KnownBad87: errors 2, by-decide 2 (gate line 2ci) |
+
+**[nobody asked] setup-python's build records almost nothing.** Its CONFIG_ARGS are five entries (`--prefix`, `--enable-shared`, `--enable-optimizations`, `--enable-loadable-sqlite-extensions`, an rpath) and its CFLAGS six, so 10 flags against 18 to 32 for the others. Most flags can't be compared on it at all: "absent" there means "not recorded", not "off". A flag finder over sysconfig can't see the compiler's defaults, the linker's choices, or anything numpy does at run time.
+**[nobody asked] The branch stays on GitHub.** Deleting `v0p86-always-test` was refused (HTTP 403 through this session's git proxy). I didn't try another route. It holds one commit, a555f7d, which adds only `.github/workflows/always-test-v0p86.yml`; its workflow runs only on pushes to that branch. It can be deleted on GitHub's branches page.
+
+# v0+86b · CI
+Run 51798817831 on ae25b3a: both jobs passed, first time (gate A on Intel Xeon 6975P-C, 30 min 19 s; gate B on AMD EPYC 7763, 53 min 41 s) · the new flags step ran on both: 2 rows each, harvested to records/flags-ci-v0p86.json · the branch run harvested to records/always-v0p86.json · records/ci-ctx-v0p77.json, records/machines.json (139 of 139 runs, then the miscommit pass: 2 miscommits, 0 disagreements) · 4db repinned and run alone, with 4bg, 4bm, 4bn, 4bo · UNRUN PASS, WITNESS LIVE 253 pushes, CI WATCH PASS (2 runs checked; the branch run is a different workflow, so it is not among them)

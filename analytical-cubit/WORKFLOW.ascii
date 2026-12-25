@@ -1404,3 +1404,8 @@ T738 rethink   ~~> [nobody asked] the first known-bad needed both sides on one m
 T739 always    ~~> 4dt: the verdict-diff step carries if: always(); with the line removed it is flagged; the branch workflow copies it byte for byte   A3
 T740 lean      ~~> Ceil.regroup, Ceil.mul_le, control_mul: no axioms · KB87 2/2   L282 L283
 T741 gate      ~~> PASS on the defaults, 1397 lines, 1832 s · verdicts 642 -> 647 · 2 cut names listed · CI EXPECT PASS
+T742 CI        ~~> run 51798817831 on ae25b3a: both passed first time · the verdict-diff step printed removed 0 · added 0 on both   A1 C1
+T743 branch    ~~> run 51798866184: planted step failed, the diff step still ran and printed all three · step bytes equal to main's   A2 A3
+T744 flags     ~~> five Pythons: 0 flags separate them (27 over the three here) · 21 right for four of five   F1 broke, F2-F4 held
+T745 grave     ~~> 154 the one-flag explanation [nobody asked]
+T746 branch    ~~> [nobody asked] deleting v0p86-always-test on GitHub was refused (403); left in place, one commit, reported
